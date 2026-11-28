@@ -14,6 +14,16 @@ not a third fresh run. Keep baseline; preserve partial benefits, both failed
 gates and the pre-data independent-verifier tangent-case correction. No
 controller/default promotion or outcome tuning follows this one method trial.
 
+**Proposed next, I-89: isolate holding-feedforward updates.** Keep the original
+baseline and stop rate-reference variants for now. After the known initial
+kick, briefly hold only the current nonzero support-torque vector for100 ms,
+while current normal, native angle, LQR, observer and other references remain
+live. Compare1 ms forces, wheel/COM motion, path and untreated native-up error
+before release, then retain release effects separately. This is a proposed
+causal diagnostic, not a controller fix, implemented feature or new result.
+Earlier attitude freezes and command-governor regressions remain relevant;
+neither is being repeated as an untested solution.
+
 **Latest: I-87 gets earlier durable return with a much sharper correction.**
 [Full result, plots, PDF and videos](native-rate-ablation/README.md).
 One native/rate-only full133 s pair retains the native desired-angle rule,

@@ -6860,6 +6860,44 @@ the late-benchmark gain and nearly unchanged immediate1 s recovery, both
 failed gates, historical-context labels and verifier qualification correction.
 No production/default change or extra trial/test count is added by packaging.
 
+## I-89 / 2026-11-28 / proposed only: isolate holding-feedforward updates
+
+**Question / recommendation after I-88:** Retain native N and stop further
+rate-reference variants for now. The normal-derived balance target and static
+holding torque change together during the single-support recovery transient;
+I-87/I-88 isolated rate treatment, not holding-feedforward updates. A short
+causal diagnostic can separate that branch before another controller change.
+This entry is a proposed next step, not implemented, run or accepted work.
+
+**Proposed matched-prefix experiment:** Compare unchanged I-82 B060 native
+baseline with one branch caching the actual nonzero native support_torque
+vector on the first105.535 s command, then holding only that vector through
+[105.535,105.635) s. Current normal, desired angle, gains, LQR feedback, observer,
+rolling references and preparation stay live. Caching at entry avoids a new
+entry step; starting after105.530 preserves the initial unload/reload and first
+reaction. Reproduce the complete original prefix, rather than restoring a
+saved pose with missing solver history. Capture1 ms forces/states and actual
+held commands through the local event. Keep original0.30-based design and0.60
+operating caps. No new estimator, camera, multi-contact method or default change.
+
+**Proposed endpoints and interpretation:** Primary endpoint105.635 s is the
+recorded state before release acts. Compare first affected holds, velocity/COM
+motion, native desired-up error and path distance; retain release/tail effects
+separately. Reduced speed with worse balance is not a recovery improvement.
+An observed difference establishes contribution in this short window, not that
+the original static holding formula is wrong, that the whole late trajectory
+is explained, or that holding torque should be removed. A null short-window
+effect does not exonerate every later feedforward update. A deployed fix or
+full-route acceptance trial would require separate evidence.
+
+**Prior evidence retained:** I-55/I-77 held attitude and exposed balance/release
+tradeoffs; this proposal keeps the native target live. I-56/I-58 already had
+mixed/rejected command-governor results, so do not repeat them as untested
+solutions. Static-slope holding has existing tests/Gazebo evidence on older
+settings; another generic steady-slope run is less discriminating for this
+specific transient. It remains useful later as a controlled regression case.
+No new simulation, source change, metric result or test count is added here.
+
 ## Evidence preservation and reproduction
 
 Compact report/plot/test snapshots live outside ignored `results/`. The dated
