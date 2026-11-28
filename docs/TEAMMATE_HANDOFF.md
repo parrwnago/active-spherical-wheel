@@ -6,7 +6,7 @@ The guide supplies the equations and presentation questions; this page explains
 the latest experiments, what to run and what remains unresolved.
 The [standalone ChatGPT context file](CHATGPT_CONTROL_CONTEXT.md) can be uploaded
 without the repository; it explains the selected pipeline, equations, boundaries,
-experiment history and common presentation questions through I-87 (revision 22).
+experiment history and common presentation questions through I-88 (revision 23).
 
 ## Current system
 
@@ -73,6 +73,22 @@ actuates the selected research loop. Those modules/experiments are retained as
 research history. There is limited kinematic prediction in the active preview.
 
 ## What the latest experiments show
+
+**Latest: I-88 blunts the rate-trial spike, but immediate recovery is essentially unchanged.**
+[Result, plots, PDF and N/S videos](iterations/2026-11-28/slew-limited-rate/README.md).
+One fresh native/slew-limited pair retains native angles and adds a150 degrees/s²
+sampled WORLD-reference change bound with exact endpoint zero. Local velocity
+peak is150 mm/s, below historical I-87 R278 but above baseline107. Local50 ms
+acceleration1.980 m/s² compares with baseline.806 andhistoricalR5.987. First
+continuous1 s local recovery differs by only0.010 s. The later full post-anchor
+2 s entry improves117.675→115.685 s, including later terrain/history effects;
+do not call it1.99 s faster isolated-kick recovery. Terminalspin6.095→6.569
+degrees/s. STOP_CANDIDATE77/79: focus velocity and prospective terminalspin
+nonregression fail. Both fresh runs complete, reference/endpoint/isolation
+checks pass and no clipping occurs. HistoricalR is not a third new trial.
+Keep baseline selected; no default change or parameter retry. Revision23
+context and the full record retain the remaining limitation and verifier's
+source-only tangent-case correction, without changing policy or scores.
 
 **Latest: I-87 rate-only feedback improves return time but worsens the local transient.**
 [Completed result, plots, PDF and videos](iterations/2026-11-28/native-rate-ablation/README.md).

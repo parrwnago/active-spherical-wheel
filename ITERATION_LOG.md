@@ -6714,6 +6714,152 @@ verified. Presentation/handoff and standalone context revision22 preserve
 primary benefit, all four failed gates, terminal spin, source/setup corrections
 and baseline retention. This packaging adds no controller trial or test count.
 
+## I-88 / 2026-11-28 / proposed: bound the sampled rate-reference slew
+
+**Question:** Can a gentler rate-only reference preserve I-87's earlier durable
+return without its much sharper velocity/acceleration transient? I-87 remains
+rejected and unchanged. This is one new method trial, not a replacement or
+retroactive retuning of its result. Keep the native desired-angle rule,
+observer/current support inference, holding, gain routing, rolling/preparation
+algorithms and operating limits unchanged.
+
+**Fixed candidate:** Retain I-87's causal minimal desired-up rotation estimate,
+60 degrees/s raw cap,105.4–106.3 s active window and0.1 s quintic target ramps.
+Instead of sending that weighted target directly to angular feedback, project
+it onto the intersection of two world-coordinate balls at every5 ms command:
+one centred on the previous applied world-rate reference with radius
+150 degrees/s² times5 ms, and one centred on zero with radius
+min(60 degrees/s,150 degrees/s² times the remaining nominal time to106.3 s).
+An analytic two-ball projection avoids an iterative live solver. Start at zero;
+the end-stop ball shrinks to exactly zero, bounding the release step too.
+Use nominal control ticks to avoid accumulated-clock endpoint ambiguity.
+150 degrees/s² is one prospective numerical setting, not a hardware limit,
+optimal tuning or a bound on actual robot/motor acceleration. The guarantee
+is sampled world-reference change per5 ms; held references are not continuously
+differentiable. Body-coordinate differences may be larger as the body turns.
+
+Project in a fixed world frame and transform the final rate to the actual
+body frame for feedback only; preserve native dropout-held velocity references
+as in I-87. The carried rate may have a residual component about the CURRENT
+desired up as its direction changes. Report this rather than falsely claiming
+exact zero spin. Do not differentiate carried actual yaw or add a heading helper.
+Angles remain native, distinguishing this rate-state method from I-43's
+angle-shaping trial.
+
+**Comparison and prospective decision:** Fresh N/S full133 s native I-82 B060
+eight, shaftstart-1 rad/yaw158 degrees, rough-stress Mars terrain, original
+0.30-based design and0.60 m/s physical/mirror operating belt limits. N must
+reproduce all79 original B060 fields; S must preserve prefix and input/reference
+boundaries. Reuse I-87's primary≥1 s earlier2 s recovery entry and uninterrupted
+good samples through133 s, plus native/full/focus/release/section/clipping
+nonregression. Add hard final sampled WORLD reference slew/end-stop checks.
+Prospectively add a terminal131–133 s spin nonregression gate:
+Smaximum≤Nmaximum+max(.005 rad/s,5%Nmaximum); retain all four settling bands
+separately. This new criterion does not change I-87's74-gate decision.
+Compare historical I-87 R descriptively with explicit old-campaign labels;
+it is not a fresh third arm. One candidate, no new-outcome tuning/retry or
+default promotion. Root-owned result path: `results/slew_limited_rate_20261128/`.
+
+**Implemented / registered, before physics:** Analytic two-ball policy and
+N/S harness pass16 unique policy/hook/prefix contracts in the actual Gazebo
+Python environment. Nine primary scoring contracts, nine independent contracts
+and five presentation contracts have separate scopes; no full-suite claim.
+Physics registration SHA256
+`24f2ab0934ed3190d1296751b4aa743996848e57c7d1862bdab093b38a8c0f6d`
+binds109 sources/79 inputs, including both scorer source and historical input
+maps. Historical I-87 R uses its bound cached signals/report, not another
+physical run. Preflight passes; N starts20:42:45.600UTC, with S gated on full
+all79 native parity. Independent verification/rendering are separately frozen
+before new array reads. A supplemental pre-sync command/rate audit is proposed
+under its own preread receipt, not a policy or acceptance change. No new I-88
+outcome or acceptance is claimed at this running stage.
+
+**Running / verification correction before data:** Fresh N completes133 s at
+20:47:16.392UTC with all79 fields exact and no physical failure; S launches
+only after this gate. A source-only review of the independent verifier finds
+that ordinary two-normal KKT certificates need a qualification at external
+tangency: the two balls can intersect in one point, yet their normals cannot
+represent an arbitrary objective residual. Preserve the original nine-contract
+source/freeze. A separately registered stage02 adds a geometric singleton/
+tiny-lens certificate and a synthetic tangent example before ANY new I-88
+array read. Ten final independent contracts include the earlier nine, not19.
+Policy, simulator, canonical scoring and thresholds are unchanged. This is a
+verification edge-case correction, not a new controller trial or result.
+
+**Completed comparison / outcome:** S completes133 s without failure at
+20:51:51.601UTC; N/S exits0. S all79 prefix fields through105.4 s match N over
+21,081 rows; first exact applied change105.405 s, state/observer throughthat
+row exact. Closed seal binds1,512 outputs, SHA256
+`8fadd58daf28dd5dc7e47d46e3f2d74757bb5c657c07ad0dd24adfe996b7b784`.
+STOP_CANDIDATE,77/79 checks pass. Primary first2 s entry117.675→115.685 s,
+1.990 s earlier, and both stay good through133 s. Historical I-87 R entry was
+116.415 s; it is not a new arm or regraded prior decision.
+
+Preserve the distinction from immediate recovery: fixed local first threshold
+return S105.765 s is followed by reexit105.810–105.960 s. First continuous1 s
+local entry S105.995 versus N106.005 differs only0.010 s (historical R105.865).
+The late1.99 s benchmark improvement includes later terrain/history effects;
+do not call it an isolated-kick recovery-latency gain.
+
+Focus velocity peak N107.139→S150.457 mm/s, improved versus historical R278.145
+but still over the allowed127.853 mm/s. FocusRMS48.161→56.792 (R75.253),
+focus50 ms wheel-centre acceleration.806→1.980 m/s² (R5.987), native-up peak
+1.258→1.626 degrees (R2.065). Earlier full-run acceleration/XYspeed peaks
+remain4.640 m/s²/.257272 m/s for both, so I-87's global/quarter regressions
+are removed but local motion still worsens. Timed RMS23.362→23.000 mm,
+fulltimedpeak72.167→68.221 mm and finalgoal.877→.933 mm. Actual clipping0.
+
+The second failure is new prospective terminalspin nonregression:
+.106371→.114645 rad/s (6.095→6.569 degrees/s) exceeds the.111689 rad/s limit.
+Both pass position/speed/native-up settling and fail strict spin. Tail XYspeed
+maximum.290→.749 mm/s remains below the20 mm/s band. This gate catches a
+terminal regression hidden by unchanged earlier full-run spin maxima. I-87's
+historical decision/thresholds remain unchanged.
+
+**Method verification / limit:** S reference peak24.1235 degrees/s, sampled
+WORLD slew150 degrees/s²,108 projection-limited active rows,0active raw60cap
+events, exactzerooutside/endstop. Residual component about current desiredup
+is.001247 rad/s; body-coordinate slew151.37 degrees/s² is not the constrained
+quantity. Native angles/nonangular/dropout cache checks pass. Same-state
+PRE-sync K_omega*omega peaks[1.2513,.7405,.3686,0,0]; step decomposition
+K_current*delta_omega_body+delta_K*omega_body_previous closes2.88e-16.
+Actual shaft5 ms commandstep falls.11692→.09264 N m, but shellA rises
+.01865→.05756 andshellB.00795→.02569 N m. The reference bound is not a
+torque-slew or robot-acceleration guarantee. Individual feedback components
+are not independent physical causes or actuator-limit violations.
+
+Independent stage02 matches64 signal arrays,ten predicates,1,562 numerical
+leaves andall79 decisions; projection geometric/KKT certificate maxresidual/
+bound5.01e-16. Historical context bindings pass with no third fresh run. These
+checks overlap primary scopes. Keep baseline selected; one new method trial
+reduces the previous rate candidate's abruptness but does not establish an
+accepted immediate recovery improvement. No outcome tuning/retry, changed
+gate, production/default promotion or broader route/phase claim.
+
+**Evidence:** [I-88 record, plots, PDF, media and reproduction](docs/iterations/2026-11-28/slew-limited-rate/README.md).
+Raw records and exact sources remain under `results/slew_limited_rate_20261128/`;
+older rejected results remain intact. Completed media/preservation follow below.
+
+**I-88 media:** Both recorded-pose streams fully decode,125local0.5x and336
+recovery1x frames. The133 s movie end includes the full ten-second goal hold.
+Four-body/111-geom equality checks pass. Encoded105.675 s frame displays
+S149.4 mm/s near its true150.457 peak105.680, not just the later smoother
+frame at native105.745. Local MP4 478,231 bytes SHA256
+`2b8a1a347630ccc3712770ee4e8dfd7dbd4a0e3305a0d4804f3c552b1b1f8474`;
+recovery MP4 1,318,651 bytes SHA256
+`84007c443da4159a69149b9d67d01b2f029a6ebc8ad3fd5f59e02213253d5259`.
+No media setup failure, extra physical run or outcome-driven rerender occurs.
+
+**I-88 preservation:** Full local raw archive361,349,331 bytes, SHA256
+`636040a61c7ece4176176b97829ed9d3573e7da66e7b71d13b0f013d2c2d8e29`,
+contains2,285 independently size/SHA-verified project members with restoration
+inventory/external prerequisites. Installed simulator environment is separate.
+Compact evidence binds104 files plus manifest, source archive128 members
+verified. Presentation/handoff and standalone context revision23 retain both
+the late-benchmark gain and nearly unchanged immediate1 s recovery, both
+failed gates, historical-context labels and verifier qualification correction.
+No production/default change or extra trial/test count is added by packaging.
+
 ## Evidence preservation and reproduction
 
 Compact report/plot/test snapshots live outside ignored `results/`. The dated

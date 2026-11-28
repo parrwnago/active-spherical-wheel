@@ -1,6 +1,6 @@
 # Active spherical wheel: standalone context for another ChatGPT
 
-**Revision 22 — 28 November 2026, through I-87.** The selected controller
+**Revision 23 — 28 November 2026, through I-88.** The selected controller
 architecture remains the original native N. The 0.30 m/s belt-cap setup is the
 reference baseline; I-82's 0.60 m/s operating-cap variant is the leading
 experimental capacity setting after passing the current case's comparison.
@@ -9,7 +9,18 @@ This is a study and discussion
 document, not a claim that every retained experiment is part of the operating
 controller. It is intended to remain useful without access to the repository.
 
-The latest trial, **I-87**, isolates the desired-up angular-rate convention
+The latest trial, **I-88**, adds a sampled world-reference slew limit to the
+rate-only idea while preserving native angles. It reduces the rejected I-87
+trial's local velocity peak278→150 mm/s, but baseline is107 mm/s. Immediate
+continuous1 s recovery is105.995 versus106.005 s, essentially unchanged. The
+later full post-anchor durable benchmark improves117.675→115.685 s, including
+later terrain/history effects; do not call that1.99 s faster isolated-kick
+recovery. Terminal spin rises6.095→6.569 degrees/s. **STOP_CANDIDATE,77/79
+checks pass**: local velocity and terminal-spin gates fail. Both fresh runs
+complete133 s, and original baseline remains selected. Section32 records the
+new method, limits, partial benefits and independent-verifier correction.
+
+The preceding rate-only trial, **I-87**, isolates the desired-up angular-rate convention
 without changing native desired angles. Two fresh full133 s B060 runs compare
 native N against one local causal rate-only candidate R. Primary durable path
 recovery improves117.675→116.415 s, but local velocity peak107.139→278.145 mm/s
@@ -2466,7 +2477,73 @@ target angle as well as its rate and had mixed results; it remains relevant.
 
 [I-87 result, PDF, videos and reproduction](iterations/2026-11-28/native-rate-ablation/README.md).
 
-## 32. Sources, attribution, and how to continue a discussion
+## 32. I-88: a gentler rate reference, with immediate recovery still unresolved
+
+I-88 changes the rate-conditioning method, not native desired angles. Retain
+I-87's causal desired-up derivative,60 degrees/s raw cap and105.4–106.3 s
+quintic weighted target. Choose each final WORLD rate as the nearest feasible
+point in two balls: one about the preceding applied world rate with radius
+150 degrees/s² times5 ms, and one about zero with radius min(60 degrees/s,
+150 degrees/s² times remaining nominal time to106.3 s). The latter ensures
+the intervention can reach exactly zero without violating the release bound.
+This analytic projection limits sampled reference changes, not actual robot/
+motor acceleration or continuous-time signal derivatives. Body-coordinate
+slew can be larger as the body rotates. The carried state can have a small
+component about current desired up; no exact-zero-spin assertion is made.
+
+Two fresh full133 s native N/slew-limited S runs use the same B060 eight,
+shaftstart-1 rad/yaw158 degrees,0.60 operating belt caps after original0.30
+gain construction. Fresh N matches all79 original arrays; S's prefix through
+105.4 s and state/observer through firstchangedcommand105.405 s match exactly.
+Only angular feedback slots change; native dropout-held references are restored.
+Historical I-87 R appears as a labelled dashed reference, not a third new run
+or a retroactively regraded result.
+
+| Measure | N | Historical R | S |
+| --- | ---: | ---: | ---: |
+| Full remaining-run first2 s durable entry | 117.675 s | 116.415 s | 115.685 s |
+| Immediate first continuous1 s recovery | 106.005 s | 105.865 s | 105.995 s |
+| Local velocity residual peak | 107 mm/s | 278 mm/s | 150 mm/s |
+| Local50 ms wheel-centre acceleration peak | 0.806 m/s² | 5.987 m/s² | 1.980 m/s² |
+| Terminal spin maximum | 6.095 degrees/s | 6.591 degrees/s | 6.569 degrees/s |
+
+S's early threshold return105.765 s is followed by reexit105.810–105.960 s.
+Its continuous1 s local gain is only0.010 s. The larger1.990 s primary gain
+includes later terrain/history changes and cannot be interpreted as isolated
+disturbance-response latency. Both remain good after their eventual primary
+entries. S improves timedRMS23.362→23.000 mm andpeak72.167→68.221 mm, but
+fails focusvelocity150.457 versus allowed127.853 mm/s and terminalspin.114645
+versus allowed.111689 rad/s. **STOP_CANDIDATE,77/79 checks pass.** Both pass
+goal position/speed/native-up settling and fail strict spin. The new terminal
+nonregression gate is prospective for I-88 and does not change I-87's decision.
+
+S reference peak24.124 degrees/s, maximum sampled WORLD slew150 degrees/s²,
+endpoint/outside exactly zero. Residual current-up component.001247 rad/s;
+body-coordinate slew151.37 degrees/s² is not the constrained quantity. Actual
+shaft command-step peak decreases, but shell command steps increase. Bounding
+a reference does not bound every motor-command step or physical acceleration.
+Actual input clipping remains zero. No total-torque optimization or new LQR
+gain design is introduced by the two-ball reference projection.
+
+Independent reconstruction matches64 signal arrays/ten predicates/1,562
+numerical leaves and all79 decisions. A source-only pre-data audit found the
+initial KKT verifier needed a geometric qualification at external ball tangency;
+the original source is preserved and stage02 adds a singleton/tiny-lens proof.
+Ten final independent contracts include the earlier nine. Policy, physics and
+canonical gates never changed for this correction. These are verification
+scopes, not extra physical trials or a full repository suite.
+
+**Decision:** keep the original baseline. The method blunts the previous
+candidate's abruptness but does not establish an accepted immediate recovery
+improvement. Retain partial late-benchmark/position benefits and both failed
+gates; do not silently promote77/79 or assume a further parameter sweep is
+validated. One local clock-gated setting does not establish a general terrain
+event detector, cross-phase robustness, contact-estimator deficiency or a
+controller cure. No production/default change or outcome-driven retry.
+
+[I-88 report, PDF, videos and reproduction](iterations/2026-11-28/slew-limited-rate/README.md).
+
+## 33. Sources, attribution, and how to continue a discussion
 
 The repository's [study-guide PDF](iterations/2026-11-26/presentation-preparation/control-and-observer-study-guide.pdf)
 and [teammate handoff](TEAMMATE_HANDOFF.md) provide further derivations and

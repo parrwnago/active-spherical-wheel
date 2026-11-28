@@ -1,0 +1,64 @@
+{
+  "active_window_s": [
+    105.4,
+    106.3
+  ],
+  "hold_timing": "Only intervals whose command is held and starts within[105.4,106.3) enter window clipping durations.",
+  "iteration": "I-88 supplemental intervention audit",
+  "limits": "No physical or post-sync counterfactual. S-minus-N at common clocks is different closed-loop histories, never called same-state.",
+  "no_new_physics": true,
+  "no_new_test_count": true,
+  "nominal_control_dt_s": 0.005,
+  "planned_algebra": "e_zero = actual_e + omega_used in columns12:15. delta_LQR=K[:,12:15]@omega_used. Same actual state/native target/holding/K, PRE-sync only.",
+  "planned_step_algebra": "delta(Komega) = K_current*delta(bodyomega) + delta(K)*bodyomega_previous. This is not an actual torque-slew bound.",
+  "prospective_registration_sha256": "b24654cb22cf39635991cdb79d9403b000c2094611f02b211832d4b2806b8238",
+  "raw_rate_cap_rad_s": 1.0471975511965976,
+  "source_and_input_bindings": {
+    "results/slew_limited_rate_20261128/campaign/outputs_sealed.json": {
+      "bytes": 331834,
+      "sha256": "8fadd58daf28dd5dc7e47d46e3f2d74757bb5c657c07ad0dd24adfe996b7b784"
+    },
+    "results/slew_limited_rate_20261128/campaign/runs/N/native/child/campaign/runs/eight_m100_N/precision.npz": {
+      "bytes": 34381312,
+      "sha256": "f9a9c4d8a23ab8c27f86ddfc0e131d59090119dd04215d6d3cead3387ce92554"
+    },
+    "results/slew_limited_rate_20261128/campaign/runs/N/policy.npz": {
+      "bytes": 13605611,
+      "sha256": "1317b477878f31df549f48c592b35a88957ed2498491b051c2a6650a57e2536c"
+    },
+    "results/slew_limited_rate_20261128/campaign/runs/S/native/child/campaign/runs/eight_m100_N/precision.npz": {
+      "bytes": 34076049,
+      "sha256": "a3ab877bf8ca2a6b8f9a7d5c672ad8910027d5a57eeefe36a77b2f259cd2f1ad"
+    },
+    "results/slew_limited_rate_20261128/campaign/runs/S/policy.npz": {
+      "bytes": 13606302,
+      "sha256": "ace93f60a1f470ce61e6a238336969d350aed0ba5175e05548ca7530cdd6541c"
+    },
+    "results/slew_limited_rate_20261128/runner/intervention_audit.py": {
+      "bytes": 14789,
+      "sha256": "9dcb0e4607145cc4ab169398b5f1032d5d1b9c277ff994914aea081cfd91cf0f"
+    },
+    "results/slew_limited_rate_20261128/runner/rate_policy.py": {
+      "bytes": 10732,
+      "sha256": "457a29897fd30e95ae6efc74c851f142a32f66d751a59bb9f949726e7972e997"
+    },
+    "results/slew_limited_rate_20261128/runner/run_case.py": {
+      "bytes": 19437,
+      "sha256": "1bc6a6707c5e7a856c46f86496415efc082a6a39a5319b7ae8a1f69ae537230b"
+    },
+    "results/slew_limited_rate_20261128/runner/settings.json": {
+      "bytes": 1205,
+      "sha256": "c72e0ea8be16c0464b73b30263e0ae360e3c8ba6c94e65cb647b5f4c6675da13"
+    },
+    "src/spherical_wheel/offroad_control.py": {
+      "bytes": 55288,
+      "sha256": "bb4edbbf7b085bb99a5f9c12fba917bd8dffc02b07b98f9107eccee07f9ad766"
+    },
+    "src/spherical_wheel/sim.py": {
+      "bytes": 6969,
+      "sha256": "f86e01ea6b310c03c957495a758f8a9b56955d4fa88e20ea6636823eed734975"
+    }
+  },
+  "utc": "2026-11-28T20:52:21.099662+00:00",
+  "world_sampled_slew_cap_rad_s2": 2.6179938779914944
+}

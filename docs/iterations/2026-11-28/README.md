@@ -1,5 +1,19 @@
 # Research presentation notes — 2026-11-28
 
+**Latest: I-88 reference slew passes, physical recovery still misses the screen.**
+[Full result, PDF, plots and N/S videos](slew-limited-rate/README.md).
+Fresh N/S full133 s runs preserve native angles; S limits added WORLD-reference
+changes to150 degrees/s² and reaches exactly zero. Its local velocity peak
+150 mm/s is better than historical I-87 R278, still worse than native107.
+Local acceleration1.980 versus native.806 m/s². Immediate continuous1 s
+recovery is105.995 versus106.005 s, essentially unchanged. Primary later
+remaining-run2 s entry improves117.675→115.685 s but includes later terrain/
+history effects. Terminalspin6.095→6.569 degrees/s. STOP_CANDIDATE77/79;
+local velocity and new prospective terminalspin checks fail. HistoricalR is
+not a third fresh run. Keep baseline; preserve partial benefits, both failed
+gates and the pre-data independent-verifier tangent-case correction. No
+controller/default promotion or outcome tuning follows this one method trial.
+
 **Latest: I-87 gets earlier durable return with a much sharper correction.**
 [Full result, plots, PDF and videos](native-rate-ablation/README.md).
 One native/rate-only full133 s pair retains the native desired-angle rule,

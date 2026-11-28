@@ -1,0 +1,232 @@
+{
+  "active_window_s": [
+    105.4,
+    106.3
+  ],
+  "arms": [
+    "N",
+    "S"
+  ],
+  "clipping": {
+    "any_channel_extra_seconds_max": 0.1,
+    "each_channel_extra_seconds_max": 0.1,
+    "terminal_unheld_excluded": true
+  },
+  "decision": "ACCEPT_SINGLE_CASE_ONLY iff all original I87-style hard/primary/full/focus/release/quarter/clipping checks AND finalworldrate-slew and canonical terminalspin nonregression pass. Otherwise STOP_CANDIDATE. Historical R and local improvements cannot replace this decision.",
+  "dt_s": 0.005,
+  "duration_s": 133.0,
+  "expected_rows": 26601,
+  "focus_s": [
+    105.4,
+    106.1
+  ],
+  "hard": [
+    "FreshN all79full26601arrays byteexact originalI82B060",
+    "Both full133s finite no physicalfailure and input/priorcommand identities",
+    "No headinghelper",
+    "S all79arrays through105.4s inclusive bitexact N",
+    "S measurement/state history matches through firstchangedappliedcommand",
+    "N/S targetanglequaternions bitexact native ownstatetarget",
+    "Actualfeedbackangularrate equals registeredratebody; native/nonangular references unchanged",
+    "Rates finite bounded60deg/s zerooutsidewindow and mappedactualbody",
+    "Meaningfulactivewindow appliedcommandchange>=.001normalized",
+    "Final WORLD angular reference changes by at most150deg/s\u00b2 across every5ms interval including entry/release/zeroend; body-coordinate slew and physical acceleration are separate.",
+    "Both terminal131\u2013133s signals complete401 finite states."
+  ],
+  "historical": {
+    "arm": "R",
+    "evaluation_manifest": "results/native_rate_ablation_20261128/evaluation/completed_stage01/artifact_manifest.json",
+    "iteration": "I-87",
+    "physical_seal": "results/native_rate_ablation_20261128/campaign/outputs_sealed.json",
+    "policy": "results/native_rate_ablation_20261128/campaign/runs/R/policy.npz",
+    "report": "results/native_rate_ablation_20261128/evaluation/completed_stage01/report.json",
+    "scope": "Already completed rejected I87 R, displayed as historical reference only. Fresh I88 N must match oldB060; do not call historicalR a new I88 arm or regrade I87 acceptance.",
+    "signals": "results/native_rate_ablation_20261128/evaluation/completed_stage01/R_signals.npz"
+  },
+  "iteration": "I-88",
+  "local_recovery": {
+    "anchor_s": 105.53,
+    "definitions": "Same I83 path_motion/path_full bands, firstgood/1s/2sentries and persistence reported descriptively; no replacement for100.5anchor primary."
+  },
+  "no_new_estimator_or_force_controller": true,
+  "nonregression": {
+    "absolute_tilt_peak_deg": [
+      1.0,
+      1.0
+    ],
+    "acceleration_50ms_peak_m_s2": [
+      1.1,
+      0.1
+    ],
+    "final_goal_m": [
+      1.0,
+      0.01
+    ],
+    "focus_absolute_tilt_peak_deg": [
+      1.0,
+      1.0
+    ],
+    "focus_native_rule_up_peak_deg": [
+      1.0,
+      1.0
+    ],
+    "focus_path_peak_m": [
+      1.0,
+      0.01
+    ],
+    "focus_spatial_velocity_peak_m_s": [
+      1.1,
+      0.01
+    ],
+    "focus_world_z_abs_peak_rad_s": [
+      1.1,
+      0.05
+    ],
+    "full_timed_peak_m": [
+      1.0,
+      0.01
+    ],
+    "moving_global_peak_m": [
+      1.0,
+      0.01
+    ],
+    "moving_global_rms_m": [
+      1.1,
+      0.001
+    ],
+    "moving_timed_rms_m": [
+      1.1,
+      0.001
+    ],
+    "native_rule_up_peak_deg": [
+      1.0,
+      1.0
+    ],
+    "native_rule_up_rms_deg": [
+      1.1,
+      0.1
+    ],
+    "original_scale_command_step_peak": [
+      1.1,
+      0.05
+    ],
+    "release_acceleration_50ms_peak_m_s2": [
+      1.1,
+      0.1
+    ],
+    "release_native_rule_up_peak_deg": [
+      1.0,
+      1.0
+    ],
+    "release_path_peak_m": [
+      1.0,
+      0.01
+    ],
+    "release_spatial_velocity_peak_m_s": [
+      1.1,
+      0.01
+    ],
+    "release_world_z_abs_peak_rad_s": [
+      1.1,
+      0.05
+    ],
+    "world_z_abs_peak_rad_s": [
+      1.1,
+      0.05
+    ],
+    "xy_speed_peak_m_s": [
+      1.1,
+      0.01
+    ]
+  },
+  "operating_bounds": [
+    1.5,
+    0.6,
+    0.6,
+    0.6,
+    0.6
+  ],
+  "policy": {
+    "active_window_s": [
+      105.4,
+      106.3
+    ],
+    "final_world_rate_slew_deg_s2": 150.0,
+    "kind": "causal_minimum_desired_up_rate_with_final_world_slew_and_endstop_projection",
+    "live_truth": false,
+    "native_angle_rule_changed": false,
+    "projection": "Nearest point to weighted I87 rawtarget in intersection B(previous final world rate,a*dt) and B(0,min(Vmax,a*max(0,end-effective_now))).",
+    "quintic_ramp_s": 0.1,
+    "raw_rate_cap_deg_s": 60.0,
+    "slew_comparison_tolerance_rad_s2": 1e-09,
+    "up_spin": "Raw minimumrotation target adds no spin about desired up. Final world-rate state may retain a component about changed current up; report it rather than project away and invalidate slew feasibility."
+  },
+  "primary": {
+    "criterion": "Unchanged I83 path_motion; native own-state target angle, same100.5anchor and2sdwell",
+    "dwell_s": 2.0,
+    "known_candidate_latest_entry_s": 116.675,
+    "known_native_entry_s": 117.675,
+    "minimum_active_normalized_applied_change": 0.001,
+    "minimum_entry_improvement_s": 1.0,
+    "persistence_condition": "FIRST qualifying2sentry must begin one uninterrupted good run through133: primary.entry equals finalgoodtail.start and no laterbadstate.",
+    "sustained_through_133_required": true
+  },
+  "recovery_definitions": "results/recovery_assessment_20261128/protocol/definitions.json",
+  "recovery_reference": "Native target-angle rule unchanged in each arm at its OWN current state/observer normal. Both primary recoveries use recorded exact_reference_quat, verified against sidecar native/changed quaternions. Same-clock N attitude remains diagnostic only.",
+  "release_s": [
+    106.3,
+    108.0
+  ],
+  "scope": "One full133s fresh native-versus-slew-limited-rate pair. I87 outcomes known; one new rate-slew method, fixed before new I88 physics/arrays. Historical I87 R is context from a previous campaign, not a third fresh run. No outcome-dependent tuning/retry/default promotion.",
+  "terminal": {
+    "absolute_tilt_guard_deg": 15.0,
+    "bands": {
+      "goal_error_m": 0.02,
+      "native_up_error_deg": 2.0,
+      "world_z_rate_rad_s": 0.05,
+      "xy_speed_m_s": 0.02
+    },
+    "comparison_tolerance": 1e-12,
+    "expected_samples": 401,
+    "scope": "Canonical prospective final2s description and terminalspin nonregression in I88; I87 terminal report/decision remain unchanged.",
+    "spin_gate": {
+      "offset_rad_s": 0.005,
+      "relative_extra": 0.05,
+      "rule": "candidate maximum absolute worldz spin <= native + max(.005rad/s,.05*native)"
+    },
+    "window_s": [
+      131.0,
+      133.0
+    ]
+  },
+  "turn_sections": {
+    "gates": {
+      "acceleration_50ms_peak_m_s2": {
+        "offset": 0.1,
+        "ratio": 1.1
+      },
+      "global_path_peak_m": {
+        "limit": "native+max(offset,relative_extra*native)",
+        "offset": 0.002,
+        "ratio": 1.0,
+        "relative_extra": 0.05
+      },
+      "native_rule_up_peak_deg": {
+        "offset": 0.5,
+        "ratio": 1.0
+      },
+      "world_z_abs_peak_rad_s": {
+        "offset": 0.05,
+        "ratio": 1.1
+      }
+    },
+    "nominal_u_boundaries": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "scope": "Four fixed nominal path quarters, each containing curved motion; descriptive sections of one run, not independent turn or route trials."
+  }
+}
