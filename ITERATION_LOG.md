@@ -6574,6 +6574,146 @@ manifest; source archive 114 members verified. Living presentation/handoff and
 standalone context revision21 retain the diagnostic result and proposed-only
 rate ablation. No new controller trial or test count is added by packaging.
 
+## I-87 / 2026-11-28 / proposed: native-angle angular-rate-only recovery ablation
+
+**Question:** Does supplying the rate of the changing native desired-up
+direction improve recovery, while retaining its exact angle rule? I-86 found
+a 24.692 degrees/s desired-up rate at the later velocity peak with zero angular
+reference. This observation motivates a causal test, not a conclusion about
+the cause. I-43 also shaped the target angle and had mixed results; retain it.
+
+**Fixed candidate before implementation/results:** Use the minimal world
+angular velocity rotating the previous native desired-up vector into the
+current one over the completed 5 ms sample. Map into the actual body frame.
+Do not differentiate the carried actual yaw or add spin about desired up.
+Cap the raw rate at 60 degrees/s; this is an explicit simulation setting, not
+hardware evidence. Apply only inside the terrain-feedback angular-velocity
+reference, with a quintic 0.1 s rise over 105.4–105.5 s, full weight through
+106.2 s and quintic 0.1 s fall to zero at 106.3 s. Do not smooth or alter native
+angles, normal, holding feedforward, gain/drive routing, rolling/preparation
+references or observer. Restore the native dropout-held velocity reference
+after feedback so the rate cannot leak into rolling or preparation. Keep
+causal history outside the window and make the direct rate override exactly
+zero outside it; later commands/motion may differ because history changed.
+
+**Comparison:** One fresh full 133 s N/R pair, original I-82 B060 rough-stress
+Mars figure-eight, shaft start -1 rad/yaw158 degrees, original 0.30-based gains
+and configuration, 0.60 m/s physical/mirror operating belt bounds. N must match
+all 79 prior B060 arrays byte-for-byte before R launches. R must preserve the
+inactive prefix and state/observer through its first changed applied command.
+No camera, heading helper, retiming, extra estimator or production change.
+
+**Prospective decision:** Reuse corrected I-85/I-83 native-rule recovery bands:
+require at least one-second earlier primary 2 s entry, uninterrupted acceptable
+motion from that first entry through 133 s, meaningful applied-command change,
+and fixed tracking/balance/rotation/acceleration/clipping nonregression. Examine
+the original 105.4–106.1 s velocity transient and 106.3–108 s release as secondary
+diagnostics. Full figure-eight turning is included; no broader trajectory or
+starting-phase claim follows one pair. One candidate, no post-outcome parameter
+tuning/retry or automatic default promotion. Implemented and run stages will be
+recorded separately under `results/native_rate_ablation_20261128/`.
+
+**Implemented and registered before physics:** Canonical policy/runner and
+primary scoring definitions/source are frozen, SHA256
+`050f4aa894cfca53d1804c97d6d0baafeb8ac7a1a5d59d66a4be615aabea77cd`,
+107 sources/73 inputs. Preflight passes. Thirteen unique policy/hook/prefix
+contracts pass in the actual Gazebo Python environment; six synthetic scoring
+contracts pass separately. Independent saved-record verification (six focused
+contracts) and presentation (three contracts) are separately frozen before new
+array reads. A supplemental same-state PRE-sync algebra audit is separately
+registered and does not introduce another physical trial or test count.
+N starts20:07:31UTC; R is blocked on full native all79 exact parity. No result
+or candidate benefit is claimed at this running stage. The clock-gated window
+is a diagnostic intervention, not a general terrain-event detector. Because it
+begins before the known unloading, it may affect both contact timing and later
+recovery; compare first exact versus meaningful command differences and avoid
+claiming every arm experiences an identical physical disturbance afterward.
+
+**Completed physical comparison:** Fresh N finishes20:11:59UTC with all79
+arrays byte-exact over26,601 rows; R then runs and finishes20:16:29UTC. Both
+observed exits0, full133 s and no physical failure. R preserves21,081 inactive
+prefix rows through105.4 s; first exact applied difference105.405 s, with
+state/observer history identical through that row. The closed seal binds1,508
+outputs, SHA256 `b1be4d5d8d588152b7008c35941ca9049920967af75553bd6390d5c00a50bc54`.
+
+**Outcome / decision:** STOP_CANDIDATE,70/74 checks pass. The primary first2 s
+entry improves117.675→116.415 s,1.260 s earlier, and both remain good from that
+entry through133 s. Preserve this benefit rather than calling the trial null.
+However focus velocity residual peak107.139→278.145 mm/s and RMS48.161→75.253
+mm/s worsen. Focus50 ms wheel-centre3D acceleration peak.806→5.987 m/s²;
+full peak4.640→5.987 and full XY speed.257272→.294018 m/s. Four gates fail:
+full acceleration, focus velocity residual, full XY speed and final-quarter
+acceleration. All integrity/reference-boundary checks pass; actual clipping0
+both. Timed RMS23.362→23.063 mm and full timed peak72.167→69.021 mm improve
+modestly. Release106.3–108 s improves path, velocity, native-up error, spin and
+acceleration. This is a sharper initial response with earlier durable return,
+not an accepted controller improvement. No parameter tuning/retry or default
+promotion follows this one candidate.
+
+**Separate prospective terminal addendum:** The original full-run spin peak
+could hide a tail change, so source/window were registered before ANY new
+I-87 array reads. Assess131–133 s /401states with existing I-82 settling bands;
+change no canonical gate. Both meet position, speed and native-up bands and
+both fail only the strict spin band. Max world-Z spin6.095→6.591 degrees/s,
+tail XY speed maximum.290→.414 mm/s and goal-distance maximum.970→1.419 mm.
+Independent terminal reconstruction agrees20 arrays/58 numerical leaves.
+Primary path-motion return must not be presented as full rotational settling.
+
+**Intervention and interpretation:** Direct used rate peaks60 degrees/s with
+four active-window cap events. Native angle/nonangular arguments and dropout
+cache are unchanged; added rates exactlyzero outside the window. Same-state
+PRE-sync command algebra closes4.44e-16, with peak K_omega*omega contributions
+[3.209,2.034,1.029,0,0] in torque/torque/torque/belt-speed/belt-speed units.
+These partly cancel other terms: summed actual requests remain unsaturated.
+Component magnitudes above an input cap are not actuator-limit violations or
+independent physical causal effects. Do not conflate same-state algebra with
+R-minus-N same-clock motion. Independent verification matches64 signal arrays,
+ten predicate arrays,1,610 numerical leaves and all74 gate decisions; these
+overlap primary checks and are not extra physical trials.
+
+The rate convention changes this closed-loop tradeoff but does not prove that
+native zero-rate is a bug or the original excursion's unique cause. Desired
+up comes from current inferred support: differentiating it adds feedback,
+rather than an independent exogenous motion feedforward signal. Here the
+candidate produces a sharper transient while later tracking the changing
+balance angle more quickly. Keep native LQR/observer/feedforward selected;
+the next research target is balance-motion damping/feasibility, not a claim
+that another estimator or an untested smaller rate blend is validated.
+
+**Media setup corrections, no physical rerun:** Initial preview command used
+the wrong protocol filename and failed before array reads/output stage. A
+source check also found the legacy renderer expected protocol_sha256 instead
+of this seal's registration_sha256. Preserve the failed setup/source and use
+newstage03 for metadata-only compatibility; no score or policy changes. Earlier
+global-camera source and shared-close-camera stage02 remain preserved. Five
+unique presentation contracts comprise the earlier3 plus1camera and1metadata
+contract, not summed repeated stages. Scientific plots and encoded event/tail
+frames are inspected; movies show recorded Gazebo/DART poses only.
+
+An additional encoded-peak review initially could not find ffmpeg on PATH;
+preserve its before-decode receipt/setup failure and use the existing bundled
+imageio_ffmpeg executable in a new stage02. No decode, scientific score or
+movie changed in the failed setup. The corrected encoded105.625 s frame shows
+R velocity residual276.9 mm/s, near its true278.1 mm/s peak and earlier than
+native's105.745 s peak. Both full streams decode:125 local0.5x frames and336
+recovery1x frames, including the ten-second hold. Local MP4 481,602 bytes SHA256
+`60f4873a2b2c5c2db62cc412daa35cff288e57a30f20ff5e8acca78ffefd913c`;
+recovery MP4 1,327,734 bytes SHA256
+`6898af601391870c595e16b4b7a7714361a74fd499d4cf62122aab04dafd5275`.
+
+**Evidence:** [I-87 result, plots, PDF, media and reproduction](docs/iterations/2026-11-28/native-rate-ablation/README.md).
+Production/default code and earlier frozen results remain unchanged. All new
+sources and raw records remain under `results/native_rate_ablation_20261128/`.
+
+**I-87 preservation:** Full local raw archive306,130,286 bytes, SHA256
+`317bf07b9a4187b64741e192adcd67ea53131996d5c288259b4498d63c94dffd`,
+contains2,298 independently size/SHA-verified project members and restoration
+inventory/external prerequisites. Installed simulator environment is separate.
+Compact evidence binds120 files plus manifest, source archive128 members
+verified. Presentation/handoff and standalone context revision22 preserve
+primary benefit, all four failed gates, terminal spin, source/setup corrections
+and baseline retention. This packaging adds no controller trial or test count.
+
 ## Evidence preservation and reproduction
 
 Compact report/plot/test snapshots live outside ignored `results/`. The dated

@@ -6,7 +6,7 @@ The guide supplies the equations and presentation questions; this page explains
 the latest experiments, what to run and what remains unresolved.
 The [standalone ChatGPT context file](CHATGPT_CONTROL_CONTEXT.md) can be uploaded
 without the repository; it explains the selected pipeline, equations, boundaries,
-experiment history and common presentation questions through I-86 (revision 21).
+experiment history and common presentation questions through I-87 (revision 22).
 
 ## Current system
 
@@ -73,6 +73,20 @@ actuates the selected research loop. Those modules/experiments are retained as
 research history. There is limited kinematic prediction in the active preview.
 
 ## What the latest experiments show
+
+**Latest: I-87 rate-only feedback improves return time but worsens the local transient.**
+[Completed result, plots, PDF and videos](iterations/2026-11-28/native-rate-ablation/README.md).
+Two fresh133 s B060 runs retain native target angles and change only a local
+desired-up angular-rate feedback reference. Durable path-motion entry improves
+117.675→116.415 s, while focus velocity peak107.139→278.145 mm/s and full50 ms
+acceleration4.640→5.987 m/s² worsen. Four of74 checks fail; STOP_CANDIDATE.
+Actual commands remain unsaturated, all reference/prefix guards pass and both
+complete. Final spin rises6.095→6.591 degrees/s; both fail strict rotation
+settling. Keep the original native controller. This exposes a balance-motion
+tradeoff; an observer-derived target rate adds feedback and is not automatically
+helpful feedforward. No smaller-blend tuning, extra estimator or default change
+is validated. Revision22 context and the full record preserve partial benefits
+and regressions, plus earlier I-43's mixed angle-shaping/rate results.
 
 **Latest: I-86 finds single-support balance motion during the recovery interruption.**
 [Report, PDF, force plot and slow-motion video](iterations/2026-11-28/baseline-recovery-trace/README.md).

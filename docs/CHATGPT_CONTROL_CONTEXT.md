@@ -1,6 +1,6 @@
 # Active spherical wheel: standalone context for another ChatGPT
 
-**Revision 21 — 28 November 2026, through I-86.** The selected controller
+**Revision 22 — 28 November 2026, through I-87.** The selected controller
 architecture remains the original native N. The 0.30 m/s belt-cap setup is the
 reference baseline; I-82's 0.60 m/s operating-cap variant is the leading
 experimental capacity setting after passing the current case's comparison.
@@ -8,6 +8,17 @@ Original configuration, LQR gain design and repository defaults remain unchanged
 This is a study and discussion
 document, not a claim that every retained experiment is part of the operating
 controller. It is intended to remain useful without access to the repository.
+
+The latest trial, **I-87**, isolates the desired-up angular-rate convention
+without changing native desired angles. Two fresh full133 s B060 runs compare
+native N against one local causal rate-only candidate R. Primary durable path
+recovery improves117.675→116.415 s, but local velocity peak107.139→278.145 mm/s
+and acceleration worsen; four nonregression gates fail. **STOP_CANDIDATE,
+70/74 checks pass.** Both complete, and baseline remains selected. Final spin
+also rises6.095→6.591 degrees/s; neither achieves strict rotational settling.
+The target rate is derived from current inferred support, so adding it is an
+extra feedback path, not automatically helpful independent feedforward.
+Section31 retains the benefit, regressions and difference from I-43.
 
 The latest diagnostic, **I-86**, reproduces all 79 I-82 B060 fields through
 106.5 s and captures 1,300 physical 1 ms samples around the recovery interruption.
@@ -22,7 +33,7 @@ direction changes at 24.692 degrees/s while desired angular rate remains zero.
 A rate-only matched ablation is proposed, not run or proven to improve recovery.
 Section 30 preserves the distinction from I-43's mixed shaped-angle/rate trial.
 
-The latest trial, **I-85**, completes one fresh native-versus-terrain-lean pair
+The preceding terrain trial, **I-85**, completes one fresh native-versus-terrain-lean pair
 and returns **STOP_CANDIDATE**, with 36/37 checks passing. Both use 0.60 m/s
 belt caps. Primary two-second recovery starts at 117.675 s for N versus
 118.325 s for T, 0.650 s later rather than the required one-second improvement.
@@ -2400,7 +2411,62 @@ production change or automatic default promotion is claimed by I-86.
 
 [I-86 report, PDF, video and reproduction](iterations/2026-11-28/baseline-recovery-trace/README.md).
 
-## 31. Sources, attribution, and how to continue a discussion
+## 31. I-87: rate-only feedback buys earlier return with a sharper transient
+
+I-86 motivates a matched physical test of the zero angular-rate convention.
+Use the causal minimal rotation from consecutive native desired-up vectors
+over5 ms, map to the actual body frame, cap at60 degrees/s and ramp it only
+over105.4–106.3 s. Native desired-angle rule, current normal, holding, gain/
+drive routing, observer and rolling/preparation algorithms remain unchanged.
+Only angular feedback-reference slots change; restore the native cached
+dropout velocity reference to prevent a leak into rolling/preparation.
+No carried actual-yaw derivative or spin about desired up is added.
+
+One fresh133 s native-versus-rate pair uses the original rough-stress Mars
+eight, shaftstart-1 rad/yaw158 degrees and0.60 m/s operating belt caps after
+original0.30-based gain construction. Fresh N reproduces all79 B060 arrays;
+R preserves all79 prefix fields through105.4 s and state/observer through
+first exact changed command105.405 s. The preselected window starts before
+the known unloading: later physical disturbances can differ too.
+
+| Measure | N | R |
+| --- | ---: | ---: |
+| First2 s path-motion recovery entry | 117.675 s | 116.415 s |
+| Remains good afterward through133 s | Yes | Yes |
+| Local velocity residual peak | 107.139 mm/s | 278.145 mm/s |
+| Local velocity residual RMS | 48.161 mm/s | 75.253 mm/s |
+| Full50 ms wheel-centre acceleration peak | 4.640 m/s² | 5.987 m/s² |
+| Moving timed XY RMS | 23.362 mm | 23.063 mm |
+| Full timed XY peak | 72.167 mm | 69.021 mm |
+
+The primary1 s earlier-entry gate passes, as does persistence, but four of74
+checks fail: full acceleration, focus velocity, full XY speed and final-quarter
+acceleration. All integrity/reference-isolation checks pass, and actual input
+clipping is zero. Both physical runs complete133 s. Decision **STOP_CANDIDATE**;
+keep the earlier durable return and improved release/position metrics visible
+alongside the much sharper transient. No tuning/retry or default change.
+
+A separately prospective131–133 s addendum finds both pass position, speed and
+native-up bands but fail strict spin. Residual world-Z spin rises6.095→6.591
+degrees/s. Primary path-motion recovery must not be called full settling.
+Independent verification matches64 signal arrays/ten predicate arrays/1,610
+numerical leaves and all gates, plus20arrays/58leaves for the terminal report.
+These scopes overlap and are not extra physical trials.
+
+Rate reference peaks60 degrees/s and briefly reaches its raw cap. Same-state
+pre-sync K_omega*omega components can exceed individual input caps while
+canceling other terms; summed actual commands remain unsaturated. This is
+not an actuator violation or a unique physical causal partition. The result
+establishes that rate treatment changes the closed-loop tradeoff, not that
+native zero-rate was a bug or the sole original cause. An observer-derived
+target is endogenous; differentiating it can amplify a coupled response.
+Balance-motion damping and feasibility remain the research target, with
+multi-contact expansion still deferred for the I-86 event. I-43 changed the
+target angle as well as its rate and had mixed results; it remains relevant.
+
+[I-87 result, PDF, videos and reproduction](iterations/2026-11-28/native-rate-ablation/README.md).
+
+## 32. Sources, attribution, and how to continue a discussion
 
 The repository's [study-guide PDF](iterations/2026-11-26/presentation-preparation/control-and-observer-study-guide.pdf)
 and [teammate handoff](TEAMMATE_HANDOFF.md) provide further derivations and

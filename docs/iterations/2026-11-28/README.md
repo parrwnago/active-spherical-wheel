@@ -1,5 +1,18 @@
 # Research presentation notes — 2026-11-28
 
+**Latest: I-87 gets earlier durable return with a much sharper correction.**
+[Full result, plots, PDF and videos](native-rate-ablation/README.md).
+One native/rate-only full133 s pair retains the native desired-angle rule,
+observer, feedforward and gains. First2 s path-motion entry improves
+117.675→116.415 s and both stay good afterward, but local velocity residual
+peak107.139→278.145 mm/s and full50 ms acceleration4.640→5.987 m/s² regress.
+STOP_CANDIDATE,70/74 checks pass; four motion nonregression checks fail, no
+actual clipping. Tail spin6.095→6.591 degrees/s; both still fail strict spin
+settling. Preserve the earlier return and position/release benefits alongside
+the sharper transient. Baseline kept, no tuning/retry or default change. An
+observer-derived target rate is an additional feedback path, not a guaranteed
+feedforward improvement; native zero-rate is not proven to be a bug.
+
 **Latest: I-86 narrows baseline recovery to a single-support balance transition.**
 [Report, force/recovery plot, PDF and slow-motion video](baseline-recovery-trace/README.md).
 One unchanged B060 prefix reproduces all 79 fields through 106.5 s and captures

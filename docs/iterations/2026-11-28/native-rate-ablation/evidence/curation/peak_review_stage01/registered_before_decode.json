@@ -1,0 +1,25 @@
+{
+  "utc": "2026-11-28T20:24:12.790505+00:00",
+  "video_sha256": "60f4873a2b2c5c2db62cc412daa35cff288e57a30f20ff5e8acca78ffefd913c",
+  "frame_index": 29,
+  "physical_time_s": 105.625,
+  "reason": "Inspect nearest encoded R velocity-spike frame; display only, no scientific-score changes.",
+  "command": [
+    "ffmpeg",
+    "-v",
+    "error",
+    "-threads",
+    "1",
+    "-i",
+    "results/native_rate_ablation_20261128/publication/video_stage01/native_vs_rate_104p9_108_slow.mp4",
+    "-vf",
+    "select=eq(n\\,29)",
+    "-vsync",
+    "0",
+    "-frames:v",
+    "1",
+    "-threads",
+    "1",
+    "results/native_rate_ablation_20261128/curation/peak_review_stage01/decoded_R_peak_105p625.jpg"
+  ]
+}

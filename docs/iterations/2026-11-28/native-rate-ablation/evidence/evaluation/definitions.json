@@ -1,0 +1,195 @@
+{
+  "active_window_s": [
+    105.4,
+    106.3
+  ],
+  "arms": [
+    "N",
+    "R"
+  ],
+  "clipping": {
+    "any_channel_extra_seconds_max": 0.1,
+    "each_channel_extra_seconds_max": 0.1,
+    "terminal_unheld_excluded": true
+  },
+  "decision": "ACCEPT_SINGLE_CASE_ONLY iff all hard, primary, full/focus/release nonregression, four nominal-section and clipping gates pass; otherwise STOP_CANDIDATE. Report local causal-response differences without relabeling a primary failure as success.",
+  "dt_s": 0.005,
+  "duration_s": 133.0,
+  "expected_rows": 26601,
+  "focus_s": [
+    105.4,
+    106.1
+  ],
+  "hard": [
+    "FreshN all79full26601arrays byteexact originalI82B060",
+    "Both full133s finite no physicalfailure and input/priorcommand identities",
+    "No headinghelper",
+    "R all79arrays through105.4s inclusive bitexact N",
+    "R measurement/state history matches through firstchangedappliedcommand",
+    "N/R targetanglequaternions bitexact native ownstatetarget",
+    "Actualfeedbackangularrate equals registeredratebody; native/nonangular references unchanged",
+    "Rates finite bounded60deg/s zerooutsidewindow and mappedactualbody",
+    "Meaningfulactivewindow appliedcommandchange>=.001normalized"
+  ],
+  "iteration": "I-87",
+  "local_recovery": {
+    "anchor_s": 105.53,
+    "definitions": "Same I83 path_motion/path_full bands, firstgood/1s/2sentries and persistence reported descriptively; no replacement for100.5anchor primary."
+  },
+  "no_new_estimator_or_force_controller": true,
+  "nonregression": {
+    "absolute_tilt_peak_deg": [
+      1.0,
+      1.0
+    ],
+    "acceleration_50ms_peak_m_s2": [
+      1.1,
+      0.1
+    ],
+    "final_goal_m": [
+      1.0,
+      0.01
+    ],
+    "focus_absolute_tilt_peak_deg": [
+      1.0,
+      1.0
+    ],
+    "focus_native_rule_up_peak_deg": [
+      1.0,
+      1.0
+    ],
+    "focus_path_peak_m": [
+      1.0,
+      0.01
+    ],
+    "focus_spatial_velocity_peak_m_s": [
+      1.1,
+      0.01
+    ],
+    "focus_world_z_abs_peak_rad_s": [
+      1.1,
+      0.05
+    ],
+    "full_timed_peak_m": [
+      1.0,
+      0.01
+    ],
+    "moving_global_peak_m": [
+      1.0,
+      0.01
+    ],
+    "moving_global_rms_m": [
+      1.1,
+      0.001
+    ],
+    "moving_timed_rms_m": [
+      1.1,
+      0.001
+    ],
+    "native_rule_up_peak_deg": [
+      1.0,
+      1.0
+    ],
+    "native_rule_up_rms_deg": [
+      1.1,
+      0.1
+    ],
+    "original_scale_command_step_peak": [
+      1.1,
+      0.05
+    ],
+    "release_acceleration_50ms_peak_m_s2": [
+      1.1,
+      0.1
+    ],
+    "release_native_rule_up_peak_deg": [
+      1.0,
+      1.0
+    ],
+    "release_path_peak_m": [
+      1.0,
+      0.01
+    ],
+    "release_spatial_velocity_peak_m_s": [
+      1.1,
+      0.01
+    ],
+    "release_world_z_abs_peak_rad_s": [
+      1.1,
+      0.05
+    ],
+    "world_z_abs_peak_rad_s": [
+      1.1,
+      0.05
+    ],
+    "xy_speed_peak_m_s": [
+      1.1,
+      0.01
+    ]
+  },
+  "operating_bounds": [
+    1.5,
+    0.6,
+    0.6,
+    0.6,
+    0.6
+  ],
+  "policy": {
+    "active_window_s": [
+      105.4,
+      106.3
+    ],
+    "kind": "causal_minimum_desired_up_rotation_rate_only",
+    "live_truth": false,
+    "native_angle_rule_changed": false,
+    "quintic_ramp_s": 0.1,
+    "raw_rate_cap_deg_s": 60.0
+  },
+  "primary": {
+    "criterion": "Unchanged I83 path_motion; native own-state target angle, same100.5anchor and2sdwell",
+    "dwell_s": 2.0,
+    "known_candidate_latest_entry_s": 116.675,
+    "known_native_entry_s": 117.675,
+    "minimum_active_normalized_applied_change": 0.001,
+    "minimum_entry_improvement_s": 1.0,
+    "persistence_condition": "FIRST qualifying2sentry must begin one uninterrupted good run through133: primary.entry equals finalgoodtail.start and no laterbadstate.",
+    "sustained_through_133_required": true
+  },
+  "recovery_definitions": "results/recovery_assessment_20261128/protocol/definitions.json",
+  "recovery_reference": "Native target-angle rule unchanged in each arm at its OWN current state/observer normal. Both primary recoveries use recorded exact_reference_quat, verified against sidecar native/changed quaternions. Same-clock N attitude remains diagnostic only.",
+  "release_s": [
+    106.3,
+    108.0
+  ],
+  "scope": "One full133s fresh native-versus-local-rate-only pair. Prior I82/I83/I85/I86 outcomes are known. Definitions fixed before newI87 physics/array reads. No outcome tuning/retry; no default promotion or cross-route robustness claim.",
+  "turn_sections": {
+    "gates": {
+      "acceleration_50ms_peak_m_s2": {
+        "offset": 0.1,
+        "ratio": 1.1
+      },
+      "global_path_peak_m": {
+        "limit": "native+max(offset,relative_extra*native)",
+        "offset": 0.002,
+        "ratio": 1.0,
+        "relative_extra": 0.05
+      },
+      "native_rule_up_peak_deg": {
+        "offset": 0.5,
+        "ratio": 1.0
+      },
+      "world_z_abs_peak_rad_s": {
+        "offset": 0.05,
+        "ratio": 1.1
+      }
+    },
+    "nominal_u_boundaries": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "scope": "Four fixed nominal path quarters, each containing curved motion; descriptive sections of one run, not independent turn or route trials."
+  }
+}
