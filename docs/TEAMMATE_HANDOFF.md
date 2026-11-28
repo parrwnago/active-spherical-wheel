@@ -6,7 +6,7 @@ The guide supplies the equations and presentation questions; this page explains
 the latest experiments, what to run and what remains unresolved.
 The [standalone ChatGPT context file](CHATGPT_CONTROL_CONTEXT.md) can be uploaded
 without the repository; it explains the selected pipeline, equations, boundaries,
-experiment history and common presentation questions through I-88 (revision 23).
+experiment history and common presentation questions through I-89 (revision 24).
 
 ## Current system
 
@@ -73,6 +73,18 @@ actuates the selected research loop. Those modules/experiments are retained as
 research history. There is limited kinematic prediction in the active preview.
 
 ## What the latest experiments show
+
+**Latest: I-89 does not support holding feedforward as the recovery fix.**
+[Plain-language result, PDF, plots and video](iterations/2026-11-28/holding-feedforward-probe/README.md).
+One matched native/holding-only106.5 s pair preserves the initial contact kick
+and all state/observer history through first changed command 105.540 s. At the
+pre-release 105.635 s endpoint, velocity error worsens 41.650→45.681 mm/s; path
+changes only −0.00954 mm and native-up improves 0.01282°. The later peak barely
+changes 107.139→106.553 mm/s. Live LQR offsets much of the stale holding torque.
+Native all 79/raw1 ms parity and independent formula/force/command checks pass.
+Keep baseline; no permanent freeze, full-route recovery claim or default change.
+The complete disturbance/balance mechanism remains open; this is one bounded
+negative causal result. The proposal and setup/source stages remain in I-89.
 
 **Latest: I-88 blunts the rate-trial spike, but immediate recovery is essentially unchanged.**
 [Result, plots, PDF and N/S videos](iterations/2026-11-28/slew-limited-rate/README.md).

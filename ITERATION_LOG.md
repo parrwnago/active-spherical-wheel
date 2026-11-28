@@ -6860,14 +6860,14 @@ the late-benchmark gain and nearly unchanged immediate1 s recovery, both
 failed gates, historical-context labels and verifier qualification correction.
 No production/default change or extra trial/test count is added by packaging.
 
-## I-89 / 2026-11-28 / proposed only: isolate holding-feedforward updates
+## I-89 / 2026-11-28 / authorized diagnostic, implementation in progress: holding-feedforward updates
 
 **Question / recommendation after I-88:** Retain native N and stop further
 rate-reference variants for now. The normal-derived balance target and static
 holding torque change together during the single-support recovery transient;
 I-87/I-88 isolated rate treatment, not holding-feedforward updates. A short
 causal diagnostic can separate that branch before another controller change.
-This entry is a proposed next step, not implemented, run or accepted work.
+At proposal this was a next step, not implemented, run or accepted work.
 
 **Proposed matched-prefix experiment:** Compare unchanged I-82 B060 native
 baseline with one branch caching the actual nonzero native support_torque
@@ -6897,6 +6897,106 @@ solutions. Static-slope holding has existing tests/Gazebo evidence on older
 settings; another generic steady-slope run is less discriminating for this
 specific transient. It remains useful later as a controlled regression case.
 No new simulation, source change, metric result or test count is added here.
+
+**User authorization / implementation stage:** The user authorizes the proposed
+diagnostic. Implement one result-owned N/H106.5 s prefix pair with1 ms capture
+105.0–106.3 s (1,300 solves/260holds), retaining the original133 s reference
+program and5 ms feedback. Whole original N precision prefix21301rows/all79
+fields must match I-82 B060 except its explicit final unheld-command flag;
+native raw1 ms arrays must match the old I-86 trace. H caches the first native
+support term at105.535 s, so that entry command itself remains exact; preserve
+state/observer through the first later changed applied command. The held term
+is the PRE-sync/fade/clipping support contribution at the fixed native1.0
+multiplier; later pipeline effects are measured, not assumed absent.
+
+The inherited I-76 native-feedback guard calls support_torque again after the
+live command. Use a declared result-owned replacement retaining gain, native
+angle and XY checks, while validating the registered used support contribution
+without a second live support evaluation. The original source is unchanged;
+independent analysis will reconstruct its native formula from recorded state,
+normal and loads. One original command/observer/preview/support computation
+per5 ms is required. This guard-scope change is not a relaxation of the intended
+intervention boundary. Source/contracts and analysis definitions will be frozen
+before new physics; no new outcome is claimed at implementation stage.
+
+
+**Completed diagnostic / 2026-11-28:** One fresh N/H pair completes the 106.5 s
+prefix in Gazebo/DART with original I-76 eight/−1 rad/yaw 158° rough-stress Mars
+case, original 0.30-based gains and 0.60 operating belt caps. Original controller,
+observer, native angle, rolling references and preparation remain live. Root
+registration freezes 108 sources/75 inputs; actual subprocess exits are N 0/H 0.
+Fresh N all 79/21,301 rows match old I-82 B060, apart from final unheld flag;
+all 20 raw I-86 arrays match except caller metadata. H all-field prefix is exact
+through 105.535 s, state/observer/full contact history through first changed
+input 105.540 s. Initial unload/reload is unchanged. Each arm has 1,300 physical
+1 ms solves/260holds and 261 preview snapshots. Both final times are
+106.49999999997563 s. Completion is separate from any improvement claim.
+
+**Primary evidence:** At105.635 s before release acts, spatial velocity error
+N 41.650→H 45.681 mm/s, +4.031 mm/s; native-up0.61527→0.60245°, path distance
+5.98937→5.97983 mm. H−N root velocity[−4.199,+1.297,+0.246]mm/s and whole-COM
+[−1.524,+0.779,+0.509]mm/s. Native 100 ms root X change−39.687 mm/s becomes
+−43.886 in H:10.6% more negative, not removal of the excursion. Path difference
+−0.00954 mm is below its descriptive floor; velocity and 0.01282° up changes
+exceed theirs. Floors were predeclared engineering conventions, not statistical
+significance or controller acceptance. Separate release/local peak is
+107.139→106.553 mm/s (5 ms earlier), native-up peak 1.25829→1.26134°; tail 106.3 s
+velocity error 8.4056→8.3017 mm/s. Do not substitute these tiny later differences
+for the primary endpoint or claim133 s recovery improvement from shortened runs.
+
+**Mechanism / validation:** First changed same-state applied input differs only
+by support[+0.00031436,+.00109393,0,0,0]; transition/heading/fade/clipping remain
+zero through the whole active window. At105.630 support H−N
+[+0.023101,+.037616,0]N m is substantially cancelled by live LQR
+[−0.020907,−.032644,−.007204]N m; actual difference
+[+0.002194,+.004972,−.007204]N m. These are dependent closed-loop terms, not
+independent cause percentages. No clipping in the captured interval. Independent
+native-formula error ≤3.33e−16;162 array comparisons/289,188 values agree within
+8.26e−13. Force/COM closure RMS N 0.294/H 0.296 mN. Force×dt remains sampled
+quadrature. One command/observer/preview/support/feedback call per 5 ms is
+verified.28 selected contracts (12 runner,6 primary,6 independent,4 media) pass;
+repeated stage runs overlap, not additional tests or a full repo suite.
+
+**Setup/source corrections retained:** Before tests, a bound class-hook proposal
+was corrected to a normal descriptor and nonfinite clock checking reordered;
+no physics used the proposal. Runner stage01 tested source is preserved before
+stage02 adds exact callback normal/loads. Both run the same 12 contracts. Before
+new arrays, verifier adds both-arm106.5 s checks; renderer corrects an inherited
+I-82 capacity receipt path and adds fixed speed-frame QA. Source stages and
+receipts remain archived; no outcome/controller rule is tuned. The first
+presentation PDF layout is retained alongside the corrected readable layout.
+Inherited pre-validation parity flags and route labels are qualified; final
+outcomes/parity/closed seal are authoritative.
+
+**Decision / limits:** This test does not support a permanent holding freeze.
+Retain original native LQR/observer/feedforward. Native updates modestly improve
+immediate velocity response relative to this stale-torque intervention; neither
+arm removes the later excursion. This isolates a short-window contribution,
+not the complete disturbance/balance cause, a proof that the formula is always
+right, or a general clearing of later feedforward updates. No full-route trial,
+new estimator or production/default change follows. Preserve this negative
+result as progress rather than promote a small later peak reduction.
+
+**Evidence:** [I-89 narrative, video, PDF, reports and reproduction](docs/iterations/2026-11-28/holding-feedforward-probe/README.md).
+Closed physical seal SHA256
+`8ca4c5ac0fa9d7e2485b5a75feb78bf79db6fe0ef7fbf8d8ad66f9255efb818b`
+binds 1,317 campaign files. Original paths, exact registered sources, compact
+snapshots and full raw/video bundles are recorded in that evidence index.
+
+**I-89 preservation completed:**97 compact evidence files plus manifest;
+123-member source/diagnostic archive. Full raw archive1,955 regular members,
+271,258,176 bytes, every member hash/size verified, SHA256
+`903ba446d73859a20f4c38d1e5b720c66d01f855f69034a35b76ab288036ffe9`.
+The181-frame MP4 decodes fully and its primary/force/speed frames are inspected.
+Large raw/video files remain local in the explicitly linked archives/ZIP;
+revision24 context and teammate notes summarize the negative result. Compact
+PDF/report/plot evidence is tracked. No production or default files changed.
+
+**Packaging correction:** The first compact export also copied two large raw
+preview JSONs. Preserve that full local stage01 snapshot, then exclude these
+repeated raw files from the final97-file compact export. Keep raw arrays in
+the closed raw archive and record final packaging source separately. No physics,
+analysis rule or result changes; the final visual ZIP is stage02.
 
 ## Evidence preservation and reproduction
 

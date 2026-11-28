@@ -1,0 +1,24 @@
+{
+  "all181_encoded_frames_decoded": true,
+  "findings": [
+    "Fixed shared camera shows both robot states, terrain and path without cropping.",
+    "105.630s frame shows H used torque equal to cached anchor and distinct from current native would-be torque.",
+    "105.635s frame explicitly labels primary state before release command acts; current support row is native release, preceding held total is separate.",
+    "105.725s physical force peak and105.740s both-arm maximum planar speed images inspected; labels and telemetry remain readable."
+  ],
+  "iteration": "I-89",
+  "movie_sha256": "b427cf6efb7d3e743c481de2c468894972f22fb3c7fac0cc531cf617f9944cfb",
+  "qualifications": [
+    "MuJoCo is display/recorded-state kinematics only; Gazebo/DART supplied dynamics.",
+    "Short prefix and holding-only contribution experiment, not a controller fix or full-route completion claim.",
+    "Used support telemetry is pre-synchronization/fade/clipping; final physical motor command is separate."
+  ],
+  "reviewed_encoded_images": {
+    "event_decode/decoded_0046_105.630s.jpg": "a9ccc71892ef20efc8aa9ae663abc4235c39f58f22f7cf215adf8719044ba2da",
+    "event_decode/decoded_0047_105.635s.jpg": "7930a1c39561e7874b467bdfdb118b63e7f86cf11e4a877163551a3b5f2e42dc",
+    "event_decode/decoded_0065_105.725s.jpg": "a150adf03c75a868bef78949b72016b9fb565c3cc0478d2e3c0d8919ac2d7c31",
+    "event_decode/decoded_0068_105.740s.jpg": "53e2532800aeb7c59e42faf5903388851d6349104bac44a2dffa549050125600"
+  },
+  "utc": "2026-11-28T21:47:18.986773+00:00",
+  "visual_review_passed": true
+}

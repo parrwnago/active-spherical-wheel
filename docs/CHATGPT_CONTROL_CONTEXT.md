@@ -1,6 +1,6 @@
 # Active spherical wheel: standalone context for another ChatGPT
 
-**Revision 23 — 28 November 2026, through I-88.** The selected controller
+**Revision 24 — 28 November 2026, through I-89.** The selected controller
 architecture remains the original native N. The 0.30 m/s belt-cap setup is the
 reference baseline; I-82's 0.60 m/s operating-cap variant is the leading
 experimental capacity setting after passing the current case's comparison.
@@ -9,7 +9,18 @@ This is a study and discussion
 document, not a claim that every retained experiment is part of the operating
 controller. It is intended to remain useful without access to the repository.
 
-The latest trial, **I-88**, adds a sampled world-reference slew limit to the
+The latest diagnostic, **I-89**, briefly holds only the existing nonzero
+holding-feedforward output while keeping native angles, LQR, observer and all
+other algorithms live. One fresh N/H pair replays the full original prefix to
+106.5 s at 0.60 m/s belt caps. The initial terrain kick is identical; first
+changed input 105.540 s. At105.635 s before release, velocity error worsens
+41.650→45.681 mm/s; path changes−0.00954 mm, native-up improves 0.01282°.
+Later local peak107.139→106.553 mm/s barely changes. Independent command,
+native-formula and force/COM checks pass. Keep baseline: no permanent torque
+freeze or accepted recovery fix, and no full 133 s settling claim. Section 33
+preserves method, negative result, exact boundaries and remaining uncertainty.
+
+The preceding trial, **I-88**, adds a sampled world-reference slew limit to the
 rate-only idea while preserving native angles. It reduces the rejected I-87
 trial's local velocity peak278→150 mm/s, but baseline is107 mm/s. Immediate
 continuous1 s recovery is105.995 versus106.005 s, essentially unchanged. The
@@ -2567,3 +2578,85 @@ numerical claim, identify the recording, clock, evaluation mask, policy, and
 comparison denominator. If code or logs are missing, request them. Label a
 suggested fix as a proposal until implemented and tested; do not silently
 promote offline family-label improvements into better balance or tracking.
+
+
+## 33. I-89: holding-feedforward changes are a modest local contribution
+
+Question: does the changing nonzero support-torque branch explain the later
+velocity excursion? Earlier rate-only and slew-limited reference candidates
+remain rejected. This experiment holds neither the desired angle nor the LQR
+output; prior attitude freezes do not answer this different question.
+
+N and H are fresh Gazebo/DART replays of the original eight, shaft phase−1 rad,
+yaw 158°, rough-stress Mars case through 106.5 s. The reference remains133 s,
+but these are shortened diagnostics. Gains/configuration retain 0.30 m/s design
+bounds; operating/mirror belts use I-82 B060's0.60 m/s caps. Exact simulated body
+state is allowed; physical contact/terrain truth remains evaluation-only.
+
+H captures the actual support contribution at 105.535 s:
+[0.347405,0.094290,0,0,0] in the five command units. It holds that vector over
+[105.535,105.635) s at native support multiplier 1.0, with native normal, angle,
+gains/LQR, observer, rolling references and preparation live. The held term is
+PRE-sync/fade/clipping; it is not an independently fixed physical motor term.
+Entry has no step. First applied difference105.540 s has identical prior state,
+observer and raw contact history; initial unload/reload is preserved. N matches
+all 79 original B060 fields/21,301 rows apart from the explicit final unheld
+flag; native raw1 ms arrays match I-86 excluding caller metadata. Both final
+states are 106.5 s, without physical failure.
+
+Primary endpoint is the state at 105.635 s before release acts:
+
+| Measure | N | H |
+| --- | ---: | ---: |
+| Spatial velocity tracking error | 41.650 mm/s | 45.681 mm/s |
+| Intended path distance | 5.98937 mm | 5.97983 mm |
+| Native desired-up error | 0.61527° | 0.60245° |
+| Active root X-velocity change | −39.687 mm/s | −43.886 mm/s |
+| Active whole-COM X-velocity change | −12.699 mm/s | −14.224 mm/s |
+| Later local velocity-error peak | 107.139 mm/s | 106.553 mm/s |
+
+H−N root velocity is [−4.199,+1.297,+0.246]mm/s and whole-COM velocity
+[−1.524,+0.779,+0.509]mm/s. The extra X change is10.6% of N's 100 ms X change,
+in the direction of worse immediate velocity error. Path−0.00954 mm is below
+the predeclared 0.2 mm descriptive floor, while velocity and 0.01282° native-up
+changes exceed theirs. Reporting floors 0.2 mm/s/0.2 mm/0.01° are engineering
+conventions, not statistical significance or acceptance tests. Whole-COM versus
+wheel-centre relative motion remains a kinematic decomposition, not separate
+cause percentages.
+
+At first changed command, actual H−N equals only the support difference
+[+0.00031436,+.00109393,0,0,0]. Transition, heading, fade and clipping remain
+zero in both arms throughout the active window. By 105.630 s H−N support
+[+0.023101,+.037616,0]N m is substantially offset by live LQR
+[−0.020907,−.032644,−.007204]N m, leaving actual
+[+0.002194,+.004972,−.007204]N m. Feedback is responding to the changed state;
+these cancelling terms do not independently assign physical causation.
+
+Release and tail are separate outcomes: local peak is only 0.586 mm/s lower
+and 5 ms earlier, while native-up peak slightly rises1.25829→1.26134°.
+At106.3 s velocity error 8.4056→8.3017 mm/s and path 8.3908→8.3166 mm.
+Do not replace the pre-release primary endpoint with these tiny later benefits
+or claim faster full-route recovery. There are no 133 s data in this pair.
+
+Independent recorded-state kinematics, native support formula, command ledger,
+prefix and force checks pass 162 array comparisons/289,188 scalar values,
+maximum discrepancy8.26e−13. Support formula error ≤3.33e−16. All-trace1 ms
+force/COM closure RMS N 0.294/H 0.296 mN; force×dt is sampled quadrature. No clipping
+in captured interval.28 selected synthetic/contracts across four files pass
+(12 runner/6 primary/6 independent/4 media), with repeated stages overlapping.
+This is not the full repository suite or hardware validation.
+
+Setup history retains the untested method-descriptor fix, exact tested runner
+stages, pre-array both-arm time-grid check and media receipt-path correction.
+The inherited metadata labels/validation-pending flag are qualified by final
+outcomes and closed receipts. Sources are frozen before their relevant data
+read; no outcome tuning or second physical pair follows.
+
+Decision: keep original native LQR/momentum-observer/feedforward. This short
+hold modestly worsens immediate velocity response and leaves the larger later
+excursion almost unchanged. It does not support a permanent holding freeze,
+prove the support formula correct for every later instant, or settle the full
+physical origin of the remaining balance response. Preserve it as a negative
+causal result. No new estimator, camera, gain change or default promotion.
+
+[I-89 narrative, video, findings PDF and reproduction](iterations/2026-11-28/holding-feedforward-probe/README.md).

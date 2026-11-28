@@ -1,5 +1,17 @@
 # Research presentation notes — 2026-11-28
 
+**Latest: I-89 does not support holding feedforward as the recovery fix.**
+[Plain-language result, PDF, plots and video](holding-feedforward-probe/README.md).
+One matched native/holding-only106.5 s pair preserves the initial contact kick
+and all state/observer history through first changed command 105.540 s. At the
+pre-release 105.635 s endpoint, velocity error worsens 41.650→45.681 mm/s; path
+changes only −0.00954 mm and native-up improves 0.01282°. The later peak barely
+changes 107.139→106.553 mm/s. Live LQR offsets much of the stale holding torque.
+Native all 79/raw1 ms parity and independent formula/force/command checks pass.
+Keep baseline; no permanent freeze, full-route recovery claim or default change.
+The complete disturbance/balance mechanism remains open; this is one bounded
+negative causal result. The proposal and setup/source stages remain in I-89.
+
 **Latest: I-88 reference slew passes, physical recovery still misses the screen.**
 [Full result, PDF, plots and N/S videos](slew-limited-rate/README.md).
 Fresh N/S full133 s runs preserve native angles; S limits added WORLD-reference
@@ -13,16 +25,6 @@ local velocity and new prospective terminalspin checks fail. HistoricalR is
 not a third fresh run. Keep baseline; preserve partial benefits, both failed
 gates and the pre-data independent-verifier tangent-case correction. No
 controller/default promotion or outcome tuning follows this one method trial.
-
-**Proposed next, I-89: isolate holding-feedforward updates.** Keep the original
-baseline and stop rate-reference variants for now. After the known initial
-kick, briefly hold only the current nonzero support-torque vector for100 ms,
-while current normal, native angle, LQR, observer and other references remain
-live. Compare1 ms forces, wheel/COM motion, path and untreated native-up error
-before release, then retain release effects separately. This is a proposed
-causal diagnostic, not a controller fix, implemented feature or new result.
-Earlier attitude freezes and command-governor regressions remain relevant;
-neither is being repeated as an untested solution.
 
 **Latest: I-87 gets earlier durable return with a much sharper correction.**
 [Full result, plots, PDF and videos](native-rate-ablation/README.md).
