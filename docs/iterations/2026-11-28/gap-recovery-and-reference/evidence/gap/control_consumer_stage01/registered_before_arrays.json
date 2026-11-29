@@ -1,0 +1,51 @@
+{
+  "utc": "2026-11-29T04:35:02.416066+00:00",
+  "scope": "Posthoc G27.5\u201345s chronology and read-only next-design audit. No physical intervention, parameter search or new causal claim.",
+  "windows": {
+    "release": [
+      30.8,
+      31.5
+    ],
+    "tilt_peak": [
+      38.0,
+      38.6
+    ],
+    "later_target_motion": [
+      40.8,
+      42.3
+    ],
+    "all_post_entry": [
+      27.5,
+      45.0
+    ]
+  },
+  "source": {
+    "results/gap_recovery_and_reference_20261128/gap/control_consumer_audit.py": {
+      "bytes": 6408,
+      "sha256": "ffabe1da012fe821fa3cf05cd71ddf3b55147cb7c0db55c999adafde374469e6"
+    },
+    "src/spherical_wheel/offroad_control.py": {
+      "bytes": 55288,
+      "sha256": "bb4edbbf7b085bb99a5f9c12fba917bd8dffc02b07b98f9107eccee07f9ad766"
+    },
+    "src/spherical_wheel/contact_sensing.py": {
+      "bytes": 29184,
+      "sha256": "5471ab9054f2a40beb919c6aba5869ec113802c8ee4d96db0d454cd7a7bc1833"
+    },
+    "src/spherical_wheel/tilt_reference.py": {
+      "bytes": 8186,
+      "sha256": "598fe7e5f4a20d2933daf00f95526949fe0e73fb1eebc56b73b712de35dffa7d"
+    }
+  },
+  "inputs": {
+    "results/gap_recovery_and_reference_20261128/campaign_stage02/eight_p090_G/child/campaign/runs/eight_p090_N/precision.npz": {
+      "bytes": 11734141,
+      "sha256": "f3a64e27c0daf6b1c27c745411b76458c49bb41118e1b81d7c525400dc5ae921"
+    },
+    "results/gap_recovery_and_reference_20261128/campaign_stage02/eight_p090_G/feature_rows.jsonl": {
+      "bytes": 32289106,
+      "sha256": "0af083060dfb65cb8e11c14e25c428391eacd9020b6ca29929447d061f90275d"
+    }
+  },
+  "selection": "For each fixed window retain top three native-target-rate states plus fixed31.19/38.285/41.045/42.13/42.18. Classify every >60deg/s row using existing TiltReference design rate, not a tuned acceptance gate."
+}

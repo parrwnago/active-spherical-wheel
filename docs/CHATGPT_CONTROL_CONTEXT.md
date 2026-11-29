@@ -1,6 +1,6 @@
 # Active spherical wheel: standalone context for another ChatGPT
 
-**Revision 29 — 28 November 2026, through I-94.** The selected controller
+**Revision 30 — 28 November 2026, through I-95.** The selected controller
 architecture remains the original native N. The 0.30 m/s belt-cap setup is the
 reference baseline; I-82's 0.60 m/s operating-cap variant is the leading
 experimental capacity setting after passing the current case's comparison.
@@ -9,7 +9,19 @@ This is a study and discussion
 document, not a claim that every retained experiment is part of the operating
 controller. It is intended to remain useful without access to the repository.
 
-The latest completed experiment, **I-94**, gives causal evidence that the native
+The latest completed experiment, **I-95**, implements two opt-in candidates in
+separate matched pairs, four45s Gazebo/DART runs. Both fail their preregistered
+continuation screens. G retains native rim-normal protection and adds bounded
+posture transfer: sampled stall10.285→2.815s and timedpeak227.313→83.436mm,
+but later tilt/acceleration/rotation/clipping/45s error regress. R scales travel
+joint-rate references using current LQR gain/headroom: straight−1 pathpeak
+151.014→68.622mm and arrival improve, but acceleration4.613→6.740m/s².
+Final2s rotation4.701°/s still exceeds2.865°/s. Baseline/defaults unchanged;
+do not combine or enable these candidates. Section39 preserves the mechanisms,
+failed gates and chronology. I-96 is a separate registered gain-branch probe,
+not yet an adopted controller.
+
+The preceding experiment, **I-94**, gives causal evidence that the native
 low-speed two-rim normal hold prolongs the gap pause while travel is requested.
 One45s native/release pair keeps all other algorithms/limits fixed; native
 reproduces all79 I-91prefix fields. Pause10.285→1.155s and25–40s timedpeak
@@ -3119,3 +3131,54 @@ preserveit andcorrectonlytheterminalcaption in a newmediastage. No physics or
 data changed. Use thecaption-corrected extendedfilm in theindex.
 
 [I-94 findings PDF, full comparison and exact evidence](iterations/2026-11-28/gap-hold-probe/README.md).
+
+
+## 39. I-95: bounded gap transfer and reference headroom, both rejected
+
+Two separate matched pairs use native LQR/observer/feedforward/120ms preview,
+exact simulated body state and inferred contacts, .60m/s experimental operating
+belt caps with unchanged original gain design. Four45s runs complete. G eight+.9
+is a prefix of133s; R straight−1 includes full goal hold. No new sensor/camera.
+
+G keeps native rim-normal hold and adds a persistent-stall posture offset up to
+2.5°, requested rate.8°/s, smooth return and guards. It shortens the sampled
+pause10.285→2.815s and timedpeak227.313→83.436mm, but tilt8.377→11.391°,
+acceleration2.214→5.655m/s², totalω.581→1.093rad/s, new.310s clipping and
+45s timederror6.759→37.857mm fail five paired checks. Return31.190s/idle36.520s;
+extraoffsetonly.000407° at38.285tiltpeak while native target11.052°. Later native
+target rate reaches172.867°/s with negligible extraoffset. Earlierhistorychanged;
+correctcontact and inactiveoffset do not establish a complete forcecause.
+A small added offset does not bound the total target or physical acceleration.
+
+R represents current command as u(a)=u_zero+ a*K_jointref*r, intersects allfive
+pre-sync input bounds for0≤a≤1 and keeps largestfeasiblea with20/s recovery.
+No feasiblea means explicit nativefallback. Measuredrate damping, balance/position
+feedback, K and holding/rollingFF are retained. Actualused vref is mutated before
+native feedback and nominal integration; this is not the older feedback-only
+ablation and not globally constrained LQR. Sync/fade/finalclip remain evaluated.
+Straight−1 localpathpeak151.014→68.622mm and final2s goalmax10.619→1.511mm,
+speed46.562→.108mm/s improve. Later50msacceleration4.613→6.740m/s² fails the
+fixed5.074limit. Its32.120peak spans32.070–32.120; a=1 throughout31.8–32.4,
+lastchange20.815. Mode/gain changes with correctbeltA occur, but forcecause is
+not isolated. Final2s totalω4.701°/s stillfails2.865°/s. Goal distance is distinct
+from.709mm final2s geometricroute distance; endpointgoal1.333mm.
+
+Both STOP_FEATURE_INITIAL_REGRESSION; no broader/combined I95 test or default
+promotion. Native all79 parity closes, candidates match before firsteffect.
+Firstcommand/state: R20.430/20.435,G28.345/28.350. Independent reductionsagree
+R296scalars/17decisions,G266/11,max8.88e−16. FocusedG9/R10/runner8/independent4
+contracts are separate scopes, not a fullsuite or additional physical trials.
+An initial same-plant-access setup guard abort before any command is preserved;
+four successful episodes follow the correction under a new frozen source stage.
+
+Late-eight R firstsavedaction103.615 follows102.760departure. Separate I96 tests
+shell gains interpolated across missing flat-support calibration regions. It
+restricts loaded-shell lookup to a contiguous existingcalibrationbranch matching
+cos(actualshaft) sign while retaining nativephasecoordinate and ordinaryshaftrow.
+The combined cos(shaft)*(K_Aroll+K_Broll) directreactionproxy changes in saved
+examples; fullcontact-mediatedauthority/stability is unproved. A timegate
+101.8–104.2 on the full133s originaleight+.9 isolates this hypothesis. It is not
+an adopted controller or a robust configuration-based fix. Currentbaseline is
+retained; the usergoal of fixingboth gap/deviation is not yet met.
+
+[I95 results, plots and videos](iterations/2026-11-28/gap-recovery-and-reference/COMPLETED.md).

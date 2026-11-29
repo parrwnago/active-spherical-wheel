@@ -1,5 +1,19 @@
 # Research presentation notes — 2026-11-28
 
+**Latest: I-95 improves each targeted event but fails overall recovery checks.**
+[Completed results, PDF and two videos](gap-recovery-and-reference/README.md).
+The bounded gap maneuver retains the estimator hold and shortens the sampled
+stall 10.285→2.815 s, but later tilt, acceleration, rotation, clipping and 45 s
+timed error regress. The separate current-gain travel-reference correction
+reduces the straight departure peak 151.014→68.622 mm and improves arrival,
+but later acceleration grows 4.613→6.740 m/s². Both candidates fail their fixed
+continuation screen; no broader or combined testing of these versions follows.
+The new straight case still rotates at up to 4.701°/s in the final 2 s, above
+the required 2.865°/s. Four physical runs complete, each 45 s; the eight is only
+a prefix of its 133 s route. Keep the native baseline and preserve these trials.
+I-96 separately tests interpolation across missing shell-gain calibration
+branches; it is a causal probe with no deployment or stability claim.
+
 **Latest: I-94 identifies a gap-control tradeoff with a matched causal probe.**
 [Findings PDF, video and complete result](gap-hold-probe/README.md).
 Suppressing only the moving two-rim axial-normal hold shortens the sampled

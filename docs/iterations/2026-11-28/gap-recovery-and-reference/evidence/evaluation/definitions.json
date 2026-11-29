@@ -1,0 +1,48 @@
+{
+  "iteration": "I-95",
+  "scope": "Initial independent feature trials, not a default promotion or a combined controller test",
+  "clock": {"control_dt_s": 0.005, "physical_stop_s": 45.0, "grid_tolerance_s": 1e-8},
+  "gap": {
+    "native": "eight_p090_N", "candidate": "eight_p090_G", "nominal_stop_s": 133.0,
+    "local_window_s": [25.0, 40.0], "followup_window_s": [40.0, 45.0],
+    "low_actual_speed_m_s": 0.001, "high_desired_speed_m_s": 0.01,
+    "maximum_longest_sampled_stall_s": 5.0,
+    "local_timed_peak_fraction_of_native": 0.70,
+    "whole_geometric_peak_allowance_m": 0.002,
+    "whole_rms_factor": 1.10, "whole_rms_allowance_m": 0.001,
+    "absolute_tilt_cap_deg": 12.0, "absolute_tilt_allowance_deg": 2.0,
+    "endpoint_timed_error_allowance_m": 0.01,
+    "arrival_or_settling_test": false
+  },
+  "reference": {
+    "native": "straight_m100_N", "candidate": "straight_m100_R", "nominal_stop_s": 45.0,
+    "local_window_s": [20.4, 24.0],
+    "local_geometric_peak_fraction_of_native": 0.50,
+    "whole_rms_factor": 1.10, "whole_rms_allowance_m": 0.001,
+    "whole_timed_and_geometric_peak_allowance_m": 0.002,
+    "absolute_tilt_allowance_deg": 1.0, "raw_native_up_allowance_deg": 1.0,
+    "tail_window_s": [43.0, 45.0],
+    "tail_goal_distance_allowance_m": 0.01,
+    "tail_xy_speed_allowance_m_s": 0.005,
+    "tail_native_up_allowance_deg": 1.0,
+    "tail_absolute_tilt_allowance_deg": 1.0,
+    "tail_total_angular_allowance_deg_s": 2.0,
+    "require_no_new_failed_I91_strict_criteria": true
+  },
+  "shared_safety": {
+    "acceleration_factor": 1.10, "acceleration_absolute_allowance_m_s2": 0.25,
+    "total_angular_factor": 1.10, "total_angular_absolute_allowance_deg_s": 5.0,
+    "clipping_exposure_allowance_s": 0.05,
+    "no_physical_failure": true
+  },
+  "metric_rules": {
+    "geometry": "Original I76 fixed 4097-point analytic-route segment polyline, not data-dependent reanchoring",
+    "window": "State extrema/RMS include both endpoints; low-motion exposure and clipped-command durations integrate held rows with final endpoint excluded",
+    "stall": "Report last-minus-first contiguous sampled span and sampled predicate exposure separately; no claim of exact continuous physical duration",
+    "acceleration": "Wheel-centre 3D velocity difference across exactly10controlintervals/0.05s; both endpoints must lie in each metric window",
+    "attitude": "Used feedback target, raw native target at each candidate's own measured state, and saved native target at the same physical clock are all separate",
+    "legacy_boundary_flag": "N uses original native checker; G/R inherited native_feedback_boundary_verified is qualified as strict native structure plus declared reference feature. Sidecar guard flags are required.",
+    "completion": "Straight45s includes original ten-second goal hold; eight45s is a prefix of133s and cannot establish arrival/settling",
+    "promotion": "All declared initial benefit and safety gates authorize only a separately registered broader regression campaign. Baseline failures remain failures; no claim of goal stop from paired nonregression. No automatic default adoption."
+  }
+}

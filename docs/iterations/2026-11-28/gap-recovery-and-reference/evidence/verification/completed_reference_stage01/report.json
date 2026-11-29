@@ -1,0 +1,912 @@
+{
+  "iteration": "I-95",
+  "feature": "reference",
+  "native_parity": {
+    "time_s": true,
+    "exact_qpos": true,
+    "exact_qvel": true,
+    "exact_applied": true,
+    "exact_previous_applied": true,
+    "exact_requested": true,
+    "exact_nominal_joints_before": true,
+    "exact_reference_xy": true,
+    "exact_reference_velocity_m_s": true,
+    "exact_reference_acceleration_m_s2": true,
+    "exact_observer_wrench": true,
+    "exact_observer_generalized": true,
+    "exact_observer_interval_mean": true,
+    "exact_estimated_normal": true,
+    "exact_effective_phase_rad": true,
+    "exact_drive_fade": true,
+    "native_observer_update_count": true,
+    "native_feedback_boundary_verified": true,
+    "mirror_previous_applied_matches_physical": true,
+    "no_truth_or_terrain_read_during_command": true,
+    "exact_feedback_gain": true,
+    "exact_error": true,
+    "exact_reference_qpos": true,
+    "exact_reference_qvel": true,
+    "exact_feedback_reference_qvel": true,
+    "exact_equilibrium_command": true,
+    "exact_rolling_feedforward": true,
+    "exact_support_command": true,
+    "exact_lqr_command": true,
+    "exact_transition_command_delta": true,
+    "exact_heading_command": true,
+    "exact_fade_command_delta": true,
+    "exact_clipping_command_delta": true,
+    "exact_sync_weights": true,
+    "exact_input_bounds": true,
+    "exact_estimated_support_loads_N": true,
+    "exact_estimated_contact_point_m": true,
+    "exact_allocation_drive_reference": true,
+    "exact_reference_quat": true,
+    "exact_feedback_reference_xy": true,
+    "exact_heading_reference_rad": true,
+    "exact_heading_error_rad": true,
+    "heading__actual_helper_target_rad": true,
+    "heading__actual_helper_rate_reference_rad_s": true,
+    "heading__helper_target_error_rad": true,
+    "heading__error_used_rad": true,
+    "heading__world_z_rate_rad_s": true,
+    "heading__euler_heading_rate_rad_s": true,
+    "heading__rate_valid": true,
+    "heading__projected_forward_axis_norm2": true,
+    "heading__actual_helper_rate_measurement_rad_s": true,
+    "heading__rate_error_rad_s": true,
+    "heading__axis_world": true,
+    "heading__vertical_lever": true,
+    "heading__horizontal_lever": true,
+    "heading__free_shell_mask": true,
+    "heading__eligible": true,
+    "heading__effective_motor_limit_Nm": true,
+    "heading__wanted_world_yaw_torque_Nm": true,
+    "heading__expected_command": true,
+    "heading__raw_heading_rad": true,
+    "heading__raw_heading_rate_rad_s": true,
+    "heading__raw_heading_acceleration_rad_s2": true,
+    "heading__command_heading_rad": true,
+    "heading__command_heading_rate_rad_s": true,
+    "heading__command_heading_acceleration_rad_s2": true,
+    "heading__command_error_rad": true,
+    "heading__raw_error_rad": true,
+    "heading__initial_heading_latched_rad": true,
+    "heading__command_matches_registered_helper": true,
+    "heading__tangent_policy_enabled": true,
+    "heading__rate_limited": true,
+    "heading__acceleration_limited": true,
+    "truth_time_s": true,
+    "truth_patch_loads_N": true,
+    "truth_patch_points_m": true,
+    "truth_patch_contact_counts": true,
+    "truth_equivalent_point_m": true,
+    "command_held_after_row": true
+  },
+  "feature_audits": {
+    "native": {
+      "variant": "N",
+      "rows": 9001,
+      "feature_changed_rows": 0,
+      "all_scope_checks_passed": true
+    },
+    "candidate": {
+      "variant": "R",
+      "rows": 9001,
+      "feature_changed_rows": 44,
+      "all_scope_checks_passed": true
+    }
+  },
+  "substep_audits": {
+    "native": {
+      "rows": 4000,
+      "held_input_matches": true
+    },
+    "candidate": {
+      "rows": 4000,
+      "held_input_matches": true
+    }
+  },
+  "native": {
+    "windows": {
+      "whole": {
+        "timed_error_m": {
+          "maximum": 0.15474982284075708,
+          "rms": 0.03698456420835546,
+          "peak_time_s": 22.654999999999777
+        },
+        "geometric_error_m": {
+          "maximum": 0.15101400073214818,
+          "rms": 0.033849999943177084,
+          "peak_time_s": 22.574999999999793
+        },
+        "goal_distance_m": {
+          "maximum": 1.2102487255635768,
+          "rms": 0.7092182676817101,
+          "peak_time_s": 0.10500000000000002
+        },
+        "xy_speed_m_s": {
+          "maximum": 0.27445597120573845,
+          "rms": 0.052149043429475815,
+          "peak_time_s": 21.000000000000107
+        },
+        "timed_velocity_residual_m_s": {
+          "maximum": 0.25615363294373195,
+          "rms": 0.03655194568871341,
+          "peak_time_s": 21.000000000000107
+        },
+        "native_up_error_deg": {
+          "maximum": 3.0673809225495963,
+          "rms": 0.5952263651120655,
+          "peak_time_s": 20.99000000000011
+        },
+        "raw_native_up_error_deg": {
+          "maximum": 3.0673809225495963,
+          "rms": 0.5952263651120655,
+          "peak_time_s": 20.99000000000011
+        },
+        "saved_native_up_error_deg": {
+          "maximum": 3.0673809225495963,
+          "rms": 0.5952263651120655,
+          "peak_time_s": 20.99000000000011
+        },
+        "absolute_tilt_deg": {
+          "maximum": 8.388898957517519,
+          "rms": 5.487104392713135,
+          "peak_time_s": 20.165000000000273
+        },
+        "total_angular_speed_rad_s": {
+          "maximum": 1.4800951886946712,
+          "rms": 0.21406281314088985,
+          "peak_time_s": 20.490000000000208
+        },
+        "world_z_speed_abs_rad_s": {
+          "maximum": 1.4289845408664974,
+          "rms": 0.1556606099692636,
+          "peak_time_s": 20.490000000000208
+        },
+        "acceleration_50ms_3d_m_s2": {
+          "maximum": 4.6130681936760825,
+          "rms": 0.7426604919071027,
+          "peak_time_s": 30.104999999998295
+        },
+        "desired_speed_m_s": {
+          "maximum": 0.07031249999999997,
+          "rms": 0.03779434767326413,
+          "peak_time_s": 19.000000000000504
+        }
+      },
+      "local": {
+        "timed_error_m": {
+          "maximum": 0.15474982284075708,
+          "rms": 0.11396973197098435,
+          "peak_time_s": 22.654999999999777
+        },
+        "geometric_error_m": {
+          "maximum": 0.15101400073214818,
+          "rms": 0.10950251129499508,
+          "peak_time_s": 22.574999999999793
+        },
+        "goal_distance_m": {
+          "maximum": 0.5084651400530764,
+          "rms": 0.4199154735166184,
+          "peak_time_s": 20.400000000000226
+        },
+        "xy_speed_m_s": {
+          "maximum": 0.27445597120573845,
+          "rms": 0.08984498508138772,
+          "peak_time_s": 21.000000000000107
+        },
+        "timed_velocity_residual_m_s": {
+          "maximum": 0.25615363294373195,
+          "rms": 0.07401786623433361,
+          "peak_time_s": 21.000000000000107
+        },
+        "native_up_error_deg": {
+          "maximum": 3.0673809225495963,
+          "rms": 1.2785471961400714,
+          "peak_time_s": 20.99000000000011
+        },
+        "raw_native_up_error_deg": {
+          "maximum": 3.0673809225495963,
+          "rms": 1.2785471961400714,
+          "peak_time_s": 20.99000000000011
+        },
+        "saved_native_up_error_deg": {
+          "maximum": 3.0673809225495963,
+          "rms": 1.2785471961400714,
+          "peak_time_s": 20.99000000000011
+        },
+        "absolute_tilt_deg": {
+          "maximum": 8.113500622471111,
+          "rms": 6.07131337248376,
+          "peak_time_s": 20.400000000000226
+        },
+        "total_angular_speed_rad_s": {
+          "maximum": 1.4800951886946712,
+          "rms": 0.46590589510624936,
+          "peak_time_s": 20.490000000000208
+        },
+        "world_z_speed_abs_rad_s": {
+          "maximum": 1.4289845408664974,
+          "rms": 0.4389460589220375,
+          "peak_time_s": 20.490000000000208
+        },
+        "acceleration_50ms_3d_m_s2": {
+          "maximum": 4.2118523685623295,
+          "rms": 0.7236304115293383,
+          "peak_time_s": 21.0350000000001
+        },
+        "desired_speed_m_s": {
+          "maximum": 0.06923996143341032,
+          "rms": 0.06437479963155121,
+          "peak_time_s": 20.400000000000226
+        }
+      },
+      "tail": {
+        "timed_error_m": {
+          "maximum": 0.010618829244525556,
+          "rms": 0.00938784204022094,
+          "peak_time_s": 43.055000000003574
+        },
+        "geometric_error_m": {
+          "maximum": 0.010618829244525556,
+          "rms": 0.00938784204022094,
+          "peak_time_s": 43.055000000003574
+        },
+        "goal_distance_m": {
+          "maximum": 0.010618829244525556,
+          "rms": 0.00938784204022094,
+          "peak_time_s": 43.055000000003574
+        },
+        "xy_speed_m_s": {
+          "maximum": 0.046562325056244955,
+          "rms": 0.02810965398285617,
+          "peak_time_s": 44.135000000004126
+        },
+        "timed_velocity_residual_m_s": {
+          "maximum": 0.046562325056244955,
+          "rms": 0.02810965398285617,
+          "peak_time_s": 44.135000000004126
+        },
+        "native_up_error_deg": {
+          "maximum": 0.8944053924051644,
+          "rms": 0.5240890852193196,
+          "peak_time_s": 44.130000000004124
+        },
+        "raw_native_up_error_deg": {
+          "maximum": 0.8944053924051644,
+          "rms": 0.5240890852193196,
+          "peak_time_s": 44.130000000004124
+        },
+        "saved_native_up_error_deg": {
+          "maximum": 0.8944053924051644,
+          "rms": 0.5240890852193196,
+          "peak_time_s": 44.130000000004124
+        },
+        "absolute_tilt_deg": {
+          "maximum": 6.528873933871628,
+          "rms": 6.43379423139296,
+          "peak_time_s": 43.01500000000355
+        },
+        "total_angular_speed_rad_s": {
+          "maximum": 0.2960918539197746,
+          "rms": 0.1790857587445111,
+          "peak_time_s": 44.135000000004126
+        },
+        "world_z_speed_abs_rad_s": {
+          "maximum": 0.047639015214698766,
+          "rms": 0.03288292437719891,
+          "peak_time_s": 44.895000000004515
+        },
+        "acceleration_50ms_3d_m_s2": {
+          "maximum": 1.7174921577849027,
+          "rms": 1.093643378638677,
+          "peak_time_s": 44.89000000000451
+        },
+        "desired_speed_m_s": {
+          "maximum": 0.0,
+          "rms": 0.0,
+          "peak_time_s": 43.000000000003546
+        }
+      }
+    },
+    "end": {
+      "time_s": 45.00000000000457,
+      "timed_error_m": 0.008001268686260337,
+      "geometric_error_m": 0.008001268686260337,
+      "goal_distance_m": 0.008001268686260337,
+      "xy_speed_m_s": 0.013289517107144138,
+      "timed_velocity_residual_m_s": 0.013289517107144138,
+      "native_up_error_deg": 0.476248430788685,
+      "raw_native_up_error_deg": 0.476248430788685,
+      "saved_native_up_error_deg": 0.476248430788685,
+      "absolute_tilt_deg": 6.4291286006468376,
+      "total_angular_speed_rad_s": 0.09208724941450996,
+      "world_z_speed_abs_rad_s": 0.02722175810962097,
+      "acceleration_50ms_3d_m_s2": 0.24520377259727377,
+      "desired_speed_m_s": 0.0
+    },
+    "goal_and_settling_evaluated": true,
+    "commands": {
+      "own": {
+        "clipped_any_seconds": 0.14499999999997115
+      },
+      "component_closure_max_abs": 3.3306690738754696e-16
+    },
+    "I91_strict_full_route": {
+      "performance_checks": [
+        {
+          "name": "complete_no_physical_failure",
+          "actual": true,
+          "limit": true,
+          "passed": true
+        },
+        {
+          "name": "moving_geometric_rms_m",
+          "actual": 0.039525682254192784,
+          "limit": 0.05,
+          "passed": true
+        },
+        {
+          "name": "moving_geometric_peak_m",
+          "actual": 0.15101400073214818,
+          "limit": 0.15,
+          "passed": false
+        },
+        {
+          "name": "moving_timed_rms_m",
+          "actual": 0.04329609293550934,
+          "limit": 0.075,
+          "passed": true
+        },
+        {
+          "name": "full_timed_peak_m",
+          "actual": 0.15474982284075708,
+          "limit": 0.25,
+          "passed": true
+        },
+        {
+          "name": "native_up_peak_deg",
+          "actual": 3.0673809225495963,
+          "limit": 10.0,
+          "passed": true
+        },
+        {
+          "name": "native_up_rms_deg",
+          "actual": 0.5952263651120655,
+          "limit": 3.0,
+          "passed": true
+        },
+        {
+          "name": "absolute_tilt_peak_deg",
+          "actual": 8.388898957517519,
+          "limit": 25.0,
+          "passed": true
+        },
+        {
+          "name": "planar_speed_peak_m_s",
+          "actual": 0.27445597120573845,
+          "limit": 0.5,
+          "passed": true
+        },
+        {
+          "name": "acceleration_50ms_3d_peak_m_s2",
+          "actual": 4.6130681936760825,
+          "limit": 8.0,
+          "passed": true
+        },
+        {
+          "name": "final2s_position_speed_balance",
+          "actual": false,
+          "limit": true,
+          "passed": false
+        },
+        {
+          "name": "final2s_full_platform_rotation",
+          "actual": false,
+          "limit": true,
+          "passed": false
+        }
+      ],
+      "performance_passed": false,
+      "decision": "LIMITATIONS_REMAIN"
+    }
+  },
+  "candidate": {
+    "windows": {
+      "whole": {
+        "timed_error_m": {
+          "maximum": 0.06888994728072613,
+          "rms": 0.020968273523796585,
+          "peak_time_s": 22.209999999999866
+        },
+        "geometric_error_m": {
+          "maximum": 0.06862234571844873,
+          "rms": 0.015101854675301809,
+          "peak_time_s": 22.209999999999866
+        },
+        "goal_distance_m": {
+          "maximum": 1.2102487255635768,
+          "rms": 0.7070720259196939,
+          "peak_time_s": 0.10500000000000002
+        },
+        "xy_speed_m_s": {
+          "maximum": 0.2783758578402067,
+          "rms": 0.0515437625837183,
+          "peak_time_s": 21.005000000000106
+        },
+        "timed_velocity_residual_m_s": {
+          "maximum": 0.25573711328899557,
+          "rms": 0.035215364407280965,
+          "peak_time_s": 21.005000000000106
+        },
+        "native_up_error_deg": {
+          "maximum": 2.9519920334754777,
+          "rms": 0.623566918851572,
+          "peak_time_s": 31.52999999999801
+        },
+        "raw_native_up_error_deg": {
+          "maximum": 2.9519920334754777,
+          "rms": 0.623566918851572,
+          "peak_time_s": 31.52999999999801
+        },
+        "saved_native_up_error_deg": {
+          "maximum": 6.77451609805448,
+          "rms": 2.159929521705677,
+          "peak_time_s": 24.29999999999945
+        },
+        "absolute_tilt_deg": {
+          "maximum": 8.388898957517519,
+          "rms": 5.093532511228006,
+          "peak_time_s": 20.165000000000273
+        },
+        "total_angular_speed_rad_s": {
+          "maximum": 1.575081626567771,
+          "rms": 0.26108911159761056,
+          "peak_time_s": 32.11999999999798
+        },
+        "world_z_speed_abs_rad_s": {
+          "maximum": 1.4463946981943394,
+          "rms": 0.19063292082979885,
+          "peak_time_s": 31.849999999997948
+        },
+        "acceleration_50ms_3d_m_s2": {
+          "maximum": 6.740406898247687,
+          "rms": 0.9860478825997635,
+          "peak_time_s": 32.11999999999798
+        },
+        "desired_speed_m_s": {
+          "maximum": 0.07031249999999997,
+          "rms": 0.03779434767326413,
+          "peak_time_s": 19.000000000000504
+        }
+      },
+      "local": {
+        "timed_error_m": {
+          "maximum": 0.06888994728072613,
+          "rms": 0.04548831037073527,
+          "peak_time_s": 22.209999999999866
+        },
+        "geometric_error_m": {
+          "maximum": 0.06862234571844873,
+          "rms": 0.04470612784945953,
+          "peak_time_s": 22.209999999999866
+        },
+        "goal_distance_m": {
+          "maximum": 0.5084651400530764,
+          "rms": 0.38526511885894754,
+          "peak_time_s": 20.400000000000226
+        },
+        "xy_speed_m_s": {
+          "maximum": 0.2783758578402067,
+          "rms": 0.0866378738523988,
+          "peak_time_s": 21.005000000000106
+        },
+        "timed_velocity_residual_m_s": {
+          "maximum": 0.25573711328899557,
+          "rms": 0.05161585331310021,
+          "peak_time_s": 21.005000000000106
+        },
+        "native_up_error_deg": {
+          "maximum": 2.283081038853004,
+          "rms": 0.8643943185052995,
+          "peak_time_s": 22.819999999999744
+        },
+        "raw_native_up_error_deg": {
+          "maximum": 2.283081038853004,
+          "rms": 0.8643943185052995,
+          "peak_time_s": 22.819999999999744
+        },
+        "saved_native_up_error_deg": {
+          "maximum": 6.249257616093534,
+          "rms": 3.4934897092644985,
+          "peak_time_s": 23.664999999999576
+        },
+        "absolute_tilt_deg": {
+          "maximum": 8.113500622471111,
+          "rms": 5.450961400479578,
+          "peak_time_s": 20.400000000000226
+        },
+        "total_angular_speed_rad_s": {
+          "maximum": 1.1832412303302446,
+          "rms": 0.2860045084621438,
+          "peak_time_s": 20.505000000000205
+        },
+        "world_z_speed_abs_rad_s": {
+          "maximum": 1.1754704819287851,
+          "rms": 0.20780871725268965,
+          "peak_time_s": 20.505000000000205
+        },
+        "acceleration_50ms_3d_m_s2": {
+          "maximum": 5.011943620803546,
+          "rms": 0.7358791944753298,
+          "peak_time_s": 21.055000000000096
+        },
+        "desired_speed_m_s": {
+          "maximum": 0.06923996143341032,
+          "rms": 0.06437479963155121,
+          "peak_time_s": 20.400000000000226
+        }
+      },
+      "tail": {
+        "timed_error_m": {
+          "maximum": 0.001510916679301181,
+          "rms": 0.0014239387567740942,
+          "peak_time_s": 43.000000000003546
+        },
+        "geometric_error_m": {
+          "maximum": 0.0007092106114813493,
+          "rms": 0.0006181725931587744,
+          "peak_time_s": 43.000000000003546
+        },
+        "goal_distance_m": {
+          "maximum": 0.001510916679301181,
+          "rms": 0.0014239387567740942,
+          "peak_time_s": 43.000000000003546
+        },
+        "xy_speed_m_s": {
+          "maximum": 0.00010787359178972069,
+          "rms": 0.0001062027456520035,
+          "peak_time_s": 43.000000000003546
+        },
+        "timed_velocity_residual_m_s": {
+          "maximum": 0.00010787359178972069,
+          "rms": 0.0001062027456520035,
+          "peak_time_s": 43.000000000003546
+        },
+        "native_up_error_deg": {
+          "maximum": 0.0009460260596273857,
+          "rms": 0.0005648909850306382,
+          "peak_time_s": 43.000000000003546
+        },
+        "raw_native_up_error_deg": {
+          "maximum": 0.0009460260596273857,
+          "rms": 0.0005648909850306382,
+          "peak_time_s": 43.000000000003546
+        },
+        "saved_native_up_error_deg": {
+          "maximum": 2.542103752295765,
+          "rms": 1.7615996625818764,
+          "peak_time_s": 43.00500000000355
+        },
+        "absolute_tilt_deg": {
+          "maximum": 6.370168571804202,
+          "rms": 6.369765065610202,
+          "peak_time_s": 43.000000000003546
+        },
+        "total_angular_speed_rad_s": {
+          "maximum": 0.08205519459700569,
+          "rms": 0.08204597137157581,
+          "peak_time_s": 43.36000000000373
+        },
+        "world_z_speed_abs_rad_s": {
+          "maximum": 0.08154840145398035,
+          "rms": 0.08153925082065343,
+          "peak_time_s": 43.36000000000373
+        },
+        "acceleration_50ms_3d_m_s2": {
+          "maximum": 4.757807310994189e-05,
+          "rms": 1.8563923176072142e-05,
+          "peak_time_s": 43.05000000000357
+        },
+        "desired_speed_m_s": {
+          "maximum": 0.0,
+          "rms": 0.0,
+          "peak_time_s": 43.000000000003546
+        }
+      }
+    },
+    "end": {
+      "time_s": 45.00000000000457,
+      "timed_error_m": 0.001332915534376644,
+      "geometric_error_m": 0.0005269774190988701,
+      "goal_distance_m": 0.001332915534376644,
+      "xy_speed_m_s": 0.0001052176375061724,
+      "timed_velocity_residual_m_s": 0.0001052176375061724,
+      "native_up_error_deg": 0.00044887345161708056,
+      "raw_native_up_error_deg": 0.00044887345161708056,
+      "saved_native_up_error_deg": 1.1405456960272602,
+      "absolute_tilt_deg": 6.369663011131669,
+      "total_angular_speed_rad_s": 0.082016860680408,
+      "world_z_speed_abs_rad_s": 0.08151034496413641,
+      "acceleration_50ms_3d_m_s2": 4.150970110662215e-06,
+      "desired_speed_m_s": 0.0
+    },
+    "goal_and_settling_evaluated": true,
+    "commands": {
+      "own": {
+        "clipped_any_seconds": 0.09499999999999531
+      },
+      "component_closure_max_abs": 3.3306690738754696e-16
+    },
+    "I91_strict_full_route": {
+      "performance_checks": [
+        {
+          "name": "complete_no_physical_failure",
+          "actual": true,
+          "limit": true,
+          "passed": true
+        },
+        {
+          "name": "moving_geometric_rms_m",
+          "actual": 0.017696677394629327,
+          "limit": 0.05,
+          "passed": true
+        },
+        {
+          "name": "moving_geometric_peak_m",
+          "actual": 0.06862234571844873,
+          "limit": 0.15,
+          "passed": true
+        },
+        {
+          "name": "moving_timed_rms_m",
+          "actual": 0.024215042461649572,
+          "limit": 0.075,
+          "passed": true
+        },
+        {
+          "name": "full_timed_peak_m",
+          "actual": 0.06888994728072613,
+          "limit": 0.25,
+          "passed": true
+        },
+        {
+          "name": "native_up_peak_deg",
+          "actual": 2.9519920334754777,
+          "limit": 10.0,
+          "passed": true
+        },
+        {
+          "name": "native_up_rms_deg",
+          "actual": 0.623566918851572,
+          "limit": 3.0,
+          "passed": true
+        },
+        {
+          "name": "absolute_tilt_peak_deg",
+          "actual": 8.388898957517519,
+          "limit": 25.0,
+          "passed": true
+        },
+        {
+          "name": "planar_speed_peak_m_s",
+          "actual": 0.2783758578402067,
+          "limit": 0.5,
+          "passed": true
+        },
+        {
+          "name": "acceleration_50ms_3d_peak_m_s2",
+          "actual": 6.740406898247687,
+          "limit": 8.0,
+          "passed": true
+        },
+        {
+          "name": "final2s_position_speed_balance",
+          "actual": true,
+          "limit": true,
+          "passed": true
+        },
+        {
+          "name": "final2s_full_platform_rotation",
+          "actual": false,
+          "limit": true,
+          "passed": false
+        }
+      ],
+      "performance_passed": false,
+      "decision": "LIMITATIONS_REMAIN"
+    }
+  },
+  "first_difference_s": {
+    "time_s": null,
+    "exact_qpos": 20.43500000000022,
+    "exact_qvel": 20.43500000000022,
+    "exact_applied": 20.43000000000022,
+    "exact_previous_applied": 20.43500000000022,
+    "exact_requested": 20.43000000000022,
+    "exact_nominal_joints_before": 20.43500000000022,
+    "exact_reference_xy": null,
+    "exact_reference_velocity_m_s": null,
+    "exact_reference_acceleration_m_s2": null,
+    "exact_observer_wrench": 20.43500000000022,
+    "exact_observer_generalized": 20.43500000000022,
+    "exact_observer_interval_mean": 20.43500000000022,
+    "exact_estimated_normal": 20.43500000000022,
+    "exact_effective_phase_rad": 20.43500000000022,
+    "exact_drive_fade": null,
+    "native_observer_update_count": null,
+    "native_feedback_boundary_verified": null,
+    "mirror_previous_applied_matches_physical": null,
+    "no_truth_or_terrain_read_during_command": null,
+    "exact_feedback_gain": 20.43500000000022,
+    "exact_error": 20.43000000000022,
+    "exact_reference_qpos": 20.43500000000022,
+    "exact_reference_qvel": 20.43000000000022,
+    "exact_feedback_reference_qvel": 20.43000000000022,
+    "exact_equilibrium_command": null,
+    "exact_rolling_feedforward": 20.605000000000185,
+    "exact_support_command": 20.43500000000022,
+    "exact_lqr_command": 20.43000000000022,
+    "exact_transition_command_delta": 20.445000000000217,
+    "exact_heading_command": null,
+    "exact_fade_command_delta": null,
+    "exact_clipping_command_delta": 20.43000000000022,
+    "exact_sync_weights": 20.445000000000217,
+    "exact_input_bounds": null,
+    "exact_estimated_support_loads_N": 20.43500000000022,
+    "exact_estimated_contact_point_m": 20.43500000000022,
+    "exact_allocation_drive_reference": 20.43500000000022,
+    "exact_reference_quat": 20.43500000000022,
+    "exact_feedback_reference_xy": null,
+    "exact_heading_reference_rad": null,
+    "exact_heading_error_rad": 20.43500000000022,
+    "heading__actual_helper_target_rad": null,
+    "heading__actual_helper_rate_reference_rad_s": null,
+    "heading__helper_target_error_rad": 20.43500000000022,
+    "heading__error_used_rad": 20.43500000000022,
+    "heading__world_z_rate_rad_s": 20.43500000000022,
+    "heading__euler_heading_rate_rad_s": 20.43500000000022,
+    "heading__rate_valid": null,
+    "heading__projected_forward_axis_norm2": 20.43500000000022,
+    "heading__actual_helper_rate_measurement_rad_s": 20.43500000000022,
+    "heading__rate_error_rad_s": 20.43500000000022,
+    "heading__axis_world": 20.43500000000022,
+    "heading__vertical_lever": 20.43500000000022,
+    "heading__horizontal_lever": 20.43500000000022,
+    "heading__free_shell_mask": 20.615000000000183,
+    "heading__eligible": null,
+    "heading__effective_motor_limit_Nm": null,
+    "heading__wanted_world_yaw_torque_Nm": null,
+    "heading__expected_command": null,
+    "heading__raw_heading_rad": null,
+    "heading__raw_heading_rate_rad_s": null,
+    "heading__raw_heading_acceleration_rad_s2": null,
+    "heading__command_heading_rad": null,
+    "heading__command_heading_rate_rad_s": null,
+    "heading__command_heading_acceleration_rad_s2": null,
+    "heading__command_error_rad": 20.43500000000022,
+    "heading__raw_error_rad": 20.43500000000022,
+    "heading__initial_heading_latched_rad": null,
+    "heading__command_matches_registered_helper": null,
+    "heading__tangent_policy_enabled": null,
+    "heading__rate_limited": null,
+    "heading__acceleration_limited": null,
+    "truth_time_s": null,
+    "truth_patch_loads_N": 20.43500000000022,
+    "truth_patch_points_m": 20.43500000000022,
+    "truth_patch_contact_counts": 20.610000000000184,
+    "truth_equivalent_point_m": 20.43500000000022,
+    "command_held_after_row": null
+  },
+  "all_fields_prefix_exact": true,
+  "physical_observer_prefix_through_first_changed_command": true,
+  "checks": [
+    {
+      "name": "local_geometric_peak",
+      "actual": 0.06862234571844873,
+      "limit": 0.07550700036607409,
+      "passed": true
+    },
+    {
+      "name": "whole_timed_error_m_peak",
+      "actual": 0.06888994728072613,
+      "limit": 0.15674982284075709,
+      "passed": true
+    },
+    {
+      "name": "whole_geometric_error_m_peak",
+      "actual": 0.06862234571844873,
+      "limit": 0.1530140007321482,
+      "passed": true
+    },
+    {
+      "name": "absolute_tilt",
+      "actual": 8.388898957517519,
+      "limit": 9.388898957517519,
+      "passed": true
+    },
+    {
+      "name": "raw_native_up",
+      "actual": 2.9519920334754777,
+      "limit": 4.067380922549596,
+      "passed": true
+    },
+    {
+      "name": "tail_goal_distance_m",
+      "actual": 0.001510916679301181,
+      "limit": 0.020618829244525558,
+      "passed": true
+    },
+    {
+      "name": "tail_xy_speed_m_s",
+      "actual": 0.00010787359178972069,
+      "limit": 0.05156232505624495,
+      "passed": true
+    },
+    {
+      "name": "tail_raw_native_up_error_deg",
+      "actual": 0.0009460260596273857,
+      "limit": 1.8944053924051643,
+      "passed": true
+    },
+    {
+      "name": "tail_absolute_tilt_deg",
+      "actual": 6.370168571804202,
+      "limit": 7.528873933871628,
+      "passed": true
+    },
+    {
+      "name": "tail_total_angular_speed_rad_s",
+      "actual": 0.08205519459700569,
+      "limit": 0.3309984389596612,
+      "passed": true
+    },
+    {
+      "name": "no_new_I91_strict_failure",
+      "actual": [],
+      "limit": [],
+      "passed": true
+    },
+    {
+      "name": "whole_timed_error_m_rms",
+      "actual": 0.020968273523796585,
+      "limit": 0.04168302062919101,
+      "passed": true
+    },
+    {
+      "name": "whole_geometric_error_m_rms",
+      "actual": 0.015101854675301809,
+      "limit": 0.038234999937494796,
+      "passed": true
+    },
+    {
+      "name": "whole_acceleration",
+      "actual": 6.740406898247687,
+      "limit": 5.074375013043691,
+      "passed": false
+    },
+    {
+      "name": "whole_total_angular_speed",
+      "actual": 1.575081626567771,
+      "limit": 1.6281047075641384,
+      "passed": true
+    },
+    {
+      "name": "clipped_exposure",
+      "actual": 0.09499999999999531,
+      "limit": 0.19499999999997114,
+      "passed": true
+    },
+    {
+      "name": "no_physical_failure",
+      "actual": null,
+      "limit": null,
+      "passed": true
+    }
+  ],
+  "paired_initial_gate_passed": false,
+  "decision": "STOP_FEATURE_INITIAL_REGRESSION",
+  "default_adoption": false,
+  "combination_tested": false
+}

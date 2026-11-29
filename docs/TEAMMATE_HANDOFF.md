@@ -6,8 +6,19 @@ The guide supplies the equations and presentation questions; this page explains
 the latest experiments, what to run and what remains unresolved.
 The [standalone ChatGPT context file](CHATGPT_CONTROL_CONTEXT.md) can be uploaded
 without the repository; it explains the selected pipeline, equations, boundaries,
-experiment history and common presentation questions through I-94 (revision 29).
+experiment history and common presentation questions through I-95 (revision 30).
 I-93 belt sensing remains a proposal, with no sensor implementation or test.
+
+**I-95 completed: both candidate branches are rejected.** The
+[comparison and videos](iterations/2026-11-28/gap-recovery-and-reference/COMPLETED.md)
+show the bounded gap maneuver shortening the stall from 10.285 to 2.815 s,
+but increasing later tilt, acceleration, rotation and clipping. The independent
+travel-reference correction halves the straight departure peak from 151.014 to
+68.622 mm and improves arrival, but increases later acceleration to 6.740 m/s².
+It still fails the full-platform rotation-stop requirement. These are two
+separate experiments; do not combine or enable either by default. New pure
+modules are opt-in and adapters remain result-owned. I-96 is a separately
+registered gain-lookup causal probe, not an adopted fix.
 
 ## Current system
 

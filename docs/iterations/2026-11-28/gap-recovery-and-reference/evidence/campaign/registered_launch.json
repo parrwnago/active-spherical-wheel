@@ -1,0 +1,141 @@
+{
+  "commands": [
+    {
+      "command": [
+        "/home/parrwnago/active-spherical-wheel/build/tools/bin/micromamba",
+        "run",
+        "-p",
+        "/home/parrwnago/active-spherical-wheel/build/gazebo-env",
+        "python",
+        "/home/parrwnago/active-spherical-wheel/results/gap_recovery_and_reference_20261128/runner/run_case.py",
+        "--protocol",
+        "/home/parrwnago/active-spherical-wheel/results/gap_recovery_and_reference_20261128/protocol/frozen_stage02/protocol.json",
+        "--job",
+        "straight_m100_N",
+        "--output",
+        "/home/parrwnago/active-spherical-wheel/results/gap_recovery_and_reference_20261128/campaign/straight_m100_N",
+        "--run"
+      ],
+      "job": {
+        "capture_s": [
+          20.0,
+          24.0
+        ],
+        "case_id": "straight_m100_N",
+        "job_id": "straight_m100_N",
+        "nominal_stop_s": 45.0,
+        "physical_stop_s": 45.0,
+        "route": "straight",
+        "variant": "N"
+      }
+    },
+    {
+      "command": [
+        "/home/parrwnago/active-spherical-wheel/build/tools/bin/micromamba",
+        "run",
+        "-p",
+        "/home/parrwnago/active-spherical-wheel/build/gazebo-env",
+        "python",
+        "/home/parrwnago/active-spherical-wheel/results/gap_recovery_and_reference_20261128/runner/run_case.py",
+        "--protocol",
+        "/home/parrwnago/active-spherical-wheel/results/gap_recovery_and_reference_20261128/protocol/frozen_stage02/protocol.json",
+        "--job",
+        "straight_m100_R",
+        "--output",
+        "/home/parrwnago/active-spherical-wheel/results/gap_recovery_and_reference_20261128/campaign/straight_m100_R",
+        "--run",
+        "--native",
+        "/home/parrwnago/active-spherical-wheel/results/gap_recovery_and_reference_20261128/campaign/straight_m100_N"
+      ],
+      "job": {
+        "capture_s": [
+          20.0,
+          24.0
+        ],
+        "case_id": "straight_m100_N",
+        "job_id": "straight_m100_R",
+        "native_job": "straight_m100_N",
+        "nominal_stop_s": 45.0,
+        "physical_stop_s": 45.0,
+        "route": "straight",
+        "variant": "R"
+      }
+    },
+    {
+      "command": [
+        "/home/parrwnago/active-spherical-wheel/build/tools/bin/micromamba",
+        "run",
+        "-p",
+        "/home/parrwnago/active-spherical-wheel/build/gazebo-env",
+        "python",
+        "/home/parrwnago/active-spherical-wheel/results/gap_recovery_and_reference_20261128/runner/run_case.py",
+        "--protocol",
+        "/home/parrwnago/active-spherical-wheel/results/gap_recovery_and_reference_20261128/protocol/frozen_stage02/protocol.json",
+        "--job",
+        "eight_p090_N",
+        "--output",
+        "/home/parrwnago/active-spherical-wheel/results/gap_recovery_and_reference_20261128/campaign/eight_p090_N",
+        "--run"
+      ],
+      "job": {
+        "capture_s": [
+          27.5,
+          42.5
+        ],
+        "case_id": "eight_p090_N",
+        "job_id": "eight_p090_N",
+        "nominal_stop_s": 133.0,
+        "physical_stop_s": 45.0,
+        "route": "eight",
+        "variant": "N"
+      }
+    },
+    {
+      "command": [
+        "/home/parrwnago/active-spherical-wheel/build/tools/bin/micromamba",
+        "run",
+        "-p",
+        "/home/parrwnago/active-spherical-wheel/build/gazebo-env",
+        "python",
+        "/home/parrwnago/active-spherical-wheel/results/gap_recovery_and_reference_20261128/runner/run_case.py",
+        "--protocol",
+        "/home/parrwnago/active-spherical-wheel/results/gap_recovery_and_reference_20261128/protocol/frozen_stage02/protocol.json",
+        "--job",
+        "eight_p090_G",
+        "--output",
+        "/home/parrwnago/active-spherical-wheel/results/gap_recovery_and_reference_20261128/campaign/eight_p090_G",
+        "--run",
+        "--native",
+        "/home/parrwnago/active-spherical-wheel/results/gap_recovery_and_reference_20261128/campaign/eight_p090_N"
+      ],
+      "job": {
+        "capture_s": [
+          27.5,
+          42.5
+        ],
+        "case_id": "eight_p090_N",
+        "job_id": "eight_p090_G",
+        "native_job": "eight_p090_N",
+        "nominal_stop_s": 133.0,
+        "physical_stop_s": 45.0,
+        "route": "eight",
+        "variant": "G"
+      }
+    }
+  ],
+  "environment": {
+    "set": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "unset": [
+      "PYTHONPATH",
+      "LD_LIBRARY_PATH",
+      "LD_PRELOAD"
+    ]
+  },
+  "iteration": "I-95",
+  "protocol_sha256": "985230be78801ca417a0ae13ce9533b173fa4d2bdac4e2c991436110e4b5f94b",
+  "sequencing": "Serial freshN before eachfeature; no automatic broader or combined tests.",
+  "utc": "2026-11-29T04:12:58.396790+00:00"
+}

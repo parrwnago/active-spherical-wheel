@@ -7583,6 +7583,121 @@ Three-page PDF, scientific plot and encoded later-motion frame inspected.
 Compact/link/source/archive checks are evidence QA, not new physical tests.
 Context revision29 and dated presentation notes retain the tradeoffs.
 
+## I-95 — explicit gap transfer and command-aware joint references
+
+**Date / initial status:** 2026-11-28; implementation/prephysics validation in
+progress after the user explicitly authorizes fixing both gap and deviation.
+No physical outcome or adoption is claimed at this registration.
+
+**Questions:** Can deliberate bounded posture transfer leave the gap while
+retaining estimator rest protection? Can limiting only the travel joint-rate
+reference by its current LQR command effect remove the identified burst without
+cutting measured-rate damping or balance feedback? Keep the two mechanisms
+separate in the initial comparisons; do not call all other departures solved.
+
+**Implemented design:** New opt-in pure modules and result-owned adapters;
+existing native core/defaults unchanged. G uses inferred two-rim loads, geometry,
+requested/actual motion, persistent entry and latched direction, with bounded
+posture/rate, smooth return, timeout and safety guards. Estimator hold remains
+native. R intersects current five-input bounds for scalar joint-reference
+fraction, preserving all other error/command terms. No feasible scalar triggers
+an explicit native fallback, not a false feasible claim; synchronization/fade/
+clipping remain evaluated. Raw and actual used references/commands must be
+exported consistently and checked by candidate-aware guards.
+
+**Planned conditions:** Original I-91 B060 Gazebo/DART native LQR/observer/
+feedforward/120ms preview, .30 design/.60 operating belts, original gains and
+torque bounds, 5/1ms control/physics. Initial native/G eight+.9,yaw158°,45s
+prefix of133s originalroughstress; native/R straight−1,yaw113°,full45s original
+moderate route. No extra sensor, map, heading helper or dynamic predictor.
+Require all79 nativeparity, declared terminalmaskexception fortruncatedeight,
+strict treatmentprefix/firsteffect andbeforephysics source/definition freezes.
+
+**Prospective screen:** G sampledgapstall<=5s and25–40timedpeak<=.7native;
+R20.4–24geometricpeak<=.5native. Freeze paired tracking/balance/acceleration/
+rotation/clipping/endpoint allowances before launches. Preserve fullI91 strict
+stopping failures separately. Only initial benefit+safety success authorizes
+conditional broader regression, not adoption; failed branches do not silently
+retune. Fullroute/allphase andcombined interaction remain required before a
+generalfix claim.
+
+**Evidence:** [I-95 initial scope and comparisons](docs/iterations/2026-11-28/gap-recovery-and-reference/README.md).
+Module settings, test receipts, exact protocol/source snapshots and physical
+outcomes will be appended after validation; earlier rejected approaches remain.
+
+### I-95 completed follow-up — 2026-11-28 / analyzed, both candidates rejected
+
+**Comparison/evidence:** Four full45s Gazebo/DART episodes complete under the
+registered native I-91 B060 setup: straight−1 N/R and eight+.9 N/G. The eight
+remains a45s prefix of133s. Both fresh natives reproduce all79 original fields
+(with declared shortened terminal-held mask for eight). Protocol frozen_stage03
+SHA `53261e2006dd806452f080b89df42deb00de00098ec771b5f20e452231ff5f17`;
+completed campaign seal2648files SHA
+`ff2a8a2b324ac6406913f3d8523c5092233d9becb9a870fc55b9c15692fb9e07`.
+Source/settings unchanged after physics. Independent shared reductions agree:
+R296scalars/17decisions; G266scalars/11decisions, max discrepancy8.88e−16.
+
+**Observed R outcome:** 20.4–24s path departure151.014→68.622mm; wholepathRMS
+33.850→15.102mm. Final2s goalmax10.619→1.511mm and speed46.562→.108mm/s
+improve, but totalrotation4.701°/s still fails2.865°/s. Wholeacceleration
+4.613→6.740m/s² exceeds fixedpaired5.074. Firstcommand/state20.430/20.435s.
+At32.120s acceleration peak the scale has long returned to1 (lastchanged20.815s);
+posthoc31.8–32.4 shows mode/gain changes with correctbeltA. No direct scale-recovery
+pulse cause is established; altered history matters. R mutates the joint-rate
+reference before native feedback/nominal integration, so is not an exact rerun
+of the older feedback-only I-77 ablation.
+
+**Observed G outcome:** Stall10.285→2.815s,25–40timedpeak227.313→83.436mm,
+wholepathpeak95.380→42.162mm improve. Five paired failures: tilt8.377→11.391°,
+acceleration2.214→5.655m/s², rotation.581→1.093rad/s, clip0→.310s,45timederror
+6.759→37.857mm. Firstcommand/state28.345/28.350s. Posthoc return31.190s/idle36.520s;
+offsetonly.000407° at38.285tiltpeak, native target11.052°. Later target-rate
+peaks172.867°/s despite negligible extraoffset. Correct contact at laterpeaks
+does not prove complete forcecause; a bounded extraoffset does not bound the
+moving native target, holding terms or actual motion.
+
+**Setup/test record:** Five process attempts total, four physical episodes.
+First setup rejected repeated access to the same cached plant and exited1 before
+any command (counts{}); preserve campaign/ separately. Correct same-object guard,
+new frozenstage03 and completedcampaign_stage02. Prephysics evaluator tuple/key,
+fakefixture acceleration, R tolerance-edge and export corrections are preserved.
+Final focused scopes: G9, R10, runner8, independentmetric4; earlier overlapping
+passes are not extra tests/fullsuite. Bothmovies451frames/22.55s show0–45s at2×;
+Rincludesgoalhold,Glabelsprefix. Finalunheld caption is correct.
+
+**Decision:** Both `STOP_FEATURE_INITIAL_REGRESSION`; no broader/combined I-95
+runs or default promotion. User goal of robust gap/deviation fixes remains open.
+Preserve opt-in modules and unsuccessful evidence. Late-eight R would firstact
+103.615s after102.760s departure; investigate gain lookup as a separate I-96
+hypothesis. [Completed results and media](docs/iterations/2026-11-28/gap-recovery-and-reference/COMPLETED.md).
+
+### I-96 — 2026-11-28 / implemented, preregistered causal probe running
+
+**Question:** Does interpolation through missing shell calibration poses cancel
+restoring feedback during the original late-eight+.9 departure? Known saved-state
+shadows reconstruct nativeK exactly and show a sign change in the combined direct
+motor roll proxy after restricting samples to the current shaft-lever branch.
+That proxy is not the full ground-coupled plant or a stability proof.
+
+**Change/conditions:** Time-gated[101.8,104.2) shell lookup restricted to existing
+contiguous calibrated samples with cos(calibrationphase) sign matching measured
+cos(shaft); native phasecoordinate, beltlookup/loadweights, ordinaryshaftrow,
+reference/error/observer/feedforward/preview/bounds unchanged. Nearzerolever or
+missingbranch has explicit nativefallback. Same I-91 eight+.9/yaw158°,full133s
+N/S, .60operatingbelts,5/1ms; capture101.8–105.3s1ms solvedcontactdiagnostic.
+Full nativeall79 equality required beforeS. Fixed windows101.8–104.2,104.2–106.5,
+101.8–106.5,full133andfinal2; full I-91screen remains reported. Timegate isolates
+cause, not deployable policy. No post-outcome adoptiongate.
+
+**Prephysics evidence:** Featurestage01 timing issue preserved; accumulatedfloat
+clock would skip101.8/include104.2. Stage02 uses integer controlindices
+20360≤i<20840, no gainpolicychange. Eleven featurecontracts (7lookup,4adapter)
+and6runnercontracts pass, separate scopes. Native/S physics-env preflights exit0.
+Protocol109sources/91inputs SHA
+`a87e772685a4a2dbe979cd68c0dba07b3dff56a605bdfadaadc7da571d5e42c7`.
+Primary code/definitions and fixed event100.5–106.5/goal123–133 videos registered
+before new outcomes. No completed outcome claimed in this entry.
+
 ## Evidence preservation and reproduction
 
 Compact report/plot/test snapshots live outside ignored `results/`. The dated

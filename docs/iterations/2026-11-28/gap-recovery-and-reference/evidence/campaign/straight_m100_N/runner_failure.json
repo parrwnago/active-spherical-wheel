@@ -1,0 +1,17 @@
+{
+  "counts": {},
+  "iteration": "I-95",
+  "job": {
+    "capture_s": [
+      20.0,
+      24.0
+    ],
+    "case_id": "straight_m100_N",
+    "job_id": "straight_m100_N",
+    "nominal_stop_s": 45.0,
+    "physical_stop_s": 45.0,
+    "route": "straight",
+    "variant": "N"
+  },
+  "traceback": "Traceback (most recent call last):\n  File \"/home/parrwnago/active-spherical-wheel/results/gap_recovery_and_reference_20261128/runner/run_case.py\", line 244, in main\n    parent.run_case(child,job['case_id'])\n  File \"/home/parrwnago/active-spherical-wheel/results/tangent_heading_routes_20261127/campaign_tools/run_case.py\", line 321, in run_case\n    log,summary=run_gazebo(workspace,terrain,path,OffroadParams(**case_parameters),\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/parrwnago/active-spherical-wheel/results/gap_recovery_and_reference_20261128/runner/run_case.py\", line 236, in run\n    kwargs['duration_s']=job['physical_stop_s'];return original_run(workspace,terrain,path,params,**kwargs)\n                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/parrwnago/active-spherical-wheel/src/spherical_wheel/gazebo/experiments.py\", line 55, in run_gazebo\n    log, summary = run_offroad(workspace, terrain, path, params, **options)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/parrwnago/active-spherical-wheel/src/spherical_wheel/offroad_experiments.py\", line 237, in run_offroad\n    plant = workspace.plant(terrain)\n            ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/parrwnago/active-spherical-wheel/results/gap_recovery_and_reference_20261128/runner/run_case.py\", line 221, in physical\n    if traces:raise AssertionError('Only one physical plant allowed')\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Only one physical plant allowed\n"
+}

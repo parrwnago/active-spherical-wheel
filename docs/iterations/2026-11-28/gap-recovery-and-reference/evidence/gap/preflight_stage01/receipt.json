@@ -1,0 +1,44 @@
+{
+  "iteration": "I-95",
+  "scope": "Gap pure arithmetic and posture geometry contracts; no simulation",
+  "source": {
+    "src/spherical_wheel/gap_recovery.py": {
+      "bytes": 11507,
+      "sha256": "f0ce82a4b1ced65ebf11652d64cfc8712262cd09d650e3810f9023f969aebadb"
+    },
+    "tests/test_gap_recovery.py": {
+      "bytes": 4765,
+      "sha256": "44c0218f21952d52610aab6bfa3b671ea2d699446820778c1dda67ba8a1f2f2e"
+    },
+    "results/gap_recovery_and_reference_20261128/gap/adapter.py": {
+      "bytes": 5258,
+      "sha256": "98e4329ad5b5a16778b48b957e23d6749256b517c56fc7e488d27470433b3cac"
+    }
+  },
+  "settings": {
+    "requested_speed_m_s": 0.01,
+    "stopped_speed_m_s": 0.003,
+    "entry_shell_share": 0.08,
+    "release_shell_share": 0.03,
+    "maximum_belt_share": 0.02,
+    "minimum_load_fraction": 0.1,
+    "minimum_across_fraction": 0.35,
+    "entry_dwell_s": 0.25,
+    "recovered_speed_m_s": 0.015,
+    "recovered_dwell_s": 0.1,
+    "maximum_shift_s": 5.0,
+    "cooldown_s": 2.0,
+    "maximum_offset_deg": 2.5,
+    "offset_rate_deg_s": 0.8,
+    "offset_time_constant_s": 0.5,
+    "maximum_reference_tilt_deg": 14.0,
+    "abort_body_tilt_deg": 13.0,
+    "abort_angular_speed_rad_s": 0.8
+  },
+  "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest -q tests/test_gap_recovery.py",
+  "observed_exit": 0,
+  "observed_stdout": "......... [100%]\n9 passed in 1.99s\n",
+  "unique_selected_contracts": 9,
+  "physics_runs": 0,
+  "existing_core_files_changed": false
+}
