@@ -6,8 +6,19 @@ The guide supplies the equations and presentation questions; this page explains
 the latest experiments, what to run and what remains unresolved.
 The [standalone ChatGPT context file](CHATGPT_CONTROL_CONTEXT.md) can be uploaded
 without the repository; it explains the selected pipeline, equations, boundaries,
-experiment history and common presentation questions through I-95 (revision 30).
+experiment history and common presentation questions through I-96 (revision 31).
 I-93 belt sensing remains a proposal, with no sensor implementation or test.
+
+**I-96 completed: reject the simple shell-gain branch restriction.**
+[Full results and videos](iterations/2026-11-28/gain-branch-consistency/README.md).
+The full 133 s eight +0.9 comparison increases late path departure
+228.549→235.000 mm and acceleration 6.971→8.982 m/s², adding a new strict
+acceleration failure. Final rotation improves, but both arms already settle
+in this case. The lookup changes all nonordinary-shaft gain rows/columns;
+its direct motor-reaction sign proxy is not a stability test. A time-gated
+negative result does not exonerate the original bank or solve the earlier gap.
+The selected baseline remains unchanged. The source and evidence retain an
+interrupted, unscorable S attempt and its exact-source S-only repeat.
 
 **I-95 completed: both candidate branches are rejected.** The
 [comparison and videos](iterations/2026-11-28/gap-recovery-and-reference/COMPLETED.md)
@@ -17,8 +28,8 @@ travel-reference correction halves the straight departure peak from 151.014 to
 68.622 mm and improves arrival, but increases later acceleration to 6.740 m/s².
 It still fails the full-platform rotation-stop requirement. These are two
 separate experiments; do not combine or enable either by default. New pure
-modules are opt-in and adapters remain result-owned. I-96 is a separately
-registered gain-lookup causal probe, not an adopted fix.
+modules are opt-in and adapters remain result-owned. The separate I-96
+gain-lookup causal probe is also rejected.
 
 ## Current system
 

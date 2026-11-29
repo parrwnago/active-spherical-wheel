@@ -1,0 +1,54 @@
+{
+  "control_dt_s": 0.005,
+  "descriptive_probe_no_adoption_gate": true,
+  "design_bounds": [
+    1.5,
+    0.6,
+    0.6,
+    0.3,
+    0.3
+  ],
+  "intervention_window_s": [
+    101.8,
+    104.2
+  ],
+  "iteration": "I-96",
+  "jobs": [
+    {
+      "capture_s": [
+        101.8,
+        105.3
+      ],
+      "case_id": "eight_p090_N",
+      "job_id": "eight_p090_N",
+      "nominal_stop_s": 133.0,
+      "physical_stop_s": 133.0,
+      "route": "eight",
+      "variant": "N"
+    },
+    {
+      "capture_s": [
+        101.8,
+        105.3
+      ],
+      "case_id": "eight_p090_N",
+      "job_id": "eight_p090_S",
+      "native_job": "eight_p090_N",
+      "nominal_stop_s": 133.0,
+      "physical_stop_s": 133.0,
+      "route": "eight",
+      "variant": "S"
+    }
+  ],
+  "no_default_change": true,
+  "operating_bounds": [
+    1.5,
+    0.6,
+    0.6,
+    0.6,
+    0.6
+  ],
+  "physics_dt_s": 0.001,
+  "policy": "Within intervention, restrict loaded-shell calibration points to contiguous branch matching cos(actual encoder shaft) sign, retaining native phase coordinate; clamp/interpolate inside that branch. Belt lookup and load weights native; shaft row ordinary.",
+  "stage": "isolated sign-consistent gain branch causal probe"
+}

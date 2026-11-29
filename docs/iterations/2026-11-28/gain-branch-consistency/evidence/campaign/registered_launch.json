@@ -1,0 +1,80 @@
+{
+  "commands": [
+    {
+      "command": [
+        "/home/parrwnago/active-spherical-wheel/build/tools/bin/micromamba",
+        "run",
+        "-p",
+        "/home/parrwnago/active-spherical-wheel/build/gazebo-env",
+        "python",
+        "/home/parrwnago/active-spherical-wheel/results/gain_branch_consistency_20261128/runner/run_case.py",
+        "--protocol",
+        "/home/parrwnago/active-spherical-wheel/results/gain_branch_consistency_20261128/protocol/frozen_stage01/protocol.json",
+        "--job",
+        "eight_p090_N",
+        "--output",
+        "/home/parrwnago/active-spherical-wheel/results/gain_branch_consistency_20261128/campaign/eight_p090_N",
+        "--run"
+      ],
+      "job": {
+        "capture_s": [
+          101.8,
+          105.3
+        ],
+        "case_id": "eight_p090_N",
+        "job_id": "eight_p090_N",
+        "nominal_stop_s": 133.0,
+        "physical_stop_s": 133.0,
+        "route": "eight",
+        "variant": "N"
+      }
+    },
+    {
+      "command": [
+        "/home/parrwnago/active-spherical-wheel/build/tools/bin/micromamba",
+        "run",
+        "-p",
+        "/home/parrwnago/active-spherical-wheel/build/gazebo-env",
+        "python",
+        "/home/parrwnago/active-spherical-wheel/results/gain_branch_consistency_20261128/runner/run_case.py",
+        "--protocol",
+        "/home/parrwnago/active-spherical-wheel/results/gain_branch_consistency_20261128/protocol/frozen_stage01/protocol.json",
+        "--job",
+        "eight_p090_S",
+        "--output",
+        "/home/parrwnago/active-spherical-wheel/results/gain_branch_consistency_20261128/campaign/eight_p090_S",
+        "--run",
+        "--native",
+        "/home/parrwnago/active-spherical-wheel/results/gain_branch_consistency_20261128/campaign/eight_p090_N"
+      ],
+      "job": {
+        "capture_s": [
+          101.8,
+          105.3
+        ],
+        "case_id": "eight_p090_N",
+        "job_id": "eight_p090_S",
+        "native_job": "eight_p090_N",
+        "nominal_stop_s": 133.0,
+        "physical_stop_s": 133.0,
+        "route": "eight",
+        "variant": "S"
+      }
+    }
+  ],
+  "environment": {
+    "set": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "unset": [
+      "PYTHONPATH",
+      "LD_LIBRARY_PATH",
+      "LD_PRELOAD"
+    ]
+  },
+  "iteration": "I-96",
+  "protocol_sha256": "a87e772685a4a2dbe979cd68c0dba07b3dff56a605bdfadaadc7da571d5e42c7",
+  "sequencing": "Serial freshN before eachfeature; no automatic broader or combined tests.",
+  "utc": "2026-11-29T04:33:22.915700+00:00"
+}

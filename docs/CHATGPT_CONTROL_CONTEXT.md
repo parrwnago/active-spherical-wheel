@@ -1,6 +1,6 @@
 # Active spherical wheel: standalone context for another ChatGPT
 
-**Revision 30 — 28 November 2026, through I-95.** The selected controller
+**Revision 31 — 28 November 2026, through I-96.** The selected controller
 architecture remains the original native N. The 0.30 m/s belt-cap setup is the
 reference baseline; I-82's 0.60 m/s operating-cap variant is the leading
 experimental capacity setting after passing the current case's comparison.
@@ -9,7 +9,18 @@ This is a study and discussion
 document, not a claim that every retained experiment is part of the operating
 controller. It is intended to remain useful without access to the repository.
 
-The latest completed experiment, **I-95**, implements two opt-in candidates in
+The latest experiment, **I-96**, rejects a simple shell-gain branch restriction.
+On the full133s eight+.9 route, native reproduces all79 originalfields. Changing
+only the declared lookup in[101.8,104.2) worsens eventpathpeak228.549→235.000mm,
+nativeup10.237→10.782° and50msacceleration6.971→8.982m/s², adding a new strict
+acceleration failure. Final rotation improves, but both arms already settle in
+this case. Both fail the fullroute screen. A directreaction sign proxy is not a
+stabilityproof, and this matrix restriction changes more than one roll entry.
+The source/evidence preserve an unscorable interrupted S attempt and exact-source
+S-only repeat. Section40 explains scope. No defaultchange or robustfixforboth
+gap/deviation has been established.
+
+The preceding experiment, **I-95**, implements two opt-in candidates in
 separate matched pairs, four45s Gazebo/DART runs. Both fail their preregistered
 continuation screens. G retains native rim-normal protection and adds bounded
 posture transfer: sampled stall10.285→2.815s and timedpeak227.313→83.436mm,
@@ -3182,3 +3193,59 @@ an adopted controller or a robust configuration-based fix. Currentbaseline is
 retained; the usergoal of fixingboth gap/deviation is not yet met.
 
 [I95 results, plots and videos](iterations/2026-11-28/gap-recovery-and-reference/COMPLETED.md).
+
+
+## 40. I-96: simple shell-gain branch restriction does not fix the departure
+
+The original eight+.9,yaw158°,freeheading B060 route is run full133s with native
+N and restrictedlookupS. Nreproducesall79 I91fields exactly. In[101.8,104.2),S
+keepsnativeeffectivephase butrestrictsloadedshellcalibration toexistingcontiguous
+cos(actualshaft)-signbranch, interpolating/clamping there. Beltfamilylookup,
+loadweights, ordinaryshaftrow, observer/reference/error/FF/preview/bounds stay
+native. Allnonordinaryshaft gainrows/columns change, includingbeltfeedback;
+this does not isolate just one roll entry or its sign. The combineddirectroll
+proxy doesnot modelfullgroundcoupling or proveclosedloopstability. Nearzero
+lever/missingbranch fallbacknative; no gainrate/robustness guarantee.
+
+Both scientificrecordings complete133s/26601states with no reportedfall. Sgain
+changes218rows, firstcommand102.115/state102.120s. Event101.8–106.5 pathpeak
+228.549→235.000mm, nativeup10.237→10.782°,tilt14.435→15.220°,50msaccel
+6.971→8.982m/s²,totalω4.243→5.020rad/s worsen. Clip.675→1.070s. Fulltimedpeak
+297.669→264.468mm and final2s goalmax7.066→.387mm/totalω.049673→.011785rad/s
+improve. Both already pass strictfinalstop; bothfailfullroutepath/timed/up/speed,
+Saddsnewaccelerationfailure against8m/s². Rejectrestriction, keepnativebaseline.
+A timegatedcausalprobe isnot a deployableconfigurationpolicy. Negativeoutcome
+rejectsthiscandidate, not prooforiginalbankisadequate orcontactestimationsolecause.
+The gapbefore101.8isunaffected; robustfixesforbothrequestedissuesremainunresolved.
+
+Sourcehistory:11feature+6runnerfocusedcontracts pass; independentmetriccontracts
+are a separatescope, not fullrepo tests. Featurestage01 floatinggate boundary
+correctedbeforephysics tocontrolindices20360≤i<20840. Frozenprimarydefinitions
+areunchanged; afterlaunch/beforearrayreads a separate stage02reducer fixes a
+nestedgain-change diagnosticaccessor, preserving originalboundsource. S's
+inheritednativefeedbackboolean meansstrictnative-reference+declaredused-Kmap
+validation, not unchangedgainlookup. Actualsidecarguards qualifyintegrityclaims.
+
+InitialNvalid, then initialS process/launcher exits143 afterlastconsole131.995s;
+no arrays/summary/featureledger survive. Causeunknown; no recordedfall/traceback.
+Retainasseparateinterruptedattempt, notcompletedscientifictrial. S-onlyretry uses
+identicalfrozen source/parameters andvalidN, completeswithobservedexit0. Two valid
+recordings and one interruptedattempt, not three completedexperiments. Fixedfilms
+cover100.5–106.5event and123–133goal at1×; no post-outcome selectionofbestseconds.
+
+LaterGgaprecoveryaudit finds40.8–42.3s native targetrates>60°/s outside equatorial
+rimgeometry, no rimmodetoggles, smallgainsteps; classifier73.479–99.819mm vs12mm
+band. Do not widenrimlabelto coverit. I43globaltiltshapingalreadyhadregressions.
+Correctequivalentpoint/familydoesnot meanintrinsicnormalistruegroundnormal.
+A separateconditionedcontrolnormal sharedonlybyattitudetarget/staticsupportFF
+is a proposedfutureprobe, notimplemented,tested oradopted. Itcanlagrealcontact
+andworsenbalance; no promise toremove the sustained11°target.
+
+[I96 full evidence, plots and video](iterations/2026-11-28/gain-branch-consistency/README.md).
+
+
+I96closure: independentreductionagreeson341comparisons; bothcaptures3500substeps/
+700completeholds/0failedholds. Final17feature/runner and4separatearithmeticcontracts
+arefocusedscopes, notfullsuite. Fixed121/201frame event/goalfilmsdecodeallframes
+andmatchrawposes/clocks; terminal133scommandisunheld. PDFstage02onlyimproves
+result-firstreadingorder/spacing, retainingstage01andunchangednumericreports.

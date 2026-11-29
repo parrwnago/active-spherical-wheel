@@ -1,5 +1,17 @@
 # Research presentation notes — 2026-11-28
 
+**Latest: I-96 rejects a simple gain-branch remedy for late-eight deviation.**
+[Full route, findings PDF and fixed event/goal videos](gain-branch-consistency/README.md).
+Native replays all79 original fields over133s. Time-gated branch restriction
+changes218 gain rows, first command/state102.115/102.120s, but eventpathpeak
+228.549→235.000mm and acceleration6.971→8.982m/s² worsen. S adds a strict
+acceleration failure; both versions already satisfy the final stop screen.
+The gain restriction does not isolate one roll coefficient or prove stability.
+Reject it; retain the baseline and the independent earlier gap limitation.
+Preserve the original interrupted S attempt (status143, no arrays, cause unknown)
+and identical-source S-only repeat separately. Do not call the interruption a
+physical failure or add it to completed-run counts. No default or broader trial.
+
 **Latest: I-95 improves each targeted event but fails overall recovery checks.**
 [Completed results, PDF and two videos](gap-recovery-and-reference/README.md).
 The bounded gap maneuver retains the estimator hold and shortens the sampled

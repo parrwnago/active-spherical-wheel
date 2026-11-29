@@ -7698,6 +7698,81 @@ Protocol109sources/91inputs SHA
 Primary code/definitions and fixed event100.5–106.5/goal123–133 videos registered
 before new outcomes. No completed outcome claimed in this entry.
 
+### I-96 interrupted attempt — 2026-11-28 / preserved, no S outcome
+
+Fresh N reaches133s/26601rows and reproduces all79 original fields exactly.
+The initial launcher/S process then disappears with observedstatus143 after
+lastlogged131.995s; no S arrays, featureledger, summary or outcome survive.
+No traceback or physicalfailure is recorded. ExternalSIGTERM is consistentwith
+status143, but initiator/cause is unknown; do not claim a proven tooldeadline,
+OOM, robotfall or completedphysicalresult. Preserve originalcampaign/seal and
+attemptedcommand. Same frozenprotocol/source/parameters authorize S-only retry
+in a newoutputdirectory using completedvalidN. No baseline reroll or outcome
+selection; this repeats an interrupted unscorable execution.
+
+Afterlaunch butbeforenewarrayreads, root found the frozenprimary gain-change
+count reads an outerrowkey although the featureledger is nested. Preserve
+originalboundevaluate.py/stage01 byteexact. Separateregistered evaluate_stage02.py
+corrects only the nested diagnosticaccessor; windows/metrics/gates/policy
+unchanged. Latercodeisnotdescribedasprephysicscode. Independentverification
+is separately registeredbeforearrayreads and checks the actual nestedledger.
+
+### I-96 completed follow-up — 2026-11-28 / analyzed, restriction rejected
+
+**Physical evidence:** Two valid full133s/26601state scientific recordings:
+originalcampaign/eight_p090_N and campaign_stage02/eight_p090_S. Both exit0,
+no reportedphysicalfailure; Nall79originalfields exact. Interrupted first S
+remains separate/unscorable, not a third completedrecording. Retrysource,
+protocol/window/parameters/inputs unchanged. Originalcampaignseal1298files SHA
+`98596064f817943df43343e9299eb2a382d66e662a765c5b1354739d243b20a3`;
+retryseal658files SHA
+`3c73ebd28871de5c9cac3ea95c2da39fa6ca01caa07bd6842f2f87d8b581b320`.
+Sstrictdeclaredgainmap/reference/observer/source guards pass. The inherited
+nativefeedback boolean is qualified forS, not a claim unchangedlookup.
+
+**Observed result:** Gainchanges218rows, firstcommand102.115/state102.120s.
+Event101.8–106.5 pathpeak228.549→235.000mm, nativeup10.237→10.782°, absolute
+Tilt14.435→15.220°,50msaccel6.971→8.982m/s²,totalω4.243→5.020rad/s worsen.
+Wholeclip.675→1.070s. Fulltimedpeak297.669→264.468mm and final2s goalmax
+7.066→.387mm/totalω.049673→.011785rad/s improve, but both already pass strict
+finalstop. Bothfail fullroute movingpath/fulltimed/nativeup/planarspeed screens;
+S adds accelerationfailure against original8m/s². Completion!=acceptance.
+
+**Interpretation/decision:** Reject simple topology/lever-branchrestriction;
+no broadening/defaultpromotion orposthocretuning. Correcting a directreaction
+signproxy by swapping a wholefamilymatrix does not establish improvedtransients.
+All nonordinaryshaft rows/columns, includingbeltfeedback, change. Fullcoupled
+plant, othermatrixentries, weaklever and changedcontact/preparationhistory are
+not isolated. This result does not prove nativebankadequate orwrongcontact is
+solecause. Earliergapunchangedbeforewindow; usergoalbothrobustfixes remainsopen.
+
+**Gap follow-up audit, proposed only:** LaterG40.8–42.3s target-rate activity
+occurs outside rimgeometry: classifier73.479–99.819mm vs12mmband, no rimmodetoggle,
+smallgainsteps. Wideningrimband to cover it would mislabelgeometry. I43 already
+rejected globaltotaltiltshaping; do not rebrand a scalarretune as a newmethod.
+A separate limited controlnormal sharedbydesiredattitude/staticFF is a possible
+futurecausalprobe, with observer/preview retained and explicit lag risk; not
+implemented/tested. Correctpoint/family doesnot proveintrinsicnormal istrueslope.
+
+**Evidence:** [I96 reports, PDF, video and exact source](docs/iterations/2026-11-28/gain-branch-consistency/README.md).
+Independentcomparison andfinalmedia/curationreceipts accompany the closedrecord;
+source/test scopesandtiming/accessorcorrections above remain visible.
+
+### I-96 verification/media closure — 2026-11-28
+
+Independent frozen reduction agrees on all341 comparisons across both arms,
+fixedwindow maxima/RMS/peaktimes, strictscreens, firstdifferences andnestedgaincounts.
+Bothvalidcaptures3500substeps/700completeholds/0failedholds. Theseareverification
+ofthesametwo episodes, notadditionalphysicaltrials. Final17runner/featurecontracts
+plus4separatearithmeticcontracts aresubsets, not fullsuite oroverlapaddition.
+Fixedfilmsdecode121/121eventframes and201/201goalframes at1×, rawmodel4bodies/
+111geometries, sixencodedstillsreviewed, terminal133sUNHELD. EventSHA
+`4b6981a014e666b80830cb6d5b32f4a8e74e89f0338448d0117fb1f471f0fed2`,
+goalSHA `6bb425d16cf0cfcf0ca2869e64b212ec32a9609cf52e535ca0589673600983af`.
+Selectionsunchangedafteroutcomes; separateinputpathreceiptbindsvalidN+retryS.
+FindingsPDFstage01 preserved, stage02onlyimprovesresult-firstwording/spacing.
+No morephysics/defaultchange orclaimbothuserissuesaresolved.
+
 ## Evidence preservation and reproduction
 
 Compact report/plot/test snapshots live outside ignored `results/`. The dated
