@@ -6,11 +6,30 @@ The guide supplies the equations and presentation questions; this page explains
 the latest experiments, what to run and what remains unresolved.
 The [standalone ChatGPT context file](CHATGPT_CONTROL_CONTEXT.md) can be uploaded
 without the repository; it explains the selected pipeline, equations, boundaries,
-experiment history and common presentation questions through completed I-108
-(revision39).
+experiment history and common presentation questions through completed I-109
+(revision40).
 I-93 belt sensing remains a proposal, with no sensor implementation or test.
 
-**Latest I-108: smooth belt output, small path benefit, stopping still incomplete.**
+**Latest I-109: native baseline succeeds on flat, ramp and cross-bank fixtures.**
+[Three videos, controlled geometry and all six results](iterations/2026-11-29/simple-terrain-handoff/README.md).
+Native N versus the B-only smoother S0 runs the same1.2m straight line from
+flat ground through a6deg ramp/bank and onto flat ground, then holds10s.
+All six32.5s episodes complete. Native passes all12 checks on each map,
+including final2s position, speed, balance and full-platform rotation.
+Native lateral peaks are7.046/6.001/28.913mm, not the larger timed errors.
+Its final2s maximum goal distances are1.387/1.202/.311mm. S0 passes flat/bank,
+but ramp full angular speed.050770rad/s exceeds.05; do not call this yaw spin.
+Keep native settings; all tested core code, gains and defaults are unchanged.
+
+The bank produces a recoverable sideways transient with shell-A/rim support
+and zero current/preceding belt commands at its peak. That peak and all three
+timed peaks precede B-only intervention effects. Native B steps stay below
+.015m/s, so the severe old belt jump is not reproduced or tested by these maps.
+One phase/yaw/speed on gentle terrain does not resolve the Mars gap/large
+departure, abrupt terrain or other starting configurations. Exact source and
+separate primary/independent reports preserve5025 agreeing comparisons.
+
+**Prior I-108: smooth belt output, small path benefit, stopping still incomplete.**
 [Full/event videos, results and exact policy](iterations/2026-11-29/belt-handoff-continuity/README.md).
 One fresh native/S45s pair uses original straight−1rad/yaw113deg and unchanged
 caps/gains/observer. S reuses matching, introduces loaded feedback continuously

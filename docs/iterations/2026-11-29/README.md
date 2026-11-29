@@ -4,7 +4,35 @@
 inputs are tracked, which dense archives are local, and how to repeat numeric
 checks or launch a new comparison without overwriting prior evidence.
 
-**Latest I-108: command continuity works; trajectory benefit is small.**
+**Latest I-109: controlled flat/ramp/bank tests favor keeping native.**
+[Completed six-case comparison and three videos](simple-terrain-handoff/README.md).
+At the user's request, replace the rough Mars map with a flat control, a6deg
+longitudinal ramp ending on a raised flat plateau, and a0→6→0deg cross-bank.
+Use the same10mm collision mesh,1.2m straight path at.06m/s,−1rad shaft/yaw0,
+gains, observer, inferred-contact feedforward,120ms preview and operating caps.
+Run native N and I108's B-only smoother S0 enabled from time0, no tuning/retry.
+
+All six32.5s recordings complete; native passes all12 original application
+thresholds on all three maps, including the user's final rotation requirement.
+Native sideways peaks7.046/6.001/28.913mm are distinct from timed peaks
+43.540/31.850/28.939mm. Final2s maximum goal distance is1.387/1.202/.311mm.
+S0 passes flat/bank; ramp misses full rotation narrowly at.050770rad/s versus
+.05. Its world-Z speed is not the failed quantity. Do not adopt S0.
+
+For presentation, this is evidence that the baseline can recover on gentle,
+controlled terrain. The cross-bank's larger sideways peak occurs on shell A
+with both belt commands zero, before S0 changes anything. This does not assign
+all causes of that transient or exonerate prior belt/shell action. Native B
+steps are all below.015m/s, so these runs do not exercise the severe I108 jump
+or establish a handoff cure. No clipping occurs. A later motion-band audit is
+descriptive; final settling still uses the original fixed30.5–32.5s window.
+Independent5025fields agree. Keep native and preserve the older Mars failures.
+[Tracked I109 findings PDF](simple-terrain-handoff/evidence/analysis/findings_stage02/I109-simple-terrain-findings.pdf)
+and [terrain geometry profiles](simple-terrain-handoff/evidence/analysis/profiles_stage01/terrain_profiles.png)
+can be read directly. Exact source and compact evidence are tracked; dense
+recordings and the three videos are preserved in the separate local archive.
+
+**Prior I-108: command continuity works; trajectory benefit is small.**
 [Full/event videos and completed comparison](belt-handoff-continuity/README.md).
 The matched45s native/S straight−1rad pair keeps gains/observer/caps unchanged.
 Only final belt B changes after20s using matching, continuous load weighting

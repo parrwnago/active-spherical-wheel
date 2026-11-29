@@ -1,4 +1,4 @@
-# Reproducing I-99–I-108
+# Reproducing I-99–I-109
 
 Run commands from the repository root. Use a new output directory for every
 repeat. Do not overwrite a sealed run, regenerate its registration or describe
@@ -7,6 +7,79 @@ a current-source repeat as the historical experiment.
 **Recorded simulator:** Gazebo Harmonic(gz-sim8.10.0), DART6.19.5 via
 gz-physics7.5.0 with ODE collision. Older prose calling this backend Classic
 is a label error; the sealed experiments and results are unchanged.
+
+## I-109: three controlled simple-terrain pairs
+
+[Design, results and videos](simple-terrain-handoff/README.md) preserve six
+closed episodes, the three exact geometry definitions and the initial design.
+The new source archive preserves132registered source files, small bound input
+metadata and separately labeled later analysis/display/curation source. Restore
+registered paths in a separate checkout, with the original simulator environment
+and bound inputs, including `generated/offroad/flat/control_schedule.npz`
+(SHA256 `45ab9990aa3961d1202533acf51d5d8a9294eefe5a4c7e6cfde6aa0b3ac462c1`).
+The compact reading evidence alone is not a complete runnable environment.
+
+These commands check bindings and reduce the six already saved episodes:
+
+```bash
+env -u PYTHONPATH -u LD_LIBRARY_PATH -u LD_PRELOAD \
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  build/tools/bin/micromamba run -p build/gazebo-env python \
+  results/simple_terrain_handoff_20261129/runner/run_case.py \
+  --protocol results/simple_terrain_handoff_20261129/protocol/frozen_stage01/protocol.json \
+  --job flat_N --preflight-only
+
+.venv/bin/python results/simple_terrain_handoff_20261129/evaluation/evaluate.py \
+  --campaign results/simple_terrain_handoff_20261129/campaign \
+  --output results/reproduce_i109_primary
+```
+
+The frozen independent verifier has a missing bare helper binding. Preserve
+it unchanged and use the separately registered binding-only wrapper. Its
+registration directory is fixed, so the following command is for a **separate
+restored checkout in which `analysis/verification_binding_stage01` does not
+already exist**, not for overwriting historical stages in this checkout:
+
+```bash
+.venv/bin/python results/simple_terrain_handoff_20261129/analysis/verify_binding.py \
+  --campaign results/simple_terrain_handoff_20261129/campaign \
+  --output results/reproduce_i109_independent
+```
+
+The wrapper supplies only the inherited `old.enabled_held_step` name. No
+metric, threshold, tolerance, recording or physical controller changes. The
+original failure and its synthetic contract remain in the evidence. The
+display wrappers similarly correct units and Path/string API use without
+changing poses or dynamics. Final findings are **stage02**; stage01 remains
+preserved as its earlier reading version.
+
+To create a **new** physical repeat, run serially with fresh destinations.
+For example, repeat the flat pair, passing the newly recorded N to S0:
+
+```bash
+env -u PYTHONPATH -u LD_LIBRARY_PATH -u LD_PRELOAD \
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  build/tools/bin/micromamba run -p build/gazebo-env python \
+  results/simple_terrain_handoff_20261129/runner/run_case.py \
+  --protocol results/simple_terrain_handoff_20261129/protocol/frozen_stage01/protocol.json \
+  --job flat_N --run --output results/new_i109_campaign/flat_N
+
+env -u PYTHONPATH -u LD_LIBRARY_PATH -u LD_PRELOAD \
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  build/tools/bin/micromamba run -p build/gazebo-env python \
+  results/simple_terrain_handoff_20261129/runner/run_case.py \
+  --protocol results/simple_terrain_handoff_20261129/protocol/frozen_stage01/protocol.json \
+  --job flat_S0 --native results/new_i109_campaign/flat_N \
+  --run --output results/new_i109_campaign/flat_S0
+```
+
+Repeat the same declared job/directory names for `ramp_N/ramp_S0` and
+`bank_N/bank_S0` to reduce a complete new six-case campaign. Do not tune or
+relocate failed cases while calling them the registered comparison. The full
+local archive is `results/I109-simple-terrain-handoff-full-evidence-20261129.tar.gz`;
+its receipt binds all raw members. Source manifests distinguish executed
+protocol source from later reading/helper source. Earlier I108 and Mars
+campaigns remain separate.
 
 ## I-108: closed belt-handoff comparison
 

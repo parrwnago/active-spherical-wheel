@@ -8604,6 +8604,140 @@ SelectedreadingZIP`results/I108-belt-handoff-continuity-review-20261129.zip`
 containsvideos/currentcontext/compactstudy, not fullrawbaseline/environment.
 Its separate receipt records finalmemberhashes; defaultcontrollerunchanged.
 
+### I-109 — 2026-11-29 / approved simpler-terrain diagnosis
+
+Userrequests flat andflat→ramp/bank→flat straightlineto separate terrain
+disturbance/contact transfer/controller effects. Implement6fresh cases:
+flat/ramp/bank×N/S0, phase−1rad/yaw0/freeheading, same1.2m+x route at.06m/s,
+start1s/ramp1.5s/moving21.5s/plannedstop22.5s/10shold to32.5s. Keepnative
+gains/observer/FF/120mslocalpreview/caps1.5/.6/.6N m,.6/.6m/s and5/1ms.
+No Mars scene, friction patches, cameras or online map/solver truth.
+
+All3maps share10mmcollisionmesh resolution/bounds (includingflatcontrol),
+samefriction/config. CompactC2windowstationsx=.25/.45/.75/.95m. Longitudinal
+6degramp endsraisedflat~52.55mm; crossbank h=y*tan6deg*window haslevelcenterline
+and0→6→0degcrossslope. Validateanalytic/facet/normal/curvature and physical
+ground setup; separate ground verification from trajectory episodes.
+S0 usesexactI108 algorithm withenableindex0instead4000, explicitlynewsetting;
+onlyB, same120msalpha/3m/s²slew. Do not alteroldI108source/defaults.
+
+This newfixturehasnooldMars79parity claim. Requirepairedinitialstate/observer/
+priorinputidentity, rawnative-input checks andactualusedinput/held-chain proof.
+Capturefull1ms0–32.5. Fixed12applicationlimits/newclock/endpoint andfinal2s
+30.5–32.5, signedcross/along errors, contact/force/command ledgers andterrain
+stationentry/exit diagnostics. Center-station crossing is not contact onset.
+Ifstuckbeforeterrain, preserve that limitation; no relocation/tuning/retry.
+Fixed3full native/S0 videos at2x; geometry/renderingparity required. Freeze
+andactualenvironmentpreflight before6serialepisodes. Statusimplementation,
+no completedresult yet. [Design](docs/iterations/2026-11-29/simple-terrain-handoff/README.md).
+
+### I-109 prephysics closure — 2026-11-29 / six fixed simple-terrain episodes
+
+Geometry44staticbooleanchecks pass, separately3canonicalmirrorcompiles and
+3canonical/analysisOBJbytecomparisons. Sharedmeshguardrejectschangedbytes/spec/
+bounds/resolution. Sampledcorridor±.15m maxfacetheight/normalerrors:flat0/0,
+ramp12.279µm/.280923deg,bank41.273µm/.967591deg; notexactanalyticfacetnormal.
+Bank6deg is transverse/centerline maximum, not resultant/global slope:
+sampledcorridormax8.962deg, minconcaveradius.429742m vsR.12. Broadermeshbank
+marginfailsandmaxslope34.17deg; keepout-of-corridor/bounds diagnostics rather
+thanclaimglobalsinglecontact. Rampplateau52.552mm/concaveradius1.01907m.
+
+Eightfinalfixture/featurecontracts (5meshguards/3S0scope),8runnercontracts
+(includinglifecycle) and4independentarithmeticcontracts pass; repeat/exploratory
+stages overlap, nofullrepo testclaim. S0guardsimmutableI108sources/settings;
+controlenable0issolecontrolsettingchange. Groundverificationuses27fixedroute
+corridorpresspoints beforeepisode. Lifecycletracksphysicalobjectbeforeinit,
+recordssetup/episode/postrunerrors, releasestrace.sim andclosesphysical finally.
+
+Staticdisplaycompilefirstfailsrelativeassetlookup becausepatchedXMLwasone
+directoryaboveoriginal; preservefailedstage/source/error. Correctonlyabsolute
+outputpath/XMLlocation, stage02compilesall3. Rendererretainsall33981physical
+topvertices/67200triangles, addsbelowgroundskirtforclosedvisualmesh, hides
+analyticfield; compiledworldvertexerror1.162e−7m. BankEGLsmokepreviewisstatic
+geometry, not a simulatedrobotpose. Fixed3×326frames/censored-armblanking and
+profileplan registered beforeoutcomes. NoMarsvisualreuse.
+
+Protocol132sources/34inputs SHA
+`ea60b111e139c3508d46ebf44e226445f9337330ac3f9b82fb35a73855942239`.
+Sixserialactualenvironmentpreflights exit0/emptystderr/bindingsunchanged.
+RootGOexactlyflatN/S0,rampN/S0,bankN/S0 serially,onefreshprocesspercase.
+Scientificfalls/incomplete/stalls retained;setup/integrityerrorsstopexecution
+beforeanyrepeat. No tuning,newarms,fixturemoves orautomaticacceptance.
+
+### I-109 completed — 2026-11-29 / native passes all three simple fixtures
+
+Exactly six fresh serial Harmonic8.10/DART6.19.5 episodes: flat/ramp/bank×N/S0,
+no retries, parameter sweep or extra arms. Each exit0/full32.5s/6501states,
+32500actual1mssolves/6500holds/zerofailedholds, no reported physical failure.
+All canonical meshes, paired initial physical/observer/prior-input proofs,
+actual used-input routing, explicit cleanup and132source/34input bindings pass.
+Campaign3531files/576,540,791bytes sealed SHA
+`7d65ee8fd7ab651a257f46238936b4393b89691ac44d100cd688463ef2e2e4c1`.
+Setup ground checks are not extra trajectory episodes. No old Mars/all79 claim.
+
+Native N passes all12 unchanged absolute application checks on all3maps.
+S0 passes flat/bank; ramp fails only final2s full angular norm.050770rad/s
+against.05 (native.017425). This is not yaw-spin failure: rampS0worldZpeak
+is.009123rad/s. Native final2s maximum goal distances1.387/1.202/.311mm;
+S0.407/1.248/.376mm. Native lateral peaks7.046/6.001/28.913mm; S0
+7.180/6.785/28.913mm. Corresponding shared timed peaks43.540/31.850/28.939mm
+are not sideways departures. No command clipping occurs in anycase.
+
+No severe B jump is reproduced: native heldBsteps.005223/.005731/.011746m/s
+already below.015. The slew cap is not exercised; S0matching/loadblend can
+still change later history. Shared timed peaks10.850/10.505/8.720s precede
+firstmodifiedBinput andfirstphysicaldifference12.735/12.495/13.105s. Flat/ramp
+peak support shellB/rim, bank shellA/rim. At banklateralpeak8.720 both current/
+previousbeltcommandszero and actual/inferredsupport agree. This excludes an
+active belt push at that sample; earlier forces/shellaction/terrain remain
+unseparated. B-only policy does not test A handovers or all-belt matching.
+
+Laterregistered all-case recovery audit (not a newgate): after centerx=.95,
+first2sdwell with geometricdistance<=.02m, timedvelocityresidual<=.02m/s,
+nativeup<=2deg/tilt<=15deg. RampN/S0entries18.045/18.265s, .800/1.040s after
+station, confirmation2slater. BankN.045slater; bankS0/flat alreadyqualifyat
+station. No exits after firstconfirmed dwell through32.5s. Center crossing is
+not lastcontact/impact; zeroelapsed is not zero reactionlatency; alongclock
+position and rotation remain separate. Othercases mayfaildifferentconditions.
+
+Primary/correctedindependent5025fieldsagree,max2.842e−14. Root static review
+catches undefined`enabled_held_step` in frozen verifier policy audit. Preserve
+original; postphysics binding-only wrapper supplies inherited helper, records
+runtime source beforearrays; one new full-policy synthetic contract reproduces
+NameError then passes binding. Four original arithmeticcontracts remain distinct
+from8fixture/feature and8runnercontracts; no fullrepo suite claim.
+
+Decision: keep native defaults. Gentle6deg smoothterrain succeeds at onephase/
+yaw/speed; old Marsgap/severedeparture and abruptterrain remain unresolved.
+This newroute/yaw/speed/terrain campaign is not a terrain-only ablation of old
+Mars. Highergap-entrymomentum nottested. No LQR/observer/gain/cap/defaulttuning.
+[Completed results and videos](docs/iterations/2026-11-29/simple-terrain-handoff/README.md).
+
+### I-109 evidence/media closure — 2026-11-29
+
+Three full0–32.5s comparisons at2x,326encodedframes permap; all978decode.
+Recorded clock/poses/terminalUNHELD flags,4robotbodies/111geoms and all67200
+physical topfaces permap pass QA. Root reviews flat15/32.5s,ramp15/32.5s,
+bank15s encodedframes andall4finalfindingssourcePNGpages. SourcefigureQA
+is not PDF rasterQA; no PDF rastertoolavailable. Final4pagefindingsstage02
+adds no-large-B-step reproduction and rampS0rotationfailure qualifications;
+stage01PDF/source retained. PDFSHA
+`e37152823434c1f2e36404190f95ec4848281835e529ee03787c10c21fc1400f`.
+
+First flatvideo stage01 fails Path/string API in MuJoCo geometryQA. Preserve
+that stage; later render_units wrapper fixes Path→str plus explicitXmetres/
+Ymillimetres caption, records inherited/runtime source hashes beforearrays.
+All final moviesstage02. No frozen renderer/evaluator/controller source edited.
+The earlier static relativeassetpath error is separately recorded beforephysics.
+
+Compact442files/8,993,327bytes. Exactsource177verifiedmembers/485,291bytes,
+SHA`225eda76fd69dc4923ead0cf1b410c051d98f2f977ef51e53a135d360bf1e901`.
+Full localraw5831verifiedmembers/319,046,702bytes, SHA
+`cbe672a85a124d4cfc00bd1b00e7790af5b17e9d7c3f6cb0a1c3d90524cebfd6`.
+All previousBASEfilesunchanged; executedprotocol source and laterbinding/display/
+reading/curation source labeledseparately. Earlierstudies/bundlespreserved.
+Currentcontext40, teammatehandoff anddatedpresentation/reproductionnotes updated.
+
 ## Evidence preservation and reproduction
 
 Compact report/plot/test snapshots live outside ignored `results/`. The dated

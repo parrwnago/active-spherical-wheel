@@ -1,6 +1,6 @@
 # Active spherical wheel: standalone context for another ChatGPT
 
-**Revision 39 — 29 November 2026, through completed I-108.** The selected controller
+**Revision 40 — 29 November 2026, through completed I-109.** The selected controller
 architecture remains the original native N. The 0.30 m/s belt-cap setup is the
 reference baseline; I-82's 0.60 m/s operating-cap variant is the leading
 experimental capacity setting after passing the current case's comparison.
@@ -9,7 +9,35 @@ This is a study and discussion
 document, not a claim that every retained experiment is part of the operating
 controller. It is intended to remain useful without access to the repository.
 
-**Latest I-108 tests the user's smooth belt-handoff idea.** Two fresh45s
+**Latest I-109: the native baseline passes three simple controlled maps.**
+Six fresh32.5s Gazebo Harmonic/DART recordings compare native N and I108's
+B-only smoother S0 enabled from time0 on flat, uphill ramp and cross-bank.
+All use the same1.2m straight+x reference at.06m/s, shaft−1rad/yaw0/free
+heading, unchanged gains/observer/feedforward/120ms geometric preview and
+.6m/s operating belt caps. The6deg ramp ends on raised flat ground; the bank
+has0→6→0deg cross-slope with a level centerline. All three use the same10mm
+physical-mesh resolution; no terrain map or solver contact enters control.
+
+All six complete and traverse their section; native passes all12 application
+checks on all three maps, including final2s platform rotation. Native peak
+sideways departure is7.046/6.001/28.913mm (flat/ramp/bank); corresponding timed
+peaks43.540/31.850/28.939mm include along-clock error. Final2s goal maxima
+are1.387/1.202/.311mm. S0 passes flat/bank but narrowly fails ramp full rotation:
+.050770rad/s versus.05, despite a small1.248mm final2s goal maximum. This is
+full angular norm, not yaw spin. Keep native; no default promotion.
+
+The bank peak occurs with shell-A/rim support and both current/previous belt
+commands zero, before any N/S0 input or physical difference. This does not
+identify all earlier controller/terrain causes. All three shared timed peaks
+precede B's modification/effect. Native B steps are only.00522/.00573/.01175m/s,
+below S0's.015 bound: these gentle maps do not reproduce or test suppression
+of the old.579m/s jump. No clipping occurs. A later descriptive motion-band
+audit finds recovery after the exit-center station, but it excludes timed
+position catch-up/full rotation and is not a new acceptance gate. Independent
+5025report fields agree. Section51 and its linked report/videos retain scope,
+source/setup corrections and limitations. Old Mars gap/deviation remain open.
+
+**Prior I-108 tests the user's smooth belt-handoff idea.** Two fresh45s
 straight−1rad cases complete with exact native baseline and pre-intervention
 histories. Only belt B changes after20s: reuse measured-state matching, blend
 toward loaded native feedback with a120ms bounded load weight, and limit actual
@@ -3912,3 +3940,87 @@ No tuning sweep, total-belt blackout, higher gap-entry speed trial, broader
 trajectory validation, default promotion or additional physical retry ran.
 
 [Completed study, videos, source and reading report](iterations/2026-11-29/belt-handoff-continuity/README.md).
+
+
+## 51. I-109: simple terrain separates modest drift from the rough-map failure
+
+The user asks for flat ground and flat→ramp/bank→flat straight tests to make
+terrain and handover behavior easier to diagnose. Six fixed fresh Gazebo
+Harmonic/DART episodes compare native N with S0, the exact I108 B-only policy
+except enable index0 instead of4000. This is a new study setting, not a rewrite
+of I108. Core LQR, gain bank, momentum observer, inferred-contact feedforward,
+120ms geometric preview and operating torque/speed caps remain unchanged.
+S0 combines existing measured-state matching,120ms load blending and a3m/s²
+final speed slew bound. It does not add a sensor, map or dynamic forecast.
+
+All three maps use the same10mm physical collision mesh, friction.70 and
+bounds. Flat is level. The longitudinal slope rises smoothly0→6deg over
+x=.25–.45m, stays6deg through.75m, then returns to zero by.95m; its final
+flat plateau is52.552mm higher. The bank has h=y*tan6deg*window(x), with
+level centerline and0→6→0deg transverse slope. Six degrees is not its maximum
+resultant slope off-center. Static corridor curvature/facet differences and
+out-of-corridor limits are retained; analytic mirror geometry is not exact
+physical mesh facets. The visible top uses the actual physical terrain mesh.
+
+Common reference[0,0]→[1.2,0]m, cruise.06m/s, start1s, speed ramps1.5s,
+stop22.5s and10s goal hold. Initial shaft−1rad, platform yaw0, free heading.
+The physical robot's existing equatorial seam remains. Body/joint state is
+exact simulated measurement; online contact is still observer-inferred.
+Contact-free StateMirror has no terrain/solver-contact access. Solver truth
+is for setup, physical simulation and evaluation. No real-robot evidence exists.
+
+All six full32.5s recordings complete, traverse their section and preserve
+same-map initial physical/observer/prior-input identity. Each captures32500
+actual1ms solves/6500held commands with no failed holds; setup ground presses
+are separate. All132sources/34inputs stay unchanged. There are no retries,
+extra physical arms or after-outcome tuning. Native output identity is trueN,
+falseS0, with S0's separately declared policy validity and input ledger passing.
+All raw native commands/refs/gains/observer states remain available for audit.
+
+The same12 original I91 absolute application thresholds are retained with the
+new reference clock/endpoint. Final2s is fixed30.5–32.5s. Native passes12/12
+on all maps; S0 passes flat/bank, but ramp11/12 misses full rotation:
+.050770rad/s>.05. Its world-Z maximum is only.009123rad/s, so this is not a
+yaw-spin failure. Native final goal-window maxima1.387/1.202/.311mm are distinct
+from terminal samples. Native sideways peaks7.046/6.001/28.913mm are distinct
+from timed43.540/31.850/28.939mm peaks, which include along-path error. No
+clipping occurs in any case. Physical completion alone is not acceptance.
+
+The bank's29mm lateral transient peaks8.720s with shell-A/rim actual and
+inferred support, and zero previous/current belt commands. Flat/ramp timed
+peaks have shell-B/rim support. All three timed peaks occur before the first
+modified B input and first observed physical N/S0 differences at12.735/
+12.495/13.105s. The B-only intervention cannot correct those already completed
+shared peaks; this does not identify the whole terrain/shell/belt cause or
+refute smoothing belt A. Native B steps are only.005223/.005731/.011746m/s,
+all below.015. Thus these gentle fixtures do not exercise the slew cap or
+validate suppressing the old.579m/s burst. Matching/blending still changes
+later input history. There is no evidence here to replace native with S0.
+
+A later descriptive audit registers its definition before reading its arrays:
+after wheel-center x=.95, first2s dwell with path distance<=20mm, velocity
+residual<=20mm/s, native up error<=2deg and tilt<=15deg. Ramp N enters.800s
+after the station, S01.040s; bank N.045s, bankS0/flat already qualify at their
+station. Dwell confirms2s later; no later exits are observed through32.5s.
+This motion band excludes full rotation and timed-position catch-up. Center
+crossing is not last slope contact/impact, and already-in-band does not mean
+zero physical reaction latency. Original acceptance gates stay unchanged.
+
+Independent reduction agrees on5025report fields, max2.84e−14. A latent frozen
+verifier helper NameError was found before scoring; preserve its original
+source and use a separately registered binding-only wrapper with inherited
+helper. One synthetic full-policy contract reproduces/corrects that binding;
+it is not a physical test. Original four arithmetic contracts, eight fixture/
+feature and eight runner contracts remain separately scoped. A failed video
+geometry check passed Path instead of str to MuJoCo; a later display-only
+wrapper corrects it without changing controller, recordings, metrics or gates.
+Earlier failed/static/development stages remain visible. Three full326-frame
+videos decode; source figure previews support the four-page findings PDF.
+
+Keep native. These same-phase/yaw/speed, gentle-map passes establish a useful
+controlled baseline; they do not fix the old rough-Mars gap/departure or verify
+other initial configurations, abrupt slopes or faster gap entry. Old and new
+routes also change yaw/path/speed history, so this is not a clean terrain-only
+ablation of the Mars failure. Preserve negative I108 and earlier evidence.
+
+[Completed design, three videos, reports and source](iterations/2026-11-29/simple-terrain-handoff/README.md).

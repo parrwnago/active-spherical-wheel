@@ -1,0 +1,632 @@
+{
+  "checks": {
+    "all_maps_same_mesh_options": true,
+    "bank_analytic_closest_point_geometry": true,
+    "bank_analytic_derivatives": true,
+    "bank_compiled_mirror_radius_and_friction": true,
+    "bank_constant_nominal_friction": true,
+    "bank_exact_flat_approach_exit_normals": true,
+    "bank_exact_spec_roundtrip": true,
+    "bank_generic_spec_fails_loudly": true,
+    "bank_mesh_vertex_samples": true,
+    "bank_same_physical_visual_mesh": true,
+    "bank_sampled_corridor_curvature_margin": true,
+    "bank_sampled_corridor_facet_height": true,
+    "bank_sampled_corridor_facet_normal": true,
+    "bank_unit_normals": true,
+    "bank_world_same_analytic_spec_and_friction": true,
+    "flat_analytic_closest_point_geometry": true,
+    "flat_analytic_derivatives": true,
+    "flat_compiled_mirror_radius_and_friction": true,
+    "flat_constant_nominal_friction": true,
+    "flat_exact_flat_approach_exit_normals": true,
+    "flat_exact_spec_roundtrip": true,
+    "flat_mesh_vertex_samples": true,
+    "flat_same_physical_visual_mesh": true,
+    "flat_sampled_corridor_curvature_margin": true,
+    "flat_sampled_corridor_facet_height": true,
+    "flat_sampled_corridor_facet_normal": true,
+    "flat_unit_normals": true,
+    "flat_world_same_analytic_spec_and_friction": true,
+    "ramp_analytic_closest_point_geometry": true,
+    "ramp_analytic_derivatives": true,
+    "ramp_compiled_mirror_radius_and_friction": true,
+    "ramp_constant_nominal_friction": true,
+    "ramp_exact_flat_approach_exit_normals": true,
+    "ramp_exact_spec_roundtrip": true,
+    "ramp_generic_spec_fails_loudly": true,
+    "ramp_mesh_vertex_samples": true,
+    "ramp_same_physical_visual_mesh": true,
+    "ramp_sampled_corridor_curvature_margin": true,
+    "ramp_sampled_corridor_facet_height": true,
+    "ramp_sampled_corridor_facet_normal": true,
+    "ramp_unit_normals": true,
+    "ramp_world_same_analytic_spec_and_friction": true,
+    "route_fixed_endpoints_and_clock": true,
+    "route_stays_on_centerline": true
+  },
+  "fixtures": {
+    "bank": {
+      "analytic_closest_point_max_error": 8.949954838305188e-12,
+      "analytic_derivative_max_errors": {
+        "gradient": 1.734723475976807e-11,
+        "hessian": 2.956027056524889e-05
+      },
+      "corridor_curvature_audit": {
+        "bounds_m": [
+          0.0,
+          1.2,
+          -0.15,
+          0.15
+        ],
+        "height_range_m": [
+          -0.01576563528985147,
+          0.01576563528985147
+        ],
+        "max_slope_deg": 8.962072229195893,
+        "min_concave_radius_m": 0.4297421501505415,
+        "samples_per_axis": 121,
+        "single_contact_valid": true,
+        "wheel_radius_m": 0.12
+      },
+      "curvature_scope": "Sampled analytic geometry, not a proof of exactly one solved physical contact. Broader mesh may fail single-contact radius margin outside the intended corridor.",
+      "mesh": "results/simple_terrain_handoff_20261129/fixture/validation_stage01/worlds/bank/terrain_mesh_c38eec59a961.obj",
+      "mesh_cell_m": 0.01,
+      "mesh_faces": 67200,
+      "mesh_vertices": 33981,
+      "nominal_friction": 0.7,
+      "normal_unit_max_error": 2.220446049250313e-16,
+      "physical_mesh_bounds_m": [
+        -0.6,
+        1.8,
+        -0.7,
+        0.7
+      ],
+      "sampled_corridor_facet_height_error_m": 4.12732672996634e-05,
+      "sampled_corridor_facet_normal_error_deg": 0.9675914273261942,
+      "sampled_facet_points": 51606,
+      "terrain": {
+        "base_friction": null,
+        "description": "Exactly flat approach/exit, compact C2 transverse6deg bank; centerline stays level.",
+        "features": [
+          {
+            "maximum_grade_deg": 6.0,
+            "profile_knots_m": [
+              0.25,
+              0.45,
+              0.75,
+              0.95
+            ],
+            "type": "i109_c2_bank"
+          }
+        ],
+        "fixture_id": "bank",
+        "fixture_kind": "I109_exact_C2",
+        "fixture_source": "results/simple_terrain_handoff_20261129/fixture/terrain_route.py",
+        "friction_patches": [],
+        "maximum_grade_deg": 6.0,
+        "name": "i109_bank",
+        "origin": [
+          0.0,
+          0.0
+        ],
+        "profile_knots_m": [
+          0.25,
+          0.45,
+          0.75,
+          0.95
+        ],
+        "support_model": "Analytic evaluate for kinematics; Gazebo mesh samples same evaluate. Facet differences quantified separately.",
+        "yaw_deg": 0.0
+      },
+      "vertex_height_error_m": 4.985362903053847e-08,
+      "whole_mesh_curvature_audit": {
+        "bounds_m": [
+          -0.6,
+          1.8,
+          -0.7,
+          0.7
+        ],
+        "height_range_m": [
+          -0.07357296468597352,
+          0.07357296468597352
+        ],
+        "max_slope_deg": 34.172147260992084,
+        "min_concave_radius_m": 0.10639679469519596,
+        "samples_per_axis": 121,
+        "single_contact_valid": false,
+        "wheel_radius_m": 0.12
+      },
+      "world": "results/simple_terrain_handoff_20261129/fixture/validation_stage01/worlds/bank/i109_bank.sdf"
+    },
+    "flat": {
+      "analytic_closest_point_max_error": 0.0,
+      "analytic_derivative_max_errors": {
+        "gradient": 0.0,
+        "hessian": 0.0
+      },
+      "corridor_curvature_audit": {
+        "bounds_m": [
+          0.0,
+          1.2,
+          -0.15,
+          0.15
+        ],
+        "height_range_m": [
+          0.0,
+          0.0
+        ],
+        "max_slope_deg": 0.0,
+        "min_concave_radius_m": null,
+        "samples_per_axis": 121,
+        "single_contact_valid": true,
+        "wheel_radius_m": 0.12
+      },
+      "curvature_scope": "Sampled analytic geometry, not a proof of exactly one solved physical contact. Broader mesh may fail single-contact radius margin outside the intended corridor.",
+      "mesh": "results/simple_terrain_handoff_20261129/fixture/validation_stage01/worlds/flat/terrain_mesh_e434b2fce880.obj",
+      "mesh_cell_m": 0.01,
+      "mesh_faces": 67200,
+      "mesh_vertices": 33981,
+      "nominal_friction": 0.7,
+      "normal_unit_max_error": 0.0,
+      "physical_mesh_bounds_m": [
+        -0.6,
+        1.8,
+        -0.7,
+        0.7
+      ],
+      "sampled_corridor_facet_height_error_m": 0.0,
+      "sampled_corridor_facet_normal_error_deg": 0.0,
+      "sampled_facet_points": 51606,
+      "terrain": {
+        "base_friction": null,
+        "description": "Level mesh control, nominal friction, no other terrain features.",
+        "features": [],
+        "fixture_id": "flat",
+        "fixture_kind": "I109_exact_C2",
+        "fixture_source": "results/simple_terrain_handoff_20261129/fixture/terrain_route.py",
+        "friction_patches": [],
+        "maximum_grade_deg": 6.0,
+        "name": "i109_flat",
+        "origin": [
+          0.0,
+          0.0
+        ],
+        "profile_knots_m": [
+          0.25,
+          0.45,
+          0.75,
+          0.95
+        ],
+        "support_model": "Analytic evaluate for kinematics; Gazebo mesh samples same evaluate. Facet differences quantified separately.",
+        "yaw_deg": 0.0
+      },
+      "vertex_height_error_m": 0.0,
+      "whole_mesh_curvature_audit": {
+        "bounds_m": [
+          -0.6,
+          1.8,
+          -0.7,
+          0.7
+        ],
+        "height_range_m": [
+          0.0,
+          0.0
+        ],
+        "max_slope_deg": 0.0,
+        "min_concave_radius_m": null,
+        "samples_per_axis": 121,
+        "single_contact_valid": true,
+        "wheel_radius_m": 0.12
+      },
+      "world": "results/simple_terrain_handoff_20261129/fixture/validation_stage01/worlds/flat/i109_flat.sdf"
+    },
+    "ramp": {
+      "analytic_closest_point_max_error": 8.477054405500471e-13,
+      "analytic_derivative_max_errors": {
+        "gradient": 5.7608501302652826e-12,
+        "hessian": 1.1102230246251565e-10
+      },
+      "corridor_curvature_audit": {
+        "bounds_m": [
+          0.0,
+          1.2,
+          -0.15,
+          0.15
+        ],
+        "height_range_m": [
+          0.0,
+          0.05255211763283823
+        ],
+        "max_slope_deg": 6.000000000000001,
+        "min_concave_radius_m": 1.0190726125496918,
+        "samples_per_axis": 121,
+        "single_contact_valid": true,
+        "wheel_radius_m": 0.12
+      },
+      "curvature_scope": "Sampled analytic geometry, not a proof of exactly one solved physical contact. Broader mesh may fail single-contact radius margin outside the intended corridor.",
+      "mesh": "results/simple_terrain_handoff_20261129/fixture/validation_stage01/worlds/ramp/terrain_mesh_8974f16a90b2.obj",
+      "mesh_cell_m": 0.01,
+      "mesh_faces": 67200,
+      "mesh_vertices": 33981,
+      "nominal_friction": 0.7,
+      "normal_unit_max_error": 1.1102230246251565e-16,
+      "physical_mesh_bounds_m": [
+        -0.6,
+        1.8,
+        -0.7,
+        0.7
+      ],
+      "sampled_corridor_facet_height_error_m": 1.2279092192850598e-05,
+      "sampled_corridor_facet_normal_error_deg": 0.28092320994337155,
+      "sampled_facet_points": 51606,
+      "terrain": {
+        "base_friction": null,
+        "description": "Exactly flat approach, C2 longitudinal6deg ramp, elevated flat plateau.",
+        "features": [
+          {
+            "maximum_grade_deg": 6.0,
+            "profile_knots_m": [
+              0.25,
+              0.45,
+              0.75,
+              0.95
+            ],
+            "type": "i109_c2_ramp"
+          }
+        ],
+        "fixture_id": "ramp",
+        "fixture_kind": "I109_exact_C2",
+        "fixture_source": "results/simple_terrain_handoff_20261129/fixture/terrain_route.py",
+        "friction_patches": [],
+        "maximum_grade_deg": 6.0,
+        "name": "i109_ramp",
+        "origin": [
+          0.0,
+          0.0
+        ],
+        "profile_knots_m": [
+          0.25,
+          0.45,
+          0.75,
+          0.95
+        ],
+        "support_model": "Analytic evaluate for kinematics; Gazebo mesh samples same evaluate. Facet differences quantified separately.",
+        "yaw_deg": 0.0
+      },
+      "vertex_height_error_m": 4.941546206428671e-08,
+      "whole_mesh_curvature_audit": {
+        "bounds_m": [
+          -0.6,
+          1.8,
+          -0.7,
+          0.7
+        ],
+        "height_range_m": [
+          0.0,
+          0.05255211763283823
+        ],
+        "max_slope_deg": 6.000000000000001,
+        "min_concave_radius_m": 1.0383131757248156,
+        "samples_per_axis": 121,
+        "single_contact_valid": true,
+        "wheel_radius_m": 0.12
+      },
+      "world": "results/simple_terrain_handoff_20261129/fixture/validation_stage01/worlds/ramp/i109_ramp.sdf"
+    }
+  },
+  "iteration": "I-109",
+  "model_compile_only": true,
+  "passed": true,
+  "physical_episodes": 0,
+  "qualification": "Mesh vertex heights are rounded source samples; facet values/normals differ from the analytic mirror. Error maxima are sampled at triangle vertices/edge midpoints/centroids within route corridor, not continuous certified bounds. Gazebo collision depth checks remain a later setup check.",
+  "route": {
+    "cruise_speed_m_s": 0.06,
+    "distance_m": 1.2,
+    "duration_s": 21.5,
+    "heading_deg": 0.0,
+    "origin": [
+      0.0,
+      0.0
+    ],
+    "profile": "cruise",
+    "ramp_s": 1.5,
+    "start_s": 1.0
+  },
+  "settings": {
+    "body_initial_yaw_deg": 0.0,
+    "fixture_ids": [
+      "flat",
+      "ramp",
+      "bank"
+    ],
+    "friction_policy": "Same nominal config contact friction everywhere; no friction patches or terrain override.",
+    "gazebo_mesh_padding_m": 0.3,
+    "geometry_heading_deg": 0.0,
+    "geometry_policy": "All maps use the same triangulated ground backend and resolution. Exact flat approach/exit, C2 analytic profile and same +x route. Ramp exit is an elevated horizontal plateau; bank centerline remains at z0.",
+    "goal_hold_s": 10.0,
+    "ground": "mesh",
+    "ground_check_points_m": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        -0.1
+      ],
+      [
+        0.0,
+        0.1
+      ],
+      [
+        0.25,
+        0.0
+      ],
+      [
+        0.25,
+        -0.1
+      ],
+      [
+        0.25,
+        0.1
+      ],
+      [
+        0.35,
+        0.0
+      ],
+      [
+        0.35,
+        -0.1
+      ],
+      [
+        0.35,
+        0.1
+      ],
+      [
+        0.45,
+        0.0
+      ],
+      [
+        0.45,
+        -0.1
+      ],
+      [
+        0.45,
+        0.1
+      ],
+      [
+        0.6,
+        0.0
+      ],
+      [
+        0.6,
+        -0.1
+      ],
+      [
+        0.6,
+        0.1
+      ],
+      [
+        0.75,
+        0.0
+      ],
+      [
+        0.75,
+        -0.1
+      ],
+      [
+        0.75,
+        0.1
+      ],
+      [
+        0.85,
+        0.0
+      ],
+      [
+        0.85,
+        -0.1
+      ],
+      [
+        0.85,
+        0.1
+      ],
+      [
+        0.95,
+        0.0
+      ],
+      [
+        0.95,
+        -0.1
+      ],
+      [
+        0.95,
+        0.1
+      ],
+      [
+        1.2,
+        0.0
+      ],
+      [
+        1.2,
+        -0.1
+      ],
+      [
+        1.2,
+        0.1
+      ]
+    ],
+    "iteration": "I-109",
+    "maximum_grade_deg": 6.0,
+    "mesh_cell_m": 0.01,
+    "origin_m": [
+      0.0,
+      0.0
+    ],
+    "physical_mesh_bounds_m": [
+      -0.6,
+      1.8,
+      -0.7,
+      0.7
+    ],
+    "planned_cruise_speed_m_s": 0.06,
+    "planned_stop_s": 22.5,
+    "profile_knots_m": [
+      0.25,
+      0.45,
+      0.75,
+      0.95
+    ],
+    "route": {
+      "distance_m": 1.2,
+      "duration_s": 21.5,
+      "heading_deg": 0.0,
+      "origin": [
+        0.0,
+        0.0
+      ],
+      "profile": "cruise",
+      "ramp_s": 1.5,
+      "start_s": 1.0
+    },
+    "route_corridor_half_width_m": 0.15,
+    "shaft_initial_rad": -1.0,
+    "total_duration_s": 32.5,
+    "validation": {
+      "corridor_facet_center_height_tolerance_m": 0.0002,
+      "corridor_facet_normal_tolerance_deg": 1.0,
+      "curvature_samples_per_axis": 121,
+      "normal_unit_tolerance": 1e-12,
+      "vertex_height_tolerance_m": 5.1e-08
+    },
+    "visual_bounds_m": [
+      -0.3,
+      1.5,
+      -0.4,
+      0.4
+    ]
+  },
+  "source_unchanged": true,
+  "world_options": {
+    "ground": "mesh",
+    "heightmap_cell_m": 0.01,
+    "plant_options": {
+      "ground_check_points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.1
+        ],
+        [
+          0.0,
+          0.1
+        ],
+        [
+          0.25,
+          0.0
+        ],
+        [
+          0.25,
+          -0.1
+        ],
+        [
+          0.25,
+          0.1
+        ],
+        [
+          0.35,
+          0.0
+        ],
+        [
+          0.35,
+          -0.1
+        ],
+        [
+          0.35,
+          0.1
+        ],
+        [
+          0.45,
+          0.0
+        ],
+        [
+          0.45,
+          -0.1
+        ],
+        [
+          0.45,
+          0.1
+        ],
+        [
+          0.6,
+          0.0
+        ],
+        [
+          0.6,
+          -0.1
+        ],
+        [
+          0.6,
+          0.1
+        ],
+        [
+          0.75,
+          0.0
+        ],
+        [
+          0.75,
+          -0.1
+        ],
+        [
+          0.75,
+          0.1
+        ],
+        [
+          0.85,
+          0.0
+        ],
+        [
+          0.85,
+          -0.1
+        ],
+        [
+          0.85,
+          0.1
+        ],
+        [
+          0.95,
+          0.0
+        ],
+        [
+          0.95,
+          -0.1
+        ],
+        [
+          0.95,
+          0.1
+        ],
+        [
+          1.2,
+          0.0
+        ],
+        [
+          1.2,
+          -0.1
+        ],
+        [
+          1.2,
+          0.1
+        ]
+      ],
+      "visual_bounds": [
+        -0.3,
+        1.5,
+        -0.4,
+        0.4
+      ]
+    }
+  }
+}
