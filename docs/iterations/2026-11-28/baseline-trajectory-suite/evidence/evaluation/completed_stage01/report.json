@@ -1,0 +1,4726 @@
+{
+  "aggregate": {
+    "all_case_outputs_present": true,
+    "all_nine_primary_passed": false,
+    "all_registered_case_ids_reported": true,
+    "completed_cases": 9,
+    "decision": "LIMITATIONS_REMAIN",
+    "evidence_valid": true,
+    "failed_case_ids": [
+      "eight_m100_N",
+      "straight_m100_N",
+      "straight_p030_N",
+      "straight_p090_N",
+      "arc_m100_N",
+      "arc_p030_N",
+      "eight_p030_N",
+      "eight_p090_N"
+    ],
+    "historical_world_z_four_condition_settled": 2,
+    "position_speed_balance_settled": 7,
+    "practical_case_passes": 1,
+    "required_total_angular_settled": 2,
+    "scope": "All nine fixed-baseline cases retained; user visual acceptability and project stopping decision remain separate."
+  },
+  "cases": {
+    "arc_m100_N": {
+      "attitude": {
+        "absolute_tilt_peak_deg": 9.468836106383348,
+        "native_up_peak_deg": 2.1763208258580464,
+        "native_up_rms_deg": 0.6633533684973928
+      },
+      "case_id": "arc_m100_N",
+      "clock": {
+        "end": 45.0,
+        "final_start": 43.0,
+        "moving_end": 35.0,
+        "start": 3.0
+      },
+      "commands": {
+        "applied_bounds_ok": true,
+        "applied_peak_abs": [
+          0.42273698660300635,
+          0.45598758076614454,
+          0.4179948348331291,
+          0.13384558348422917,
+          0.14806226902794245
+        ],
+        "clip_identity": true,
+        "dimensional_applied_step_peak": [
+          0.21815005080455988,
+          0.3191948127206799,
+          0.23386911757712098,
+          0.04138811856185442,
+          0.018963887263778477
+        ],
+        "final_unheld_excluded": true,
+        "held_seconds": 45.00000000000457,
+        "original_design": {
+          "applied_exceeded_any_seconds": 0.0,
+          "clipped_any_seconds": 0.0,
+          "clipped_each_seconds": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "normalized_step": {
+            "complete": true,
+            "count": 9000,
+            "finite_count": 9000,
+            "maximum": 0.5806941968301375,
+            "mean": 0.04694393006743451,
+            "p95": 0.22548389400210817,
+            "rms": 0.0873104223149628
+          }
+        },
+        "own": {
+          "applied_exceeded_any_seconds": 0.0,
+          "clipped_any_seconds": 0.0,
+          "clipped_each_seconds": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "normalized_step": {
+            "complete": true,
+            "count": 9000,
+            "finite_count": 9000,
+            "maximum": 0.5806941968301375,
+            "mean": 0.04654659723730107,
+            "p95": 0.22548389400210817,
+            "rms": 0.08704154015634247
+          }
+        },
+        "previous_applied_identity": true,
+        "requested_peak_abs": [
+          0.42273698660300635,
+          0.45598758076614454,
+          0.4179948348331291,
+          0.13384558348422917,
+          0.14806226902794245
+        ]
+      },
+      "completed": true,
+      "decision": "LIMITATIONS_REMAIN",
+      "evidence_valid": true,
+      "failure": null,
+      "integrity": {
+        "applied_bounds": true,
+        "clipping_identity": true,
+        "contiguous_native_grid": true,
+        "finite_state_and_commands": true,
+        "free_heading": true,
+        "held_mask": true,
+        "native_feedback": true,
+        "native_observer_single_update": true,
+        "no_live_truth_read": true,
+        "operating_bounds": true,
+        "original_reference_acceleration": true,
+        "original_reference_velocity": true,
+        "original_reference_xy": true,
+        "outer_case_identity": true,
+        "outer_post_run_integrity_passed": true,
+        "physical_previous_input_matches": true,
+        "previous_input_identity": true
+      },
+      "motion": {
+        "acceleration_50ms_3d_peak_m_s2": 3.1703919635206526,
+        "accumulated_abs_world_z_rotation_rad": 3.862595539661848,
+        "planar_speed_peak_m_s": 0.19400315270079052,
+        "total_angular_speed_peak_rad_s": 0.8714240407068865,
+        "world_z_speed_peak_rad_s": 0.6418190912610733
+      },
+      "outer_outcome": {
+        "acceptance_not_automatic": true,
+        "actual_end_s": 45.00000000000457,
+        "baseline_all79_exact": null,
+        "case_id": "arc_m100_N",
+        "controller_or_default_changed": false,
+        "inherited_summary_completed": true,
+        "iteration": "I-91",
+        "native_run_returned": true,
+        "physical_failure": null,
+        "physical_horizon_reached": true,
+        "post_run_integrity_passed": true,
+        "qualification": "Physical early stops remain scientific outcomes, separately from process and record integrity.",
+        "recorded_rows": 9001,
+        "runner_recording_completed": true
+      },
+      "performance_checks": [
+        {
+          "actual": true,
+          "limit": true,
+          "name": "complete_no_physical_failure",
+          "passed": true
+        },
+        {
+          "actual": 0.010908376335680675,
+          "limit": 0.05,
+          "name": "moving_geometric_rms_m",
+          "passed": true
+        },
+        {
+          "actual": 0.03337596131712372,
+          "limit": 0.15,
+          "name": "moving_geometric_peak_m",
+          "passed": true
+        },
+        {
+          "actual": 0.01691163452159911,
+          "limit": 0.075,
+          "name": "moving_timed_rms_m",
+          "passed": true
+        },
+        {
+          "actual": 0.0419301710627573,
+          "limit": 0.25,
+          "name": "full_timed_peak_m",
+          "passed": true
+        },
+        {
+          "actual": 2.1763208258580464,
+          "limit": 10.0,
+          "name": "native_up_peak_deg",
+          "passed": true
+        },
+        {
+          "actual": 0.6633533684973928,
+          "limit": 3.0,
+          "name": "native_up_rms_deg",
+          "passed": true
+        },
+        {
+          "actual": 9.468836106383348,
+          "limit": 25.0,
+          "name": "absolute_tilt_peak_deg",
+          "passed": true
+        },
+        {
+          "actual": 0.19400315270079052,
+          "limit": 0.5,
+          "name": "planar_speed_peak_m_s",
+          "passed": true
+        },
+        {
+          "actual": 3.1703919635206526,
+          "limit": 8.0,
+          "name": "acceleration_50ms_3d_peak_m_s2",
+          "passed": true
+        },
+        {
+          "actual": false,
+          "limit": true,
+          "name": "final2s_position_speed_balance",
+          "passed": false
+        },
+        {
+          "actual": false,
+          "limit": true,
+          "name": "final2s_full_platform_rotation",
+          "passed": false
+        }
+      ],
+      "performance_passed": false,
+      "phase_rad": -1.0,
+      "recovery": {
+        "good_fraction_moving": 0.51265625,
+        "qualifying_departures": [
+          {
+            "duration_s": 0.39500000000006175,
+            "end_s": 8.934999999999997,
+            "peak_geometric_distance_m": 0.007441730672105092,
+            "right_censored": true,
+            "start_s": 8.539999999999935,
+            "subsequent_2s_entry_s": null
+          },
+          {
+            "duration_s": 0.10000000000001563,
+            "end_s": 11.670000000000424,
+            "peak_geometric_distance_m": 0.006366958513206309,
+            "right_censored": true,
+            "start_s": 11.570000000000409,
+            "subsequent_2s_entry_s": null
+          },
+          {
+            "duration_s": 0.1100000000000172,
+            "end_s": 11.805000000000446,
+            "peak_geometric_distance_m": 0.006420454881674661,
+            "right_censored": true,
+            "start_s": 11.695000000000428,
+            "subsequent_2s_entry_s": null
+          },
+          {
+            "duration_s": 1.0650000000001665,
+            "end_s": 12.905000000000618,
+            "peak_geometric_distance_m": 0.005939354860867273,
+            "right_censored": true,
+            "start_s": 11.840000000000451,
+            "subsequent_2s_entry_s": null
+          },
+          {
+            "duration_s": 0.18500000000002892,
+            "end_s": 13.160000000000657,
+            "peak_geometric_distance_m": 0.011176389251486535,
+            "right_censored": true,
+            "start_s": 12.975000000000628,
+            "subsequent_2s_entry_s": null
+          },
+          {
+            "duration_s": 0.5700000000000891,
+            "end_s": 13.745000000000749,
+            "peak_geometric_distance_m": 0.01126140088466681,
+            "right_censored": true,
+            "start_s": 13.17500000000066,
+            "subsequent_2s_entry_s": null
+          },
+          {
+            "duration_s": 0.974999999999806,
+            "end_s": 17.250000000000853,
+            "peak_geometric_distance_m": 0.02147582724846862,
+            "right_censored": true,
+            "start_s": 16.275000000001047,
+            "subsequent_2s_entry_s": null
+          },
+          {
+            "duration_s": 1.849999999999632,
+            "end_s": 19.960000000000313,
+            "peak_geometric_distance_m": 0.03337596131712372,
+            "right_censored": true,
+            "start_s": 18.11000000000068,
+            "subsequent_2s_entry_s": null
+          },
+          {
+            "duration_s": 0.5049999999998995,
+            "end_s": 20.47500000000021,
+            "peak_geometric_distance_m": 0.019801727385438523,
+            "right_censored": true,
+            "start_s": 19.97000000000031,
+            "subsequent_2s_entry_s": null
+          },
+          {
+            "duration_s": 0.2799999999999443,
+            "end_s": 20.955000000000116,
+            "peak_geometric_distance_m": 0.0012353136722061992,
+            "right_censored": true,
+            "start_s": 20.67500000000017,
+            "subsequent_2s_entry_s": null
+          },
+          {
+            "duration_s": 0.1949999999999612,
+            "end_s": 22.014999999999905,
+            "peak_geometric_distance_m": 0.003668732382479798,
+            "right_censored": true,
+            "start_s": 21.819999999999943,
+            "subsequent_2s_entry_s": null
+          },
+          {
+            "duration_s": 0.3099999999999383,
+            "end_s": 23.874999999999535,
+            "peak_geometric_distance_m": 0.011622864890308832,
+            "right_censored": true,
+            "start_s": 23.564999999999596,
+            "subsequent_2s_entry_s": null
+          },
+          {
+            "duration_s": 0.10499999999997911,
+            "end_s": 24.44499999999942,
+            "peak_geometric_distance_m": 0.011509821973401904,
+            "right_censored": true,
+            "start_s": 24.339999999999442,
+            "subsequent_2s_entry_s": null
+          },
+          {
+            "duration_s": 0.20499999999995921,
+            "end_s": 25.994999999999113,
+            "peak_geometric_distance_m": 0.002294697592304515,
+            "right_censored": true,
+            "start_s": 25.789999999999154,
+            "subsequent_2s_entry_s": null
+          },
+          {
+            "duration_s": 0.4949999999999015,
+            "end_s": 27.449999999998823,
+            "peak_geometric_distance_m": 0.01579348939511081,
+            "right_censored": true,
+            "start_s": 26.954999999998922,
+            "subsequent_2s_entry_s": null
+          },
+          {
+            "duration_s": 0.5199999999998965,
+            "end_s": 28.62999999999859,
+            "peak_geometric_distance_m": 0.02184023168685957,
+            "right_censored": true,
+            "start_s": 28.109999999998692,
+            "subsequent_2s_entry_s": null
+          }
+        ],
+        "scope": "Descriptive whole-route on-path/clocked-motion band excursions and returns. Time since first qualifying departure or planned goal-hold start is not measured latency from an identified physical terrain impact. No spatial branch forecast or exact contact causation claim."
+      },
+      "route_id": "arc",
+      "rows": 9001,
+      "settling": {
+        "final2s": {
+          "absolute_tilt_deg": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 3.8328462396551672,
+            "mean": 3.3478166111090593,
+            "p95": 3.7422318515296817,
+            "rms": 3.356870652787978
+          },
+          "goal_distance_m": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.0028473276004419754,
+            "mean": 0.0018203021375336997,
+            "p95": 0.0026684246475760253,
+            "rms": 0.001922829892233312
+          },
+          "native_up_error_deg": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 1.5356917638527496,
+            "mean": 0.5914574905300173,
+            "p95": 1.3102791271316974,
+            "rms": 0.6812707063531775
+          },
+          "total_angular_speed_rad_s": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.5052709024767201,
+            "mean": 0.2069376825916581,
+            "p95": 0.43281711304784143,
+            "rms": 0.23255802398859415
+          },
+          "world_z_speed_abs_rad_s": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.21302818427059178,
+            "mean": 0.06900450310154055,
+            "p95": 0.1920834294622992,
+            "rms": 0.0968347153461069
+          },
+          "xy_speed_m_s": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.07944790679710713,
+            "mean": 0.03209306860564051,
+            "p95": 0.06810933396348769,
+            "rms": 0.03668805446457542
+          }
+        },
+        "final_samples": 401,
+        "final_window_complete": true,
+        "goal_hold_position_speed_balance": {
+          "complete": false,
+          "confirmation_s": null,
+          "entry_s": null,
+          "final_good_tail_start_s": null,
+          "later_qualifying_exits": []
+        },
+        "goal_hold_total_angular": {
+          "complete": false,
+          "confirmation_s": null,
+          "entry_s": null,
+          "final_good_tail_start_s": null,
+          "later_qualifying_exits": []
+        },
+        "historical_world_z_four_condition_passed": false,
+        "position_speed_balance_passed": false,
+        "required_settling_passed": false,
+        "total_angular_rotation_passed": false
+      },
+      "tracking": {
+        "final_goal_error_m": 0.001956049932587251,
+        "full_timed_peak_m": 0.0419301710627573,
+        "moving_geometric_peak_m": 0.03337596131712372,
+        "moving_geometric_rms_m": 0.010908376335680675,
+        "moving_timed_rms_m": 0.01691163452159911
+      }
+    },
+    "arc_p030_N": {
+      "attitude": {
+        "absolute_tilt_peak_deg": 10.665772202222275,
+        "native_up_peak_deg": 2.2050489583494035,
+        "native_up_rms_deg": 0.4221242395282778
+      },
+      "case_id": "arc_p030_N",
+      "clock": {
+        "end": 45.0,
+        "final_start": 43.0,
+        "moving_end": 35.0,
+        "start": 3.0
+      },
+      "commands": {
+        "applied_bounds_ok": true,
+        "applied_peak_abs": [
+          0.3938646409326688,
+          0.5493837100075205,
+          0.45525995789148266,
+          0.042749175537033716,
+          0.21517836732371343
+        ],
+        "clip_identity": true,
+        "dimensional_applied_step_peak": [
+          0.24537918515088838,
+          0.26533891544163013,
+          0.24404507379214846,
+          0.042749175537033716,
+          0.07691041957626042
+        ],
+        "final_unheld_excluded": true,
+        "held_seconds": 45.00000000000457,
+        "original_design": {
+          "applied_exceeded_any_seconds": 0.0,
+          "clipped_any_seconds": 0.0,
+          "clipped_each_seconds": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "normalized_step": {
+            "complete": true,
+            "count": 9000,
+            "finite_count": 9000,
+            "maximum": 0.46589462279269017,
+            "mean": 0.01495774727019903,
+            "p95": 0.08934248447632509,
+            "rms": 0.04488108735320548
+          }
+        },
+        "own": {
+          "applied_exceeded_any_seconds": 0.0,
+          "clipped_any_seconds": 0.0,
+          "clipped_each_seconds": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "normalized_step": {
+            "complete": true,
+            "count": 9000,
+            "finite_count": 9000,
+            "maximum": 0.46589462279269017,
+            "mean": 0.01470463890745636,
+            "p95": 0.08859291861423155,
+            "rms": 0.04454014131966922
+          }
+        },
+        "previous_applied_identity": true,
+        "requested_peak_abs": [
+          0.3938646409326688,
+          0.5493837100075205,
+          0.45525995789148266,
+          0.042749175537033716,
+          0.21517836732371343
+        ]
+      },
+      "completed": true,
+      "decision": "LIMITATIONS_REMAIN",
+      "evidence_valid": true,
+      "failure": null,
+      "integrity": {
+        "applied_bounds": true,
+        "clipping_identity": true,
+        "contiguous_native_grid": true,
+        "finite_state_and_commands": true,
+        "free_heading": true,
+        "held_mask": true,
+        "native_feedback": true,
+        "native_observer_single_update": true,
+        "no_live_truth_read": true,
+        "operating_bounds": true,
+        "original_reference_acceleration": true,
+        "original_reference_velocity": true,
+        "original_reference_xy": true,
+        "outer_case_identity": true,
+        "outer_post_run_integrity_passed": true,
+        "physical_previous_input_matches": true,
+        "previous_input_identity": true
+      },
+      "motion": {
+        "acceleration_50ms_3d_peak_m_s2": 3.646833593030907,
+        "accumulated_abs_world_z_rotation_rad": 4.45259312527965,
+        "planar_speed_peak_m_s": 0.19956250068683642,
+        "total_angular_speed_peak_rad_s": 0.8165415176332471,
+        "world_z_speed_peak_rad_s": 0.5948215845830451
+      },
+      "outer_outcome": {
+        "acceptance_not_automatic": true,
+        "actual_end_s": 45.00000000000457,
+        "baseline_all79_exact": null,
+        "case_id": "arc_p030_N",
+        "controller_or_default_changed": false,
+        "inherited_summary_completed": true,
+        "iteration": "I-91",
+        "native_run_returned": true,
+        "physical_failure": null,
+        "physical_horizon_reached": true,
+        "post_run_integrity_passed": true,
+        "qualification": "Physical early stops remain scientific outcomes, separately from process and record integrity.",
+        "recorded_rows": 9001,
+        "runner_recording_completed": true
+      },
+      "performance_checks": [
+        {
+          "actual": true,
+          "limit": true,
+          "name": "complete_no_physical_failure",
+          "passed": true
+        },
+        {
+          "actual": 0.007746381957228372,
+          "limit": 0.05,
+          "name": "moving_geometric_rms_m",
+          "passed": true
+        },
+        {
+          "actual": 0.025326600405436068,
+          "limit": 0.15,
+          "name": "moving_geometric_peak_m",
+          "passed": true
+        },
+        {
+          "actual": 0.013618790065257205,
+          "limit": 0.075,
+          "name": "moving_timed_rms_m",
+          "passed": true
+        },
+        {
+          "actual": 0.03165648145369703,
+          "limit": 0.25,
+          "name": "full_timed_peak_m",
+          "passed": true
+        },
+        {
+          "actual": 2.2050489583494035,
+          "limit": 10.0,
+          "name": "native_up_peak_deg",
+          "passed": true
+        },
+        {
+          "actual": 0.4221242395282778,
+          "limit": 3.0,
+          "name": "native_up_rms_deg",
+          "passed": true
+        },
+        {
+          "actual": 10.665772202222275,
+          "limit": 25.0,
+          "name": "absolute_tilt_peak_deg",
+          "passed": true
+        },
+        {
+          "actual": 0.19956250068683642,
+          "limit": 0.5,
+          "name": "planar_speed_peak_m_s",
+          "passed": true
+        },
+        {
+          "actual": 3.646833593030907,
+          "limit": 8.0,
+          "name": "acceleration_50ms_3d_peak_m_s2",
+          "passed": true
+        },
+        {
+          "actual": true,
+          "limit": true,
+          "name": "final2s_position_speed_balance",
+          "passed": true
+        },
+        {
+          "actual": false,
+          "limit": true,
+          "name": "final2s_full_platform_rotation",
+          "passed": false
+        }
+      ],
+      "performance_passed": false,
+      "phase_rad": 0.3,
+      "recovery": {
+        "good_fraction_moving": 0.65453125,
+        "qualifying_departures": [
+          {
+            "duration_s": 0.3850000000000602,
+            "end_s": 8.559999999999938,
+            "peak_geometric_distance_m": 0.007209700797385146,
+            "right_censored": false,
+            "start_s": 8.174999999999878,
+            "subsequent_2s_entry_s": 13.05000000000064
+          },
+          {
+            "duration_s": 0.10500000000001641,
+            "end_s": 12.825000000000605,
+            "peak_geometric_distance_m": 0.012425348811683352,
+            "right_censored": false,
+            "start_s": 12.720000000000589,
+            "subsequent_2s_entry_s": 13.05000000000064
+          },
+          {
+            "duration_s": 0.1650000000000258,
+            "end_s": 13.04500000000064,
+            "peak_geometric_distance_m": 0.009502570490116154,
+            "right_censored": false,
+            "start_s": 12.880000000000614,
+            "subsequent_2s_entry_s": 13.05000000000064
+          },
+          {
+            "duration_s": 0.10499999999997911,
+            "end_s": 16.505000000001,
+            "peak_geometric_distance_m": 0.017340331606254398,
+            "right_censored": false,
+            "start_s": 16.40000000000102,
+            "subsequent_2s_entry_s": 31.664999999997985
+          },
+          {
+            "duration_s": 1.2849999999997443,
+            "end_s": 19.345000000000436,
+            "peak_geometric_distance_m": 0.025326600405436068,
+            "right_censored": false,
+            "start_s": 18.06000000000069,
+            "subsequent_2s_entry_s": 31.664999999997985
+          },
+          {
+            "duration_s": 0.15499999999996916,
+            "end_s": 19.5250000000004,
+            "peak_geometric_distance_m": 0.018475509425828148,
+            "right_censored": false,
+            "start_s": 19.37000000000043,
+            "subsequent_2s_entry_s": 31.664999999997985
+          },
+          {
+            "duration_s": 0.11999999999997613,
+            "end_s": 19.700000000000365,
+            "peak_geometric_distance_m": 0.01633429763644663,
+            "right_censored": false,
+            "start_s": 19.58000000000039,
+            "subsequent_2s_entry_s": 31.664999999997985
+          },
+          {
+            "duration_s": 0.24999999999995026,
+            "end_s": 19.995000000000307,
+            "peak_geometric_distance_m": 0.012076874210980828,
+            "right_censored": false,
+            "start_s": 19.745000000000356,
+            "subsequent_2s_entry_s": 31.664999999997985
+          },
+          {
+            "duration_s": 0.0999999999999801,
+            "end_s": 20.140000000000278,
+            "peak_geometric_distance_m": 0.008289395145595782,
+            "right_censored": false,
+            "start_s": 20.040000000000298,
+            "subsequent_2s_entry_s": 31.664999999997985
+          },
+          {
+            "duration_s": 0.42999999999991445,
+            "end_s": 20.710000000000164,
+            "peak_geometric_distance_m": 0.005698723920272846,
+            "right_censored": false,
+            "start_s": 20.28000000000025,
+            "subsequent_2s_entry_s": 31.664999999997985
+          },
+          {
+            "duration_s": 0.23499999999995325,
+            "end_s": 21.055000000000096,
+            "peak_geometric_distance_m": 0.006606137482402475,
+            "right_censored": false,
+            "start_s": 20.820000000000142,
+            "subsequent_2s_entry_s": 31.664999999997985
+          },
+          {
+            "duration_s": 0.1999999999999602,
+            "end_s": 21.964999999999915,
+            "peak_geometric_distance_m": 0.0011494173046164933,
+            "right_censored": false,
+            "start_s": 21.764999999999954,
+            "subsequent_2s_entry_s": 31.664999999997985
+          },
+          {
+            "duration_s": 0.2999999999999403,
+            "end_s": 23.829999999999544,
+            "peak_geometric_distance_m": 0.0078048906096569864,
+            "right_censored": false,
+            "start_s": 23.529999999999603,
+            "subsequent_2s_entry_s": 31.664999999997985
+          },
+          {
+            "duration_s": 0.10499999999997911,
+            "end_s": 24.34999999999944,
+            "peak_geometric_distance_m": 0.008489302926040705,
+            "right_censored": false,
+            "start_s": 24.24499999999946,
+            "subsequent_2s_entry_s": 31.664999999997985
+          },
+          {
+            "duration_s": 0.24499999999995126,
+            "end_s": 26.124999999999087,
+            "peak_geometric_distance_m": 0.0013746871641016787,
+            "right_censored": false,
+            "start_s": 25.879999999999136,
+            "subsequent_2s_entry_s": 31.664999999997985
+          },
+          {
+            "duration_s": 0.40999999999991843,
+            "end_s": 27.61999999999879,
+            "peak_geometric_distance_m": 0.00836222727395122,
+            "right_censored": false,
+            "start_s": 27.20999999999887,
+            "subsequent_2s_entry_s": 31.664999999997985
+          },
+          {
+            "duration_s": 0.11999999999997613,
+            "end_s": 29.994999999998317,
+            "peak_geometric_distance_m": 0.011811837249632967,
+            "right_censored": false,
+            "start_s": 29.87499999999834,
+            "subsequent_2s_entry_s": 31.664999999997985
+          },
+          {
+            "duration_s": 0.12999999999997414,
+            "end_s": 30.13499999999829,
+            "peak_geometric_distance_m": 0.011774128989349491,
+            "right_censored": false,
+            "start_s": 30.004999999998315,
+            "subsequent_2s_entry_s": 31.664999999997985
+          }
+        ],
+        "scope": "Descriptive whole-route on-path/clocked-motion band excursions and returns. Time since first qualifying departure or planned goal-hold start is not measured latency from an identified physical terrain impact. No spatial branch forecast or exact contact causation claim."
+      },
+      "route_id": "arc",
+      "rows": 9001,
+      "settling": {
+        "final2s": {
+          "absolute_tilt_deg": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 4.13646517382733,
+            "mean": 4.136390858704406,
+            "p95": 4.136454788391148,
+            "rms": 4.136390859049258
+          },
+          "goal_distance_m": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.013244580089373015,
+            "mean": 0.013013304022270094,
+            "p95": 0.013222667875191762,
+            "rms": 0.013014024423958622
+          },
+          "native_up_error_deg": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.001588868420213021,
+            "mean": 0.0015254544476468717,
+            "p95": 0.0015867165565335674,
+            "rms": 0.0015258348320609206
+          },
+          "total_angular_speed_rad_s": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.08396216544842322,
+            "mean": 0.08296997734596198,
+            "p95": 0.0838609993517977,
+            "rms": 0.0829718276759827
+          },
+          "world_z_speed_abs_rad_s": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.08374319840995705,
+            "mean": 0.082753549268773,
+            "p95": 0.08364229861326837,
+            "rms": 0.08275539505681251
+          },
+          "xy_speed_m_s": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.001106481059809104,
+            "mean": 0.0011036929755714265,
+            "p95": 0.0011064050069790402,
+            "rms": 0.0011036959330132752
+          }
+        },
+        "final_samples": 401,
+        "final_window_complete": true,
+        "goal_hold_position_speed_balance": {
+          "complete": true,
+          "confirmation_s": 36.99999999999945,
+          "entry_s": 34.99999999999945,
+          "final_good_tail_start_s": 34.99999999999945,
+          "later_qualifying_exits": []
+        },
+        "goal_hold_total_angular": {
+          "complete": false,
+          "confirmation_s": null,
+          "entry_s": null,
+          "final_good_tail_start_s": null,
+          "later_qualifying_exits": []
+        },
+        "historical_world_z_four_condition_passed": false,
+        "position_speed_balance_passed": true,
+        "required_settling_passed": false,
+        "total_angular_rotation_passed": false
+      },
+      "tracking": {
+        "final_goal_error_m": 0.013244580089373015,
+        "full_timed_peak_m": 0.03165648145369703,
+        "moving_geometric_peak_m": 0.025326600405436068,
+        "moving_geometric_rms_m": 0.007746381957228372,
+        "moving_timed_rms_m": 0.013618790065257205
+      }
+    },
+    "arc_p090_N": {
+      "attitude": {
+        "absolute_tilt_peak_deg": 10.825937441843534,
+        "native_up_peak_deg": 2.453176664014752,
+        "native_up_rms_deg": 0.4445157262953211
+      },
+      "case_id": "arc_p090_N",
+      "clock": {
+        "end": 45.0,
+        "final_start": 43.0,
+        "moving_end": 35.0,
+        "start": 3.0
+      },
+      "commands": {
+        "applied_bounds_ok": true,
+        "applied_peak_abs": [
+          0.4753186855300203,
+          0.5046619344620302,
+          0.46800774717320326,
+          0.07223051517995686,
+          0.0
+        ],
+        "clip_identity": true,
+        "dimensional_applied_step_peak": [
+          0.2514237321915745,
+          0.273570702885373,
+          0.28514260419653414,
+          0.06590118556875131,
+          0.0
+        ],
+        "final_unheld_excluded": true,
+        "held_seconds": 45.00000000000457,
+        "original_design": {
+          "applied_exceeded_any_seconds": 0.0,
+          "clipped_any_seconds": 0.0,
+          "clipped_each_seconds": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "normalized_step": {
+            "complete": true,
+            "count": 9000,
+            "finite_count": 9000,
+            "maximum": 0.48933198016959323,
+            "mean": 0.017843696053463906,
+            "p95": 0.10544740097491871,
+            "rms": 0.04853399805277161
+          }
+        },
+        "own": {
+          "applied_exceeded_any_seconds": 0.0,
+          "clipped_any_seconds": 0.0,
+          "clipped_each_seconds": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "normalized_step": {
+            "complete": true,
+            "count": 9000,
+            "finite_count": 9000,
+            "maximum": 0.48933198016959323,
+            "mean": 0.017474384909872114,
+            "p95": 0.10444666884354079,
+            "rms": 0.04813784139422369
+          }
+        },
+        "previous_applied_identity": true,
+        "requested_peak_abs": [
+          0.4753186855300203,
+          0.5046619344620302,
+          0.46800774717320326,
+          0.07223051517995686,
+          0.0
+        ]
+      },
+      "completed": true,
+      "decision": "PASS_FIXED_BASELINE_CASE",
+      "evidence_valid": true,
+      "failure": null,
+      "integrity": {
+        "applied_bounds": true,
+        "clipping_identity": true,
+        "contiguous_native_grid": true,
+        "finite_state_and_commands": true,
+        "free_heading": true,
+        "held_mask": true,
+        "native_feedback": true,
+        "native_observer_single_update": true,
+        "no_live_truth_read": true,
+        "operating_bounds": true,
+        "original_reference_acceleration": true,
+        "original_reference_velocity": true,
+        "original_reference_xy": true,
+        "outer_case_identity": true,
+        "outer_post_run_integrity_passed": true,
+        "physical_previous_input_matches": true,
+        "previous_input_identity": true
+      },
+      "motion": {
+        "acceleration_50ms_3d_peak_m_s2": 3.327597981877527,
+        "accumulated_abs_world_z_rotation_rad": 3.6393634573440203,
+        "planar_speed_peak_m_s": 0.25650288907965024,
+        "total_angular_speed_peak_rad_s": 1.1458771074318699,
+        "world_z_speed_peak_rad_s": 0.5335753795196115
+      },
+      "outer_outcome": {
+        "acceptance_not_automatic": true,
+        "actual_end_s": 45.00000000000457,
+        "baseline_all79_exact": null,
+        "case_id": "arc_p090_N",
+        "controller_or_default_changed": false,
+        "inherited_summary_completed": true,
+        "iteration": "I-91",
+        "native_run_returned": true,
+        "physical_failure": null,
+        "physical_horizon_reached": true,
+        "post_run_integrity_passed": true,
+        "qualification": "Physical early stops remain scientific outcomes, separately from process and record integrity.",
+        "recorded_rows": 9001,
+        "runner_recording_completed": true
+      },
+      "performance_checks": [
+        {
+          "actual": true,
+          "limit": true,
+          "name": "complete_no_physical_failure",
+          "passed": true
+        },
+        {
+          "actual": 0.013538063644819997,
+          "limit": 0.05,
+          "name": "moving_geometric_rms_m",
+          "passed": true
+        },
+        {
+          "actual": 0.03912849098754589,
+          "limit": 0.15,
+          "name": "moving_geometric_peak_m",
+          "passed": true
+        },
+        {
+          "actual": 0.024101752133100725,
+          "limit": 0.075,
+          "name": "moving_timed_rms_m",
+          "passed": true
+        },
+        {
+          "actual": 0.049494731120223685,
+          "limit": 0.25,
+          "name": "full_timed_peak_m",
+          "passed": true
+        },
+        {
+          "actual": 2.453176664014752,
+          "limit": 10.0,
+          "name": "native_up_peak_deg",
+          "passed": true
+        },
+        {
+          "actual": 0.4445157262953211,
+          "limit": 3.0,
+          "name": "native_up_rms_deg",
+          "passed": true
+        },
+        {
+          "actual": 10.825937441843534,
+          "limit": 25.0,
+          "name": "absolute_tilt_peak_deg",
+          "passed": true
+        },
+        {
+          "actual": 0.25650288907965024,
+          "limit": 0.5,
+          "name": "planar_speed_peak_m_s",
+          "passed": true
+        },
+        {
+          "actual": 3.327597981877527,
+          "limit": 8.0,
+          "name": "acceleration_50ms_3d_peak_m_s2",
+          "passed": true
+        },
+        {
+          "actual": true,
+          "limit": true,
+          "name": "final2s_position_speed_balance",
+          "passed": true
+        },
+        {
+          "actual": true,
+          "limit": true,
+          "name": "final2s_full_platform_rotation",
+          "passed": true
+        }
+      ],
+      "performance_passed": true,
+      "phase_rad": 0.9,
+      "recovery": {
+        "good_fraction_moving": 0.5475,
+        "qualifying_departures": [
+          {
+            "duration_s": 2.019999999999957,
+            "end_s": 7.6349999999998595,
+            "peak_geometric_distance_m": 0.03704341550908966,
+            "right_censored": false,
+            "start_s": 5.6149999999999025,
+            "subsequent_2s_entry_s": 12.130000000000496
+          },
+          {
+            "duration_s": 0.11500000000001798,
+            "end_s": 12.125000000000496,
+            "peak_geometric_distance_m": 0.013505650707623303,
+            "right_censored": false,
+            "start_s": 12.010000000000478,
+            "subsequent_2s_entry_s": 12.130000000000496
+          },
+          {
+            "duration_s": 0.15999999999996994,
+            "end_s": 16.15500000000107,
+            "peak_geometric_distance_m": 0.013440152460983304,
+            "right_censored": false,
+            "start_s": 15.9950000000011,
+            "subsequent_2s_entry_s": 27.0599999999989
+          },
+          {
+            "duration_s": 0.999999999999801,
+            "end_s": 19.085000000000488,
+            "peak_geometric_distance_m": 0.025192765737410538,
+            "right_censored": false,
+            "start_s": 18.085000000000687,
+            "subsequent_2s_entry_s": 27.0599999999989
+          },
+          {
+            "duration_s": 0.11999999999997613,
+            "end_s": 19.23000000000046,
+            "peak_geometric_distance_m": 0.020308757487910774,
+            "right_censored": false,
+            "start_s": 19.110000000000483,
+            "subsequent_2s_entry_s": 27.0599999999989
+          },
+          {
+            "duration_s": 0.1899999999999622,
+            "end_s": 19.88500000000033,
+            "peak_geometric_distance_m": 0.01518135304222236,
+            "right_censored": false,
+            "start_s": 19.695000000000366,
+            "subsequent_2s_entry_s": 27.0599999999989
+          },
+          {
+            "duration_s": 0.7849999999998438,
+            "end_s": 20.69000000000017,
+            "peak_geometric_distance_m": 0.014558687965095357,
+            "right_censored": false,
+            "start_s": 19.905000000000324,
+            "subsequent_2s_entry_s": 27.0599999999989
+          },
+          {
+            "duration_s": 0.31499999999993733,
+            "end_s": 21.18500000000007,
+            "peak_geometric_distance_m": 0.007672669635014007,
+            "right_censored": false,
+            "start_s": 20.870000000000132,
+            "subsequent_2s_entry_s": 27.0599999999989
+          },
+          {
+            "duration_s": 0.0999999999999801,
+            "end_s": 21.39000000000003,
+            "peak_geometric_distance_m": 0.005707309905730763,
+            "right_censored": false,
+            "start_s": 21.29000000000005,
+            "subsequent_2s_entry_s": 27.0599999999989
+          },
+          {
+            "duration_s": 0.0999999999999801,
+            "end_s": 21.604999999999986,
+            "peak_geometric_distance_m": 0.008970434981675308,
+            "right_censored": false,
+            "start_s": 21.505000000000006,
+            "subsequent_2s_entry_s": 27.0599999999989
+          },
+          {
+            "duration_s": 2.3399999999995345,
+            "end_s": 24.0499999999995,
+            "peak_geometric_distance_m": 0.03912849098754589,
+            "right_censored": false,
+            "start_s": 21.709999999999965,
+            "subsequent_2s_entry_s": 27.0599999999989
+          },
+          {
+            "duration_s": 0.2999999999999403,
+            "end_s": 25.294999999999252,
+            "peak_geometric_distance_m": 0.005661090852626141,
+            "right_censored": false,
+            "start_s": 24.99499999999931,
+            "subsequent_2s_entry_s": 27.0599999999989
+          },
+          {
+            "duration_s": 0.2849999999999433,
+            "end_s": 25.60999999999919,
+            "peak_geometric_distance_m": 0.005721950306961799,
+            "right_censored": false,
+            "start_s": 25.324999999999246,
+            "subsequent_2s_entry_s": 27.0599999999989
+          },
+          {
+            "duration_s": 0.2849999999999433,
+            "end_s": 27.054999999998902,
+            "peak_geometric_distance_m": 0.00592522385060537,
+            "right_censored": false,
+            "start_s": 26.76999999999896,
+            "subsequent_2s_entry_s": 27.0599999999989
+          },
+          {
+            "duration_s": 0.13499999999997314,
+            "end_s": 31.254999999998066,
+            "peak_geometric_distance_m": 0.013249183563928476,
+            "right_censored": false,
+            "start_s": 31.119999999998093,
+            "subsequent_2s_entry_s": 32.914999999998386
+          },
+          {
+            "duration_s": 0.21499999999995723,
+            "end_s": 31.49499999999802,
+            "peak_geometric_distance_m": 0.013143444206834845,
+            "right_censored": false,
+            "start_s": 31.27999999999806,
+            "subsequent_2s_entry_s": 32.914999999998386
+          },
+          {
+            "duration_s": 0.21999999999995623,
+            "end_s": 31.89499999999794,
+            "peak_geometric_distance_m": 0.009327585047474407,
+            "right_censored": false,
+            "start_s": 31.674999999997983,
+            "subsequent_2s_entry_s": 32.914999999998386
+          },
+          {
+            "duration_s": 0.24000000000012278,
+            "end_s": 32.62499999999824,
+            "peak_geometric_distance_m": 0.007093892600977317,
+            "right_censored": false,
+            "start_s": 32.384999999998115,
+            "subsequent_2s_entry_s": 32.914999999998386
+          }
+        ],
+        "scope": "Descriptive whole-route on-path/clocked-motion band excursions and returns. Time since first qualifying departure or planned goal-hold start is not measured latency from an identified physical terrain impact. No spatial branch forecast or exact contact causation claim."
+      },
+      "route_id": "arc",
+      "rows": 9001,
+      "settling": {
+        "final2s": {
+          "absolute_tilt_deg": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 1.8592657069234557,
+            "mean": 1.654999767998469,
+            "p95": 1.8388054057160144,
+            "rms": 1.659209063723911
+          },
+          "goal_distance_m": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.007278978234747913,
+            "mean": 0.007278813630127885,
+            "p95": 0.007278963139250925,
+            "rms": 0.007278813630809077
+          },
+          "native_up_error_deg": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.04813039543213615,
+            "mean": 0.04812906903127036,
+            "p95": 0.04813027105464909,
+            "rms": 0.048129069037815705
+          },
+          "total_angular_speed_rad_s": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.003609857394664412,
+            "mean": 0.0036096298919646975,
+            "p95": 0.0036098355269125466,
+            "rms": 0.0036096298944683983
+          },
+          "world_z_speed_abs_rad_s": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.00018673031822582928,
+            "mean": 0.00018662251868539122,
+            "p95": 0.00018672022116969261,
+            "rms": 0.00018662252984641027
+          },
+          "xy_speed_m_s": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 1.9400234668625892e-07,
+            "mean": 1.7221291163393225e-07,
+            "p95": 1.9178373288460706e-07,
+            "rms": 1.7266425040751088e-07
+          }
+        },
+        "final_samples": 401,
+        "final_window_complete": true,
+        "goal_hold_position_speed_balance": {
+          "complete": true,
+          "confirmation_s": 36.99999999999945,
+          "entry_s": 34.99999999999945,
+          "final_good_tail_start_s": 34.99999999999945,
+          "later_qualifying_exits": []
+        },
+        "goal_hold_total_angular": {
+          "complete": true,
+          "confirmation_s": 36.99999999999945,
+          "entry_s": 34.99999999999945,
+          "final_good_tail_start_s": 34.99999999999945,
+          "later_qualifying_exits": []
+        },
+        "historical_world_z_four_condition_passed": true,
+        "position_speed_balance_passed": true,
+        "required_settling_passed": true,
+        "total_angular_rotation_passed": true
+      },
+      "tracking": {
+        "final_goal_error_m": 0.007278634320768195,
+        "full_timed_peak_m": 0.049494731120223685,
+        "moving_geometric_peak_m": 0.03912849098754589,
+        "moving_geometric_rms_m": 0.013538063644819997,
+        "moving_timed_rms_m": 0.024101752133100725
+      }
+    },
+    "eight_m100_N": {
+      "attitude": {
+        "absolute_tilt_peak_deg": 11.870578198750998,
+        "native_up_peak_deg": 2.879921790381947,
+        "native_up_rms_deg": 0.46906786859411226
+      },
+      "case_id": "eight_m100_N",
+      "clock": {
+        "end": 133.0,
+        "final_start": 131.0,
+        "moving_end": 123.0,
+        "start": 3.0
+      },
+      "commands": {
+        "applied_bounds_ok": true,
+        "applied_peak_abs": [
+          1.0174117541940002,
+          0.5440672868851404,
+          0.5212495138388819,
+          0.3654530418807243,
+          0.0533304157774486
+        ],
+        "clip_identity": true,
+        "dimensional_applied_step_peak": [
+          0.5897357411202537,
+          0.4643801014272274,
+          0.35700025014617365,
+          0.3304257003149237,
+          0.048550781208443465
+        ],
+        "final_unheld_excluded": true,
+        "held_seconds": 132.99999999995154,
+        "original_design": {
+          "applied_exceeded_any_seconds": 0.04499999999995907,
+          "clipped_any_seconds": 0.04499999999995907,
+          "clipped_each_seconds": [
+            0.0,
+            0.0,
+            0.0,
+            0.04499999999995907,
+            0.0
+          ],
+          "normalized_step": {
+            "complete": true,
+            "count": 26600,
+            "finite_count": 26600,
+            "maximum": 1.2764780867144354,
+            "mean": 0.014365428877519845,
+            "p95": 0.07971472985374216,
+            "rms": 0.05136943720157388
+          }
+        },
+        "own": {
+          "applied_exceeded_any_seconds": 0.0,
+          "clipped_any_seconds": 0.0,
+          "clipped_each_seconds": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "normalized_step": {
+            "complete": true,
+            "count": 26600,
+            "finite_count": 26600,
+            "maximum": 0.9289616108033653,
+            "mean": 0.012209032649730429,
+            "p95": 0.06871932694508678,
+            "rms": 0.041092613862135724
+          }
+        },
+        "previous_applied_identity": true,
+        "requested_peak_abs": [
+          1.0174117541940002,
+          0.5440672868851404,
+          0.5212495138388819,
+          0.3654530418807243,
+          0.0533304157774486
+        ]
+      },
+      "completed": true,
+      "decision": "LIMITATIONS_REMAIN",
+      "evidence_valid": true,
+      "failure": null,
+      "integrity": {
+        "applied_bounds": true,
+        "clipping_identity": true,
+        "contiguous_native_grid": true,
+        "finite_state_and_commands": true,
+        "free_heading": true,
+        "held_mask": true,
+        "native_feedback": true,
+        "native_observer_single_update": true,
+        "no_live_truth_read": true,
+        "operating_bounds": true,
+        "original_reference_acceleration": true,
+        "original_reference_velocity": true,
+        "original_reference_xy": true,
+        "outer_case_identity": true,
+        "outer_post_run_integrity_passed": true,
+        "physical_previous_input_matches": true,
+        "previous_input_identity": true
+      },
+      "motion": {
+        "acceleration_50ms_3d_peak_m_s2": 4.640131294301343,
+        "accumulated_abs_world_z_rotation_rad": 18.787710555703157,
+        "planar_speed_peak_m_s": 0.25727191068482796,
+        "total_angular_speed_peak_rad_s": 1.1140909150378475,
+        "world_z_speed_peak_rad_s": 0.7474042058682108
+      },
+      "outer_outcome": {
+        "acceptance_not_automatic": true,
+        "actual_end_s": 132.99999999995154,
+        "baseline_all79_exact": true,
+        "case_id": "eight_m100_N",
+        "controller_or_default_changed": false,
+        "inherited_summary_completed": true,
+        "iteration": "I-91",
+        "native_run_returned": true,
+        "physical_failure": null,
+        "physical_horizon_reached": true,
+        "post_run_integrity_passed": true,
+        "qualification": "Physical early stops remain scientific outcomes, separately from process and record integrity.",
+        "recorded_rows": 26601,
+        "runner_recording_completed": true
+      },
+      "performance_checks": [
+        {
+          "actual": true,
+          "limit": true,
+          "name": "complete_no_physical_failure",
+          "passed": true
+        },
+        {
+          "actual": 0.015204919746740604,
+          "limit": 0.05,
+          "name": "moving_geometric_rms_m",
+          "passed": true
+        },
+        {
+          "actual": 0.044291920601136986,
+          "limit": 0.15,
+          "name": "moving_geometric_peak_m",
+          "passed": true
+        },
+        {
+          "actual": 0.023362223493781867,
+          "limit": 0.075,
+          "name": "moving_timed_rms_m",
+          "passed": true
+        },
+        {
+          "actual": 0.07216743127447277,
+          "limit": 0.25,
+          "name": "full_timed_peak_m",
+          "passed": true
+        },
+        {
+          "actual": 2.879921790381947,
+          "limit": 10.0,
+          "name": "native_up_peak_deg",
+          "passed": true
+        },
+        {
+          "actual": 0.46906786859411226,
+          "limit": 3.0,
+          "name": "native_up_rms_deg",
+          "passed": true
+        },
+        {
+          "actual": 11.870578198750998,
+          "limit": 25.0,
+          "name": "absolute_tilt_peak_deg",
+          "passed": true
+        },
+        {
+          "actual": 0.25727191068482796,
+          "limit": 0.5,
+          "name": "planar_speed_peak_m_s",
+          "passed": true
+        },
+        {
+          "actual": 4.640131294301343,
+          "limit": 8.0,
+          "name": "acceleration_50ms_3d_peak_m_s2",
+          "passed": true
+        },
+        {
+          "actual": true,
+          "limit": true,
+          "name": "final2s_position_speed_balance",
+          "passed": true
+        },
+        {
+          "actual": false,
+          "limit": true,
+          "name": "final2s_full_platform_rotation",
+          "passed": false
+        }
+      ],
+      "performance_passed": false,
+      "phase_rad": -1.0,
+      "recovery": {
+        "good_fraction_moving": 0.5575833333333333,
+        "qualifying_departures": [
+          {
+            "duration_s": 0.3099999999999383,
+            "end_s": 16.635000000000975,
+            "peak_geometric_distance_m": 0.011919977369871262,
+            "right_censored": false,
+            "start_s": 16.325000000001037,
+            "subsequent_2s_entry_s": 25.00999999999931
+          },
+          {
+            "duration_s": 0.15999999999996817,
+            "end_s": 20.58000000000019,
+            "peak_geometric_distance_m": 0.0013506161488537993,
+            "right_censored": false,
+            "start_s": 20.420000000000222,
+            "subsequent_2s_entry_s": 25.00999999999931
+          },
+          {
+            "duration_s": 0.2849999999999433,
+            "end_s": 20.970000000000113,
+            "peak_geometric_distance_m": 0.007833973018696313,
+            "right_censored": false,
+            "start_s": 20.68500000000017,
+            "subsequent_2s_entry_s": 25.00999999999931
+          },
+          {
+            "duration_s": 0.23499999999995325,
+            "end_s": 21.315000000000044,
+            "peak_geometric_distance_m": 0.017213089111861205,
+            "right_censored": false,
+            "start_s": 21.08000000000009,
+            "subsequent_2s_entry_s": 25.00999999999931
+          },
+          {
+            "duration_s": 1.7649999999996488,
+            "end_s": 23.08999999999969,
+            "peak_geometric_distance_m": 0.029150673208514062,
+            "right_censored": false,
+            "start_s": 21.325000000000042,
+            "subsequent_2s_entry_s": 25.00999999999931
+          },
+          {
+            "duration_s": 0.32499999999993534,
+            "end_s": 25.00499999999931,
+            "peak_geometric_distance_m": 0.00816781816953209,
+            "right_censored": false,
+            "start_s": 24.679999999999374,
+            "subsequent_2s_entry_s": 25.00999999999931
+          },
+          {
+            "duration_s": 0.24000000000012278,
+            "end_s": 37.59000000000078,
+            "peak_geometric_distance_m": 0.0076467674025534884,
+            "right_censored": false,
+            "start_s": 37.350000000000655,
+            "subsequent_2s_entry_s": 52.62500000000847
+          },
+          {
+            "duration_s": 0.10500000000005372,
+            "end_s": 39.90000000000196,
+            "peak_geometric_distance_m": 0.008362787281733388,
+            "right_censored": false,
+            "start_s": 39.795000000001906,
+            "subsequent_2s_entry_s": 52.62500000000847
+          },
+          {
+            "duration_s": 0.17500000000008953,
+            "end_s": 41.105000000002576,
+            "peak_geometric_distance_m": 0.020687698947680643,
+            "right_censored": false,
+            "start_s": 40.93000000000249,
+            "subsequent_2s_entry_s": 52.62500000000847
+          },
+          {
+            "duration_s": 3.2200000000016473,
+            "end_s": 44.51500000000432,
+            "peak_geometric_distance_m": 0.034442848494858354,
+            "right_censored": false,
+            "start_s": 41.29500000000267,
+            "subsequent_2s_entry_s": 52.62500000000847
+          },
+          {
+            "duration_s": 0.22000000000011255,
+            "end_s": 46.99500000000559,
+            "peak_geometric_distance_m": 0.012921785084679588,
+            "right_censored": false,
+            "start_s": 46.77500000000548,
+            "subsequent_2s_entry_s": 52.62500000000847
+          },
+          {
+            "duration_s": 0.20000000000010232,
+            "end_s": 47.34500000000577,
+            "peak_geometric_distance_m": 0.013332699291562656,
+            "right_censored": false,
+            "start_s": 47.145000000005666,
+            "subsequent_2s_entry_s": 52.62500000000847
+          },
+          {
+            "duration_s": 0.11000000000005627,
+            "end_s": 47.46500000000583,
+            "peak_geometric_distance_m": 0.010010850034917034,
+            "right_censored": false,
+            "start_s": 47.355000000005774,
+            "subsequent_2s_entry_s": 52.62500000000847
+          },
+          {
+            "duration_s": 0.10000000000005116,
+            "end_s": 47.70000000000595,
+            "peak_geometric_distance_m": 0.008244930111603873,
+            "right_censored": false,
+            "start_s": 47.6000000000059,
+            "subsequent_2s_entry_s": 52.62500000000847
+          },
+          {
+            "duration_s": 0.10000000000005116,
+            "end_s": 47.82000000000601,
+            "peak_geometric_distance_m": 0.005860438161728633,
+            "right_censored": false,
+            "start_s": 47.72000000000596,
+            "subsequent_2s_entry_s": 52.62500000000847
+          },
+          {
+            "duration_s": 1.5450000000007904,
+            "end_s": 49.40000000000682,
+            "peak_geometric_distance_m": 0.015815044456310764,
+            "right_censored": false,
+            "start_s": 47.85500000000603,
+            "subsequent_2s_entry_s": 52.62500000000847
+          },
+          {
+            "duration_s": 1.5400000000007878,
+            "end_s": 51.02500000000765,
+            "peak_geometric_distance_m": 0.02948092383898421,
+            "right_censored": false,
+            "start_s": 49.48500000000686,
+            "subsequent_2s_entry_s": 52.62500000000847
+          },
+          {
+            "duration_s": 0.1300000000000665,
+            "end_s": 51.3150000000078,
+            "peak_geometric_distance_m": 0.017388567005233144,
+            "right_censored": false,
+            "start_s": 51.18500000000773,
+            "subsequent_2s_entry_s": 52.62500000000847
+          },
+          {
+            "duration_s": 0.12000000000006139,
+            "end_s": 55.71000000001005,
+            "peak_geometric_distance_m": 0.009174082525842482,
+            "right_censored": false,
+            "start_s": 55.59000000000999,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 0.2500000000001279,
+            "end_s": 56.30500000001035,
+            "peak_geometric_distance_m": 0.0190047476718164,
+            "right_censored": false,
+            "start_s": 56.055000000010224,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 0.5100000000002609,
+            "end_s": 56.91000000001066,
+            "peak_geometric_distance_m": 0.020695671080276756,
+            "right_censored": false,
+            "start_s": 56.4000000000104,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 0.2500000000001279,
+            "end_s": 58.29500000001137,
+            "peak_geometric_distance_m": 0.011992299064932061,
+            "right_censored": false,
+            "start_s": 58.04500000001124,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 0.12000000000006139,
+            "end_s": 59.085000000011775,
+            "peak_geometric_distance_m": 0.003962856347814928,
+            "right_censored": false,
+            "start_s": 58.96500000001171,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 0.1300000000000665,
+            "end_s": 59.615000000012046,
+            "peak_geometric_distance_m": 0.0035623779324802725,
+            "right_censored": false,
+            "start_s": 59.48500000001198,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 0.12500000000006395,
+            "end_s": 60.56000000001253,
+            "peak_geometric_distance_m": 0.0044500030636056495,
+            "right_censored": false,
+            "start_s": 60.435000000012465,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 0.24000000000012278,
+            "end_s": 60.9000000000127,
+            "peak_geometric_distance_m": 0.007469882726587587,
+            "right_censored": false,
+            "start_s": 60.66000000001258,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 0.22000000000011255,
+            "end_s": 61.235000000012874,
+            "peak_geometric_distance_m": 0.011932872320953077,
+            "right_censored": false,
+            "start_s": 61.01500000001276,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 1.3600000000006958,
+            "end_s": 62.61000000001358,
+            "peak_geometric_distance_m": 0.03143185311103711,
+            "right_censored": false,
+            "start_s": 61.25000000001288,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 0.22000000000011255,
+            "end_s": 62.98500000001377,
+            "peak_geometric_distance_m": 0.013328928252023316,
+            "right_censored": false,
+            "start_s": 62.76500000001366,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 0.26500000000013557,
+            "end_s": 63.65500000001411,
+            "peak_geometric_distance_m": 0.007074831478047874,
+            "right_censored": false,
+            "start_s": 63.39000000001398,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 0.2549999999997681,
+            "end_s": 64.72500000001362,
+            "peak_geometric_distance_m": 0.014127540649327594,
+            "right_censored": false,
+            "start_s": 64.47000000001385,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 0.3999999999996362,
+            "end_s": 65.66500000001277,
+            "peak_geometric_distance_m": 0.019511934925531157,
+            "right_censored": false,
+            "start_s": 65.26500000001313,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 0.45999999999958163,
+            "end_s": 66.87500000001167,
+            "peak_geometric_distance_m": 0.010777074220223603,
+            "right_censored": false,
+            "start_s": 66.41500000001209,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 0.3449999999996862,
+            "end_s": 67.26000000001132,
+            "peak_geometric_distance_m": 0.013215652677009467,
+            "right_censored": false,
+            "start_s": 66.91500000001163,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 0.3149999999997135,
+            "end_s": 67.610000000011,
+            "peak_geometric_distance_m": 0.013324557222607272,
+            "right_censored": false,
+            "start_s": 67.29500000001129,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 0.14499999999986812,
+            "end_s": 67.77500000001085,
+            "peak_geometric_distance_m": 0.004559032569166567,
+            "right_censored": false,
+            "start_s": 67.63000000001098,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 0.1899999999998272,
+            "end_s": 68.03000000001062,
+            "peak_geometric_distance_m": 0.007408148315081594,
+            "right_censored": false,
+            "start_s": 67.84000000001079,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 0.15499999999985903,
+            "end_s": 68.20000000001046,
+            "peak_geometric_distance_m": 0.007356099903169578,
+            "right_censored": false,
+            "start_s": 68.0450000000106,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 1.2649999999988495,
+            "end_s": 71.48500000000747,
+            "peak_geometric_distance_m": 0.02669087075400996,
+            "right_censored": false,
+            "start_s": 70.22000000000862,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 1.1899999999989177,
+            "end_s": 73.84000000000533,
+            "peak_geometric_distance_m": 0.005369507059861572,
+            "right_censored": false,
+            "start_s": 72.65000000000641,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 0.8599999999992178,
+            "end_s": 74.88000000000439,
+            "peak_geometric_distance_m": 0.006307758155199485,
+            "right_censored": false,
+            "start_s": 74.02000000000517,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 0.3899999999996453,
+            "end_s": 75.33500000000397,
+            "peak_geometric_distance_m": 0.01139171893721844,
+            "right_censored": false,
+            "start_s": 74.94500000000433,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 0.10999999999989996,
+            "end_s": 77.10500000000236,
+            "peak_geometric_distance_m": 0.004829241472807086,
+            "right_censored": false,
+            "start_s": 76.99500000000246,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 0.14499999999986812,
+            "end_s": 77.65000000000187,
+            "peak_geometric_distance_m": 0.008860986768164351,
+            "right_censored": false,
+            "start_s": 77.505000000002,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 0.36499999999966803,
+            "end_s": 78.39500000000119,
+            "peak_geometric_distance_m": 0.015823836487482593,
+            "right_censored": false,
+            "start_s": 78.03000000000152,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 1.269999999998845,
+            "end_s": 80.0349999999997,
+            "peak_geometric_distance_m": 0.02660035802684504,
+            "right_censored": false,
+            "start_s": 78.76500000000085,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 0.09999999999990905,
+            "end_s": 80.18999999999956,
+            "peak_geometric_distance_m": 0.019297984181800683,
+            "right_censored": false,
+            "start_s": 80.08999999999965,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 0.28999999999973625,
+            "end_s": 81.07499999999875,
+            "peak_geometric_distance_m": 0.009085523588368206,
+            "right_censored": false,
+            "start_s": 80.78499999999902,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 0.17499999999984084,
+            "end_s": 81.25999999999858,
+            "peak_geometric_distance_m": 0.004206567547480654,
+            "right_censored": false,
+            "start_s": 81.08499999999874,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 0.19499999999982265,
+            "end_s": 82.49999999999746,
+            "peak_geometric_distance_m": 0.009363414009436804,
+            "right_censored": false,
+            "start_s": 82.30499999999763,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 0.27999999999974534,
+            "end_s": 85.12999999999506,
+            "peak_geometric_distance_m": 0.01638989679314206,
+            "right_censored": false,
+            "start_s": 84.84999999999532,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 3.724999999996612,
+            "end_s": 88.98499999999156,
+            "peak_geometric_distance_m": 0.03409842115343997,
+            "right_censored": false,
+            "start_s": 85.25999999999495,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 0.8099999999992633,
+            "end_s": 90.30499999999036,
+            "peak_geometric_distance_m": 0.01837481639994457,
+            "right_censored": false,
+            "start_s": 89.4949999999911,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 3.2449999999970487,
+            "end_s": 93.61999999998734,
+            "peak_geometric_distance_m": 0.044291920601136986,
+            "right_censored": false,
+            "start_s": 90.3749999999903,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 0.24499999999977717,
+            "end_s": 94.6599999999864,
+            "peak_geometric_distance_m": 0.0026568367897132758,
+            "right_censored": false,
+            "start_s": 94.41499999998662,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 2.1349999999980582,
+            "end_s": 99.47499999998202,
+            "peak_geometric_distance_m": 0.027668271880368852,
+            "right_censored": false,
+            "start_s": 97.33999999998396,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 3.999999999996362,
+            "end_s": 103.87499999997802,
+            "peak_geometric_distance_m": 0.03752555645880423,
+            "right_censored": false,
+            "start_s": 99.87499999998165,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 0.4099999999996271,
+            "end_s": 105.99999999997608,
+            "peak_geometric_distance_m": 0.0067690811615156435,
+            "right_censored": false,
+            "start_s": 105.58999999997646,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 0.209999999999809,
+            "end_s": 107.86499999997439,
+            "peak_geometric_distance_m": 0.018266506279021388,
+            "right_censored": false,
+            "start_s": 107.65499999997458,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 3.9049999999964484,
+            "end_s": 111.94999999997067,
+            "peak_geometric_distance_m": 0.039506928978810925,
+            "right_censored": false,
+            "start_s": 108.04499999997422,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 0.23999999999978172,
+            "end_s": 112.82499999996988,
+            "peak_geometric_distance_m": 0.00429787363548987,
+            "right_censored": false,
+            "start_s": 112.5849999999701,
+            "subsequent_2s_entry_s": 117.61499999996552
+          },
+          {
+            "duration_s": 3.1449999999971396,
+            "end_s": 116.01499999996697,
+            "peak_geometric_distance_m": 0.03829727728406917,
+            "right_censored": false,
+            "start_s": 112.86999999996983,
+            "subsequent_2s_entry_s": 117.61499999996552
+          }
+        ],
+        "scope": "Descriptive whole-route on-path/clocked-motion band excursions and returns. Time since first qualifying departure or planned goal-hold start is not measured latency from an identified physical terrain impact. No spatial branch forecast or exact contact causation claim."
+      },
+      "route_id": "eight",
+      "rows": 26601,
+      "settling": {
+        "final2s": {
+          "absolute_tilt_deg": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 7.56044856192041,
+            "mean": 7.558426407846771,
+            "p95": 7.560123481169582,
+            "rms": 7.558426457489231
+          },
+          "goal_distance_m": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.0009699546963116679,
+            "mean": 0.0008588144023923466,
+            "p95": 0.0009451519643476809,
+            "rms": 0.0008596530454785263
+          },
+          "native_up_error_deg": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.004224987805948504,
+            "mean": 0.002937981472758807,
+            "p95": 0.004040434436734232,
+            "rms": 0.0030061118829179177
+          },
+          "total_angular_speed_rad_s": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.10730003833535696,
+            "mean": 0.1070125830025551,
+            "p95": 0.10728635873659671,
+            "rms": 0.1070128002457753
+          },
+          "world_z_speed_abs_rad_s": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.10637086197686024,
+            "mean": 0.10608196354588863,
+            "p95": 0.10635645544990077,
+            "rms": 0.10608218100387319
+          },
+          "xy_speed_m_s": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.0002895510919550318,
+            "mean": 0.000221782775659677,
+            "p95": 0.0002823653299770833,
+            "rms": 0.00022464472090373265
+          }
+        },
+        "final_samples": 401,
+        "final_window_complete": true,
+        "goal_hold_position_speed_balance": {
+          "complete": true,
+          "confirmation_s": 124.99999999996062,
+          "entry_s": 122.99999999996062,
+          "final_good_tail_start_s": 122.99999999996062,
+          "later_qualifying_exits": []
+        },
+        "goal_hold_total_angular": {
+          "complete": false,
+          "confirmation_s": null,
+          "entry_s": null,
+          "final_good_tail_start_s": null,
+          "later_qualifying_exits": []
+        },
+        "historical_world_z_four_condition_passed": false,
+        "position_speed_balance_passed": true,
+        "required_settling_passed": false,
+        "total_angular_rotation_passed": false
+      },
+      "tracking": {
+        "final_goal_error_m": 0.0008772176576942631,
+        "full_timed_peak_m": 0.07216743127447277,
+        "moving_geometric_peak_m": 0.044291920601136986,
+        "moving_geometric_rms_m": 0.015204919746740604,
+        "moving_timed_rms_m": 0.023362223493781867
+      }
+    },
+    "eight_p030_N": {
+      "attitude": {
+        "absolute_tilt_peak_deg": 15.428509034720326,
+        "native_up_peak_deg": 9.83800388871355,
+        "native_up_rms_deg": 0.8917777430679513
+      },
+      "case_id": "eight_p030_N",
+      "clock": {
+        "end": 133.0,
+        "final_start": 131.0,
+        "moving_end": 123.0,
+        "start": 3.0
+      },
+      "commands": {
+        "applied_bounds_ok": true,
+        "applied_peak_abs": [
+          1.5,
+          0.6,
+          0.6,
+          0.12284675968159296,
+          0.6
+        ],
+        "clip_identity": true,
+        "dimensional_applied_step_peak": [
+          2.136603000588649,
+          0.22623151323686178,
+          0.9119441728683364,
+          0.022652474067091914,
+          0.6016575839300093
+        ],
+        "final_unheld_excluded": true,
+        "held_seconds": 132.99999999995154,
+        "original_design": {
+          "applied_exceeded_any_seconds": 0.7049999999994512,
+          "clipped_any_seconds": 0.8699999999993295,
+          "clipped_each_seconds": [
+            0.005000000000002558,
+            0.010000000000005116,
+            0.17499999999985505,
+            0.0,
+            0.7049999999994512
+          ],
+          "normalized_step": {
+            "complete": true,
+            "count": 26600,
+            "finite_count": 26600,
+            "maximum": 2.5201945236878065,
+            "mean": 0.018652528467104138,
+            "p95": 0.08515410501307856,
+            "rms": 0.10537162204597014
+          }
+        },
+        "own": {
+          "applied_exceeded_any_seconds": 0.0,
+          "clipped_any_seconds": 0.7199999999993736,
+          "clipped_each_seconds": [
+            0.005000000000002558,
+            0.010000000000005116,
+            0.17499999999985505,
+            0.0,
+            0.5349999999995134
+          ],
+          "normalized_step": {
+            "complete": true,
+            "count": 26600,
+            "finite_count": 26600,
+            "maximum": 1.8887073047338034,
+            "mean": 0.015695473326939952,
+            "p95": 0.077331486194797,
+            "rms": 0.07436036829155468
+          }
+        },
+        "previous_applied_identity": true,
+        "requested_peak_abs": [
+          2.5734935108713834,
+          0.6252899593944685,
+          2.3264871835119916,
+          0.12284675968159296,
+          1.8719716379460347
+        ]
+      },
+      "completed": true,
+      "decision": "LIMITATIONS_REMAIN",
+      "evidence_valid": true,
+      "failure": null,
+      "integrity": {
+        "applied_bounds": true,
+        "clipping_identity": true,
+        "contiguous_native_grid": true,
+        "finite_state_and_commands": true,
+        "free_heading": true,
+        "held_mask": true,
+        "native_feedback": true,
+        "native_observer_single_update": true,
+        "no_live_truth_read": true,
+        "operating_bounds": true,
+        "original_reference_acceleration": true,
+        "original_reference_velocity": true,
+        "original_reference_xy": true,
+        "outer_case_identity": true,
+        "outer_post_run_integrity_passed": true,
+        "physical_previous_input_matches": true,
+        "previous_input_identity": true
+      },
+      "motion": {
+        "acceleration_50ms_3d_peak_m_s2": 7.3005163879775195,
+        "accumulated_abs_world_z_rotation_rad": 23.90167791654214,
+        "planar_speed_peak_m_s": 0.6488679769311219,
+        "total_angular_speed_peak_rad_s": 4.165834754471051,
+        "world_z_speed_peak_rad_s": 3.917105777127123
+      },
+      "outer_outcome": {
+        "acceptance_not_automatic": true,
+        "actual_end_s": 132.99999999995154,
+        "baseline_all79_exact": null,
+        "case_id": "eight_p030_N",
+        "controller_or_default_changed": false,
+        "inherited_summary_completed": true,
+        "iteration": "I-91",
+        "native_run_returned": true,
+        "physical_failure": null,
+        "physical_horizon_reached": true,
+        "post_run_integrity_passed": true,
+        "qualification": "Physical early stops remain scientific outcomes, separately from process and record integrity.",
+        "recorded_rows": 26601,
+        "runner_recording_completed": true
+      },
+      "performance_checks": [
+        {
+          "actual": true,
+          "limit": true,
+          "name": "complete_no_physical_failure",
+          "passed": true
+        },
+        {
+          "actual": 0.032212025573131506,
+          "limit": 0.05,
+          "name": "moving_geometric_rms_m",
+          "passed": true
+        },
+        {
+          "actual": 0.2314499212040632,
+          "limit": 0.15,
+          "name": "moving_geometric_peak_m",
+          "passed": false
+        },
+        {
+          "actual": 0.04418434950508809,
+          "limit": 0.075,
+          "name": "moving_timed_rms_m",
+          "passed": true
+        },
+        {
+          "actual": 0.2914724929355269,
+          "limit": 0.25,
+          "name": "full_timed_peak_m",
+          "passed": false
+        },
+        {
+          "actual": 9.83800388871355,
+          "limit": 10.0,
+          "name": "native_up_peak_deg",
+          "passed": true
+        },
+        {
+          "actual": 0.8917777430679513,
+          "limit": 3.0,
+          "name": "native_up_rms_deg",
+          "passed": true
+        },
+        {
+          "actual": 15.428509034720326,
+          "limit": 25.0,
+          "name": "absolute_tilt_peak_deg",
+          "passed": true
+        },
+        {
+          "actual": 0.6488679769311219,
+          "limit": 0.5,
+          "name": "planar_speed_peak_m_s",
+          "passed": false
+        },
+        {
+          "actual": 7.3005163879775195,
+          "limit": 8.0,
+          "name": "acceleration_50ms_3d_peak_m_s2",
+          "passed": true
+        },
+        {
+          "actual": true,
+          "limit": true,
+          "name": "final2s_position_speed_balance",
+          "passed": true
+        },
+        {
+          "actual": false,
+          "limit": true,
+          "name": "final2s_full_platform_rotation",
+          "passed": false
+        }
+      ],
+      "performance_passed": false,
+      "phase_rad": 0.3,
+      "recovery": {
+        "good_fraction_moving": 0.614625,
+        "qualifying_departures": [
+          {
+            "duration_s": 0.31999999999993634,
+            "end_s": 16.690000000000964,
+            "peak_geometric_distance_m": 0.01250864153597011,
+            "right_censored": false,
+            "start_s": 16.370000000001028,
+            "subsequent_2s_entry_s": 19.47000000000041
+          },
+          {
+            "duration_s": 0.3099999999999383,
+            "end_s": 21.93499999999992,
+            "peak_geometric_distance_m": 0.01467882211391635,
+            "right_censored": false,
+            "start_s": 21.624999999999982,
+            "subsequent_2s_entry_s": 24.589999999999392
+          },
+          {
+            "duration_s": 0.4049999999999194,
+            "end_s": 23.379999999999633,
+            "peak_geometric_distance_m": 0.0139850514418246,
+            "right_censored": false,
+            "start_s": 22.974999999999714,
+            "subsequent_2s_entry_s": 24.589999999999392
+          },
+          {
+            "duration_s": 0.25499999999994927,
+            "end_s": 24.584999999999393,
+            "peak_geometric_distance_m": 0.010945082191666313,
+            "right_censored": false,
+            "start_s": 24.329999999999444,
+            "subsequent_2s_entry_s": 24.589999999999392
+          },
+          {
+            "duration_s": 0.42999999999991445,
+            "end_s": 30.53499999999821,
+            "peak_geometric_distance_m": 0.008358388918677687,
+            "right_censored": false,
+            "start_s": 30.104999999998295,
+            "subsequent_2s_entry_s": 37.80500000000089
+          },
+          {
+            "duration_s": 0.6299999999998747,
+            "end_s": 31.219999999998073,
+            "peak_geometric_distance_m": 0.009131136533761899,
+            "right_censored": false,
+            "start_s": 30.5899999999982,
+            "subsequent_2s_entry_s": 37.80500000000089
+          },
+          {
+            "duration_s": 0.2999999999999403,
+            "end_s": 31.564999999998005,
+            "peak_geometric_distance_m": 0.009912553488071695,
+            "right_censored": false,
+            "start_s": 31.264999999998064,
+            "subsequent_2s_entry_s": 37.80500000000089
+          },
+          {
+            "duration_s": 0.0999999999999801,
+            "end_s": 31.749999999997968,
+            "peak_geometric_distance_m": 0.010307321469527531,
+            "right_censored": false,
+            "start_s": 31.649999999997988,
+            "subsequent_2s_entry_s": 37.80500000000089
+          },
+          {
+            "duration_s": 0.17000000000008697,
+            "end_s": 32.19999999999802,
+            "peak_geometric_distance_m": 0.011431862500477124,
+            "right_censored": false,
+            "start_s": 32.02999999999793,
+            "subsequent_2s_entry_s": 37.80500000000089
+          },
+          {
+            "duration_s": 1.0650000000005448,
+            "end_s": 33.51499999999869,
+            "peak_geometric_distance_m": 0.009813252366854578,
+            "right_censored": false,
+            "start_s": 32.44999999999815,
+            "subsequent_2s_entry_s": 37.80500000000089
+          },
+          {
+            "duration_s": 0.24000000000012278,
+            "end_s": 37.57500000000077,
+            "peak_geometric_distance_m": 0.0088768255794887,
+            "right_censored": false,
+            "start_s": 37.33500000000065,
+            "subsequent_2s_entry_s": 37.80500000000089
+          },
+          {
+            "duration_s": 0.1800000000000921,
+            "end_s": 37.800000000000885,
+            "peak_geometric_distance_m": 0.008772237304634679,
+            "right_censored": false,
+            "start_s": 37.62000000000079,
+            "subsequent_2s_entry_s": 37.80500000000089
+          },
+          {
+            "duration_s": 1.8350000000009388,
+            "end_s": 43.55500000000383,
+            "peak_geometric_distance_m": 0.03249068602018547,
+            "right_censored": false,
+            "start_s": 41.72000000000289,
+            "subsequent_2s_entry_s": 72.74000000000633
+          },
+          {
+            "duration_s": 0.15000000000007674,
+            "end_s": 45.14000000000464,
+            "peak_geometric_distance_m": 0.00808247950967687,
+            "right_censored": false,
+            "start_s": 44.990000000004564,
+            "subsequent_2s_entry_s": 72.74000000000633
+          },
+          {
+            "duration_s": 0.14000000000007162,
+            "end_s": 47.36500000000578,
+            "peak_geometric_distance_m": 0.011551176947334466,
+            "right_censored": false,
+            "start_s": 47.22500000000571,
+            "subsequent_2s_entry_s": 72.74000000000633
+          },
+          {
+            "duration_s": 0.5750000000002942,
+            "end_s": 48.510000000006364,
+            "peak_geometric_distance_m": 0.007636431578722704,
+            "right_censored": false,
+            "start_s": 47.93500000000607,
+            "subsequent_2s_entry_s": 72.74000000000633
+          },
+          {
+            "duration_s": 2.320000000001187,
+            "end_s": 51.150000000007715,
+            "peak_geometric_distance_m": 0.026182752865933745,
+            "right_censored": false,
+            "start_s": 48.83000000000653,
+            "subsequent_2s_entry_s": 72.74000000000633
+          },
+          {
+            "duration_s": 2.4050000000012304,
+            "end_s": 54.240000000009296,
+            "peak_geometric_distance_m": 0.018874933247138657,
+            "right_censored": false,
+            "start_s": 51.835000000008066,
+            "subsequent_2s_entry_s": 72.74000000000633
+          },
+          {
+            "duration_s": 2.2200000000011357,
+            "end_s": 56.760000000010585,
+            "peak_geometric_distance_m": 0.02289432132344957,
+            "right_censored": false,
+            "start_s": 54.54000000000945,
+            "subsequent_2s_entry_s": 72.74000000000633
+          },
+          {
+            "duration_s": 0.11000000000005627,
+            "end_s": 56.90500000001066,
+            "peak_geometric_distance_m": 0.01859905952007017,
+            "right_censored": false,
+            "start_s": 56.7950000000106,
+            "subsequent_2s_entry_s": 72.74000000000633
+          },
+          {
+            "duration_s": 0.21000000000010743,
+            "end_s": 58.80000000001163,
+            "peak_geometric_distance_m": 0.012531357756445696,
+            "right_censored": false,
+            "start_s": 58.59000000001152,
+            "subsequent_2s_entry_s": 72.74000000000633
+          },
+          {
+            "duration_s": 0.10500000000005372,
+            "end_s": 58.92500000001169,
+            "peak_geometric_distance_m": 0.00699521246387923,
+            "right_censored": false,
+            "start_s": 58.82000000001164,
+            "subsequent_2s_entry_s": 72.74000000000633
+          },
+          {
+            "duration_s": 0.49500000000025324,
+            "end_s": 59.45000000001196,
+            "peak_geometric_distance_m": 0.004196649899864948,
+            "right_censored": false,
+            "start_s": 58.95500000001171,
+            "subsequent_2s_entry_s": 72.74000000000633
+          },
+          {
+            "duration_s": 0.1800000000000921,
+            "end_s": 59.670000000012074,
+            "peak_geometric_distance_m": 0.004168357170245935,
+            "right_censored": false,
+            "start_s": 59.49000000001198,
+            "subsequent_2s_entry_s": 72.74000000000633
+          },
+          {
+            "duration_s": 0.11000000000005627,
+            "end_s": 61.0850000000128,
+            "peak_geometric_distance_m": 0.0008980343689523782,
+            "right_censored": false,
+            "start_s": 60.97500000001274,
+            "subsequent_2s_entry_s": 72.74000000000633
+          },
+          {
+            "duration_s": 0.12000000000006139,
+            "end_s": 61.22500000001287,
+            "peak_geometric_distance_m": 0.0023822732439940965,
+            "right_censored": false,
+            "start_s": 61.10500000001281,
+            "subsequent_2s_entry_s": 72.74000000000633
+          },
+          {
+            "duration_s": 0.6650000000003402,
+            "end_s": 62.22000000001338,
+            "peak_geometric_distance_m": 0.012008079237047373,
+            "right_censored": false,
+            "start_s": 61.55500000001304,
+            "subsequent_2s_entry_s": 72.74000000000633
+          },
+          {
+            "duration_s": 0.3950000000002021,
+            "end_s": 62.680000000013614,
+            "peak_geometric_distance_m": 0.005451291814595698,
+            "right_censored": false,
+            "start_s": 62.28500000001341,
+            "subsequent_2s_entry_s": 72.74000000000633
+          },
+          {
+            "duration_s": 0.25500000000013046,
+            "end_s": 63.37000000001397,
+            "peak_geometric_distance_m": 0.0036859034302032124,
+            "right_censored": false,
+            "start_s": 63.115000000013836,
+            "subsequent_2s_entry_s": 72.74000000000633
+          },
+          {
+            "duration_s": 0.20499999999982066,
+            "end_s": 64.1950000000141,
+            "peak_geometric_distance_m": 0.001878718663623378,
+            "right_censored": false,
+            "start_s": 63.990000000014284,
+            "subsequent_2s_entry_s": 72.74000000000633
+          },
+          {
+            "duration_s": 1.4499999999986812,
+            "end_s": 66.48000000001203,
+            "peak_geometric_distance_m": 0.022855024750601687,
+            "right_censored": false,
+            "start_s": 65.03000000001335,
+            "subsequent_2s_entry_s": 72.74000000000633
+          },
+          {
+            "duration_s": 0.5949999999994589,
+            "end_s": 67.56500000001104,
+            "peak_geometric_distance_m": 0.016650951037813718,
+            "right_censored": false,
+            "start_s": 66.97000000001158,
+            "subsequent_2s_entry_s": 72.74000000000633
+          },
+          {
+            "duration_s": 0.1999999999998181,
+            "end_s": 68.1600000000105,
+            "peak_geometric_distance_m": 0.016104071139554116,
+            "right_censored": false,
+            "start_s": 67.96000000001068,
+            "subsequent_2s_entry_s": 72.74000000000633
+          },
+          {
+            "duration_s": 0.6099999999994452,
+            "end_s": 68.98000000000975,
+            "peak_geometric_distance_m": 0.02228408883644446,
+            "right_censored": false,
+            "start_s": 68.37000000001031,
+            "subsequent_2s_entry_s": 72.74000000000633
+          },
+          {
+            "duration_s": 1.1399999999989632,
+            "end_s": 71.41500000000754,
+            "peak_geometric_distance_m": 0.02382460520847961,
+            "right_censored": false,
+            "start_s": 70.27500000000857,
+            "subsequent_2s_entry_s": 72.74000000000633
+          },
+          {
+            "duration_s": 0.14499999999986812,
+            "end_s": 71.9000000000071,
+            "peak_geometric_distance_m": 0.013401727636369425,
+            "right_censored": false,
+            "start_s": 71.75500000000723,
+            "subsequent_2s_entry_s": 72.74000000000633
+          },
+          {
+            "duration_s": 0.14999999999986358,
+            "end_s": 75.69500000000365,
+            "peak_geometric_distance_m": 0.0203723301995725,
+            "right_censored": false,
+            "start_s": 75.54500000000378,
+            "subsequent_2s_entry_s": 93.36499999998757
+          },
+          {
+            "duration_s": 0.29999999999972715,
+            "end_s": 76.01500000000335,
+            "peak_geometric_distance_m": 0.019672063737781836,
+            "right_censored": false,
+            "start_s": 75.71500000000363,
+            "subsequent_2s_entry_s": 93.36499999998757
+          },
+          {
+            "duration_s": 0.1049999999999045,
+            "end_s": 78.25500000000132,
+            "peak_geometric_distance_m": 0.008325682928875987,
+            "right_censored": false,
+            "start_s": 78.15000000000141,
+            "subsequent_2s_entry_s": 93.36499999998757
+          },
+          {
+            "duration_s": 0.7899999999992815,
+            "end_s": 79.58000000000011,
+            "peak_geometric_distance_m": 0.02206209706887782,
+            "right_censored": false,
+            "start_s": 78.79000000000083,
+            "subsequent_2s_entry_s": 93.36499999998757
+          },
+          {
+            "duration_s": 0.6499999999994088,
+            "end_s": 80.30999999999945,
+            "peak_geometric_distance_m": 0.012836379015588442,
+            "right_censored": false,
+            "start_s": 79.66000000000004,
+            "subsequent_2s_entry_s": 93.36499999998757
+          },
+          {
+            "duration_s": 0.35499999999967713,
+            "end_s": 81.3499999999985,
+            "peak_geometric_distance_m": 0.02009450968874134,
+            "right_censored": false,
+            "start_s": 80.99499999999883,
+            "subsequent_2s_entry_s": 93.36499999998757
+          },
+          {
+            "duration_s": 0.10999999999989996,
+            "end_s": 82.26499999999767,
+            "peak_geometric_distance_m": 0.019969293983907045,
+            "right_censored": false,
+            "start_s": 82.15499999999777,
+            "subsequent_2s_entry_s": 93.36499999998757
+          },
+          {
+            "duration_s": 0.11499999999989541,
+            "end_s": 83.27999999999675,
+            "peak_geometric_distance_m": 0.013505081206398008,
+            "right_censored": false,
+            "start_s": 83.16499999999685,
+            "subsequent_2s_entry_s": 93.36499999998757
+          },
+          {
+            "duration_s": 0.17499999999984084,
+            "end_s": 84.57999999999556,
+            "peak_geometric_distance_m": 0.019092753096426964,
+            "right_censored": false,
+            "start_s": 84.40499999999572,
+            "subsequent_2s_entry_s": 93.36499999998757
+          },
+          {
+            "duration_s": 3.999999999996362,
+            "end_s": 88.58999999999192,
+            "peak_geometric_distance_m": 0.06201639293449387,
+            "right_censored": false,
+            "start_s": 84.58999999999556,
+            "subsequent_2s_entry_s": 93.36499999998757
+          },
+          {
+            "duration_s": 0.31999999999970896,
+            "end_s": 90.27499999999038,
+            "peak_geometric_distance_m": 0.010432944294569963,
+            "right_censored": false,
+            "start_s": 89.95499999999068,
+            "subsequent_2s_entry_s": 93.36499999998757
+          },
+          {
+            "duration_s": 0.16499999999984993,
+            "end_s": 91.52499999998925,
+            "peak_geometric_distance_m": 0.01705475135745114,
+            "right_censored": false,
+            "start_s": 91.3599999999894,
+            "subsequent_2s_entry_s": 93.36499999998757
+          },
+          {
+            "duration_s": 3.279999999997017,
+            "end_s": 98.8349999999826,
+            "peak_geometric_distance_m": 0.03508430412977857,
+            "right_censored": false,
+            "start_s": 95.55499999998558,
+            "subsequent_2s_entry_s": 109.23999999997314
+          },
+          {
+            "duration_s": 5.249999999995225,
+            "end_s": 108.09499999997418,
+            "peak_geometric_distance_m": 0.2314499212040632,
+            "right_censored": false,
+            "start_s": 102.84499999997895,
+            "subsequent_2s_entry_s": 109.23999999997314
+          },
+          {
+            "duration_s": 1.1299999999989723,
+            "end_s": 109.23499999997314,
+            "peak_geometric_distance_m": 0.023412966622187104,
+            "right_censored": false,
+            "start_s": 108.10499999997417,
+            "subsequent_2s_entry_s": 109.23999999997314
+          }
+        ],
+        "scope": "Descriptive whole-route on-path/clocked-motion band excursions and returns. Time since first qualifying departure or planned goal-hold start is not measured latency from an identified physical terrain impact. No spatial branch forecast or exact contact causation claim."
+      },
+      "route_id": "eight",
+      "rows": 26601,
+      "settling": {
+        "final2s": {
+          "absolute_tilt_deg": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 7.55714650119088,
+            "mean": 7.557140914175265,
+            "p95": 7.557146457814278,
+            "rms": 7.557140914177197
+          },
+          "goal_distance_m": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.00035865634108777684,
+            "mean": 0.00035096029460883975,
+            "p95": 0.00035658992218173737,
+            "rms": 0.0003509698067982163
+          },
+          "native_up_error_deg": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.0005462448539068981,
+            "mean": 0.0004926489574472117,
+            "p95": 0.000542407414610503,
+            "rms": 0.0004936325592742591
+          },
+          "total_angular_speed_rad_s": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.0545323975749297,
+            "mean": 0.05439277096709766,
+            "p95": 0.05451984668877754,
+            "rms": 0.054392837734327376
+          },
+          "world_z_speed_abs_rad_s": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.054058268564931705,
+            "mean": 0.053919860652991355,
+            "p95": 0.05404580316136444,
+            "rms": 0.05391992675584222
+          },
+          "xy_speed_m_s": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 4.134099794421318e-05,
+            "mean": 3.45769930232007e-05,
+            "p95": 3.9938101739456984e-05,
+            "rms": 3.46630133861147e-05
+          }
+        },
+        "final_samples": 401,
+        "final_window_complete": true,
+        "goal_hold_position_speed_balance": {
+          "complete": true,
+          "confirmation_s": 124.99999999996062,
+          "entry_s": 122.99999999996062,
+          "final_good_tail_start_s": 122.99999999996062,
+          "later_qualifying_exits": []
+        },
+        "goal_hold_total_angular": {
+          "complete": false,
+          "confirmation_s": null,
+          "entry_s": null,
+          "final_good_tail_start_s": null,
+          "later_qualifying_exits": []
+        },
+        "historical_world_z_four_condition_passed": false,
+        "position_speed_balance_passed": true,
+        "required_settling_passed": false,
+        "total_angular_rotation_passed": false
+      },
+      "tracking": {
+        "final_goal_error_m": 0.0003538696147389241,
+        "full_timed_peak_m": 0.2914724929355269,
+        "moving_geometric_peak_m": 0.2314499212040632,
+        "moving_geometric_rms_m": 0.032212025573131506,
+        "moving_timed_rms_m": 0.04418434950508809
+      }
+    },
+    "eight_p090_N": {
+      "attitude": {
+        "absolute_tilt_peak_deg": 14.435309325194572,
+        "native_up_peak_deg": 10.236792509029081,
+        "native_up_rms_deg": 1.054250993311689
+      },
+      "case_id": "eight_p090_N",
+      "clock": {
+        "end": 133.0,
+        "final_start": 131.0,
+        "moving_end": 123.0,
+        "start": 3.0
+      },
+      "commands": {
+        "applied_bounds_ok": true,
+        "applied_peak_abs": [
+          0.8717086918994572,
+          0.6,
+          0.494396944564096,
+          0.6,
+          0.12841477885629307
+        ],
+        "clip_identity": true,
+        "dimensional_applied_step_peak": [
+          0.345643452896635,
+          0.8656790010841344,
+          0.32374075148081827,
+          0.6014799888227509,
+          0.039475567075778886
+        ],
+        "final_unheld_excluded": true,
+        "held_seconds": 132.99999999995154,
+        "original_design": {
+          "applied_exceeded_any_seconds": 0.7199999999993452,
+          "clipped_any_seconds": 0.7799999999992906,
+          "clipped_each_seconds": [
+            0.0,
+            0.06999999999993634,
+            0.0,
+            0.7199999999993452,
+            0.0
+          ],
+          "normalized_step": {
+            "complete": true,
+            "count": 26600,
+            "finite_count": 26600,
+            "maximum": 2.3849325519998286,
+            "mean": 0.014869215646175672,
+            "p95": 0.05929782564523092,
+            "rms": 0.103616422303407
+          }
+        },
+        "own": {
+          "applied_exceeded_any_seconds": 0.0,
+          "clipped_any_seconds": 0.6749999999993861,
+          "clipped_each_seconds": [
+            0.0,
+            0.06999999999993634,
+            0.0,
+            0.6049999999994498,
+            0.0
+          ],
+          "normalized_step": {
+            "complete": true,
+            "count": 26600,
+            "finite_count": 26600,
+            "maximum": 1.639482624973017,
+            "mean": 0.012284372159479702,
+            "p95": 0.055770214690767705,
+            "rms": 0.06821889186521571
+          }
+        },
+        "previous_applied_identity": true,
+        "requested_peak_abs": [
+          0.8717086918994572,
+          2.2885856000864857,
+          0.494396944564096,
+          1.885573408060312,
+          0.12841477885629307
+        ]
+      },
+      "completed": true,
+      "decision": "LIMITATIONS_REMAIN",
+      "evidence_valid": true,
+      "failure": null,
+      "integrity": {
+        "applied_bounds": true,
+        "clipping_identity": true,
+        "contiguous_native_grid": true,
+        "finite_state_and_commands": true,
+        "free_heading": true,
+        "held_mask": true,
+        "native_feedback": true,
+        "native_observer_single_update": true,
+        "no_live_truth_read": true,
+        "operating_bounds": true,
+        "original_reference_acceleration": true,
+        "original_reference_velocity": true,
+        "original_reference_xy": true,
+        "outer_case_identity": true,
+        "outer_post_run_integrity_passed": true,
+        "physical_previous_input_matches": true,
+        "previous_input_identity": true
+      },
+      "motion": {
+        "acceleration_50ms_3d_peak_m_s2": 6.970746089959926,
+        "accumulated_abs_world_z_rotation_rad": 12.611635199338679,
+        "planar_speed_peak_m_s": 0.6429223221249933,
+        "total_angular_speed_peak_rad_s": 4.2426070736301735,
+        "world_z_speed_peak_rad_s": 3.9534403135298106
+      },
+      "outer_outcome": {
+        "acceptance_not_automatic": true,
+        "actual_end_s": 132.99999999995154,
+        "baseline_all79_exact": null,
+        "case_id": "eight_p090_N",
+        "controller_or_default_changed": false,
+        "inherited_summary_completed": true,
+        "iteration": "I-91",
+        "native_run_returned": true,
+        "physical_failure": null,
+        "physical_horizon_reached": true,
+        "post_run_integrity_passed": true,
+        "qualification": "Physical early stops remain scientific outcomes, separately from process and record integrity.",
+        "recorded_rows": 26601,
+        "runner_recording_completed": true
+      },
+      "performance_checks": [
+        {
+          "actual": true,
+          "limit": true,
+          "name": "complete_no_physical_failure",
+          "passed": true
+        },
+        {
+          "actual": 0.03276153371951929,
+          "limit": 0.05,
+          "name": "moving_geometric_rms_m",
+          "passed": true
+        },
+        {
+          "actual": 0.22854861922635394,
+          "limit": 0.15,
+          "name": "moving_geometric_peak_m",
+          "passed": false
+        },
+        {
+          "actual": 0.06307699974136567,
+          "limit": 0.075,
+          "name": "moving_timed_rms_m",
+          "passed": true
+        },
+        {
+          "actual": 0.2976688101681693,
+          "limit": 0.25,
+          "name": "full_timed_peak_m",
+          "passed": false
+        },
+        {
+          "actual": 10.236792509029081,
+          "limit": 10.0,
+          "name": "native_up_peak_deg",
+          "passed": false
+        },
+        {
+          "actual": 1.054250993311689,
+          "limit": 3.0,
+          "name": "native_up_rms_deg",
+          "passed": true
+        },
+        {
+          "actual": 14.435309325194572,
+          "limit": 25.0,
+          "name": "absolute_tilt_peak_deg",
+          "passed": true
+        },
+        {
+          "actual": 0.6429223221249933,
+          "limit": 0.5,
+          "name": "planar_speed_peak_m_s",
+          "passed": false
+        },
+        {
+          "actual": 6.970746089959926,
+          "limit": 8.0,
+          "name": "acceleration_50ms_3d_peak_m_s2",
+          "passed": true
+        },
+        {
+          "actual": true,
+          "limit": true,
+          "name": "final2s_position_speed_balance",
+          "passed": true
+        },
+        {
+          "actual": true,
+          "limit": true,
+          "name": "final2s_full_platform_rotation",
+          "passed": true
+        }
+      ],
+      "performance_passed": false,
+      "phase_rad": 0.9,
+      "recovery": {
+        "good_fraction_moving": 0.5559166666666666,
+        "qualifying_departures": [
+          {
+            "duration_s": 0.34499999999993136,
+            "end_s": 16.87000000000093,
+            "peak_geometric_distance_m": 0.014705365358376571,
+            "right_censored": false,
+            "start_s": 16.525000000000997,
+            "subsequent_2s_entry_s": 25.144999999999282
+          },
+          {
+            "duration_s": 0.2949999999999413,
+            "end_s": 21.48500000000001,
+            "peak_geometric_distance_m": 0.019193378069779134,
+            "right_censored": false,
+            "start_s": 21.19000000000007,
+            "subsequent_2s_entry_s": 25.144999999999282
+          },
+          {
+            "duration_s": 1.6099999999996797,
+            "end_s": 23.14499999999968,
+            "peak_geometric_distance_m": 0.02367295251662779,
+            "right_censored": false,
+            "start_s": 21.535,
+            "subsequent_2s_entry_s": 25.144999999999282
+          },
+          {
+            "duration_s": 0.2799999999999443,
+            "end_s": 25.139999999999283,
+            "peak_geometric_distance_m": 0.009878933960185052,
+            "right_censored": false,
+            "start_s": 24.85999999999934,
+            "subsequent_2s_entry_s": 25.144999999999282
+          },
+          {
+            "duration_s": 14.50500000000433,
+            "end_s": 42.15500000000311,
+            "peak_geometric_distance_m": 0.09537970022824531,
+            "right_censored": false,
+            "start_s": 27.649999999998784,
+            "subsequent_2s_entry_s": 51.35000000000782
+          },
+          {
+            "duration_s": 0.11000000000005627,
+            "end_s": 43.98500000000405,
+            "peak_geometric_distance_m": 0.009571642764246106,
+            "right_censored": false,
+            "start_s": 43.87500000000399,
+            "subsequent_2s_entry_s": 51.35000000000782
+          },
+          {
+            "duration_s": 0.1300000000000665,
+            "end_s": 46.185000000005175,
+            "peak_geometric_distance_m": 0.004590679474123542,
+            "right_censored": false,
+            "start_s": 46.05500000000511,
+            "subsequent_2s_entry_s": 51.35000000000782
+          },
+          {
+            "duration_s": 0.2500000000001279,
+            "end_s": 47.03000000000561,
+            "peak_geometric_distance_m": 0.008576906359770816,
+            "right_censored": false,
+            "start_s": 46.78000000000548,
+            "subsequent_2s_entry_s": 51.35000000000782
+          },
+          {
+            "duration_s": 0.11000000000005627,
+            "end_s": 47.73500000000597,
+            "peak_geometric_distance_m": 0.0119970278088711,
+            "right_censored": false,
+            "start_s": 47.62500000000591,
+            "subsequent_2s_entry_s": 51.35000000000782
+          },
+          {
+            "duration_s": 0.4400000000002251,
+            "end_s": 49.3550000000068,
+            "peak_geometric_distance_m": 0.0172791146384148,
+            "right_censored": false,
+            "start_s": 48.91500000000657,
+            "subsequent_2s_entry_s": 51.35000000000782
+          },
+          {
+            "duration_s": 0.1550000000000793,
+            "end_s": 53.97000000000916,
+            "peak_geometric_distance_m": 0.009553803601613309,
+            "right_censored": false,
+            "start_s": 53.81500000000908,
+            "subsequent_2s_entry_s": 67.87500000001076
+          },
+          {
+            "duration_s": 0.12500000000006395,
+            "end_s": 54.11500000000923,
+            "peak_geometric_distance_m": 0.009563163156232493,
+            "right_censored": false,
+            "start_s": 53.99000000000917,
+            "subsequent_2s_entry_s": 67.87500000001076
+          },
+          {
+            "duration_s": 0.15000000000007674,
+            "end_s": 54.375000000009365,
+            "peak_geometric_distance_m": 0.006637564047739145,
+            "right_censored": false,
+            "start_s": 54.22500000000929,
+            "subsequent_2s_entry_s": 67.87500000001076
+          },
+          {
+            "duration_s": 4.525000000002315,
+            "end_s": 58.98000000001172,
+            "peak_geometric_distance_m": 0.030578178278131897,
+            "right_censored": false,
+            "start_s": 54.455000000009406,
+            "subsequent_2s_entry_s": 67.87500000001076
+          },
+          {
+            "duration_s": 0.25500000000013046,
+            "end_s": 59.34500000001191,
+            "peak_geometric_distance_m": 0.007397807127160931,
+            "right_censored": false,
+            "start_s": 59.09000000001178,
+            "subsequent_2s_entry_s": 67.87500000001076
+          },
+          {
+            "duration_s": 0.37500000000019185,
+            "end_s": 59.82000000001215,
+            "peak_geometric_distance_m": 0.009713557760713792,
+            "right_censored": false,
+            "start_s": 59.44500000001196,
+            "subsequent_2s_entry_s": 67.87500000001076
+          },
+          {
+            "duration_s": 0.12000000000006139,
+            "end_s": 61.21000000001286,
+            "peak_geometric_distance_m": 0.00926005735282402,
+            "right_censored": false,
+            "start_s": 61.0900000000128,
+            "subsequent_2s_entry_s": 67.87500000001076
+          },
+          {
+            "duration_s": 0.5350000000002737,
+            "end_s": 62.18500000001336,
+            "peak_geometric_distance_m": 0.007907513219638035,
+            "right_censored": false,
+            "start_s": 61.65000000001309,
+            "subsequent_2s_entry_s": 67.87500000001076
+          },
+          {
+            "duration_s": 0.12000000000006139,
+            "end_s": 62.49500000001352,
+            "peak_geometric_distance_m": 0.005258367196539551,
+            "right_censored": false,
+            "start_s": 62.37500000001346,
+            "subsequent_2s_entry_s": 67.87500000001076
+          },
+          {
+            "duration_s": 0.23000000000011767,
+            "end_s": 63.57500000001407,
+            "peak_geometric_distance_m": 0.0028066366775920753,
+            "right_censored": false,
+            "start_s": 63.345000000013954,
+            "subsequent_2s_entry_s": 67.87500000001076
+          },
+          {
+            "duration_s": 0.24999999999977263,
+            "end_s": 64.51000000001382,
+            "peak_geometric_distance_m": 0.0034347508920180357,
+            "right_censored": false,
+            "start_s": 64.26000000001405,
+            "subsequent_2s_entry_s": 67.87500000001076
+          },
+          {
+            "duration_s": 1.1349999999989677,
+            "end_s": 66.38500000001211,
+            "peak_geometric_distance_m": 0.022385577625921336,
+            "right_censored": false,
+            "start_s": 65.25000000001315,
+            "subsequent_2s_entry_s": 67.87500000001076
+          },
+          {
+            "duration_s": 0.419999999999618,
+            "end_s": 67.10500000001146,
+            "peak_geometric_distance_m": 0.01732126155878157,
+            "right_censored": false,
+            "start_s": 66.68500000001184,
+            "subsequent_2s_entry_s": 67.87500000001076
+          },
+          {
+            "duration_s": 0.1799999999998363,
+            "end_s": 67.87000000001076,
+            "peak_geometric_distance_m": 0.0021582061107560655,
+            "right_censored": false,
+            "start_s": 67.69000000001093,
+            "subsequent_2s_entry_s": 67.87500000001076
+          },
+          {
+            "duration_s": 1.4299999999986994,
+            "end_s": 71.57500000000739,
+            "peak_geometric_distance_m": 0.028721664407186175,
+            "right_censored": false,
+            "start_s": 70.1450000000087,
+            "subsequent_2s_entry_s": 71.58000000000739
+          },
+          {
+            "duration_s": 0.24999999999977263,
+            "end_s": 74.88500000000438,
+            "peak_geometric_distance_m": 0.00982356456877857,
+            "right_censored": false,
+            "start_s": 74.63500000000461,
+            "subsequent_2s_entry_s": 108.55999999997375
+          },
+          {
+            "duration_s": 0.15999999999985448,
+            "end_s": 77.81000000000172,
+            "peak_geometric_distance_m": 0.012463707911099105,
+            "right_censored": false,
+            "start_s": 77.65000000000187,
+            "subsequent_2s_entry_s": 108.55999999997375
+          },
+          {
+            "duration_s": 2.5899999999976444,
+            "end_s": 80.72499999999907,
+            "peak_geometric_distance_m": 0.028690522306096346,
+            "right_censored": false,
+            "start_s": 78.13500000000143,
+            "subsequent_2s_entry_s": 108.55999999997375
+          },
+          {
+            "duration_s": 1.0349999999990587,
+            "end_s": 82.29499999999764,
+            "peak_geometric_distance_m": 0.012712602985839797,
+            "right_censored": false,
+            "start_s": 81.25999999999858,
+            "subsequent_2s_entry_s": 108.55999999997375
+          },
+          {
+            "duration_s": 0.7199999999993452,
+            "end_s": 83.53999999999651,
+            "peak_geometric_distance_m": 0.007012313169064412,
+            "right_censored": false,
+            "start_s": 82.81999999999717,
+            "subsequent_2s_entry_s": 108.55999999997375
+          },
+          {
+            "duration_s": 1.2349999999988768,
+            "end_s": 84.92499999999525,
+            "peak_geometric_distance_m": 0.009700513361986357,
+            "right_censored": false,
+            "start_s": 83.68999999999637,
+            "subsequent_2s_entry_s": 108.55999999997375
+          },
+          {
+            "duration_s": 0.32999999999969987,
+            "end_s": 85.4149999999948,
+            "peak_geometric_distance_m": 0.01636519661464926,
+            "right_censored": false,
+            "start_s": 85.0849999999951,
+            "subsequent_2s_entry_s": 108.55999999997375
+          },
+          {
+            "duration_s": 0.13499999999987722,
+            "end_s": 85.70999999999454,
+            "peak_geometric_distance_m": 0.015484674038554984,
+            "right_censored": false,
+            "start_s": 85.57499999999466,
+            "subsequent_2s_entry_s": 108.55999999997375
+          },
+          {
+            "duration_s": 0.13499999999987722,
+            "end_s": 85.8549999999944,
+            "peak_geometric_distance_m": 0.011870850247833081,
+            "right_censored": false,
+            "start_s": 85.71999999999453,
+            "subsequent_2s_entry_s": 108.55999999997375
+          },
+          {
+            "duration_s": 0.17499999999984084,
+            "end_s": 86.11999999999416,
+            "peak_geometric_distance_m": 0.010043607194257046,
+            "right_censored": false,
+            "start_s": 85.94499999999432,
+            "subsequent_2s_entry_s": 108.55999999997375
+          },
+          {
+            "duration_s": 0.16499999999984993,
+            "end_s": 86.37499999999393,
+            "peak_geometric_distance_m": 0.006117850543388506,
+            "right_censored": false,
+            "start_s": 86.20999999999408,
+            "subsequent_2s_entry_s": 108.55999999997375
+          },
+          {
+            "duration_s": 0.8449999999992315,
+            "end_s": 87.52499999999289,
+            "peak_geometric_distance_m": 0.023454741436520578,
+            "right_censored": false,
+            "start_s": 86.67999999999365,
+            "subsequent_2s_entry_s": 108.55999999997375
+          },
+          {
+            "duration_s": 0.16999999999984539,
+            "end_s": 89.95499999999068,
+            "peak_geometric_distance_m": 0.012737593630520955,
+            "right_censored": false,
+            "start_s": 89.78499999999083,
+            "subsequent_2s_entry_s": 108.55999999997375
+          },
+          {
+            "duration_s": 0.13499999999987722,
+            "end_s": 91.63999999998914,
+            "peak_geometric_distance_m": 0.0029577224364403035,
+            "right_censored": false,
+            "start_s": 91.50499999998927,
+            "subsequent_2s_entry_s": 108.55999999997375
+          },
+          {
+            "duration_s": 6.1049999999944475,
+            "end_s": 98.99499999998245,
+            "peak_geometric_distance_m": 0.04687924654187943,
+            "right_censored": false,
+            "start_s": 92.889999999988,
+            "subsequent_2s_entry_s": 108.55999999997375
+          },
+          {
+            "duration_s": 5.424999999995066,
+            "end_s": 107.80499999997444,
+            "peak_geometric_distance_m": 0.22854861922635394,
+            "right_censored": false,
+            "start_s": 102.37999999997938,
+            "subsequent_2s_entry_s": 108.55999999997375
+          },
+          {
+            "duration_s": 0.6349999999994225,
+            "end_s": 108.55499999997376,
+            "peak_geometric_distance_m": 0.02135956159197351,
+            "right_censored": false,
+            "start_s": 107.91999999997434,
+            "subsequent_2s_entry_s": 108.55999999997375
+          }
+        ],
+        "scope": "Descriptive whole-route on-path/clocked-motion band excursions and returns. Time since first qualifying departure or planned goal-hold start is not measured latency from an identified physical terrain impact. No spatial branch forecast or exact contact causation claim."
+      },
+      "route_id": "eight",
+      "rows": 26601,
+      "settling": {
+        "final2s": {
+          "absolute_tilt_deg": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 7.556587528242878,
+            "mean": 7.55656246226024,
+            "p95": 7.556584921031703,
+            "rms": 7.556562462273494
+          },
+          "goal_distance_m": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.00706627019036856,
+            "mean": 0.006928888451813495,
+            "p95": 0.007052211497296055,
+            "rms": 0.006929333082233899
+          },
+          "native_up_error_deg": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.00033012687871562753,
+            "mean": 0.00032718553360802226,
+            "p95": 0.0003297853774442645,
+            "rms": 0.0003271892901467466
+          },
+          "total_angular_speed_rad_s": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.04967299931273141,
+            "mean": 0.049209418093881636,
+            "p95": 0.04962759167791227,
+            "rms": 0.04921016576820678
+          },
+          "world_z_speed_abs_rad_s": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.04924134033598469,
+            "mean": 0.04878178291012976,
+            "p95": 0.049196326749171515,
+            "rms": 0.04878252410194806
+          },
+          "xy_speed_m_s": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.0003728014516801086,
+            "mean": 0.0003697118615579377,
+            "p95": 0.00037249824932520086,
+            "rms": 0.0003697162760805303
+          }
+        },
+        "final_samples": 401,
+        "final_window_complete": true,
+        "goal_hold_position_speed_balance": {
+          "complete": true,
+          "confirmation_s": 124.99999999996062,
+          "entry_s": 122.99999999996062,
+          "final_good_tail_start_s": 122.99999999996062,
+          "later_qualifying_exits": []
+        },
+        "goal_hold_total_angular": {
+          "complete": true,
+          "confirmation_s": 132.26999999995402,
+          "entry_s": 130.26999999995402,
+          "final_good_tail_start_s": 130.26999999995402,
+          "later_qualifying_exits": []
+        },
+        "historical_world_z_four_condition_passed": true,
+        "position_speed_balance_passed": true,
+        "required_settling_passed": true,
+        "total_angular_rotation_passed": true
+      },
+      "tracking": {
+        "final_goal_error_m": 0.00706627019036856,
+        "full_timed_peak_m": 0.2976688101681693,
+        "moving_geometric_peak_m": 0.22854861922635394,
+        "moving_geometric_rms_m": 0.03276153371951929,
+        "moving_timed_rms_m": 0.06307699974136567
+      }
+    },
+    "straight_m100_N": {
+      "attitude": {
+        "absolute_tilt_peak_deg": 8.388898957517519,
+        "native_up_peak_deg": 3.0673809225495963,
+        "native_up_rms_deg": 0.5952263651120655
+      },
+      "case_id": "straight_m100_N",
+      "clock": {
+        "end": 45.0,
+        "final_start": 43.0,
+        "moving_end": 35.0,
+        "start": 3.0
+      },
+      "commands": {
+        "applied_bounds_ok": true,
+        "applied_peak_abs": [
+          1.5,
+          0.4244589049303899,
+          0.6,
+          0.12180352837012634,
+          0.6
+        ],
+        "clip_identity": true,
+        "dimensional_applied_step_peak": [
+          3.0,
+          0.40696051116584203,
+          1.2,
+          0.07156568339963637,
+          0.5787874270950933
+        ],
+        "final_unheld_excluded": true,
+        "held_seconds": 45.00000000000457,
+        "original_design": {
+          "applied_exceeded_any_seconds": 0.5199999999998965,
+          "clipped_any_seconds": 0.6499999999998707,
+          "clipped_each_seconds": [
+            0.04999999999999005,
+            0.0,
+            0.12999999999997414,
+            0.0,
+            0.5199999999998965
+          ],
+          "normalized_step": {
+            "complete": true,
+            "count": 9000,
+            "finite_count": 9000,
+            "maximum": 2.9086159641315676,
+            "mean": 0.03493272840612867,
+            "p95": 0.10564739244207243,
+            "rms": 0.1596625625233165
+          }
+        },
+        "own": {
+          "applied_exceeded_any_seconds": 0.0,
+          "clipped_any_seconds": 0.14499999999997115,
+          "clipped_each_seconds": [
+            0.04999999999999005,
+            0.0,
+            0.12999999999997414,
+            0.0,
+            0.014999999999997016
+          ],
+          "normalized_step": {
+            "complete": true,
+            "count": 9000,
+            "finite_count": 9000,
+            "maximum": 2.9086159641315676,
+            "mean": 0.027668577007028697,
+            "p95": 0.10361288265547233,
+            "rms": 0.11007686903519698
+          }
+        },
+        "previous_applied_identity": true,
+        "requested_peak_abs": [
+          5.1076527926085316,
+          0.4244589049303899,
+          7.189669678497985,
+          0.12180352837012634,
+          0.6181974165596442
+        ]
+      },
+      "completed": true,
+      "decision": "LIMITATIONS_REMAIN",
+      "evidence_valid": true,
+      "failure": null,
+      "integrity": {
+        "applied_bounds": true,
+        "clipping_identity": true,
+        "contiguous_native_grid": true,
+        "finite_state_and_commands": true,
+        "free_heading": true,
+        "held_mask": true,
+        "native_feedback": true,
+        "native_observer_single_update": true,
+        "no_live_truth_read": true,
+        "operating_bounds": true,
+        "original_reference_acceleration": true,
+        "original_reference_velocity": true,
+        "original_reference_xy": true,
+        "outer_case_identity": true,
+        "outer_post_run_integrity_passed": true,
+        "physical_previous_input_matches": true,
+        "previous_input_identity": true
+      },
+      "motion": {
+        "acceleration_50ms_3d_peak_m_s2": 4.6130681936760825,
+        "accumulated_abs_world_z_rotation_rad": 4.231430524353915,
+        "planar_speed_peak_m_s": 0.27445597120573845,
+        "total_angular_speed_peak_rad_s": 1.4800951886946712,
+        "world_z_speed_peak_rad_s": 1.4289845408664974
+      },
+      "outer_outcome": {
+        "acceptance_not_automatic": true,
+        "actual_end_s": 45.00000000000457,
+        "baseline_all79_exact": null,
+        "case_id": "straight_m100_N",
+        "controller_or_default_changed": false,
+        "inherited_summary_completed": true,
+        "iteration": "I-91",
+        "native_run_returned": true,
+        "physical_failure": null,
+        "physical_horizon_reached": true,
+        "post_run_integrity_passed": true,
+        "qualification": "Physical early stops remain scientific outcomes, separately from process and record integrity.",
+        "recorded_rows": 9001,
+        "runner_recording_completed": true
+      },
+      "performance_checks": [
+        {
+          "actual": true,
+          "limit": true,
+          "name": "complete_no_physical_failure",
+          "passed": true
+        },
+        {
+          "actual": 0.039525682254192784,
+          "limit": 0.05,
+          "name": "moving_geometric_rms_m",
+          "passed": true
+        },
+        {
+          "actual": 0.15101400073214818,
+          "limit": 0.15,
+          "name": "moving_geometric_peak_m",
+          "passed": false
+        },
+        {
+          "actual": 0.04329609293550934,
+          "limit": 0.075,
+          "name": "moving_timed_rms_m",
+          "passed": true
+        },
+        {
+          "actual": 0.15474982284075708,
+          "limit": 0.25,
+          "name": "full_timed_peak_m",
+          "passed": true
+        },
+        {
+          "actual": 3.0673809225495963,
+          "limit": 10.0,
+          "name": "native_up_peak_deg",
+          "passed": true
+        },
+        {
+          "actual": 0.5952263651120655,
+          "limit": 3.0,
+          "name": "native_up_rms_deg",
+          "passed": true
+        },
+        {
+          "actual": 8.388898957517519,
+          "limit": 25.0,
+          "name": "absolute_tilt_peak_deg",
+          "passed": true
+        },
+        {
+          "actual": 0.27445597120573845,
+          "limit": 0.5,
+          "name": "planar_speed_peak_m_s",
+          "passed": true
+        },
+        {
+          "actual": 4.6130681936760825,
+          "limit": 8.0,
+          "name": "acceleration_50ms_3d_peak_m_s2",
+          "passed": true
+        },
+        {
+          "actual": false,
+          "limit": true,
+          "name": "final2s_position_speed_balance",
+          "passed": false
+        },
+        {
+          "actual": false,
+          "limit": true,
+          "name": "final2s_full_platform_rotation",
+          "passed": false
+        }
+      ],
+      "performance_passed": false,
+      "phase_rad": -1.0,
+      "recovery": {
+        "good_fraction_moving": 0.4828125,
+        "qualifying_departures": [
+          {
+            "duration_s": 0.3850000000000602,
+            "end_s": 8.44499999999992,
+            "peak_geometric_distance_m": 0.007362144208718931,
+            "right_censored": false,
+            "start_s": 8.05999999999986,
+            "subsequent_2s_entry_s": 34.92999999999942
+          },
+          {
+            "duration_s": 0.14500000000002267,
+            "end_s": 10.94000000000031,
+            "peak_geometric_distance_m": 0.007531201765524967,
+            "right_censored": false,
+            "start_s": 10.795000000000288,
+            "subsequent_2s_entry_s": 34.92999999999942
+          },
+          {
+            "duration_s": 1.740000000000272,
+            "end_s": 12.695000000000585,
+            "peak_geometric_distance_m": 0.010248733763308024,
+            "right_censored": false,
+            "start_s": 10.955000000000313,
+            "subsequent_2s_entry_s": 34.92999999999942
+          },
+          {
+            "duration_s": 0.24000000000003752,
+            "end_s": 15.460000000001017,
+            "peak_geometric_distance_m": 0.0048681900794984795,
+            "right_censored": false,
+            "start_s": 15.22000000000098,
+            "subsequent_2s_entry_s": 34.92999999999942
+          },
+          {
+            "duration_s": 0.14999999999997016,
+            "end_s": 16.25000000000105,
+            "peak_geometric_distance_m": 0.013518183402516327,
+            "right_censored": false,
+            "start_s": 16.10000000000108,
+            "subsequent_2s_entry_s": 34.92999999999942
+          },
+          {
+            "duration_s": 1.024999999999796,
+            "end_s": 18.62500000000058,
+            "peak_geometric_distance_m": 0.022854195501076466,
+            "right_censored": false,
+            "start_s": 17.600000000000783,
+            "subsequent_2s_entry_s": 34.92999999999942
+          },
+          {
+            "duration_s": 0.12499999999997513,
+            "end_s": 19.5200000000004,
+            "peak_geometric_distance_m": 0.013514694494774063,
+            "right_censored": false,
+            "start_s": 19.395000000000426,
+            "subsequent_2s_entry_s": 34.92999999999942
+          },
+          {
+            "duration_s": 0.14999999999997016,
+            "end_s": 20.13000000000028,
+            "peak_geometric_distance_m": 0.014511567348538328,
+            "right_censored": false,
+            "start_s": 19.98000000000031,
+            "subsequent_2s_entry_s": 34.92999999999942
+          },
+          {
+            "duration_s": 4.769999999999051,
+            "end_s": 25.45999999999922,
+            "peak_geometric_distance_m": 0.15101400073214818,
+            "right_censored": false,
+            "start_s": 20.69000000000017,
+            "subsequent_2s_entry_s": 34.92999999999942
+          },
+          {
+            "duration_s": 0.3899999999999224,
+            "end_s": 25.879999999999136,
+            "peak_geometric_distance_m": 0.012271143334000955,
+            "right_censored": false,
+            "start_s": 25.489999999999213,
+            "subsequent_2s_entry_s": 34.92999999999942
+          },
+          {
+            "duration_s": 0.34499999999993136,
+            "end_s": 26.65999999999898,
+            "peak_geometric_distance_m": 0.006332807294384752,
+            "right_censored": false,
+            "start_s": 26.31499999999905,
+            "subsequent_2s_entry_s": 34.92999999999942
+          },
+          {
+            "duration_s": 0.16999999999996618,
+            "end_s": 26.86999999999894,
+            "peak_geometric_distance_m": 0.008012473037582752,
+            "right_censored": false,
+            "start_s": 26.699999999998973,
+            "subsequent_2s_entry_s": 34.92999999999942
+          },
+          {
+            "duration_s": 0.8399999999998329,
+            "end_s": 27.749999999998764,
+            "peak_geometric_distance_m": 0.008195200006613355,
+            "right_censored": false,
+            "start_s": 26.90999999999893,
+            "subsequent_2s_entry_s": 34.92999999999942
+          },
+          {
+            "duration_s": 0.8199999999998369,
+            "end_s": 28.66499999999858,
+            "peak_geometric_distance_m": 0.007488707887615089,
+            "right_censored": false,
+            "start_s": 27.844999999998745,
+            "subsequent_2s_entry_s": 34.92999999999942
+          },
+          {
+            "duration_s": 0.3899999999999224,
+            "end_s": 29.394999999998436,
+            "peak_geometric_distance_m": 0.008457630058272714,
+            "right_censored": false,
+            "start_s": 29.004999999998514,
+            "subsequent_2s_entry_s": 34.92999999999942
+          }
+        ],
+        "scope": "Descriptive whole-route on-path/clocked-motion band excursions and returns. Time since first qualifying departure or planned goal-hold start is not measured latency from an identified physical terrain impact. No spatial branch forecast or exact contact causation claim."
+      },
+      "route_id": "straight",
+      "rows": 9001,
+      "settling": {
+        "final2s": {
+          "absolute_tilt_deg": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 6.528873933871628,
+            "mean": 6.433674937398234,
+            "p95": 6.5028685373032395,
+            "rms": 6.43379423139296
+          },
+          "goal_distance_m": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.010618829244525556,
+            "mean": 0.009361567383945682,
+            "p95": 0.010410655093456782,
+            "rms": 0.00938784204022094
+          },
+          "native_up_error_deg": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.8944053924051644,
+            "mean": 0.468643208489277,
+            "p95": 0.8136710794532755,
+            "rms": 0.5240890852193196
+          },
+          "total_angular_speed_rad_s": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.2960918539197746,
+            "mean": 0.16276177154064927,
+            "p95": 0.27425075165561447,
+            "rms": 0.1790857587445111
+          },
+          "world_z_speed_abs_rad_s": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.047639015214698766,
+            "mean": 0.030165737705894393,
+            "p95": 0.04540546962707968,
+            "rms": 0.03288292437719891
+          },
+          "xy_speed_m_s": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.046562325056244955,
+            "mean": 0.025236716285034357,
+            "p95": 0.043585435394801794,
+            "rms": 0.02810965398285617
+          }
+        },
+        "final_samples": 401,
+        "final_window_complete": true,
+        "goal_hold_position_speed_balance": {
+          "complete": true,
+          "confirmation_s": 36.99999999999945,
+          "entry_s": 34.99999999999945,
+          "final_good_tail_start_s": null,
+          "later_qualifying_exits": []
+        },
+        "goal_hold_total_angular": {
+          "complete": false,
+          "confirmation_s": null,
+          "entry_s": null,
+          "final_good_tail_start_s": null,
+          "later_qualifying_exits": []
+        },
+        "historical_world_z_four_condition_passed": false,
+        "position_speed_balance_passed": false,
+        "required_settling_passed": false,
+        "total_angular_rotation_passed": false
+      },
+      "tracking": {
+        "final_goal_error_m": 0.008001268686260337,
+        "full_timed_peak_m": 0.15474982284075708,
+        "moving_geometric_peak_m": 0.15101400073214818,
+        "moving_geometric_rms_m": 0.039525682254192784,
+        "moving_timed_rms_m": 0.04329609293550934
+      }
+    },
+    "straight_p030_N": {
+      "attitude": {
+        "absolute_tilt_peak_deg": 9.396590260258288,
+        "native_up_peak_deg": 2.521965631060964,
+        "native_up_rms_deg": 0.5239464917612916
+      },
+      "case_id": "straight_p030_N",
+      "clock": {
+        "end": 45.0,
+        "final_start": 43.0,
+        "moving_end": 35.0,
+        "start": 3.0
+      },
+      "commands": {
+        "applied_bounds_ok": true,
+        "applied_peak_abs": [
+          1.3303774971101148,
+          0.21311774598391808,
+          0.6,
+          0.15380351226705974,
+          0.4923669953441989
+        ],
+        "clip_identity": true,
+        "dimensional_applied_step_peak": [
+          2.2382667408843817,
+          0.1583821941782868,
+          1.2,
+          0.06984875832916432,
+          0.4923669953441989
+        ],
+        "final_unheld_excluded": true,
+        "held_seconds": 45.00000000000457,
+        "original_design": {
+          "applied_exceeded_any_seconds": 0.21499999999995723,
+          "clipped_any_seconds": 0.22499999999995524,
+          "clipped_each_seconds": [
+            0.0,
+            0.0,
+            0.00999999999999801,
+            0.0,
+            0.21499999999995723
+          ],
+          "normalized_step": {
+            "complete": true,
+            "count": 9000,
+            "finite_count": 9000,
+            "maximum": 2.503887396686838,
+            "mean": 0.01739504786010607,
+            "p95": 0.09419206794112088,
+            "rms": 0.0920403674200206
+          }
+        },
+        "own": {
+          "applied_exceeded_any_seconds": 0.0,
+          "clipped_any_seconds": 0.00999999999999801,
+          "clipped_each_seconds": [
+            0.0,
+            0.0,
+            0.00999999999999801,
+            0.0,
+            0.0
+          ],
+          "normalized_step": {
+            "complete": true,
+            "count": 9000,
+            "finite_count": 9000,
+            "maximum": 2.503887396686838,
+            "mean": 0.013545159773573777,
+            "p95": 0.07816976418830937,
+            "rms": 0.06096418124850237
+          }
+        },
+        "previous_applied_identity": true,
+        "requested_peak_abs": [
+          1.3303774971101148,
+          0.21311774598391808,
+          1.2833038858069838,
+          0.15380351226705974,
+          0.4923669953441989
+        ]
+      },
+      "completed": true,
+      "decision": "LIMITATIONS_REMAIN",
+      "evidence_valid": true,
+      "failure": null,
+      "integrity": {
+        "applied_bounds": true,
+        "clipping_identity": true,
+        "contiguous_native_grid": true,
+        "finite_state_and_commands": true,
+        "free_heading": true,
+        "held_mask": true,
+        "native_feedback": true,
+        "native_observer_single_update": true,
+        "no_live_truth_read": true,
+        "operating_bounds": true,
+        "original_reference_acceleration": true,
+        "original_reference_velocity": true,
+        "original_reference_xy": true,
+        "outer_case_identity": true,
+        "outer_post_run_integrity_passed": true,
+        "physical_previous_input_matches": true,
+        "previous_input_identity": true
+      },
+      "motion": {
+        "acceleration_50ms_3d_peak_m_s2": 4.4793428412943594,
+        "accumulated_abs_world_z_rotation_rad": 7.714391693236079,
+        "planar_speed_peak_m_s": 0.1819024226509851,
+        "total_angular_speed_peak_rad_s": 1.083034817536932,
+        "world_z_speed_peak_rad_s": 1.0203751638345149
+      },
+      "outer_outcome": {
+        "acceptance_not_automatic": true,
+        "actual_end_s": 45.00000000000457,
+        "baseline_all79_exact": null,
+        "case_id": "straight_p030_N",
+        "controller_or_default_changed": false,
+        "inherited_summary_completed": true,
+        "iteration": "I-91",
+        "native_run_returned": true,
+        "physical_failure": null,
+        "physical_horizon_reached": true,
+        "post_run_integrity_passed": true,
+        "qualification": "Physical early stops remain scientific outcomes, separately from process and record integrity.",
+        "recorded_rows": 9001,
+        "runner_recording_completed": true
+      },
+      "performance_checks": [
+        {
+          "actual": true,
+          "limit": true,
+          "name": "complete_no_physical_failure",
+          "passed": true
+        },
+        {
+          "actual": 0.03256911383343006,
+          "limit": 0.05,
+          "name": "moving_geometric_rms_m",
+          "passed": true
+        },
+        {
+          "actual": 0.12460052217567912,
+          "limit": 0.15,
+          "name": "moving_geometric_peak_m",
+          "passed": true
+        },
+        {
+          "actual": 0.035808324369277965,
+          "limit": 0.075,
+          "name": "moving_timed_rms_m",
+          "passed": true
+        },
+        {
+          "actual": 0.1282981993030949,
+          "limit": 0.25,
+          "name": "full_timed_peak_m",
+          "passed": true
+        },
+        {
+          "actual": 2.521965631060964,
+          "limit": 10.0,
+          "name": "native_up_peak_deg",
+          "passed": true
+        },
+        {
+          "actual": 0.5239464917612916,
+          "limit": 3.0,
+          "name": "native_up_rms_deg",
+          "passed": true
+        },
+        {
+          "actual": 9.396590260258288,
+          "limit": 25.0,
+          "name": "absolute_tilt_peak_deg",
+          "passed": true
+        },
+        {
+          "actual": 0.1819024226509851,
+          "limit": 0.5,
+          "name": "planar_speed_peak_m_s",
+          "passed": true
+        },
+        {
+          "actual": 4.4793428412943594,
+          "limit": 8.0,
+          "name": "acceleration_50ms_3d_peak_m_s2",
+          "passed": true
+        },
+        {
+          "actual": true,
+          "limit": true,
+          "name": "final2s_position_speed_balance",
+          "passed": true
+        },
+        {
+          "actual": false,
+          "limit": true,
+          "name": "final2s_full_platform_rotation",
+          "passed": false
+        }
+      ],
+      "performance_passed": false,
+      "phase_rad": 0.3,
+      "recovery": {
+        "good_fraction_moving": 0.5034375,
+        "qualifying_departures": [
+          {
+            "duration_s": 0.3850000000000158,
+            "end_s": 8.139999999999873,
+            "peak_geometric_distance_m": 0.005154722839062308,
+            "right_censored": false,
+            "start_s": 7.754999999999857,
+            "subsequent_2s_entry_s": 30.67499999999818
+          },
+          {
+            "duration_s": 0.160000000000025,
+            "end_s": 11.655000000000422,
+            "peak_geometric_distance_m": 0.011782579878620652,
+            "right_censored": false,
+            "start_s": 11.495000000000397,
+            "subsequent_2s_entry_s": 30.67499999999818
+          },
+          {
+            "duration_s": 0.2200000000000344,
+            "end_s": 15.465000000001018,
+            "peak_geometric_distance_m": 0.004809397144109807,
+            "right_censored": false,
+            "start_s": 15.245000000000983,
+            "subsequent_2s_entry_s": 30.67499999999818
+          },
+          {
+            "duration_s": 0.7799999999998484,
+            "end_s": 16.770000000000948,
+            "peak_geometric_distance_m": 0.007196033276654557,
+            "right_censored": false,
+            "start_s": 15.9900000000011,
+            "subsequent_2s_entry_s": 30.67499999999818
+          },
+          {
+            "duration_s": 0.14999999999997016,
+            "end_s": 16.95500000000091,
+            "peak_geometric_distance_m": 0.007870529117732346,
+            "right_censored": false,
+            "start_s": 16.80500000000094,
+            "subsequent_2s_entry_s": 30.67499999999818
+          },
+          {
+            "duration_s": 0.3899999999999224,
+            "end_s": 17.445000000000814,
+            "peak_geometric_distance_m": 0.00813283097332837,
+            "right_censored": false,
+            "start_s": 17.05500000000089,
+            "subsequent_2s_entry_s": 30.67499999999818
+          },
+          {
+            "duration_s": 5.859999999998834,
+            "end_s": 23.70499999999957,
+            "peak_geometric_distance_m": 0.12460052217567912,
+            "right_censored": false,
+            "start_s": 17.845000000000734,
+            "subsequent_2s_entry_s": 30.67499999999818
+          },
+          {
+            "duration_s": 0.11499999999997712,
+            "end_s": 23.909999999999528,
+            "peak_geometric_distance_m": 0.010914169538055804,
+            "right_censored": false,
+            "start_s": 23.79499999999955,
+            "subsequent_2s_entry_s": 30.67499999999818
+          },
+          {
+            "duration_s": 3.899999999999224,
+            "end_s": 27.834999999998747,
+            "peak_geometric_distance_m": 0.044966404402119166,
+            "right_censored": false,
+            "start_s": 23.934999999999523,
+            "subsequent_2s_entry_s": 30.67499999999818
+          },
+          {
+            "duration_s": 0.2649999999999473,
+            "end_s": 28.97499999999852,
+            "peak_geometric_distance_m": 0.009923292275421415,
+            "right_censored": false,
+            "start_s": 28.709999999998573,
+            "subsequent_2s_entry_s": 30.67499999999818
+          }
+        ],
+        "scope": "Descriptive whole-route on-path/clocked-motion band excursions and returns. Time since first qualifying departure or planned goal-hold start is not measured latency from an identified physical terrain impact. No spatial branch forecast or exact contact causation claim."
+      },
+      "route_id": "straight",
+      "rows": 9001,
+      "settling": {
+        "final2s": {
+          "absolute_tilt_deg": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 6.386440558928225,
+            "mean": 6.375820944581002,
+            "p95": 6.385365764690627,
+            "rms": 6.375823828171179
+          },
+          "goal_distance_m": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.00411127330174653,
+            "mean": 0.0024687145170453387,
+            "p95": 0.003932007883272114,
+            "rms": 0.0026166062661688656
+          },
+          "native_up_error_deg": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.020153047515381578,
+            "mean": 0.0196522502113977,
+            "p95": 0.02014932264122494,
+            "rms": 0.01965797522487803
+          },
+          "total_angular_speed_rad_s": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.3012200184920028,
+            "mean": 0.29727225292609855,
+            "p95": 0.30092665275493863,
+            "rms": 0.2972831848663571
+          },
+          "world_z_speed_abs_rad_s": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.2993843518204974,
+            "mean": 0.29544380949956867,
+            "p95": 0.2990903289479813,
+            "rms": 0.29545473939021605
+          },
+          "xy_speed_m_s": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.001844305945857571,
+            "mean": 0.001587171185813449,
+            "p95": 0.0018432843001180074,
+            "rms": 0.00159956977309266
+          }
+        },
+        "final_samples": 401,
+        "final_window_complete": true,
+        "goal_hold_position_speed_balance": {
+          "complete": true,
+          "confirmation_s": 36.99999999999945,
+          "entry_s": 34.99999999999945,
+          "final_good_tail_start_s": 34.99999999999945,
+          "later_qualifying_exits": []
+        },
+        "goal_hold_total_angular": {
+          "complete": false,
+          "confirmation_s": null,
+          "entry_s": null,
+          "final_good_tail_start_s": null,
+          "later_qualifying_exits": []
+        },
+        "historical_world_z_four_condition_passed": false,
+        "position_speed_balance_passed": true,
+        "required_settling_passed": false,
+        "total_angular_rotation_passed": false
+      },
+      "tracking": {
+        "final_goal_error_m": 0.0012649388811526712,
+        "full_timed_peak_m": 0.1282981993030949,
+        "moving_geometric_peak_m": 0.12460052217567912,
+        "moving_geometric_rms_m": 0.03256911383343006,
+        "moving_timed_rms_m": 0.035808324369277965
+      }
+    },
+    "straight_p090_N": {
+      "attitude": {
+        "absolute_tilt_peak_deg": 8.9628903093054,
+        "native_up_peak_deg": 2.488035061121913,
+        "native_up_rms_deg": 0.4540679578349546
+      },
+      "case_id": "straight_p090_N",
+      "clock": {
+        "end": 45.0,
+        "final_start": 43.0,
+        "moving_end": 35.0,
+        "start": 3.0
+      },
+      "commands": {
+        "applied_bounds_ok": true,
+        "applied_peak_abs": [
+          0.449883116409455,
+          0.13463449968683847,
+          0.32217686009318264,
+          0.0729485028044392,
+          0.22189887925718227
+        ],
+        "clip_identity": true,
+        "dimensional_applied_step_peak": [
+          0.26116280453823537,
+          0.08996764007694723,
+          0.3049086647407654,
+          0.05661337068671649,
+          0.22189887925718227
+        ],
+        "final_unheld_excluded": true,
+        "held_seconds": 45.00000000000457,
+        "original_design": {
+          "applied_exceeded_any_seconds": 0.0,
+          "clipped_any_seconds": 0.0,
+          "clipped_each_seconds": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "normalized_step": {
+            "complete": true,
+            "count": 9000,
+            "finite_count": 9000,
+            "maximum": 0.786320671129525,
+            "mean": 0.013559448621865205,
+            "p95": 0.08924581604347015,
+            "rms": 0.045118355892456774
+          }
+        },
+        "own": {
+          "applied_exceeded_any_seconds": 0.0,
+          "clipped_any_seconds": 0.0,
+          "clipped_each_seconds": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "normalized_step": {
+            "complete": true,
+            "count": 9000,
+            "finite_count": 9000,
+            "maximum": 0.5670242183918859,
+            "mean": 0.009876580701435421,
+            "p95": 0.06587237237477434,
+            "rms": 0.030844552155503496
+          }
+        },
+        "previous_applied_identity": true,
+        "requested_peak_abs": [
+          0.449883116409455,
+          0.13463449968683847,
+          0.32217686009318264,
+          0.0729485028044392,
+          0.22189887925718227
+        ]
+      },
+      "completed": true,
+      "decision": "LIMITATIONS_REMAIN",
+      "evidence_valid": true,
+      "failure": null,
+      "integrity": {
+        "applied_bounds": true,
+        "clipping_identity": true,
+        "contiguous_native_grid": true,
+        "finite_state_and_commands": true,
+        "free_heading": true,
+        "held_mask": true,
+        "native_feedback": true,
+        "native_observer_single_update": true,
+        "no_live_truth_read": true,
+        "operating_bounds": true,
+        "original_reference_acceleration": true,
+        "original_reference_velocity": true,
+        "original_reference_xy": true,
+        "outer_case_identity": true,
+        "outer_post_run_integrity_passed": true,
+        "physical_previous_input_matches": true,
+        "previous_input_identity": true
+      },
+      "motion": {
+        "acceleration_50ms_3d_peak_m_s2": 4.750958926827444,
+        "accumulated_abs_world_z_rotation_rad": 7.528916416176568,
+        "planar_speed_peak_m_s": 0.21193459267417833,
+        "total_angular_speed_peak_rad_s": 1.0239117042435137,
+        "world_z_speed_peak_rad_s": 0.8608231179212454
+      },
+      "outer_outcome": {
+        "acceptance_not_automatic": true,
+        "actual_end_s": 45.00000000000457,
+        "baseline_all79_exact": null,
+        "case_id": "straight_p090_N",
+        "controller_or_default_changed": false,
+        "inherited_summary_completed": true,
+        "iteration": "I-91",
+        "native_run_returned": true,
+        "physical_failure": null,
+        "physical_horizon_reached": true,
+        "post_run_integrity_passed": true,
+        "qualification": "Physical early stops remain scientific outcomes, separately from process and record integrity.",
+        "recorded_rows": 9001,
+        "runner_recording_completed": true
+      },
+      "performance_checks": [
+        {
+          "actual": true,
+          "limit": true,
+          "name": "complete_no_physical_failure",
+          "passed": true
+        },
+        {
+          "actual": 0.018321104364284496,
+          "limit": 0.05,
+          "name": "moving_geometric_rms_m",
+          "passed": true
+        },
+        {
+          "actual": 0.059718141235308386,
+          "limit": 0.15,
+          "name": "moving_geometric_peak_m",
+          "passed": true
+        },
+        {
+          "actual": 0.029352903888507028,
+          "limit": 0.075,
+          "name": "moving_timed_rms_m",
+          "passed": true
+        },
+        {
+          "actual": 0.08851486708721162,
+          "limit": 0.25,
+          "name": "full_timed_peak_m",
+          "passed": true
+        },
+        {
+          "actual": 2.488035061121913,
+          "limit": 10.0,
+          "name": "native_up_peak_deg",
+          "passed": true
+        },
+        {
+          "actual": 0.4540679578349546,
+          "limit": 3.0,
+          "name": "native_up_rms_deg",
+          "passed": true
+        },
+        {
+          "actual": 8.9628903093054,
+          "limit": 25.0,
+          "name": "absolute_tilt_peak_deg",
+          "passed": true
+        },
+        {
+          "actual": 0.21193459267417833,
+          "limit": 0.5,
+          "name": "planar_speed_peak_m_s",
+          "passed": true
+        },
+        {
+          "actual": 4.750958926827444,
+          "limit": 8.0,
+          "name": "acceleration_50ms_3d_peak_m_s2",
+          "passed": true
+        },
+        {
+          "actual": true,
+          "limit": true,
+          "name": "final2s_position_speed_balance",
+          "passed": true
+        },
+        {
+          "actual": false,
+          "limit": true,
+          "name": "final2s_full_platform_rotation",
+          "passed": false
+        }
+      ],
+      "performance_passed": false,
+      "phase_rad": 0.9,
+      "recovery": {
+        "good_fraction_moving": 0.58265625,
+        "qualifying_departures": [
+          {
+            "duration_s": 1.9949999999999575,
+            "end_s": 7.514999999999862,
+            "peak_geometric_distance_m": 0.03694386306167721,
+            "right_censored": false,
+            "start_s": 5.5199999999999045,
+            "subsequent_2s_entry_s": 31.13999999999809
+          },
+          {
+            "duration_s": 0.14000000000002188,
+            "end_s": 11.12500000000034,
+            "peak_geometric_distance_m": 0.01665555662983129,
+            "right_censored": false,
+            "start_s": 10.985000000000317,
+            "subsequent_2s_entry_s": 31.13999999999809
+          },
+          {
+            "duration_s": 0.4600000000000719,
+            "end_s": 15.715000000001057,
+            "peak_geometric_distance_m": 0.007589331280456714,
+            "right_censored": false,
+            "start_s": 15.255000000000985,
+            "subsequent_2s_entry_s": 31.13999999999809
+          },
+          {
+            "duration_s": 0.18499999999998096,
+            "end_s": 16.135000000001074,
+            "peak_geometric_distance_m": 0.01569714956144877,
+            "right_censored": false,
+            "start_s": 15.950000000001094,
+            "subsequent_2s_entry_s": 31.13999999999809
+          },
+          {
+            "duration_s": 0.8949999999998219,
+            "end_s": 18.440000000000616,
+            "peak_geometric_distance_m": 0.023116422773591938,
+            "right_censored": false,
+            "start_s": 17.545000000000794,
+            "subsequent_2s_entry_s": 31.13999999999809
+          },
+          {
+            "duration_s": 4.554999999999094,
+            "end_s": 24.44499999999942,
+            "peak_geometric_distance_m": 0.059718141235308386,
+            "right_censored": false,
+            "start_s": 19.890000000000327,
+            "subsequent_2s_entry_s": 31.13999999999809
+          },
+          {
+            "duration_s": 0.10999999999997812,
+            "end_s": 25.084999999999294,
+            "peak_geometric_distance_m": 0.014284056899297614,
+            "right_censored": false,
+            "start_s": 24.974999999999316,
+            "subsequent_2s_entry_s": 31.13999999999809
+          },
+          {
+            "duration_s": 0.24499999999995126,
+            "end_s": 28.5799999999986,
+            "peak_geometric_distance_m": 0.007076022476393923,
+            "right_censored": false,
+            "start_s": 28.334999999998647,
+            "subsequent_2s_entry_s": 31.13999999999809
+          }
+        ],
+        "scope": "Descriptive whole-route on-path/clocked-motion band excursions and returns. Time since first qualifying departure or planned goal-hold start is not measured latency from an identified physical terrain impact. No spatial branch forecast or exact contact causation claim."
+      },
+      "route_id": "straight",
+      "rows": 9001,
+      "settling": {
+        "final2s": {
+          "absolute_tilt_deg": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 6.382410954113226,
+            "mean": 6.378224793787319,
+            "p95": 6.382325279870683,
+            "rms": 6.378225453458912
+          },
+          "goal_distance_m": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.004400306782003574,
+            "mean": 0.0032731599435265007,
+            "p95": 0.004289074809760207,
+            "rms": 0.0033398918530359776
+          },
+          "native_up_error_deg": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.01379283002990296,
+            "mean": 0.012177395045896345,
+            "p95": 0.01372051666710232,
+            "rms": 0.012203598554342327
+          },
+          "total_angular_speed_rad_s": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.29220197818535787,
+            "mean": 0.2452788052243472,
+            "p95": 0.2919443843549811,
+            "rms": 0.2460649429266762
+          },
+          "world_z_speed_abs_rad_s": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.2904039427042414,
+            "mean": 0.2437683228383964,
+            "p95": 0.29014791348434477,
+            "rms": 0.24454941075536596
+          },
+          "xy_speed_m_s": {
+            "complete": true,
+            "count": 401,
+            "finite_count": 401,
+            "maximum": 0.001313199166337332,
+            "mean": 0.001221589331120645,
+            "p95": 0.0013126394017597288,
+            "rms": 0.0012236795810256205
+          }
+        },
+        "final_samples": 401,
+        "final_window_complete": true,
+        "goal_hold_position_speed_balance": {
+          "complete": true,
+          "confirmation_s": 36.99999999999945,
+          "entry_s": 34.99999999999945,
+          "final_good_tail_start_s": 34.99999999999945,
+          "later_qualifying_exits": []
+        },
+        "goal_hold_total_angular": {
+          "complete": false,
+          "confirmation_s": null,
+          "entry_s": null,
+          "final_good_tail_start_s": null,
+          "later_qualifying_exits": []
+        },
+        "historical_world_z_four_condition_passed": false,
+        "position_speed_balance_passed": true,
+        "required_settling_passed": false,
+        "total_angular_rotation_passed": false
+      },
+      "tracking": {
+        "final_goal_error_m": 0.0021312639367739262,
+        "full_timed_peak_m": 0.08851486708721162,
+        "moving_geometric_peak_m": 0.059718141235308386,
+        "moving_geometric_rms_m": 0.018321104364284496,
+        "moving_timed_rms_m": 0.029352903888507028
+      }
+    }
+  },
+  "definitions": {
+    "bounds": {
+      "design": [
+        1.5,
+        0.6,
+        0.6,
+        0.3,
+        0.3
+      ],
+      "operating": [
+        1.5,
+        0.6,
+        0.6,
+        0.6,
+        0.6
+      ],
+      "units": [
+        "N m",
+        "N m",
+        "N m",
+        "m/s",
+        "m/s"
+      ]
+    },
+    "case_order": [
+      "eight_m100_N",
+      "straight_m100_N",
+      "straight_p030_N",
+      "straight_p090_N",
+      "arc_m100_N",
+      "arc_p030_N",
+      "arc_p090_N",
+      "eight_p030_N",
+      "eight_p090_N"
+    ],
+    "clock": {
+      "control_dt_s": 0.005,
+      "final_window_s": 2.0,
+      "goal_hold_s": 10.0,
+      "grid_tolerance_s": 1e-08,
+      "moving_duration_s": {
+        "arc": 32.0,
+        "eight": 120.0,
+        "straight": 32.0
+      },
+      "start_s": 3.0
+    },
+    "commands": "Exclude final emitted unheld command from held duration/clipping/step metrics. Report own and original .30-cap clipping/exceedance, actual applied bounds, exact clipping and prior-input identity. Clipping duration is descriptive, not proof of infeasibility or a gate requiring zero saturation.",
+    "decision": "INVALID_EVIDENCE if schema/clock/measurement-boundary/native-controller/reference/command integrity fails. Otherwise PASS_FIXED_BASELINE_SCREEN only if all primary performance gates, including final full-angular settling, pass in every one of nine cases. Any performance failure yields LIMITATIONS_REMAIN; no case/window exclusion or outcome tuning. All nine run regardless of performance.",
+    "geometry": {
+      "crossing_limit": "Global geometric distance on eight can hide a wrong lobe/progress. Independent timed error is retained and screened.",
+      "distance": "Exact finite-segment minimum on the fixed full uniform-parameter polyline; not exact analytic distance.",
+      "samples": 4097,
+      "source": "Original frozen I76 metrics.geometric_polyline for straight/arc/eight."
+    },
+    "iteration": "I-91",
+    "no_controller_tuning": true,
+    "no_hardware_claim": true,
+    "phases_rad": [
+      -1.0,
+      0.3,
+      0.9
+    ],
+    "practical_screen": {
+      "absolute_tilt_peak_deg": 25.0,
+      "acceleration_50ms_3d_peak_m_s2": 8.0,
+      "full_timed_peak_m": 0.25,
+      "moving_geometric_peak_m": 0.15,
+      "moving_geometric_rms_m": 0.05,
+      "moving_timed_rms_m": 0.075,
+      "native_up_peak_deg": 10.0,
+      "native_up_rms_deg": 3.0,
+      "planar_speed_peak_m_s": 0.5
+    },
+    "recovery_band": {
+      "absolute_tilt_deg": 15.0,
+      "dwell_s": 2.0,
+      "geometric_distance_m": 0.02,
+      "native_up_error_deg": 2.0,
+      "qualifying_exit_s": 0.1,
+      "timed_velocity_residual_m_s": 0.02
+    },
+    "recovery_interpretation": "Descriptive whole-route on-path/clocked-motion band excursions and returns. Time since first qualifying departure or planned goal-hold start is not measured latency from an identified physical terrain impact. No spatial branch forecast or exact contact causation claim.",
+    "rotation_requirement": "User requests actual rotation to stop. Primary final2s gate uses full platform angular-speed norm, invariant between body/world frames; there is no desired yaw angle. Historic world-Z settling is reported separately and cannot substitute for full rotation stop.",
+    "routes": [
+      "straight",
+      "arc",
+      "eight"
+    ],
+    "scope": "Prospective fixed-controller simulation demonstration screen across nine route/start cases. Not hardware validation, stability certification or automatic user visual approval.",
+    "settling": {
+      "absolute_tilt_deg": 15.0,
+      "goal_distance_m": 0.02,
+      "historic_world_z_speed_rad_s": 0.05,
+      "hold_dwell_s": 2.0,
+      "native_up_error_deg": 2.0,
+      "required_final_span_s": 2.0,
+      "total_angular_speed_rad_s": 0.05,
+      "xy_speed_m_s": 0.02
+    },
+    "threshold_qualification": "Fixed engineering demonstration preferences approved before new runs. Existing B060 eight\u22121 residual rotation is already known; this broader campaign is not blind discovery of that limitation. User visual acceptability and final stopping decision remain separate."
+  },
+  "iteration": "I-91",
+  "no_case_exclusion": true,
+  "no_controller_or_default_change": true,
+  "no_hardware_evidence": true
+}

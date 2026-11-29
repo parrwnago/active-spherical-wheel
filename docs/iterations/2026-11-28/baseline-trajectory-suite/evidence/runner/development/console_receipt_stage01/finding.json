@@ -1,0 +1,17 @@
+{
+  "iteration": "I-91",
+  "utc": "2026-11-29T01:25:40.591668+00:00",
+  "source_verified_equal_to_frozen_stage01": true,
+  "source_sha256": {
+    "run_case.py": "976151dea7faae1836818d24a5f6dc7a465e323ec866ecb8885d4c4a0cf92dce",
+    "test_run_case.py": "53e3da7badfa3833c372541ff458efe7d5c28e0c5b71b62b03613e0c69b1d0e7",
+    "settings.json": "4d6b8549b819f7ac1a836a27738c22d8070f198cde7f7e739bb822a2d5d60c88"
+  },
+  "physical_run_completed": true,
+  "lead_all79_exact": true,
+  "actual_observed_exit_code": 1,
+  "cause": "Final stdout json.dumps received numpy.bool_ from physical_horizon_reached after all physical data/outcome/parity/manifest were written.",
+  "correction": "Pass final console receipt through existing safe conversion; no physics/controller/settings/gate change.",
+  "no_numeric_performance_arrays_read": true,
+  "lead_physics_reuse": "Root independently validates completed lead and retains actual console-only exit/failure; no physical rerun needed."
+}

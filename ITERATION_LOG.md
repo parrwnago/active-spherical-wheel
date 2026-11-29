@@ -7158,6 +7158,149 @@ PDF layout and scientific plot are visually inspected. The review bundle include
 revision 25 context and teammate notes. Original NPZ/model assets remain in the
 explicitly named local full archive. No production/default files changed.
 
+## I-91 / 2026-11-28 / completed, limitations remain: broader fixed-baseline trajectories
+
+**User request:** Keep the best tested baseline, try more trajectories on the
+map, and assess whether that is an acceptable stopping point. The user explicitly
+requires path following, balance, goal arrival AND rotation settling. Do not
+continue estimator/controller-method tuning in this campaign.
+
+**Fixed controller / conditions:** Native I-82 B060 gain-scheduled LQR,
+momentum observer, inferred-contact rolling/holding feedforward and native
+120 ms geometric incoming-drive preparation. Heading is free, with no helper.
+Original design/configuration/gain bank retain 0.30 m/s belt bounds; physical
+and mirror operating caps remain 0.60 m/s. No gain, model, camera, contact
+estimator, reference or default change. Exact simulated q/v are allowed;
+live contacts/normal/load remain inferred and solver truth is evaluation-only.
+
+**Nine planned Gazebo/DART runs:** Original I-76 straight and quarter-turn arc,
+45 s each including 3 s startup/32 s motion/10 s goal hold, yaw 113°; original
+figure-eight, 133 s including 3/120/10 s, yaw 158°. Each uses shaft starts
+−1.0/+0.3/+0.9 rad, the same frozen Mars map/site/routes. Straight/arc retain
+their moderate-terrain fixture designation; the eight remains rough stress
+outside the original moderate screen. No terrain re-selection to improve scores.
+Total scheduled physics 669 s. Lead eight−1 must reproduce all 79 original
+B060 precision fields byte-for-byte before other launches. This identity gate
+does not require performance success; all nine run regardless of performance.
+One serial isolated process per case; retain actual exits and any partial or
+failed outcomes. No automatic policy retry or physical-state reset workaround.
+
+**Prospective screen:** Moving geometric path RMS/peak ≤50/150 mm, timed RMS
+≤75 mm and full timed peak ≤250 mm. Native-up peak/RMS ≤10°/3°, absolute tilt
+peak ≤25°, planar speed peak ≤0.5 m/s, 50 ms 3D acceleration peak ≤8 m/s².
+Final 2 s must simultaneously meet goal distance ≤20 mm, XY speed ≤20 mm/s,
+native-up error ≤2°, absolute tilt ≤15°, AND total platform angular-speed
+norm ≤0.05 rad/s. The last condition is frame-invariant and includes yaw and
+tilt rotation; the historical world-Z-only spin band is separate descriptive
+information. There is no required yaw direction. Saturation duration, transient
+spin and recovery bands are retained rather than hidden by endpoint averages.
+These are engineering demonstration preferences, not hardware/stability limits
+or a substitute for the user's video review. Only all nine required case screens
+qualify the complete suite; completion alone is not acceptance.
+
+**Prior limitation disclosed:** Old B060 eight−1 retains about 6.095°/s final
+world-Z spin, already above 0.05 rad/s (2.865°/s), so strict settling is a known
+challenge before this campaign. Do not treat rediscovering that as a new cause,
+omit it or loosen rotation requirements. The larger cap is best tested on one
+case, not established as universally best across phases/routes.
+
+**Evidence plan / status:** Runner and fixed numerical definitions are frozen
+before physics; downstream analysis, independent verification and media sources
+register separately before reading new arrays. Preserve all79 precision fields,
+rollouts and original command/contact guards, with no new 1 ms trace capture.
+Create per-route three-phase full videos including goal holds, per-case metrics
+and all failed screens. No completed run or acceptance result is claimed here.
+
+**I-91 execution setup follow-up:** The lead completes all 133 s / 26,601 rows,
+with no physical failure and exact equality of all 79 old B060 fields. This also
+validates removal of the earlier optional 1 ms trace instrumentation. Original
+outcome, capacity receipt, parity receipt and manifest are written successfully;
+then the final stdout JSON print raises TypeError on numpy.bool_, yielding
+actual process exit 1 and stopping the launcher. Preserve that exit/traceback
+and exact tested stage01 source; do not describe it as a failed physical run
+or silently rewrite the process result.
+
+Root independently verifies all 540 original manifest members and the complete
+parity/outcome receipts before reusing that lead. Correct only final console
+serialization through the existing safe conversion, adding one real-console
+contract. Thirteen unique runner contracts pass (12 overlap stage01). No physics
+rerun is needed. Stage02 registration binds 101 sources/80 inputs, the completed
+lead/recovery proof and unchanged numerical definitions before the remaining
+eight launches. Lead source remains stage01, later wrappers stage02; the minimal
+diff changes no controller, model, reference, operating cap or gate. Retain
+original launch completion metadata and a separate resume receipt. The final
+seal must retain the lead's actual exit 1 alongside valid scientific completion.
+
+
+**Completed I-91 suite:** All nine original map/route/phase cases finish their
+full 45/45/133 s schedules, including all goal holds, without physical failure.
+There are nine physical episodes, not a tenth lead retry. Eight process exits
+are 0; lead exit 1 remains a documented final-console error after valid records.
+Closed seal binds 4,894 files; source/model/gain/criteria unchanged. Exact
+26,601-row/all79 lead reproduction validates the selected B060 baseline.
+
+**Required result:** LIMITATIONS_REMAIN. Seven of nine hold final-two-second
+position/speed/balance; two also meet full angular stop; only arc +0.9 passes
+all motion and required settling checks. All final goal samples are within
+13.245 mm, which is not the same as being stopped. No case is omitted and no
+threshold is relaxed. Full angular norm rather than only world-Z is the user's
+required rotation test; no target heading angle is imposed.
+
+**Per-case path/goal/rotation evidence:** Moving geometric RMS/peak mm, final
+goal mm, final2s total-angular maximum deg/s, then position/speed/balance stop and full stop:
+
+- Straight−1: 39.53/151.01, 8.001, 16.965; no/no.
+- Straight+.3: 32.57/124.60, 1.265, 17.259; yes/no.
+- Straight+.9: 18.32/59.72, 2.131, 16.742; yes/no.
+- Arc−1: 10.91/33.38, 1.956, 28.950; no/no.
+- Arc+.3: 7.75/25.33, 13.245, 4.811; yes/no.
+- Arc+.9: 13.54/39.13, 7.279, 0.207; yes/yes; all screens pass.
+- Eight−1: 15.20/44.29, 0.877, 6.148; yes/no; only rotation fails.
+- Eight+.3: 32.21/231.45, 0.354, 3.124; yes/no.
+- Eight+.9: 32.76/228.55, 7.066, 2.846; yes/yes, earlier motion fails.
+
+**Transient and stopping limitations:** Eight+.3/+.9 timed peaks 291.47/297.67
+mm and speed peaks .649/.643 m/s fail their fixed bands. +.9 native-up peak
+10.237° also misses the 10° band; its angular stop is narrowly below 2.865°/s,
+not robust all-objective success. Straight−1/arc−1 final2s XY speed peaks
+46.6/79.4 mm/s fail even with small final positions. Straight−1 geometric peak
+misses 150 mm by about 1 mm; preserve that numerical failure and its substantive
+stopping failures. Actual clipping durations: straight−1 .145 s, straight+.3
+.010 s, eight+.3 .720 s, eight+.9 .675 s; others zero. No causal attribution
+of every departure or spin to clipping follows. Average geometric/timed RMS
+bands pass all nine, but endpoint/mean performance does not erase transients.
+
+**Independent checks / tests:** Independent integrity checks pass for all nine cases, and the
+common gain-library identity passes. Primary/independent agree on 171 scalars and
+117 corresponding decisions, maximum discrepancy 6.64e−12; not extra tests.
+Forty-two unique selected contracts pass (13 runner,13 evaluation,8 independent,
+8 media); prior stage reruns overlap and are not added. Full-case completion,
+valid evidence and acceptance remain distinct. No full-repo-suite claim.
+
+**Decision / presentation:** Keep the requested baseline fixed. This is useful
+reproducible map traversal/near-goal-return evidence with one clean fully accepted
+arc case, not broad reliable satisfaction of path/balance/arrival/rotation.
+It covers the original tested map patch, not the entire yard; the eight remains
+rough stress. Do not hide phase sensitivity or claim the observer/controller
+cause from this descriptive campaign. No new controller, estimator, reference,
+terrain selection or parameter tuning follows. User visual acceptance and the
+choice to stop project iteration remain separate from the failed full screen.
+
+**Evidence:** [I-91 videos, findings PDF, all cases and reproduction](docs/iterations/2026-11-28/baseline-trajectory-suite/README.md).
+
+**I-91 preservation completed:** 157 compact evidence files plus manifest,
+218-member exact physical-source-stage/diagnostic archive. The raw physics/source
+archive contains 5,379 regular members, 537,553,471 bytes, every member size/hash
+verified, SHA256
+`1db5435f14cd3722c7669ed64fdfa0b05d7b4fabc35f44b5dbd52fd25a94181b`.
+It includes frozen gain cache and both simulator plugins; final encoded media,
+display scene/QA and later human annotations are supplied separately in the
+review ZIP/compact receipts. All three 2× full videos decode 451/451/1,331 frames
+(2,233 total), with 17 encoded peak/tail stills visually inspected and 9/9 actual
+goal holds retained. All nine display geometry checks (four named robot bodies,
+111 geoms) pass. Findings PDF/plots inspected; teammate context revision 26 and
+presentation notes retain all failed cases. No production/default files changed.
+
 ## Evidence preservation and reproduction
 
 Compact report/plot/test snapshots live outside ignored `results/`. The dated

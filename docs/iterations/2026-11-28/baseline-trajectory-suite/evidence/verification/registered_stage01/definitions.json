@@ -1,0 +1,25 @@
+{
+  "iteration": "I-91",
+  "scope": "Independent arithmetic for the fixed nine-case simulation screen; no controller improvement or hardware validation claim.",
+  "limits": {
+    "moving_geometric_rms_m": 0.05,
+    "moving_geometric_peak_m": 0.15,
+    "moving_timed_rms_m": 0.075,
+    "full_timed_peak_m": 0.25,
+    "full_native_up_peak_deg": 10.0,
+    "full_native_up_rms_deg": 3.0,
+    "full_absolute_tilt_peak_deg": 25.0,
+    "full_xy_speed_peak_m_s": 0.5,
+    "full_50ms_accel_peak_m_s2": 8.0,
+    "terminal_goal_peak_m": 0.02,
+    "terminal_xy_speed_peak_m_s": 0.02,
+    "terminal_native_up_peak_deg": 2.0,
+    "terminal_absolute_tilt_peak_deg": 15.0,
+    "terminal_total_angular_speed_peak_rad_s": 0.05
+  },
+  "tail_s": 2.0,
+  "polyline_samples": 4097,
+  "rotation_stop": "Total platform angular speed norm(qvel[3:6]) at every final2s sample, no heading angle target. Historical world-Z settling reported separately.",
+  "failure_policy": "All nine cases remain in the screen; truncation/nonfinite/integrity failure is failure, never sample exclusion. Lead exact oldB060 baseline parity required.",
+  "engineering_assumptions": "Thresholds fixed prospectively from the root-approved simulation demonstration screen, not motor ratings or calibrated hardware tolerances."
+}

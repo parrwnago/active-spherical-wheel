@@ -1,6 +1,6 @@
 # Active spherical wheel: standalone context for another ChatGPT
 
-**Revision 25 — 28 November 2026, through I-90.** The selected controller
+**Revision 26 — 28 November 2026, through I-91.** The selected controller
 architecture remains the original native N. The 0.30 m/s belt-cap setup is the
 reference baseline; I-82's 0.60 m/s operating-cap variant is the leading
 experimental capacity setting after passing the current case's comparison.
@@ -9,7 +9,18 @@ This is a study and discussion
 document, not a claim that every retained experiment is part of the operating
 controller. It is intended to remain useful without access to the repository.
 
-The latest assessment, **I-90**, checks the current-estimate local plant before
+The latest campaign, **I-91**, keeps the selected B060 native controller fixed
+and runs straight, quarter-turn arc and figure-eight on the original map patch,
+each from shaft −1/+0.3/+0.9 rad. All nine physical schedules complete; all final
+goal samples are within 13.245 mm. But only 7/9 hold final position/speed/balance,
+2/9 also settle full platform rotation, and **1/9 passes the complete screen**:
+arc +0.9. **LIMITATIONS_REMAIN** under the user's explicit rotation-stop requirement.
+Eight −1 retains 6.148°/s terminal angular motion despite good tracking; other
+eight starts have ~23 cm path departures. Keep baseline unchanged; no phase
+exclusion, threshold relaxation or new tuning. Section 35 preserves all results,
+source-stage qualifications and the difference between near-goal and stopped.
+
+The preceding assessment, **I-90**, checks the current-estimate local plant before
 a conditional slope/configuration-aware LQR redesign. All 46 supplied-state
 5 ms predictions complete, but four dynamic-accuracy gates fail: **14/18 checks
 pass; STOP_LOCAL_MODEL_INADEQUATE**. Linear increment RMS error is 2.056 versus
@@ -2756,3 +2767,88 @@ A future adequate model or separately declared empirical tuning method is
 required before claiming a model-informed gain improvement.
 
 [I-90 findings PDF, plot, reports and exact source stages](iterations/2026-11-28/local-balance-response/README.md).
+
+
+## 35. I-91: broader fixed-baseline trajectories and required rotation settling
+
+The user requests more trajectories with the best tested baseline and explicitly
+requires path following, balance, goal arrival AND rotation settling before
+calling the result acceptable. Keep native gain-scheduled LQR, momentum observer,
+inferred-contact rolling/holding feedforward and native 120 ms geometric preparation.
+No heading helper, camera, new estimator, gain redesign or other method change.
+Original 0.30 m/s model/design/gains remain; physical/mirror operating caps 0.60 m/s.
+Body q/v are exact simulated state as permitted; live contacts/loads/normal are
+inferred. Solver contacts and terrain are offline evaluation-only.
+
+Nine fresh Gazebo/DART episodes use the original I-76 map/sites and references:
+straight/quarter-turn arc each 45 s (3 s startup,32 s motion,10 s goal hold),yaw 113°;
+eight 133 s (3/120/10),yaw 158°. Every route starts at shaft −1/+0.3/+0.9rad.
+The eight retains its rough-stress classification outside the original moderate
+terrain screen. This is one tested map patch, not coverage of the entire yard.
+All nine run regardless of performance. Lead eight−1 exactly reproduces all 79
+old I-82 B060 fields/26,601 rows before the other cases; numerical bank identity is
+common while instantaneous scheduled gains/configurations may differ normally.
+
+The required final 2 s bands are goal ≤20 mm, XY speed ≤20 mm/s, native-up ≤2°, absolute
+tilt ≤15° AND total platform angular-speed norm ≤0.05 rad/s (2.865°/s). Norm is
+frame-invariant and includes yaw/tilt rotation; no target yaw direction is
+required. Historical world-Z-only four-condition settling is separate. Fixed
+full-run bands: moving path RMS/peak 50/150 mm, timed RMS 75 mm/full peak 250 mm,
+native-up peak/RMS 10°/3°, absolute tilt 25°, XY speed 0.5 m/s, 50 ms wheel-centre 3D
+acceleration 8 m/s². These are predeclared simulation demonstration preferences,
+not hardware limits/stability guarantees/user visual approval. A ten-second
+hold failure does not prove rotation could never stop after a longer wait.
+
+All 9 physical runs complete without physical failure. All final goal points are
+within 13.245 mm. Seven hold final position/speed/balance, two also meet required
+full angular stop, and only **arc +0.9** passes all motion and stop checks:
+
+| Route/start | Path RMS/peak mm | Final goal mm | Final2s angular max deg/s | Position/speed/balance held | Full stop | All screens |
+| --- | ---: | ---: | ---: | --- | --- | --- |
+| straight−1 | 39.53/151.01 | 8.001 | 16.965 | No | No | Fail |
+| straight+.3 | 32.57/124.60 | 1.265 | 17.259 | Yes | No | Fail |
+| straight+.9 | 18.32/59.72 | 2.131 | 16.742 | Yes | No | Fail |
+| arc−1 | 10.91/33.38 | 1.956 | 28.950 | No | No | Fail |
+| arc+.3 | 7.75/25.33 | 13.245 | 4.811 | Yes | No | Fail |
+| arc+.9 | 13.54/39.13 | 7.279 | 0.207 | Yes | Yes | Pass |
+| eight−1 | 15.20/44.29 | 0.877 | 6.148 | Yes | No | Fail |
+| eight+.3 | 32.21/231.45 | 0.354 | 3.124 | Yes | No | Fail |
+| eight+.9 | 32.76/228.55 | 7.066 | 2.846 | Yes | Yes | Fail |
+
+Eight−1 fails only rotation, with historical world-Z 6.095°/s versus total norm 6.148.
+Eight+.3/+.9 have timed peaks 291.47/297.67 mm and speed peaks 0.649/0.643 m/s;
++.9 also has native-up peak 10.237°, above 10°. Its goal angular speed is only
+narrowly inside 2.865°/s, not an overall success. Straight−1/arc−1 final 2 s speed
+peaks 46.6/79.4 mm/s fail despite small final positions. The straight−1 path
+peak misses 150 mm by ~1 mm; retain this plus its substantive stopping failures.
+All 9 moving RMS path/timed bands pass, illustrating why averages/endpoints alone
+miss large departures and continuing rotation. Clipping is 0.145 s straight−1,
+.010 s straight+.3, .720/.675 s eight+.3/+.9; other cases zero. These data do not
+causally blame clipping or contact estimation for all motion/spin.
+
+Primary and independent match 171 scalar metrics and 117 corresponding decisions,
+maximum discrepancy 6.64e−12. Integrity checks pass across all 9 cases, with one frozen bank identity.
+Forty-two selected contracts pass (13 runner,13 evaluation,8 independent,8 media),
+with overlapping old stage reruns not added. This is not the full repository
+suite. Source/definitions/inputs are frozen appropriately before physics or
+before downstream arrays; no outcome tuning, case exclusion or default change.
+
+Technical history: the lead writes complete valid data/outcome/parity/manifest,
+then its final stdout JSON raises on NumPy bool. Actual exit 1 and traceback stay.
+Root verifies all 540 manifest members and all 79 parity, reuses that physical episode
+without rerun. Safe-console-only fix plus one contract is frozen before remaining 8
+processes, which exit 0. Lead source is stage01; later source stage02. Stage02 binds
+101 sources/80 inputs and recovery proof. This is nine completed physical episodes,
+not nine clean process exits or a tenth lead retry. Preserve pre-array verifier
+receipt-key correction and media planned-versus-recorded coverage qualification.
+
+Decision: **LIMITATIONS_REMAIN** under the user's required combined screen.
+Keep the baseline fixed. A scoped successful arc and repeatable near-goal return
+are valid presentation evidence, alongside rotation/phase/transient limitations.
+Do not call all objectives reliably solved, promote a new default, or automatically
+resume estimator/controller experimentation. User visual acceptance and the
+choice to end project iteration remain separate. Full 2× three-column videos
+include all original schedules and goal holds, with no progress realignment,
+body stabilization or extra simulated motion; raw recorded Gazebo poses only.
+
+[I-91 three videos, findings PDF, all cases and exact source stages](iterations/2026-11-28/baseline-trajectory-suite/README.md).

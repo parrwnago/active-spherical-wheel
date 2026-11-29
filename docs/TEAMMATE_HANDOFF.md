@@ -6,7 +6,7 @@ The guide supplies the equations and presentation questions; this page explains
 the latest experiments, what to run and what remains unresolved.
 The [standalone ChatGPT context file](CHATGPT_CONTROL_CONTEXT.md) can be uploaded
 without the repository; it explains the selected pipeline, equations, boundaries,
-experiment history and common presentation questions through I-90 (revision 25).
+experiment history and common presentation questions through I-91 (revision 26).
 
 ## Current system
 
@@ -43,8 +43,10 @@ The five commands are `[shaft torque, hemisphere A torque, hemisphere B torque,
 belt A speed, belt B speed]`, in `[N m, N m, N m, m/s, m/s]`. The reference
 baseline uses bounds `[1.5, 0.6, 0.6, 0.30, 0.30]`. I-82's leading experimental
 capacity variant raises both belt operating bounds to 0.60 m/s after the
-original configuration and LQR gains are constructed. It passes the current
-case's screen; defaults and gain design remain unchanged. Belts have prescribed
+original configuration and LQR gains are constructed. It passed the original
+single-case capacity screen. I-91 completes the broader nine-case suite but only
+one passes the strict motion/rotation-stop screen; this remains a limited
+experimental setting. Defaults and gain design remain unchanged. Belts have prescribed
 surface-speed actuation in the model. Joint references are not independent
 hard velocity servos, and their limits do not bound actual acceleration.
 
@@ -73,6 +75,19 @@ actuates the selected research loop. Those modules/experiments are retained as
 research history. There is limited kinematic prediction in the active preview.
 
 ## What the latest experiments show
+
+**Latest: I-91 completes all nine routes/starts, but reliable stopping remains open.**
+[Three phase-comparison videos, findings PDF and all results](iterations/2026-11-28/baseline-trajectory-suite/README.md).
+Fixed B060 native LQR/observer/feedforward completes every 45/45/133 s schedule.
+All final goal points are within 13.245 mm; 7/9 hold goal position/speed/balance,
+2/9 also settle full platform rotation, and only arc +0.9 passes every required
+motion/settling screen. Eight −1 tracks well but retains 6.148°/s rotation;
+eight +0.3/+0.9 have ~23 cm path departures and ~0.65 m/s speed peaks. Small
+final errors do not prove a stop. Both analyses agree; no phase exclusion,
+threshold relaxation or controller tuning. Preserve the verified lead's actual
+exit1 console-only error separately from nine completed physical episodes.
+Keep baseline fixed and present the scoped success plus explicit limitations;
+the suite does not meet the user's broad rotation-settling acceptance criterion.
 
 **Latest: I-90 fails the model gate before conditional LQR redesign.**
 [Plain-language findings PDF, plot and independent checks](iterations/2026-11-28/local-balance-response/README.md).
