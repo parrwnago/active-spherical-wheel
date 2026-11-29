@@ -1,0 +1,13 @@
+{
+  "iteration": "I-100",
+  "control_dt_s": 0.005,
+  "start_s": 20.59,
+  "stop_s": 21.0,
+  "start_control_index": 4118,
+  "stop_control_index": 4200,
+  "command_index": 4,
+  "mode": "cancel_belt_B_LQR_before_native_synchronization",
+  "scope": "Isolated time-gated causal probe, not deployable policy. Remove only native belt-B LQR output; retain equilibrium, rolling/support feedforward, incoming preparation, original motor torques/gains/targets/observer, fade and clipping. No force/contact truth used.",
+  "edge_policy": "Exact half-open5ms-index gate without taper; record restoration and all later physical effects. No command-slew or stability guarantee.",
+  "preparation_boundary": "Native preview can replace part/all of removed primary contribution; log recorded preview command/weight and effective post-sync delta. Do not cancel preview or add a second call."
+}

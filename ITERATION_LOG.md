@@ -7907,6 +7907,469 @@ isretained; belt/terrainsharesnotisolated. Nofinalcauseclaim,no defaultchange.
 Compact21artifacthashes/sourcearchive11membersverified, sevenevidencelinkschecked.
 [Completed signedcommand/forceaudit](docs/iterations/2026-11-29/sideways-command-audit/README.md).
 
+### I-99 — 2026-11-29 / approved design, implementation and prephysics checks
+
+**Question:** G'sposturetransferescapesearlier; E'sadditivetorqueiscounteredby
+balance. CancoordinatingnormalusedbyattitudetargetandholdingFF retainescape
+withoutlaterjerks? ReuseEXACTI95Gsource/settings, rawtriggers/estimatorhold.
+OnfirstGshift initialize separatecontrolnormalraw; normalizedfirstorder.2s
+onceper5ms throughreset. OnlybaseattitudeandstaticsupportFFusecontrolnormal;
+rolling/locator/rawestimator/gainphase/verticalvref/previewremainnative. NoEdrive
+pulse/noSgainrestriction/newωref. Logallraw/control/base/G/usedtargets+torques,
+Gprojectiondifferences, actualerror/commandledger; lagisexplicitnotbetterestimate.
+
+**Conditions:** OriginalGazebo/DART I91eight+.9/yaw158B060 nativegains/.60operating
+belts/[1.5,.6,.6]Nm,5/1ms. BEFOREfreeze/physicsamendinitial3×45sproposal:
+N/Hfull133swithgoalhold, G45exactI95G79fields. FreshNall79fullI91required.
+Capture27.5–42.5. Initialgatesonlycommon0–45 analysisprefix(lastheldfalseinview,
+rawneveredited); fullN/HstrictI91separate. Latepeaksdonotrelaxprefixsafety.
+
+**Criteria:** I95Gbenefitandallnon-tiltpairedrulesunchanged. I99onlyabsolute
+platformtilt<=15deg replacesmin(12,N+2), sincepostrimnativecanrequest11.052deg,
+Gtargetcap14+1margin. Newprospectivestudycriterionnotmotor/stabilityrating.
+AlsoevaluateoldI95gatevectorUNCHANGED; nevereraseGold5failures oradoptretroactively.
+Prefixpassnotfullroutearrival/rotationacceptance. Nophysicaloutcomeclaimed.
+[I99 declared design](docs/iterations/2026-11-29/coordinated-gap-recovery/README.md).
+
+### I-100 — 2026-11-29 / approved time-gated belt-feedback causal probe
+
+**Question:** Doeslaterbelt-BLQRfeedbackamplifythestraightdepartureorprovide
+neededbalance? N/Zfull45soriginalstraight−1/yaw113B060, capture20–24s.
+Onlycontrolindices4118≤i<4200 ([20.590,21.000)) adddeltaB=negativeofnativebeltB
+LQRcomponentpre-sync. RawLQRfielduntouched; jointtorques/ref/K/error/observer/
+normal/FF/support/preview/fade/clippingretainnativerules. Strictnativeinputs+
+declareddeltaledger; nativepreparationmayreplacepartofremovedcommand,logactual
+effect. Source/settings/evalfreeze/contractsbeforephysics. FreshNall79I91.
+
+Reportpairedwindows/full45,I91path/balance/goal/fullrotationchecks, immediate
+maskandrestorationsteps. Descriptivecausalprobe, nottime-triggereddeployablefix,
+no actuatorforce-causepercentages; balanceworseningcannotcountassolution.
+Configuration-basedsuccessorconditionalonseparaterootreview, noautoexpansion.
+[I100 declared scope](docs/iterations/2026-11-29/belt-feedback-transfer/README.md).
+
+### I-99 prephysics attitude-scoring qualification — 2026-11-29
+
+BeforeI99physics/sourcefreeze, rootandindependentreviewseparatelyidentifythat
+coreI91nativeuperrorusesrecordedreferencequat. Hrecordedquat isconditioned+G,
+so fullI91scoremustbecalledUSED-target. AlsoevaluateRAW-CURRENT-NATIVEtarget
+atHsamephysicalstate viaanalysis-onlycopy/metricview, retainingalloriginalI91
+thresholds. Reportbothstrictvectors/goalholds plusraw/savedNerrors. No rawrecord
+mutation orclaimoriginalnativepasssolelyfrommovedtarget. Thisqualifiesfixed
+metricsbeforeoutcomes, notoutcome-basedthresholdtuning. Existingprefixgatesand
+newabsolute15studycriterion unchanged. No physicalresultclaimed.
+
+### I-101 — 2026-11-29 / rejected equivalent-scope proposal, no physical trial
+
+Rootproposescommand-onlyRattenuationtoavoidreference/cache/nominalmutation.
+Twoindependentregisteredsource/oldRauditsrefutethiscauseinthesavedcase: all9001
+rowsinferredtouching/fade1,0modified-helddropouts;44modifiedrefrows20.430–20.815.
+Rolling-shaftangleoverwrite/shellanglezero makenominalintegrationunused;
+previewreadsmeasuredq/v/records/plane. Commandrewritealgebraicallyequivalent,
+max1.19e−14arithmeticdifference;8959rowsbyteidentical. Do notcitearithmetic-induced
+contacttrajectorychangesasfixedeffect. No implementation/physics ornewcasecount.
+[Negative proposal and evidence](docs/iterations/2026-11-29/reference-scope-audit/README.md).
+
+### I-102 — 2026-11-29 / approved materially different fallback, merit audit first
+
+I100onlymodestlyreducesdeparture. I95Rreturnsnativealpha1whenno scalar fits
+currentpre-syncbox. KeepRfeasibleinterval/recovery20sbehavior EXACTheld,
+changeonlyinfeasiblebranch toargmin_alpha∈[0,1] max_i abs(base_i+alpha*dir_i)/cap_i;
+tielargestalpha. Enumerate10signedlineenvelopeendpoints/intersections, numerical
+tiesexplicit. Native1includedensuresworstinstantnormalizedpeaknotworsewithin
+roundoff. Markstillinfeasiblewhenpeak>1, finalclipnecessary. Constraintpriority
+mayoverriderate-recoveryceiling,log. RetainactualRreference/cachesemantics;
+notfalseI101scopefix,noZcombination/newgain/effortweights/parametergrid.
+
+RegistersavedRmeritbeforearrays;independentLPcheck/purecontracts beforefreeze.
+Ifmaterialdifference, proposedfreshN/R/Mfull45straight−1/yaw113B060,originalcaps/
+design/gains5/1ms;Nall79I91,Rall79I95RrequiredbeforeM. Capture20–33s13k1mssolves
+coversupstreamburst+32.12sjerk. OriginalI95Rbenefit/nonregressiongatesunchanged,
+fullI91goal/rotationcriteriaseparate. NoI102physicalGOyet, I99N/G/Hserialpriority.
+[I102 prospective design](docs/iterations/2026-11-29/minimum-violation-reference/README.md).
+
+### I-100 completed — 2026-11-29 / modest causal influence, not a fix
+
+Two45s9001stateGazebo/DARTepisodes exit0/nophysicalfailure;Nall79I91exact,
+all79upstreamthrough20.585exact. Protocol111sources/92inputs SHA
+`1985a0ca10d177a2a2e32bde549322b982a4deae179b9517832705fc88cf3736`;
+campaignseal1320 SHA
+`81ccd8f24b572cee58cc916b91fbebdc40a4bb7045369dcfe77d1c5e7ad230e8`.
+Firstmask/input20.605→state20.610;48nonzerorows20.605–20.910outof82active,
+maxBfeedbackremoved.535957m/s, allsurvivepreview. At21rawLQR_Balready0;
+no directmaskrestorationstep. Upstreamreferenceburst retained.
+
+Event20–24pathpeak151.014→143.847mm, timed154.750→147.478,50msaccel4.212→3.578.
+Wholeaccel4.613→4.762m/s² peaks30.105vs29.890farafterwindow;ω1.480→1.493rad/s.
+Final2s goalmax10.619→12.058mm, XY46.562→13.793mm/s, totalω.29609→.09379rad/s.
+Zpassespathpeakandfinalposition/speed/balancewhichNfails,butstillfullrotation
+fails. Nonstrictclockpolicyadoption; effectreal/modest, notentiredeparturecause.
+
+Independent471comparisons(436scalars/32booleans/3other) agree,max4.44e−16.
+Both4000solves/800holds checked. Final20feature/runner/primary+4separateindependent
+contracts scopednotfullsuite. Firsttestinvocationwrongfilenamesran0; corrected
+beforephysicsandpreserved. Mediaall451full2×+81event1×framesdecode, exactposes/
+clocks4body111geom, goalholdpresent/45UNHELD. MediaregbeforeNlaunch; prior
+syntaxfixpreservedbeforefreeze. No defaultchange/broaderlaunch.
+[I100 complete record](docs/iterations/2026-11-29/belt-feedback-transfer/README.md).
+
+### I-99 completed — 2026-11-29 / moving-route benefit, goal failure
+
+N133/G45/H133 GazeboClassic/DART episodes allcomplete,exit0/nofall. Nall79
+originalI91andGall79I95Gexact. Finalprotocolstage02SHA
+`e3d2991fd5e9e71c50e666a295aba12d2d158211348daa3560bc520211a6df73`;
+1990fileseal`0cd44a6eafe12b9e76611781cf2167f42cc8269a4ac2e0c240026fe9dbc96df5`.
+ExactGcomposedwith.2scontrolnormalforattitudeandholdingFFonly;rawwrench/normal/
+geometry/gains/rolling/previewuntouched. Defaults/capsunchanged, onlinecontacts
+inferred. Bodyexactsimstate. Prefix0–45stallN/G/H10.285/2.815/2.865s,
+localtimed227.31/83.44/87.15mm,accel2.214/5.655/3.478m/s²,
+ω.581/1.093/.795rad/s,tilt8.377/11.391/11.374deg,clip0/.310/0s.
+Hstillfails45error/accel/angularpairedprefixchecks,plusoriginalI95tiltcriterion.
+Prospectivenew15degruleneverrewritesGoldfivefails.
+
+FullHpassesalloriginalI91moving/practicalchecks,BOTHUSEDandRAW-CURRENT-NATIVE
+attitudetargetviews: pathpeak228.55→146.19mm,timedpeak297.67→153.11mm,
+timedRMS63.08→50.55mm,ω4.243→1.671rad/s,speed.643→.442m/s.
+GeoRMS32.76→38.43mm,accel6.971→7.454m/s² andabsworldZrotation12.61→21.81rad
+worsen. Final2sHgoal45.73mm/XY.25223m/s/ω1.57755rad/s failposition/speed/balance
+androtation,whileNfinalholdpasses. Neitherfullscreenpasses; Hnotadopted.
+RawHuppeak8.426/RMS1.271degvsused4.082/.716,sofilterlagisnotconcealed.
+
+PrimarySHA`5ed44ee9002dc2ebc43be50c450ed7978033e2a4a21340c28c39b077c1abbf5e`.
+Independent1109scalars/185booleans/eightgatevectorsagree,max3.55e−15; fullrecovery
+metadataschemanotincoverage.23feature/runner/primarycontractsand3environment
+preflights separatefromindependentcontracts. Full1331/gap361videoframesdecode,
+exactpose/sharedclock/heldsemanticschecked. Posthocgoalregisteredbeforeown
+reductions: Goffsetzero123–133,filteractiveall2001rows,sepmax2.211deg; at123
+sep.001296degbodωalready.4983. Persistentfiltertestablelatercontribution,
+notproveninitialspincause. [Completed I99 record](docs/iterations/2026-11-29/coordinated-gap-recovery/README.md).
+
+### I-102 completed — 2026-11-29 / instantaneous minimax improves demand, not path
+
+SavedRmerit19infeasiblerows/18materialαchanges,no-worsenormalizedpeak,
+independentLPagreement<=2.22e−16;worstnative15.019→minimax2.229stillnotfeasible.
+32syntheticLPcasesmax4.44e−16. Finalfeaturestage02fixesonlydiagnosticboolbefore
+physics, noalpha/commandchange;stage01preserved.29combinedfeature/runner/primary
+contracts+3environmentpreflightsseparatefromLPchecks. ProtocolSHA
+`ae8edd9bf310ffda85a0a98d2fce24ddddb5246e84f928569ef1c7de4646ecb3`.
+
+N/R/Mall45s9001states,exit0/nofall,N79I91/R79I95Rexact.1992filesealSHA
+`cb267bd2482633900fad391b93a00212a49df2dfb3d972cd37570f5552962820`;
+primary`628d5e11f8373f08df362d52d8f2c27a452118dde39a65881071cc9191c3a569`.
+N/R/Mpathpeak151.014/68.622/142.805mm,accel4.613/6.740/4.704m/s²,
+ω1.480/1.575/1.129rad/s,clip.145/.095/.030s. MfixesRpairedaccelregression
+butfailsunchangedpathbenefit142.8>75.51mmandtailω.34222>.330998rad/s.
+FinalXYM48.064mm/svsR.108/N46.562;Mstillfailsstrictposition+rotation.
+FirstR→Mcommand20.435→state20.440; later32.12differenceishistory-mediated,
+notisolatedsame-statecommand. SixMtrajectoryinfeasiblerowsremain.
+RejectM,noautoexpansion/defaultchange. Independentverification/mediaawaitclosure.
+[I102 record](docs/iterations/2026-11-29/minimum-violation-reference/README.md).
+
+### I-103 — 2026-11-29 / approved goal-mode release, no physical result yet
+
+I99Hpassesfulloriginalmovingchecksbutnotgoal; testreleasingadditionalcontrol
+normalfilteratstoppedreference. ComposeexactfrozenH. Afterfirstactivation,
+plannedXYspeed<=.005m/s ANDacceleration<=1e−12m/s² ANDGnonshiftfor.25selapsed
+intervals, rampτ.2→0quinticover.5s; thenexactrawnormal,inactiveuntilcontroller
+reset. Retainseparategoalhistoryacrossinternalfilterreset. OnlyHtwoattitude/
+holdingFFconsumers change. Noheading/yawhelper/newωref/gains/caps/sensors.
+Tausmoothnessisnottotalcommand/reference/safetybound. Lowvelocity-onlyqualifies
+114.320duringmotion; zeroaccelerationfirst123. Source/contractsfreezebeforeGO.
+
+OnefreshJfull133 eight+.9/yaw158,B060nativegainsGazebo/DART5/1ms,exactsimbody,
+inferredcontacts,122–133diagnosticcapture. ReusejustsealedI99N/Hboundbyhashes,
+notnewphysicalepisodes. Requireall79exactHbeforefirstchangedcommand;recorded
+physical/observer/previousinputexactthroughthatpre-actuationrow. FullI91used/
+rawcurrentnativeviews/goal/fullωunchanged. Hprefixfailuresretainedbyconstruction,
+noretroacceptance. FixedN/H/J120–1331×movieincludesactualgoal123–133/133UNHELD.
+Goalfilterlagtestdoesnotassertinitialspincause;noguaranteeoffix/adoption.
+[I103 declared design](docs/iterations/2026-11-29/goal-balance-release/README.md).
+
+### I-103 prephysics closure — 2026-11-29 / one J authorized
+
+ExactH/Gdependencyhashesverified. Eightfinalfeaturecontractspass;twoearlier
+overlapping7pass/1test-expressionroundofffailurespreserved,policyunchanged.
+Combined15unique(8feature/5runner/2primary),Jenvironmentpreflight0;independent
+threecontracts/source separatelyregistered.116source/106inputprotocolSHA
+`9b93bac6b64c09f2da6af83a17244831414910ea120dedf75d98df4ddffee188`.
+Rootreadfeature/primary/criteria/receipt,authorizesONEdetachedJ133afterI102sealed.
+Nootherphysicsactive,noautomaticretry/retune. Formalclose/sealbeforeoutcomes.
+
+### I-104 — 2026-11-29 / conditional goal-braking proposal, no implementation
+
+BeforeI103outcomeread, consideronlyifJstillfailstheuser'srequiredgoalsettling:
+existingboundedreaction-shellheadinghelper ONLYafterplannedstopdwell, latch
+currentheadingatgoal, .5ssmoothentry, oldfixedP.2/D.06/motor.15Nm/horizontal
+reactionbudget.05Nm andnativeunloaded-shell/minlevereligibility. Noheading
+changealongpath; fullI91used/raw/rotationlimitsunchanged. ProposedJ+brake
+comparisonmustmatchmoving79prefix, noforce/sensortruthonline. Firstassess
+sealedHgoaleligiblelever/free-shellcoverage,notaforecastorstabilityproof.
+Noimplementation/physicsGOorresultyet;I103mayobviatethisproposal.
+
+### I-103 completed — 2026-11-29 / release alone worsens stopping
+
+OneJ133/26601Gazebo/DART,exit0/nofall;sealed666filesSHA
+`9ba1192fc574e1286282e0d81d6cacc7d19d8aa2898f81762941a0235aaf4795`.
+All79H/Jexactbeforefirstcommand/reference123.255,physical/observer/priorinput
+throughthatpre-actuationstateexact;firstphysicalchange123.260. Release123.25–
+123.75,1851native-goalrows. No earliermovingchange, no claimedprefixrepair.
+Final2sH/Jgoalmax45.726/103.588mm,XY.252230/.369763m/s,ω1.577555/2.158747rad/s,
+usedup2.113/2.977deg. Finalsamplegoal45.726→102.794mm. BothUSED/RAWfullscreens
+stillfailonlyposition/speed/balanceandfullrotation. Path146.186/timed153.108mm
+andaccel7.454m/s²exactH. RejectJ;notestimatorlagfix/notdefaultadoption.
+
+PrimarySHA`7d4c3fe7f5ed173af80674a82bd185ba54d0fca212f670e78d43073e19000ae5`.
+Independent886scalars/174booleans/sixgatevectorsagree,max3.55e−15,all79boundary
+agrees;recurrence0/support3.89e−16. Recoverymetadataoutsidecoverage. All261
+goalframesdecode, N/Hreuseddeclared,133UNHELD;videoSHA
+`1c7d1700cb52430f2bb09e17e2b17a84675870a973034a48f634264e9138a753`.
+[Complete I103 record](docs/iterations/2026-11-29/goal-balance-release/README.md).
+
+### I-104 implementation amendment — 2026-11-29 / H plus goal brake
+
+RegisteredbeforeJoutcome, Hgoalgeometryaudit1951/1951rowsnativefree-shell/
+levereligible,|axisz|.880–.999,directyawcapacity.0926–.1498Nm vsD-only
+need.0209–.0850Nm. Notnetclosedloopauthority/headroom/stabilityprediction,
+shellspeeds5.98/5.45rad/s,nospeed/momentumgovernororindefiniteholdclaim.
+AfterJnegativeoutcomeandBEFOREKphysics amendbasefromproposedJtoexactH,
+retainingits.2scontrolnormal. IndependentstopstateusesHactivation+samev/a/G
+.25dwell,latchCURRENTgoalheading,quintic.5entry,P.2/D.06worldzref0,
+Perrorcap.5rad,motor.15Nm/rollreaction.05Nm,minlever.12/inferredshell<=5%.
+Nonativedefault/latch/gain/cap/observer/contact/refchange. Explicitheaded
+ledgerbeforefade/clip;nomovinghelper. Extendresult-ownedI76/I91guardsopenly,
+originalfree_heading=falseexpected;separateverifiedgoalpolicyintegrity,
+all12PERFORMANCEthresholdsunchangedUSED/RAW. All Hprefixfailuresremain.
+OneK133planned,capture122–133,reuseN/H/Jnotnewepisodes,all79Hbeforeeffect/
+physicalthroughcommandboundaryrequired. ImplementationonlyGO,NOTphysicsyet.
+[I104 declared scope](docs/iterations/2026-11-29/goal-heading-brake/README.md).
+
+### I-99–I-103 evidence closure — 2026-11-29
+
+Allcompactfiles/source/raw/reviewarchivememberhashesverified. Compactartifact
+counts/bytes:I99 113/9,941,807;I100 91/7,147,657;I101 9/43,748;
+I102 137/11,267,924;I103 87/6,839,204. Exactsource264/140/7/164/150members;
+fullraw2550/1746/8/2795/989members,respectively. ReadingZIPsareseparatefrom
+fullreproductionarchives; densearrays/videosremainlocal,compactevidence/git
+sourcearchivesretained. I101addszerophysicalepisodes. CombinedgapPDF6pages
+`df240c3b1de16b6424cd77d3172bfcd3647fede15166e5b5d313c8b1f7337362`;
+straightPDF4pages`9877af526a3355013ddb6eb132bbe73a8284b086d7d56dd462a1dc99e87c268b`.
+
+I102independent864comparisonsagree,max8.88e−16; all3×13000solves/2600holds
+checked,sixLPfallbackobjectiveszeroerror. Fallbackmetadata.primaryscales[1,1]
+meansoverallendpointfractions,notfallbackrange; actualsixMfallbacksα0 at
+20.435/.440/.580/.585/.590/.595,allstillinfeasible. Frozensource/reportnotedited.
+Firstfullrenderexternallyinterruptedframe200exit252,exactretryretained.
+EncodedQAthenfindscloned+.9radcaptiononactualstraight−1case. Preservethewrong
+captionrenders, correctONLYheader/newsource/cutsunchanged. Intermediateregister
+stale-before-arrayclaimcorrectedexplicitstage03,previousrecordretained.
+Finalfull451/event261decodeSHA
+`6cddc426b70f9368117ea2f4ea3c4bf479c0898e3aca3740030354a2e207be91`/
+`53ea30b751df1558712d2db24ea48e2203fbef4ceada32dad7f1b601f3558022`.
+No physicaldata, metric or scientificoutcome changesfromdisplay/setupcorrections.
+See[datedindex](docs/iterations/2026-11-29/README.md)and[reproductioncommands](docs/iterations/2026-11-29/REPRODUCE.md).
+
+### I-104 prephysics closure — 2026-11-29 / one K authorized
+
+Tenfinalfeaturecontracts+7runner+3primary=20uniquecombined,notfullsuite.
+Earlier9pass/1syntheticfixturefailurepreserved;correctedpre-goalaxisallowsG
+activation,policyparametersunchanged. Conservativepositiveinferredloadguard
+declared;actualgoalheadingerroronlywhenramp>0,nativeinitiallatchunchanged.
+Fiveindependentcontracts/separatebefore-Kpreregistration;exactsource117/input113
+protocolSHA`fa492ffc76ed1f1499321f281e78f644d56427f7e852aa5b3103ab2f2b7262aa`.
+Physics-envpreflight0. Rootreviewsfeature,parentminimaldiff,all79strongparity,
+explicitnativefree_headingfalse/separatevalidityandunchanged12performancelimits.
+OneK133detachedauthorized,solephysicsjob. Noautomaticretry/retune/broaderlaunch.
+
+### I-104 stage01 setup failure — 2026-11-29 / zero physical steps
+
+Firstauthorizedlaunch exits1 beforeworkspace/plantcreation: copiedparent
+module-relativeBASE resolvesnewresultroot/runtime/route.py (missing) during
+registered_cases/preflight. Counts={},feature_rows empty,noprecision/rollout/
+substeps/outcome. Thisisnotascientifictrajectoryorcontrollerfailure.
+Keepfa492ffcstage01exactsource/protocol/exittraceandempty-datareceipts.
+Rootauthorizespath-onlyrepairparent.BASE=originalreference,realparentpreflight
+contractandpreflight-onlycoverage,thennewstage02freeze/receiptbeforeretryGO.
+No changedpolicy/gains/caps, no silent retry, no addedphysicalcasecount.
+
+### I-104 corrected launch — 2026-11-29 / stage02, policy unchanged
+
+Seal132failedsetupfilesSHA
+`3c2a64f96094e220c4168cdfb89306607d452c32d80b73ce32c32c32350927b3`.
+BindcanonicalI76parent.BASEfromsamehelperinruntimeandpreflight;newcontract
+executesactualparent.preflight/18caseregistry. Final21unique(10feature/8runner/
+3primary)overlapearlier20,dontsum. Envpreflight0. Controllerfeature/math/
+parameters/parentguard/evaluatorunchanged;newprotocol117sources/113inputsSHA
+`678142e5d6c0cdaa0019dce4c66d2ac7b9cc2730ff731bfe3260ea770a5b84e3`.
+Rootreviewspathcorrection+actualpreflightandissuesonefreshK133retryGO,
+campaign_stage02/eight_p090_K,solephysicsjob. BeforevalidKphysics/outcomes,
+selectionstage03addsfixedN/Kfull0–1332×1331frames,togetherwithoriginalH/J/K
+goal261frames. SelectionSHA
+`b85402b5f6cb108a768397ea5c13cf49659f15e919ef4d900b464469ebffcff3`.
+Subsequentdisplayimplementationregistrationsarehonestduringrecording/pre-own-
+arrays; source-gridwording100msfull/50msgoalcorrectionpreserved,selections
+unchanged. Independentfree-shell-pressurediagnosticregistersbeforeownreads,
+evaluation-only/no gatechange. Nooverwritingzero-stepattemptorautoretuning.
+
+### I-104 completed physical trial — 2026-11-29 / partial rotation benefit, no stop
+
+Correctedstage02K133/26601exit0/nofall;sealed667filesSHA
+`4a60bb053a12cb2d31fc1a867ec1547c4a27c51d38db496949079f4abe1fa43f`.
+All79H/Kbeforefirstheading/request/applied123.255exact;physical/observer/prior
+inputthroughthatrowexact,firststate123.260. Onephysicalepisode/twoprocess
+attempts (first0steps). Trace11000solves/2200holds/0failed. PrimarySHA
+`58e82ef6765fb46d7e2d7d9b36a1e3c3fd0a20148f1689d4ce202417e62e8967`.
+Declaredgoalpolicyvalidtruebothviews, actualnativefree_heading=false/original
+nativeonlyINVALID_EVIDENCEretained. Same12performancethresholds,nogaterelaxation.
+H/KtailωRMS.914/.495rad/s,peak1.578/1.390improve;XY.25223/.29797m/s and
+goal45.726/47.821mmworsen. Instantterminalω~.584rad/snotsettled. Bothviews
+stillfailposition/speed/balanceandfullrotationonly. Path146.186/timed153.108mm/
+fullaccel7.454exactH. No adoption/defaultchange. All1592full/goalframesdecode,
+fullN/Ksha`37ef8f58038be83d464652e0c20f3e07f243b45cfd1091a4b46062da64f0f0b6`,
+goalH/J/Ksha`b85f03b5c6caf151309a468dd415af530a01339af0b71cec1c4bf1a4e88c32aa`.
+Independentreductioncorrection/closureseparatelyretained,pendingfinalcomparison.
+
+### I-105 — 2026-11-29 / approved reaction-consistency experiment
+
+RegisteredbeforeownKarrays, postrecordingsame-stateauditshowsnativefree-shell
+ratefeedbackopposesgoalhelper:A1949/1949activefreerows,B1764/1806. Nativevrefs0,
+goalactualratespeaksA10.675/B6.517rad/s. At124measured−5.9856rad/s, ownrate
+LQR+.07624Nm/combinedjointblock+.06807/allLQR+.03538/helper−.03670/net−.001322
+pershell(noclip). At125allLQR+.05400/helper−.05504;131ApostSync+.05732/−.05805.
+Commandidentity,notforce-causepercentageorproofofremovaldampingsafety.
+Pressurediagnostic12Bsampledrows.060sheldexposureinferredfreewithactualpositive
+lastsolvepressure;stateprecedesnewcommand,notwholeholdoruniquecausalproof.
+
+ExactKbase+onlyprivatefeedbackshellrate reference r_used=r_native+ramp*(dq−r_native)
+onsameKgoal-ramp/free/positiveinferredload/minlevereligibility. Fullrampzeroes
+freerotorvelocityerroracrossALLLQRrows; bodyfeedbackandbankretained,effective
+statefeedbackcolumnsmaskedsooriginalLQRstabilityguaranteecannotbeclaimed.
+Outer/rawrefs/nominal/cache/previewinputsuntouched. Nativewrites_held.vrefwhen
+touching: restoreonlythatentrytorawargcopyafteractualfeedback; keepload/gain/FF.
+On!touchingcacheunchanged. Currentloadselect measurementiftouchingelseheld,
+matchingnative; previousbrakelatch/currentgridrampwithoutdoubleupdatesverified
+atlaterheadingconsumer. Lograw/private/cache/error/gain/commandclosureexactly.
+NoPD/gain-bank/cap/observer/contact/FFchange,shellspeedgovernor,stabilityproof
+orhandoverguarantee. Smoothentrynotboundsontotalreaction/dampingrestoration.
+
+OneL133eight+.9/yaw158Gazebo/DARTB060,5/1ms, capture122–133. ReuseK/N/Hnotnew
+episodes. All79K/Lpre-effect+physicalthroughfirstappliedproof; unchanged12used/
+rawperformancethresholds, truefreeheadingfalse+declaredreactorvalidity. Preserve
+alloldprefix/goalnegativeoutcomes. FixedN/Lfull1331+H/K/Lgoal261beforeLreads.
+ImplementationGOonly; source/contracts/realparentpreflight/freezebeforeroot
+physicalGO. No furthercandidateauthorizedbycompletionalone.
+[I105 declared design](docs/iterations/2026-11-29/goal-reaction-consistency/README.md).
+
+### I-104 verification/media closure — 2026-11-29
+
+Independent1174scalars/244booleans/eightgatevectorsagree,max3.55e−15;heading
+ledger3.61e−16,all79prefix/physical/11000solve2200hold/cap/reactionchecks pass.
+Firstverifieronlyroundoff1.1102e−15>1e−15 fails, source/registration/tracekept.
+Correctonlyramptolerance1e−13(torque1e−12/metrics/gates/controller/dataunchanged),
+lateverifierstage03/completed_stage02passes,sixuniquefinalcontractsnot5+6.
+PDF5pagesSHA`d174d8bffa456179ce20f6aafb6b65a6087c4b3c248bf7ee804bc725c99d76d0`;
+independentencoded123.75/133goal+133fullQAagrees. Inactivehelpererror0isOFF
+placeholder,notnativeyaw0. Kcurationsource distinguishesintendedstage01zero-
+physicsfromexecutedstage02. GoalpressureA1950helperrowsnonepositive;B1807rows
+12positive>5%truepressure,.060ssampledexposure132.025–132.625noncontinuous,
+max22.303N/helper.075Nm. Statebeforecommand/lastsolveonly,nolive/gatechange,
+noguaranteeofloadingthroughhold/uniquecausality. Independent/model/physical
+validity remainsseparatefrom2failedgoalperformancechecks.
+
+### I-105 prephysics closure — 2026-11-29 / one L authorized
+
+Sevenfinalfeaturecontracts;earlier5pass/2syntheticfixturefailureskept(fixture
+changedheldloadspostfeedback;correctcurrentmeasurement,no policytuning).
+18uniquecombined(7feature/8runner/3primary),actualcanonicalparent/envpreflight0.
+119source/124inputprotocolSHA
+`54004a17d7c8c5f79c9b6320019bb7d58a736ebaf2f01644e198d7c002957b12`.
+Rootreviewscurrentloads/held-cache-restoration/privateerror/−Ke/rawrefscope,
+sameKgoal/brake/normal/gainbank/caps,andunchanged12performancelimits.
+Allowclosedprimary/independentbaselineN/H/J/Kmetricreusewithfixedhashes/windows/
+thresholds;Lonlynewlyscored,nonewepisode/analysiscountforreuse. OneL133GO,
+solephysicsjob. Noadditionalcandidateorcaseauthorizedbycompletionalone.
+FixedN/Lfull1331+H/K/Lgoal261preregistered;finalreadingdelivery5clipsbefore
+Loutcomeavoidsduplicatedfullmovieswhileallindividualarchivesretained.
+
+### I-105 completed — 2026-11-29 / one declared case passes and platform settles
+
+L133/26601Gazebo/DARTexit0/nofall,onefreshphysicalepisode/noretries;noactive
+physicsafterward.119sources/124inputsunchanged,sealed669filesSHA
+`2b15e786848f2a7d4a584d1cbb982fcc88913ee4fd042b91a4d041021f602a6d`.
+All79K/Lexactbeforeprivatefeedback/anyfield/applied123.255;physical/observer/
+priorinputthroughthatpre-actuationrowexact,firststate123.260.1950changed
+private-reference rows(includesfinal133UNHELD),raw/cache/bank/actual−Ke scope
+verified;11000solves/2200holds/0failedactualinputs. PrimarySHA
+`464d49fde86ea4999139c7cdbcf7741a87206e02e0ba215ea15c37d0f8e2722f`.
+
+ALL12UNCHANGEDperformancelimitspassBOTHUSEDandRAW-CURRENT-NATIVEviews,
+declaredgoal/reactionpolicyvalid. Actualnativefree_heading=falseandoriginal
+native-onlyINVALID_EVIDENCEpreservedseparately;noclaimunchangednativecontrol.
+Position/speed/balancegoodfromplannedgoal123;fullplatformsettlingentry125.09
+(2.09afterplannedstop),2sdwellconfirmed127.09,nolaterexitthrough133.
+Final2smaxgoal.048664mm,XY.035803mm/s,ω.000871990rad/s(.04996deg/s);
+finalsamplegoal.011395mm. Terrain-relativeupmax.000350deg,abstilt7.55675deg,
+notworldvertical/hardwareaccuracyevidence. Goal123–133accelpeak.022885m/s²,
+speed.009485m/s,zero clipping. No newaggressivegoaltransient.
+
+G/Hmovingbenefitsinherited,notcausedbyL: stall10.285→2.865s,pathpeak228.55→
+146.19mm,timed297.67→153.11. MovingRMS32.76→38.43mm/accel6.971→7.454worse
+withinoriginalabsoluteperformancegates. OldHpaired0–45failuresremainfailed.
+ControlledK/Lsupportscontradictoryfree-rotorobjectiveasagoal-recoverycontributor,
+notgeneralcontacttruth/uniquephysicalcause/globalstabilityproof.
+
+Independent1454scalars/302booleans/10gatevectorsagree,max3.55e−15;closedN/H/J/K
+metricsreusedONLYafterexactbinding/window/thresholdchecks,Lnewlyaudited.
+Fournewarithmeticcontractsseparatefrom18combinedfeature/runner/primary.
+Firstverifierassumesnonserializedoptionalinfoflag,fails;source/output/trace
+preserved. Correctonlylookup toexportedcandidate-boundaryflagwithcheckedoutcome
+scope;directrefs/eligibility/ramp/−Ke/cachearithmeticunchanged. Lateoutcome-aware
+stage02/completed_stage02passes,nocontroller/gate/metric/tolerancechange.
+
+ALL1592full/goalframesdecode,exactclock/poses/4bodies111geoms/133UNHELDand
+separateencodedframeQA123.75/133goal+133fullpassed. FullSHA
+`68cf4f7512eab77cd1148752077b0b0b26cef0b8395677c4cda04a792a9fad52`;
+goalSHA`f8c6916d74e83345d4353e041ccc3537e89745bb404350d06a21803c8b96d7e6`.
+PDF5pagesSHA`944f5740edbc010797834dd2f47f18f2fb49757c999954b2bf6520a7c09c0826`.
+Pressure1950helperrows/shellno sampledpositiveFnor>5%mismatch;lastsolve-only,
+notabsenceofalltangentialforce/wholeholdproof. Peakhelperfield0inpressureJSON
+meansEMPTYmismatchsubset,nothelperoff. PlatformrestswhilefreeAretainsspin:
+goalA/Bpeak14.664/7.339rad/s,end−14.509/−.180,terminalplatformnorm.00022659.
+NoallDOFrest/speed/momentumgovernor/indefinitehold/handovervalidation.
+
+### I-105 request-limit qualification and final decision — 2026-11-29
+
+Rootposthocrequestauditregistersbeforeownarrays afterprimaryoutcome. ActualHELD
+torquepeaks73.655s: shaft−188.947→−1.5Nm,A238.200→.6,B7.686→.6. LQRdominates,
+heading/sync0. Jointrefs−826.309/+2976.011rad/s vsactual+.481/+.162. BeltA
+−.886→−.6at73.875. AllPREGOAL,identicalH/K/L;wholeclip.610s,goalclip0.
+Actualboundsverified; rawcommandsnotfeasible, nohard-constrainedoptimization
+fixclaimed. Wholeacc7.454@66.92/speed.442@73.915/tilt12.468@101.555areinherited
+movingpeaks,notnewgoalpenalty. Straightdeparture/otherinitialphasesremainopen.
+
+ROOTREVIEW: retainLascase-specificresearchcandidateafterprimary/independent/
+physics/source/mediareview. Thisdeclaredcasepassesapplicationrequirements,
+notglobal/defaultpromotion. Originalnativecontroller/config/gain-bankdefaults
+unchanged;effectivegoalfeedbacknewlymaskedandnotcoveredbyoldLQRstabilityproof.
+No morephysicsinthisbatch. [Complete I105 finding](docs/iterations/2026-11-29/goal-reaction-consistency/README.md).
+
+### I-104/I-105 evidence closure — 2026-11-29
+
+K146compactfiles/11,201,167bytes,283registeredsource members (stage01intended
+zero-physics/stage02executed),raw1430verifiedmembers141,356,555bytesSHA
+`46673fb641b624dffbe58e45d03d023b7ce4ca112d4b76710727a0789238ef27`;
+reviewZIP9,178,199bytesSHA
+`5e4d95e6d67dc47475fb97e474baad58b281dcc1aa03bc837870fd07b2dd99ea`.
+L145compactfiles/11,892,795bytes,175sourcemembersstage01executed,
+raw1180verifiedmembers150,857,353bytesSHA
+`a0bc19d48e40fd8ab1df0a1e1a9b7ec5b66583d09181c734bb833430fca22502`;
+individualreviewZIP10,629,347bytesSHA
+`8ae7a34053711fc6df93ad90d83be19f1868be45ff4f0b4c93ef594759b404dc`.
+NineplaintextL/K/Hlearningcopies32,721bytesmatchedtofrozenphysicalsource/input
+hashes. InitialcuratorlookupcheckedsourceonlyandmissedLsettings(inputgroup);
+partialstagepreserved,correctedstage02checksbothgroups.No controller/datamodify.
+Relocatedreadingcopiesnottheoriginalrunnablelayout;fullsourcearchive/reproguide
+explainsrestoration. Priorindividualbundlesimmutable;newconsolidatedI99–I105
+readingcopywillcarryfinalglobalcontext36andselectedclipswithfullrawseparate.
+
 ## Evidence preservation and reproduction
 
 Compact report/plot/test snapshots live outside ignored `results/`. The dated

@@ -1,0 +1,14 @@
+{
+  "iteration": "I-99",
+  "control_dt_s": 0.005,
+  "control_normal_time_constant_s": 0.2,
+  "activation": "First shift latch of the exact I95 GapRecovery state machine",
+  "release": "Reset only; persists through the remaining route, with disclosed dynamic lag and no DC bias for a constant raw normal",
+  "conditioned_consumers": ["Desired attitude before the original G offset", "Static support torque with current native held-load weights"],
+  "raw_consumers": ["Momentum observer", "Support locator", "ContactEstimator and axial hold", "Vertical velocity reference", "Rolling records/allocation", "Gain scheduling", "Preview plane and synchronization"],
+  "rate_reference": "Native unchanged; no added angular-velocity reference",
+  "G_source": "results/gap_recovery_and_reference_20261128/gap/adapter.py",
+  "G_parameters": "Unmodified GapRecoverySettings defaults from src/spherical_wheel/gap_recovery.py; no parameter changes",
+  "limits": "Original G posture/safety/projection settings and original actuator bounds; no drive boost or gain restriction",
+  "qualification": "Configuration-triggered two-consumer diagnostic. Conditioning can lag a true contact/slope change; not a terrain-normal correction, stability guarantee or proof of full-route improvement."
+}

@@ -1,0 +1,13 @@
+{
+  "utc": "2026-11-29T07:21:56.183431+00:00",
+  "report_sha256": "48bc7f0483e2e43c867944f429d6609152de7efc9e9625dad6e34fc92df218a3",
+  "field_definitions": {
+    "commanded_nonzero_rows": "All rows with nonzero extra heading torque on this shell, including unheld terminal if nonzero.",
+    "same_state_pressure_loaded_rows": "Intersection of nonzero helper command and last-solve shell normal pressure >5% totaltruepressure at samepre-command state.",
+    "same_state_anypositive_rows": "Intersection with strictlypositive same-state shell normal pressure.",
+    "sampled_held_exposure_s": "Sum of next recordedhold intervals only over pressure-loaded intersection; excludes terminalunheld.",
+    "maximum_same_state_pressure_N": "Maximum within pressure-loaded intersection only, zero if empty.",
+    "maximum_helper_torque_Nm": "Maximum helper torque within pressure-loaded intersection only, zero if empty; NOT peakover all commandedrows."
+  },
+  "qualification": "Documentation addendum only; original preregistered source/report/manifest unchanged. Peaks are pressure-mismatch-subset values, not totalhelperpeaks. K/L follow different trajectories; normalpressure samples do not establish causal force percentages."
+}

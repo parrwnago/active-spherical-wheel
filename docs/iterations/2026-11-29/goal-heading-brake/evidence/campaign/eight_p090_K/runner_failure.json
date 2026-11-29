@@ -1,0 +1,17 @@
+{
+  "counts": {},
+  "iteration": "I-104",
+  "job": {
+    "capture_s": [
+      122.0,
+      133.0
+    ],
+    "case_id": "eight_p090_N",
+    "job_id": "eight_p090_K",
+    "nominal_stop_s": 133.0,
+    "physical_stop_s": 133.0,
+    "route": "eight",
+    "variant": "K"
+  },
+  "traceback": "Traceback (most recent call last):\n  File \"/home/parrwnago/active-spherical-wheel/results/goal_heading_brake_20261129/runner/run_case.py\", line 324, in main\n    parent.run_case(child,job['case_id'])\n  File \"/home/parrwnago/active-spherical-wheel/results/goal_heading_brake_20261129/runner/declared_parent.py\", line 226, in run_case\n    protocol, job = preflight(base, case_id)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/parrwnago/active-spherical-wheel/results/goal_heading_brake_20261129/runner/declared_parent.py\", line 145, in preflight\n    job = validate_protocol(protocol, case_id)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/parrwnago/active-spherical-wheel/results/goal_heading_brake_20261129/runner/declared_parent.py\", line 92, in validate_protocol\n    expected=registered_cases();jobs=protocol['cases']\n             ^^^^^^^^^^^^^^^^^^\n  File \"/home/parrwnago/active-spherical-wheel/results/goal_heading_brake_20261129/runner/declared_parent.py\", line 82, in registered_cases\n    route=route_module()\n          ^^^^^^^^^^^^^^\n  File \"/home/parrwnago/active-spherical-wheel/results/goal_heading_brake_20261129/runner/declared_parent.py\", line 78, in route_module\n    return load_module(BASE/'runtime/route.py','_i76_registered_route')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/parrwnago/active-spherical-wheel/results/goal_heading_brake_20261129/runner/declared_parent.py\", line 65, in load_module\n    spec.loader.exec_module(module)\n  File \"<frozen importlib._bootstrap_external>\", line 995, in exec_module\n  File \"<frozen importlib._bootstrap_external>\", line 1132, in get_code\n  File \"<frozen importlib._bootstrap_external>\", line 1190, in get_data\nFileNotFoundError: [Errno 2] No such file or directory: '/home/parrwnago/active-spherical-wheel/results/goal_heading_brake_20261129/runtime/route.py'\n"
+}

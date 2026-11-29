@@ -1,0 +1,65 @@
+{
+  "combination_tested": false,
+  "configuration_triggered_not_time_gated": true,
+  "control_dt_s": 0.005,
+  "declared_change": "H .2s control-normal filter from first G shift through reset; only attitude base and static support feedforward use it. G exact historical source/settings; observer, verticalvref, rolling, gains and preview remain raw-native.",
+  "design_bounds": [
+    1.5,
+    0.6,
+    0.6,
+    0.3,
+    0.3
+  ],
+  "iteration": "I-99",
+  "jobs": [
+    {
+      "capture_s": [
+        27.5,
+        42.5
+      ],
+      "case_id": "eight_p090_N",
+      "job_id": "eight_p090_N",
+      "nominal_stop_s": 133.0,
+      "physical_stop_s": 133.0,
+      "route": "eight",
+      "variant": "N"
+    },
+    {
+      "capture_s": [
+        27.5,
+        42.5
+      ],
+      "case_id": "eight_p090_N",
+      "job_id": "eight_p090_G",
+      "native_job": "eight_p090_N",
+      "nominal_stop_s": 133.0,
+      "physical_stop_s": 45.0,
+      "route": "eight",
+      "variant": "G"
+    },
+    {
+      "capture_s": [
+        27.5,
+        42.5
+      ],
+      "case_id": "eight_p090_N",
+      "gap_job": "eight_p090_G",
+      "job_id": "eight_p090_H",
+      "native_job": "eight_p090_N",
+      "nominal_stop_s": 133.0,
+      "physical_stop_s": 133.0,
+      "route": "eight",
+      "variant": "H"
+    }
+  ],
+  "no_default_change": true,
+  "operating_bounds": [
+    1.5,
+    0.6,
+    0.6,
+    0.6,
+    0.6
+  ],
+  "physics_dt_s": 0.001,
+  "stage": "coordinated gap recovery normal consumers"
+}

@@ -1,0 +1,11 @@
+{
+  "iteration": "I-103",
+  "control_dt_s": 0.005,
+  "moving_time_constant_s": 0.2,
+  "stop_speed_m_s": 0.005,
+  "stop_acceleration_m_s2": 1e-12,
+  "stop_dwell_s": 0.25,
+  "release_duration_s": 0.5,
+  "release": "After first H activation and nonshift G stop intent persists for50 elapsed control intervals, reduce tau by quintic over100intervals, then exactRAW inactive until explicit reset",
+  "scope": "Only goal/rest normal-filter release; exact frozen I99 H everywhere before release, no gain/drive/yaw/cap changes. Tau smoothness is not a bound on total reference or torque slew."
+}

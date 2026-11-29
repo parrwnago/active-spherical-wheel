@@ -1,0 +1,65 @@
+{
+  "clock": {
+    "control_dt_s": 0.005,
+    "grid_tolerance_s": 1e-08,
+    "physical_stop_s": 45.0
+  },
+  "diagnostic_windows": {
+    "historical_postshift": [
+      28.34,
+      45.0
+    ],
+    "late_followup": [
+      41.0,
+      43.0
+    ]
+  },
+  "full_route_stop_s": 133.0,
+  "gap": {
+    "absolute_tilt_allowance_deg": 2.0,
+    "absolute_tilt_cap_deg": 12.0,
+    "arrival_or_settling_test": false,
+    "candidate": "eight_p090_H",
+    "endpoint_timed_error_allowance_m": 0.01,
+    "followup_window_s": [
+      40.0,
+      45.0
+    ],
+    "high_desired_speed_m_s": 0.01,
+    "local_timed_peak_fraction_of_native": 0.7,
+    "local_window_s": [
+      25.0,
+      40.0
+    ],
+    "low_actual_speed_m_s": 0.001,
+    "maximum_longest_sampled_stall_s": 5.0,
+    "native": "eight_p090_N",
+    "nominal_stop_s": 133.0,
+    "whole_geometric_peak_allowance_m": 0.002,
+    "whole_rms_allowance_m": 0.001,
+    "whole_rms_factor": 1.1
+  },
+  "iteration": "I-99",
+  "metric_rules": {
+    "acceleration": "Wheel-centre 3D velocity difference across exactly10controlintervals/0.05s; both endpoints must lie in each metric window",
+    "attitude": "Used feedback target, raw native target at each candidate's own measured state, and saved native target at the same physical clock are all separate",
+    "completion": "Prefix gates use analysis copies of common0\u201345 with terminalheld=false. Raw N/H133s recordings remain unchanged and full strict I91/goalhold scored separately. G45s cannot establish arrival/settling.",
+    "full_target_views": "Full strict I91 vectors reported for actually USED target and RAW-CURRENT-NATIVE target at the same recorded branch state/clock. Only an analysis clone replaces reference_quat; physical data remain unchanged. No original-native acceptance claim from moved-target score alone.",
+    "geometry": "Original I76 fixed 4097-point analytic-route segment polyline, not data-dependent reanchoring",
+    "legacy_boundary_flag": "N original native checker. G declared posture; H declared conditioned attitude base and support, with all remaining native feedback consumers unchanged. Raw observer normal retained.",
+    "promotion": "The first probe is descriptive. Passing unchanged I95 gap benefit and safety gates may support a separately reviewed/root-authorized broader experiment only; no automatic launch or adoption.",
+    "stall": "Report last-minus-first contiguous sampled span and sampled predicate exposure separately; no claim of exact continuous physical duration",
+    "tilt_amendment": "Only new I99 tilt gate uses absolute15deg (14deg commanded posture cap plus1deg margin); original I95 min(12,N+2) vector remains separately visible unchanged. No retroactive G acceptance.",
+    "window": "State extrema/RMS include both endpoints; low-motion exposure and clipped-command durations integrate held rows with final endpoint excluded"
+  },
+  "practical_absolute_tilt_cap_deg": 15.0,
+  "scope": "Coordinated gap recovery: N/H full133,G45 exact historical; unchanged I95 prefix gates reported plus prospectively declared absolute15deg practical tilt criterion.",
+  "shared_safety": {
+    "acceleration_absolute_allowance_m_s2": 0.25,
+    "acceleration_factor": 1.1,
+    "clipping_exposure_allowance_s": 0.05,
+    "no_physical_failure": true,
+    "total_angular_absolute_allowance_deg_s": 5.0,
+    "total_angular_factor": 1.1
+  }
+}

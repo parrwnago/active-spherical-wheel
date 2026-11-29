@@ -1,0 +1,14 @@
+# I-105 full-route and goal reaction-reference comparison
+
+- [Native N vs L, full0–133s at2×](full_stage01/eight_N_L_full_2x.mp4),1331frames.
+- [H/K/L fixed120–133s goal window at1×](completed_stage01/eight_H_K_L_goal_1x.mp4),261frames.
+
+N/H/K are reused sealed episodes; only L is new. L is K plus goal-latched feedback-private references for its selected inferred-free shell rates. Stored gain matrices remain unchanged, while effective rate-feedback columns are attenuated across all native LQR rows. Raw requested velocity references, held cache, nominal integration, observer, feedforward and geometric preview remain in their original scope. This is a new feedback policy, not an unchanged closed loop or a stability proof.
+
+Both fixed selections precede L outcome reads. The separately registered initial display source is preserved; final source v2 prospectively labels platform3Dangular speed and displays actual shell A/B rates separately. All1592frames decode; all geometry checks pass for4robot bodies/111geoms, exact pose clocks and actual held flags. Every complete133s terminal new command is UNHELD. Synthetic early-stop contracts require black panels after actual stop, never frozen or fabricated recovery. MuJoCo displays recorded Gazebo/DART poses with dynamics integration forbidden.
+
+L passes all twelve original physical-performance thresholds under its separately declared experimental policy in this one case, confirmed by independent reduction. Native-only free-heading evidence remains false because the goal helper is intentional; this is not global/default adoption. The platform settles while unloaded shell A still spins near-14.51rad/s. Platform angular speed excludes rotor joint spin; the actual rates/private references/error are displayed. No shell-speed/momentum governor or validated restart/handover is provided. Inactive N/H heading-error0 is an OFF placeholder; active K/L values are actual helper target errors.
+
+Upstream feasibility remains unresolved. Large pregoal requested torques and.610s clipping are inherited from H/K, unchanged by L. The whole-route acceleration7.454m/s² at66.92s, speed.442m/s at73.915s and tilt12.468deg at101.555s also precede L's goal intervention. Actual L goal123–133s remains smooth(accelerationpeak.02289m/s², speedpeak.009485m/s). Moving geometric RMS worsens versus N(32.76→38.43mm) despite a better peak. The original paired0–45prefix failures remain separate from full-route12performance checks; the straight-path departure also remains unresolved.
+
+Pressure is last-solve simulator diagnostic data before the new command. Raw/control/used target views and raw/private velocity references are distinct. Feedback delta is labelled[3Nm,2m/s], not hidden in old feedforward or a fake unchanged LQR field. [Visual/clock QA](visual_review.json) and original output manifests bind the clips. No default or adoption decision is changed by rendering.

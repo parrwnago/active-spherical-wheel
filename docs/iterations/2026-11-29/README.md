@@ -1,6 +1,114 @@
 # Research presentation notes — 2026-11-29
 
-**Latest: I-97 torque-only boost has little benefit; I-98 confirms sideways actuation.**
+[Exact-source archives and reproduction commands](REPRODUCE.md) explain which
+inputs are tracked, which dense archives are local, and how to repeat numeric
+checks or launch a new comparison without overwriting prior evidence.
+
+**Latest I-105: one full figure-eight+0.9 case now passes the declared screen.**
+[Full video, goal close-up, PDF and source](goal-reaction-consistency/README.md).
+[Tracked findings PDF](goal-reaction-consistency/evidence/analysis/findings_stage01/I105-reaction-rotor-feedback-findings.pdf),
+[primary report](goal-reaction-consistency/evidence/evaluation/completed_stage01/report.json),
+[independent report](goal-reaction-consistency/evidence/verification/completed_stage02/report.json),
+and [read-only new-mode code](goal-reaction-consistency/evidence/analysis/reading_source_snapshots_stage02/results/goal_reaction_consistency_20261129/feature/adapter.py)
+are available directly from the checkout; large videos remain in the named bundles.
+The consolidated shareable reading copy is
+`results/gap-and-deviation-progress-I99-I105-20261129.zip`; its final hash/member
+receipt is preserved separately as `reading_bundle_receipt.json`. Dense raw
+archives remain separate from this reading copy.
+The combined candidate keeps H's earlier moving benefit and restores platform
+settling2.09s after planned stop. All12 unchanged performance checks pass under
+used/raw targets with independent agreement. Final2s goalmax.0487mm and platform
+angular norm.000872rad/s; unloaded A still spins14.51rad/s. Retain this as a
+case-specific research candidate. Native defaults remain unchanged; large
+pre-goal clipped requests, straight departure and other initial phases remain open.
+
+**I-99 improves moving performance; goal settling remains the blocker.**
+[Completed comparison and videos](coordinated-gap-recovery/README.md).
+Exact G posture transfer plus a separate.2s control normal shared by attitude
+and holding feedforward retains early gap escape10.285→2.865s. Full eight+0.9
+pathpeak228.55→146.19mm and timedpeak297.67→153.11mm improve; every original
+I-91 moving check passes under both used and raw-current-native target views.
+Geometric RMS and acceleration worsen within absolute bounds. Final2s goal
+45.73mm, XY.252m/s and full angular speed1.578rad/s fail settling. Its paired
+prefix also fails three checks; all old I-95 criteria remain visible alongside
+the prospectively declared15deg tilt study criterion. H is not adopted.
+
+**I-100 establishes a modest belt-feedback contribution, not a fix.**
+[Completed causal probe](belt-feedback-transfer/README.md).
+Removing only belt-B feedback during[20.590,21)s reduces straight pathpeak
+151.01→143.85mm while upstream references, feedforward and preparation remain.
+Later acceleration worsens slightly and full rotation still fails. The timegate
+is diagnostic; the result does not isolate all belt/terrain causes.
+
+**I-101 avoids an unnecessary trial; I-102 rejects a different fallback.**
+[Equivalent-scope proposal rejected](reference-scope-audit/README.md),
+[minimum-violation design](minimum-violation-reference/README.md).
+All saved R rows are touching/fade1, so nominal/cache mutation cannot explain
+its later jerk in this case. A command-only rewrite would chiefly change
+roundoff. I-102 instead changes R's explicit no-feasible-scalar native fallback
+to a minimum-normalized-demand scalar, with unchanged feasible behavior.
+N/R/M full45s complete with exact historical N/R79-field parity. M fixes R's
+acceleration6.740→4.704m/s² but loses tracking68.62→142.80mm and fails final
+position/full rotation. An improved instantaneous objective is not a recovery
+guarantee. Preserve the rejected result; no default change.
+
+**I-103 completed: goal-mode release worsens the finish.**
+[Declared experiment](goal-balance-release/README.md).
+After first H activation, low planned speed AND zero acceleration with G
+nonshift for.25s trigger a.5s quintic release of the extra.2s control-normal
+filter. Then use raw/native balance until reset. One fresh full133s J reuses
+sealed N/H; full original I-91 used/raw target and rotation criteria remain.
+H already spins at goal with negligible filter separation, so persistent
+filtering is a hypothesis for later goal response, not a proven initial cause.
+No new heading helper, gains, caps, sensors or estimator. J completes133s with
+exact H79-field prefix; final2s goal45.73→103.59mm and angular speed1.578→
+2.159rad/s worsen. Both goal criteria still fail. Independent reduction agrees.
+Reject J, retain H's moving result and all earlier failed criteria.
+
+**I-104 completed: bounded braking helps rotation but does not stop.**
+[Design and explicit base amendment](goal-heading-brake/README.md).
+A saved-H geometry audit supports testing existing reaction-shell yaw torque
+through inferred unloaded motors. After J's negative result, amend the earlier
+conditional J+brake proposal to exact H+brake before any K physics. Latch current
+heading at a sustained stopped reference and enter with a.5s ramp, old fixed
+P/D/torque/reaction limits. Keep heading free during travel. Actual nonzero
+helper ledger means original free-heading integrity is false; check its new
+declared scope separately while retaining all12 performance limits unchanged.
+The corrected K133s completes; angular-speed RMS.914→.495rad/s improves, while
+goal47.82mm, XY.298m/s and angular peak1.390rad/s still fail settling. Both
+target views and independent reduction agree. Keep the initial zero-physics
+setup error/path-only correction separate. No default adoption.
+
+**I-105 completed: align the unloaded-rotor and goal-heading objectives.**
+[Reaction-consistency design](goal-reaction-consistency/README.md).
+The LQR still asks unloaded shells for zero speed while the goal helper needs
+reaction-wheel spin. At124s all native LQR+.03538N m and helper−.03670N m leave
+net−.001322N m per shell. L ramps only the feedback-private free-shell rate
+reference toward measured rate, preserving body feedback, raw planning/cache,
+observer, heading PD and input caps. It is an effective feedback change, with
+no inherited stability, speed/momentum or handover guarantee. Eighteen combined
+contracts and actual-parent/environment preflight pass before one L133s GO.
+The single L133s completes. All79 K/L fields match before123.255s, with actual
+physical/observer/input boundary verified. Independent1454 scalar/302boolean
+comparisons and ten gate vectors agree. Full platform settling enters125.09s,
+dwell confirmed127.09s, no later exit. Original native-only free-heading integrity
+remains false while declared-policy validity passes. Actual free-rotor spin,
+old H prefix failures, worse moving RMS and inherited73.655s huge demands remain
+visible. No global/default promotion or further physics in this batch.
+
+For a five-minute presentation, emphasize the sequence: native gap protection
+can prolong a stall; bounded posture transfer improves escape but harms later
+recovery; coordinated balance response improves motion but loses stopping;
+adding a heading brake exposes an opposing zero-rotor-speed objective; allowing
+unloaded reaction-wheel spin restores stopping in one controlled case. Close
+with the unresolved feasible-command and cross-configuration requirements.
+
+Codex assisted with candidate implementation, test orchestration, diagnostics
+and draft reports. The user directed the hypotheses, video observations and
+acceptance requirements. Present the preserved unsuccessful trials alongside
+the improvements; a measured pass or algebraic identity has its stated scope.
+
+**Earlier I-97: torque-only boost has little benefit; I-98 confirms sideways actuation.**
 [Combined PDF and gap video](gap-drive-strength/README.md),
 [signed command/force audit](sideways-command-audit/README.md).
 Two valid45s gap recordings match native all79 fields and preserve source/caps.
@@ -41,7 +149,7 @@ Use10% of existing joint torque bounds, rate-error scale.20rad/s, .5s rise,
 native posture/estimator hold/gains and actuator caps. Freeze exact source and
 criteria before matched native/E physics; prefix45s alone is not goal acceptance.
 
-**I-98 is a separate read-only audit in preparation.**
+**Original I-98 proposal: a separate read-only audit.**
 [Sideways commands, measured motion and contact forces](sideways-command-audit/README.md).
 Check the user's belt/shell hypothesis directly; a high-level path reference
 does not exclude lateral individual-drive or balance commands. No result or

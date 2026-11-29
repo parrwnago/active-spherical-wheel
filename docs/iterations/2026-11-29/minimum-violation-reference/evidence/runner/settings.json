@@ -1,0 +1,65 @@
+{
+  "combination_tested": false,
+  "configuration_triggered_not_time_gated": true,
+  "control_dt_s": 0.005,
+  "declared_change": "Exact I95 R reference policy; M changes only no-feasible-scalar fallback from alpha1 to exact normalized peak minimax on0<=alpha<=1, largest-alpha tie. Native reference/cache mutations retained truthfully, feasible20/s recovery unchanged.",
+  "design_bounds": [
+    1.5,
+    0.6,
+    0.6,
+    0.3,
+    0.3
+  ],
+  "iteration": "I-102",
+  "jobs": [
+    {
+      "capture_s": [
+        20.0,
+        33.0
+      ],
+      "case_id": "straight_m100_N",
+      "job_id": "straight_m100_N",
+      "nominal_stop_s": 45.0,
+      "physical_stop_s": 45.0,
+      "route": "straight",
+      "variant": "N"
+    },
+    {
+      "capture_s": [
+        20.0,
+        33.0
+      ],
+      "case_id": "straight_m100_N",
+      "job_id": "straight_m100_R",
+      "native_job": "straight_m100_N",
+      "nominal_stop_s": 45.0,
+      "physical_stop_s": 45.0,
+      "route": "straight",
+      "variant": "R"
+    },
+    {
+      "capture_s": [
+        20.0,
+        33.0
+      ],
+      "case_id": "straight_m100_N",
+      "job_id": "straight_m100_M",
+      "native_job": "straight_m100_N",
+      "nominal_stop_s": 45.0,
+      "physical_stop_s": 45.0,
+      "reference_job": "straight_m100_R",
+      "route": "straight",
+      "variant": "M"
+    }
+  ],
+  "no_default_change": true,
+  "operating_bounds": [
+    1.5,
+    0.6,
+    0.6,
+    0.6,
+    0.6
+  ],
+  "physics_dt_s": 0.001,
+  "stage": "minimum-violation fallback for reference effort"
+}

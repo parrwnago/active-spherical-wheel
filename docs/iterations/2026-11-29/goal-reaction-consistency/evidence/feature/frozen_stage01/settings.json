@@ -1,0 +1,8 @@
+{
+  "iteration": "I-105",
+  "base": "Exact frozen I104 K (persistent H normal filter plus goal-only reaction-shell brake)",
+  "control_dt_s": 0.005,
+  "private_reference": "Only selected inferred-free shell-rate references in the native feedback call: r_used=r_native+K_goal_ramp*(measured_rate-r_native). All native LQR rows use that truthful feedback error.",
+  "cache": "On touching rows native feedback writes heldvref from privatecopy; immediately restore only that field to original rawvref. Outer reference/cache/nominal/preview/fade history remains native.",
+  "scope": "No added torque component or new amplitude setting. Native K matrix unchanged but effective free-shell joint-rate feedback columns are attenuated by(1-ramp): this is a new feedback policy, not an unchanged closed loop or stability guarantee. No speed/momentum governor or smooth handover guarantee."
+}

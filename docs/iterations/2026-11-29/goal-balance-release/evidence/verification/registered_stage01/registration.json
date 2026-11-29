@@ -1,0 +1,105 @@
+{
+  "iteration": "I-103",
+  "utc": "2026-11-29T06:26:27.639149+00:00",
+  "sources": {
+    "results/goal_balance_release_20261129/verification/verify.py": {
+      "bytes": 11613,
+      "sha256": "682673803ce232da05c043f8542f6f1c6daebd51ac9e0d6d35a2ba0b3a08f4b6"
+    },
+    "results/goal_balance_release_20261129/verification/test_contracts.py": {
+      "bytes": 1374,
+      "sha256": "c07a64bffae9ddb873d8e3df30a5f588f6beea88dba4caba84142552e7fcb662"
+    },
+    "results/gap_coordinated_recovery_20261129/verification/verify.py": {
+      "bytes": 20622,
+      "sha256": "e818256fce959d394cdf7269e1951d90c393308f997de9f2e9b75a8e807c75fe"
+    },
+    "results/gap_drive_strength_20261129/verification/verify.py": {
+      "bytes": 15770,
+      "sha256": "a7944e542f8eca7f678b2aac1686fc87a0628978ca291cf26d0b67c69c950fe6"
+    },
+    "results/gap_recovery_and_reference_20261128/verification/verify.py": {
+      "bytes": 20054,
+      "sha256": "5f623811aee2d903e3e97c0c2984d65f984c3e882710a171e45320e77515b9fb"
+    },
+    "results/tangent_heading_routes_20261127/runtime/route.py": {
+      "bytes": 9362,
+      "sha256": "512a3fd7c8a034f85745d6c2f90485a7c5c632dde3578061103e91fe0405b55e"
+    },
+    "results/goal_balance_release_20261129/evaluation/definitions.json": {
+      "bytes": 931,
+      "sha256": "18f1dfdd0c0233e150b90d795b86a773f56bd56b63918399fdf76be4fa4ff6df"
+    },
+    "results/baseline_trajectory_suite_20261128/evaluation/definitions.json": {
+      "bytes": 3557,
+      "sha256": "2a85a0bd7cc2d81e9571f45130c2a4c29e42fedd5709f8adcaff84d3d13e737b"
+    },
+    "results/goal_balance_release_20261129/feature/frozen_stage01/receipt.json": {
+      "bytes": 3212,
+      "sha256": "16253824c0698f4ae90b51b5a35fb1b4cf2f3d1f1cdf4a4bb217e061bb405d50"
+    },
+    "results/gap_coordinated_recovery_20261129/verification/registered_stage01/registration.json": {
+      "bytes": 7033,
+      "sha256": "f7791b13c50c4809f4624565e6f21626d0cd6c30e11ab7654080f32db332a71a"
+    }
+  },
+  "constants": {
+    "weight_N": 18.2466,
+    "radius_m": 0.12,
+    "gravity": 9.81,
+    "lean_factor": 0.9733703811107961,
+    "lean_gain": 1.0,
+    "max_lean_deg": 28.0,
+    "support_feedforward": 1.0
+  },
+  "definitions": {
+    "control_dt_s": 0.005,
+    "expected_rows": 26601,
+    "full_stop_s": 133.0,
+    "full_target_views": [
+      "used",
+      "raw_current_native"
+    ],
+    "goal_intent": {
+      "dwell_s": 0.25,
+      "not_G_shift": true,
+      "planned_acceleration_m_s2": 1e-12,
+      "planned_speed_m_s": 0.005,
+      "return_s": 0.5
+    },
+    "initial_yaw_deg": 158,
+    "interpretation": "New goal-release policy, one freshJ; I99H/N reused. All79 earlyprefix unchanged, including old failedinitialgates. Goal1ms captureJonly; no paired1msforce-cause claim.",
+    "iteration": "I-103",
+    "no_automatic_adoption": true,
+    "route": "eight",
+    "shaft_start_rad": 0.9,
+    "windows": {
+      "after": [
+        123.75,
+        133.0
+      ],
+      "before": [
+        122.0,
+        123.25
+      ],
+      "final": [
+        131.0,
+        133.0
+      ],
+      "full": [
+        0.0,
+        133.0
+      ],
+      "goal": [
+        123.0,
+        133.0
+      ],
+      "release": [
+        123.25,
+        123.75
+      ]
+    }
+  },
+  "new_J_arrays_opened": false,
+  "scope": "Direct full12 performance gates under actual used and raw-current-native targets, six windows, all79 H/J preeffect and physical boundary, direct J release/filter/support/quaternion ledger, prefix held-mask copy; recovery-schema metadata outside scoring scope."
+}

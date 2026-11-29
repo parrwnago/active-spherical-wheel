@@ -1,0 +1,56 @@
+{
+  "combination_tested": false,
+  "configuration_triggered_not_time_gated": false,
+  "control_dt_s": 0.005,
+  "descriptive_probe_no_adoption_gate": true,
+  "design_bounds": [
+    1.5,
+    0.6,
+    0.6,
+    0.3,
+    0.3
+  ],
+  "intervention_window_s": [
+    20.59,
+    21.0
+  ],
+  "iteration": "I-100",
+  "jobs": [
+    {
+      "capture_s": [
+        20.0,
+        24.0
+      ],
+      "case_id": "straight_m100_N",
+      "job_id": "straight_m100_N",
+      "nominal_stop_s": 45.0,
+      "physical_stop_s": 45.0,
+      "route": "straight",
+      "variant": "N"
+    },
+    {
+      "capture_s": [
+        20.0,
+        24.0
+      ],
+      "case_id": "straight_m100_N",
+      "job_id": "straight_m100_Z",
+      "native_job": "straight_m100_N",
+      "nominal_stop_s": 45.0,
+      "physical_stop_s": 45.0,
+      "route": "straight",
+      "variant": "Z"
+    }
+  ],
+  "no_default_change": true,
+  "operating_bounds": [
+    1.5,
+    0.6,
+    0.6,
+    0.6,
+    0.6
+  ],
+  "physics_dt_s": 0.001,
+  "policy": "Rounded control4118<=index<4200 removes only belt-B LQR command before original sync/fade/clipping; native gain/error/FF/reference unchanged.",
+  "stage": "isolated belt-feedback ablation causal probe"
+}

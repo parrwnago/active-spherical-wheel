@@ -1,0 +1,42 @@
+{
+  "definitions": {
+    "fallback": "Only noneintervalbranch changes; retains infeasible classification and physicalclipping",
+    "feasible_branch": "Original interval +20scaleunits/s recovery formula, carrying shadowfallbackscale forward",
+    "objective": "min_alpha in[0,1] max_i abs(base_i+alpha*direction_i)/bounds_i; largest minimizer",
+    "source_state": "OldI95Rstateonly, not newtrajectory",
+    "tiny_merit_diagnostic": "Report no-interval\u03b1changes with objectiveimprovement<=1e\u221210; diagnostic only, not an acceptance threshold or policy modification.",
+    "validation": "Independent scipyHiGHS epigraphLP for every oldRinfeasiblerow plus32fixedseed syntheticcases; absolute1e\u22128objective agreement; no controllerparametersearch"
+  },
+  "inputs": {
+    "results/gap_recovery_and_reference_20261128/campaign_stage02/straight_m100_R/child/campaign/runs/straight_m100_N/precision.npz": {
+      "bytes": 11223828,
+      "sha256": "30276880dba4e8d560f2533722a872b0c8a4eac89e4e6cdf4f6f81275be0ec3d"
+    },
+    "results/gap_recovery_and_reference_20261128/campaign_stage02/straight_m100_R/feature_rows.jsonl": {
+      "bytes": 31306431,
+      "sha256": "108e524945b21f4b98a8d41dd345451e9ad50463a32235be9c0c6c5077dbbfca"
+    }
+  },
+  "iteration": "I-102",
+  "new_controller_runs": false,
+  "new_physics": false,
+  "selected_window_s": [
+    0.0,
+    45.0
+  ],
+  "sources": {
+    "results/reference_minimum_violation_20261129/feature/minimax.py": {
+      "bytes": 2563,
+      "sha256": "43c051d2242eb8413f0c706a83aa56a3c0b8909ca36b65d5008018afa4dc5ca6"
+    },
+    "results/reference_minimum_violation_20261129/shadow/audit.py": {
+      "bytes": 6979,
+      "sha256": "6d27473ba9f2d15de442701fce3d66a677f3781321e3e20f736e06f81ee2cadf"
+    },
+    "src/spherical_wheel/reference_effort.py": {
+      "bytes": 6071,
+      "sha256": "112084ad7887e39017c37d8a2ae29e895b408ccb1a6e34eb17a76cb5b61c9fbb"
+    }
+  },
+  "utc": "2026-11-29T06:08:02.749144+00:00"
+}

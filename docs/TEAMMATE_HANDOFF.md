@@ -6,10 +6,76 @@ The guide supplies the equations and presentation questions; this page explains
 the latest experiments, what to run and what remains unresolved.
 The [standalone ChatGPT context file](CHATGPT_CONTROL_CONTEXT.md) can be uploaded
 without the repository; it explains the selected pipeline, equations, boundaries,
-experiment history and common presentation questions through I-98 (revision 32).
+experiment history and common presentation questions through completed I-105
+(revision36).
 I-93 belt sensing remains a proposal, with no sensor implementation or test.
 
-**I-97/I-98: torque-only gap boost has little benefit; sideways actuation is present.**
+**Latest I-105: the combined candidate passes one complete declared case.**
+[Findings, videos and exact source](iterations/2026-11-29/goal-reaction-consistency/README.md).
+[Tracked findings PDF](iterations/2026-11-29/goal-reaction-consistency/evidence/analysis/findings_stage01/I105-reaction-rotor-feedback-findings.pdf)
+and [the new-mode code snapshot](iterations/2026-11-29/goal-reaction-consistency/evidence/analysis/reading_source_snapshots_stage02/results/goal_reaction_consistency_20261129/feature/adapter.py)
+can be read without restoring dense simulation logs.
+L passes all12 unchanged performance checks under used/raw targets on the full
+eight+0.9 route. It preserves H's moving improvement and restores platform
+settling2.09s after planned stop. Final2s goalmax.0487mm, XY.0358mm/s and
+platform angular norm.000872rad/s. Unloaded A intentionally still spins about
+14.51rad/s. This is one simulation configuration with verified declared-policy
+scope; original free-heading-only integrity remains separately false.
+Large inherited pre-goal requests/clipping, the straight departure and other
+starting phases remain unresolved. Keep native defaults unchanged.
+
+**Earlier I-99: coordinated gap recovery improves motion but fails to stop.**
+[I-99 results and videos](iterations/2026-11-29/coordinated-gap-recovery/README.md).
+H keeps the exact G support-transfer maneuver and filters only the normal used
+jointly for desired attitude and holding feedforward. Raw contact estimation,
+gains, rolling references and preview remain native. Gap stall10.285→2.865s;
+full eight+0.9 moving pathpeak228.55→146.19mm and timedpeak297.67→153.11mm.
+All original I-91 moving checks pass in both used/raw current target views,
+but final position/speed/balance and full rotation fail. The earlier paired
+prefix also fails three checks. This is a promising moving-response candidate,
+not a default replacement. [I-103](iterations/2026-11-29/goal-balance-release/README.md)
+tests returning its extra filter to native balance once the planned reference
+stops. It worsens final2s goal45.73→103.59mm and angular speed1.578→2.159rad/s;
+reject J. [I-104](iterations/2026-11-29/goal-heading-brake/README.md) now tests
+exact H plus bounded reaction-shell braking only after planned motion stops.
+It reduces final angular-speed RMS.914→.495rad/s, but still fails position/
+speed/balance and rotation. No default change. Its initial path setup failure
+has zero physics; the corrected run is separately preserved. Original
+free-heading integrity is truthfully false when the helper acts, with verified
+declared goal scope and all12 unchanged I-91 performance limits.
+
+**A specific controller conflict explains the I-105 change.**
+[Reaction-consistency design](iterations/2026-11-29/goal-reaction-consistency/README.md).
+The goal helper needs unloaded hemispheres to spin, but the LQR still tracks
+zero shell speed. At124s each shell receives native LQR+.03538N m versus
+helper−.03670N m, leaving net−.001322N m. L only lets currently inferred-free
+rotors retain their measured speed in a feedback-private reference during the
+same goal ramp. Raw planning/held-cache references and body feedback remain.
+This changes effective state feedback; it has no inherited stability or rotor
+speed/momentum/handover guarantee. One L133s completes and independent reports
+agree on all12 performance checks. All79 K/L fields match before123.255s,
+with physical/observer/prior input exact on that command row. No new observer,
+camera, force sensor, dynamic contact forecast, heading gain or input-cap change.
+
+At73.655s the inherited moving controller still requests shaft−188.95 and
+shell-A+238.20N m, clipped to−1.5/+.6N m. L does not fix raw-command feasibility;
+its goal window has no clipping. Moving pathpeak improves228.55→146.19mm,
+but path RMS32.76→38.43mm worsens. Preserve both sides of the result and all
+prior failed prefix criteria. This case pass does not promote a global baseline.
+
+**The straight departure remains unresolved.**
+[I-100 belt-feedback probe](iterations/2026-11-29/belt-feedback-transfer/README.md)
+reduces departure only151.01→143.85mm by removing one feedback contribution in
+a fixed transition window; full rotation still fails. It is a causal diagnostic,
+not a deployable timegate. [I-101](iterations/2026-11-29/reference-scope-audit/README.md)
+rejects an equivalent reference-cache rewrite without new physics.
+[I-102](iterations/2026-11-29/minimum-violation-reference/README.md) instead changes
+the explicitly infeasible reference-allocation fallback to minimize worst
+normalized command demand. It fixes R's acceleration regression6.740→4.704m/s²
+but loses R path benefit68.62→142.80mm and fails final position/full rotation.
+Keep it as a rejected result. Lower optimization cost alone is not success.
+
+**Earlier I-97/I-98: torque-only gap boost has little benefit; sideways actuation is present.**
 [Gap result, combined PDF and video](iterations/2026-11-29/gap-drive-strength/README.md),
 [sideways-command/force audit](iterations/2026-11-29/sideways-command-audit/README.md).
 The fixed 10%-authority pulse shortens the gap stall only10.285→10.205s. Both
@@ -114,9 +180,9 @@ No MPC, particle filter, depth-camera map, SLAM or live dynamic-contact forecast
 actuates the selected research loop. Those modules/experiments are retained as
 research history. There is limited kinematic prediction in the active preview.
 
-## What the latest experiments show
+## Earlier experiments and retained limitations
 
-**Latest: I-94 proves a gap-hold contribution; the ablation is not adopted.**
+**Earlier: I-94 proves a gap-hold contribution; the ablation is not adopted.**
 [PDF, comparison video and evidence](iterations/2026-11-28/gap-hold-probe/README.md).
 One45s native/release pair retains original LQR/observer/gains/bounds and133s
 reference. Nativeall79paritypasses. Releasing the axial normal hold only during
@@ -140,7 +206,7 @@ model, replay, live comparison or benefit is claimed. Correct-contact reference
 spikes and the two-rim stall remain separate. Latest completed evidence is I-92;
 I-91's nine completions / one full-screen success remain unchanged.
 
-**Latest: I-92 checks the four baseline video observations without new physics.**
+**Earlier: I-92 checks the four baseline video observations without new physics.**
 [Findings PDF, timelines and exact reports](iterations/2026-11-28/video-event-audit/README.md).
 The eight +0.9 pause is real two-rim support,28.115–38.400s, with good observer
 load/point agreement and unsaturated nonzero joint torques. At late-eight103.9s,
@@ -155,7 +221,7 @@ rolling-motion components, not signed force causes. No simple universal belt
 or computational-delay explanation is established. Baseline and I-91 acceptance
 results remain unchanged; no new controller/estimator/tuning campaign is started.
 
-**Latest: I-91 completes all nine routes/starts, but reliable stopping remains open.**
+**Earlier: I-91 completes all nine routes/starts, but reliable stopping remains open.**
 [Three phase-comparison videos, findings PDF and all results](iterations/2026-11-28/baseline-trajectory-suite/README.md).
 Fixed B060 native LQR/observer/feedforward completes every 45/45/133 s schedule.
 All final goal points are within 13.245 mm; 7/9 hold goal position/speed/balance,
@@ -168,7 +234,7 @@ exit1 console-only error separately from nine completed physical episodes.
 Keep baseline fixed and present the scoped success plus explicit limitations;
 the suite does not meet the user's broad rotation-settling acceptance criterion.
 
-**Latest: I-90 fails the model gate before conditional LQR redesign.**
+**Earlier: I-90 fails the model gate before conditional LQR redesign.**
 [Plain-language findings PDF, plot and independent checks](iterations/2026-11-28/local-balance-response/README.md).
 All 46 one-step private predictions complete; four dynamic-accuracy gates fail,
 14/18 checks pass. Linear increment RMS error 2.056 versus allowed 0.720 mm/s;
@@ -180,7 +246,7 @@ proving gains are the cause. Preserve setup clock/path and strict-boundary fixes
 Stop the conditional gain trial, retain baseline. No new Gazebo trajectory,
 candidate gain set, parameter retry or controller/default change.
 
-**Latest: I-89 does not support holding feedforward as the recovery fix.**
+**Earlier: I-89 does not support holding feedforward as the recovery fix.**
 [Plain-language result, PDF, plots and video](iterations/2026-11-28/holding-feedforward-probe/README.md).
 One matched native/holding-only106.5 s pair preserves the initial contact kick
 and all state/observer history through first changed command 105.540 s. At the
@@ -192,7 +258,7 @@ Keep baseline; no permanent freeze, full-route recovery claim or default change.
 The complete disturbance/balance mechanism remains open; this is one bounded
 negative causal result. The proposal and setup/source stages remain in I-89.
 
-**Latest: I-88 blunts the rate-trial spike, but immediate recovery is essentially unchanged.**
+**Earlier: I-88 blunts the rate-trial spike, but immediate recovery is essentially unchanged.**
 [Result, plots, PDF and N/S videos](iterations/2026-11-28/slew-limited-rate/README.md).
 One fresh native/slew-limited pair retains native angles and adds a150 degrees/s²
 sampled WORLD-reference change bound with exact endpoint zero. Local velocity
@@ -208,7 +274,7 @@ Keep baseline selected; no default change or parameter retry. Revision23
 context and the full record retain the remaining limitation and verifier's
 source-only tangent-case correction, without changing policy or scores.
 
-**Latest: I-87 rate-only feedback improves return time but worsens the local transient.**
+**Earlier: I-87 rate-only feedback improves return time but worsens the local transient.**
 [Completed result, plots, PDF and videos](iterations/2026-11-28/native-rate-ablation/README.md).
 Two fresh133 s B060 runs retain native target angles and change only a local
 desired-up angular-rate feedback reference. Durable path-motion entry improves
@@ -222,7 +288,7 @@ helpful feedforward. No smaller-blend tuning, extra estimator or default change
 is validated. Revision22 context and the full record preserve partial benefits
 and regressions, plus earlier I-43's mixed angle-shaping/rate results.
 
-**Latest: I-86 finds single-support balance motion during the recovery interruption.**
+**Earlier: I-86 finds single-support balance motion during the recovery interruption.**
 [Report, PDF, force plot and slow-motion video](iterations/2026-11-28/baseline-recovery-trace/README.md).
 One unchanged B060 prefix through106.5 s reproduces all79 fields and records
 1,300 physical1 ms samples. All positive pressure is shell A within a1.225 mm
@@ -237,7 +303,7 @@ to balance response, without proving a cure. A native-angle/rate-only ablation
 is proposed, not run; retain I-43's mixed shaped-angle/rate results. Baseline
 kept, terrain assistance parked, multi-contact expansion deferred for this case.
 
-**Latest: I-85's terrain-informed lean trial has small benefits but fails recovery; park this direction.**
+**Earlier: I-85's terrain-informed lean trial has small benefits but fails recovery; park this direction.**
 [Completed trial, PDF, evidence and reproduction](iterations/2026-11-28/terrain-lean-trial/README.md)
 · [99.5–133 s comparison video](../results/terrain_lean_trial_20261128/publication/video_stage01/native_vs_terrain_lean_99p5_133.mp4).
 Two fresh 133 s Gazebo/DART runs compare native N against one bounded mapped-

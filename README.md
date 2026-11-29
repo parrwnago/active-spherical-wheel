@@ -6,10 +6,15 @@ The simulation is intended to answer whether the interpreted mechanism can balan
 
 **For teammates: [start with the current handoff](docs/TEAMMATE_HANDOFF.md).**
 It explains the dynamics/control/observer loop, active versus parked experiments,
-the latest three-configuration results, the acceleration failure around 10 s of
-the comparison video, and fresh-clone reproduction. Selected videos and reports
-are committed under `docs/handoff/`; the frozen workspace recipe restores the
-recent experimental runners and required inputs without changing old snapshots.
+the current gap/deviation investigation, required goal rotation settling and
+reproduction boundaries. [Current findings and evidence](docs/iterations/2026-11-29/README.md)
+retain unsuccessful trials alongside the moving-response improvements.
+Compact reports, PDFs, stills and source archives are tracked; large new videos
+and dense rollouts remain in the explicitly named local review/raw bundles.
+Earlier selected videos and frozen workspace recipes remain under `docs/handoff/`
+without changing those historical snapshots. See the
+[current reproduction guide](docs/iterations/2026-11-29/REPRODUCE.md) for required
+raw inputs, environment and exact source stages.
 
 For a self-contained explanation to upload into another ChatGPT conversation,
 use [the dynamics/controller/observer context brief](docs/CHATGPT_CONTROL_CONTEXT.md).

@@ -1,0 +1,45 @@
+{
+  "iteration": "I-99",
+  "utc": "2026-11-29T05:52:46.689557+00:00",
+  "physics_started": false,
+  "scope": "12 final focused feature contracts, not full repository suite. Earlier11pass/1floating-comparison failure retained and overlaps final tests. No policy change from that test correction.",
+  "test_command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest -q results/gap_coordinated_recovery_20261129/feature/test_normal_filter.py results/gap_coordinated_recovery_20261129/feature/test_adapter.py",
+  "tests_passed": 12,
+  "files": {
+    "results/gap_coordinated_recovery_20261129/feature/normal_filter.py": {
+      "bytes": 2236,
+      "sha256": "68db24af21d29e5b85becad2a8f1ad6fa5f114e34d294053477ad6697392e128"
+    },
+    "results/gap_coordinated_recovery_20261129/feature/adapter.py": {
+      "bytes": 11349,
+      "sha256": "0481403b460ed2ac311cd2b0fbc002cfc88665902e2e8a40caab3d9ffbd3c033"
+    },
+    "results/gap_coordinated_recovery_20261129/feature/settings.json": {
+      "bytes": 1273,
+      "sha256": "463c30088a1eba9eb766c2a1217265647e1f88712806c2547e489611555aefd2"
+    },
+    "results/gap_coordinated_recovery_20261129/feature/test_normal_filter.py": {
+      "bytes": 2655,
+      "sha256": "a00088d3bb7f2f30827116185308f2af7709afca9fb31c1cb54c12de2e7e6b63"
+    },
+    "results/gap_coordinated_recovery_20261129/feature/test_adapter.py": {
+      "bytes": 6211,
+      "sha256": "eedee7fa1995f963705874782658609601901056783e83577653284b4f4f7054"
+    }
+  },
+  "exact_G_dependencies": {
+    "results/gap_recovery_and_reference_20261128/gap/adapter.py": {
+      "bytes": 5258,
+      "sha256": "98e4329ad5b5a16778b48b957e23d6749256b517c56fc7e488d27470433b3cac"
+    },
+    "src/spherical_wheel/gap_recovery.py": {
+      "bytes": 11507,
+      "sha256": "f0ce82a4b1ced65ebf11652d64cfc8712262cd09d650e3810f9023f969aebadb"
+    },
+    "src/spherical_wheel/tilt_reference.py": {
+      "bytes": 8186,
+      "sha256": "598fe7e5f4a20d2933daf00f95526949fe0e73fb1eebc56b73b712de35dffa7d"
+    }
+  },
+  "qualification": "Raw G code/defaults reused literally. H conditions only reference quaternion+support torque; filter persists through entire route until reset. No rate-reference, driveboost, gain restriction or cap change."
+}

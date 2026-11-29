@@ -1,6 +1,6 @@
 # Active spherical wheel: standalone context for another ChatGPT
 
-**Revision 32 — 29 November 2026, through I-98.** The selected controller
+**Revision 36 — 29 November 2026, through completed I-105.** The selected controller
 architecture remains the original native N. The 0.30 m/s belt-cap setup is the
 reference baseline; I-82's 0.60 m/s operating-cap variant is the leading
 experimental capacity setting after passing the current case's comparison.
@@ -9,7 +9,69 @@ This is a study and discussion
 document, not a claim that every retained experiment is part of the operating
 controller. It is intended to remain useful without access to the repository.
 
-The latest physical experiment, **I-97**, rejects a fixed conservative torque-only
+**I-99 is a promising moving-response candidate, not an accepted controller.**
+Keep the exact G gap posture maneuver; condition only the normal used by desired
+attitude and holding feedforward with a separate.2s filter after first activation.
+Raw observer/contact estimate, gains, rolling records and120ms preview remain
+native. N133/G45/H133 all complete with exact historical N/G79-field parity.
+H retains gap escape10.285→2.865s and passes every original I-91 full moving
+check, including pathpeak228.55→146.19mm and timedpeak297.67→153.11mm. Its
+geometric RMS and acceleration worsen within absolute bounds. Final2s goal
+45.73mm, XY.252m/s and full angular speed1.578rad/s fail settling. Its old
+paired prefix also fails three checks; a prospectively changed15deg tilt study
+criterion never erases the old tilt failure. Both used and raw-current-native
+attitude views are reported. No default adoption.
+
+**I-100 shows a modest belt-feedback contribution; I-102 fails a different
+reference-limit objective.** Removing only belt-B LQR feedback during the
+straight transfer20.590–21s reduces pathpeak151.01→143.85mm; upstream reference
+burst remains, and full rotation still fails. It is a time-gated causal probe.
+I-101 rejects an equivalent command-scope rewrite without new physics. I-102
+instead minimizes instantaneous normalized command violation when no scalar
+travel reference can satisfy the current command box. N/R/M full45s complete,
+historical N/R79fields match. M reduces R acceleration6.740→4.704m/s² but loses
+R tracking68.62→142.80mm and still fails final position/speed/full rotation.
+The lower optimization value is not a physical recovery guarantee. Keep N.
+
+**I-103 rejects goal-mode filter release.** H's
+extra G lean is zero at the goal, but its control-normal filter remains active.
+After a sustained stopped reference (low planned speed AND zero acceleration),
+J smoothly releases that extra filter. Its early moving trajectory matches H
+all79 fields; final2s goal error45.73→103.59mm and full angular speed1.578→
+2.159rad/s worsen. Reject J. Removing this control filter does not restore
+stopping and does not replace or improve the contact observer.
+
+**I-104 supplies bounded goal braking but still fails to stop.**
+Retain exact H, latch the current heading at a stopped reference and enter the
+existing bounded reaction-shell helper smoothly. No heading command along the
+path, no J release, no observer/gain-bank/cap changes. K's final2s angular-speed
+RMS.914→.495rad/s improves, but goal47.82mm, XY.298m/s and angular peak1.390rad/s
+still fail settling. Declared policy is valid; original free-heading integrity
+is truthfully false. Preserve the negative result and initial zero-physics
+setup error/path-only correction. All12 performance limits remain unchanged.
+
+**I-105 resolves the stopping regression in one declared case.**
+The helper needs unloaded shells to spin as reaction wheels, but native LQR
+still tracks zero shell speed. At124s, per shell all native LQR+.03538N m and
+helper−.03670N m leave net−.001322N m. L only ramps feedback-private unloaded
+shell-rate references toward measured rates during the same goal mode, preserving
+raw planning/cache references and body feedback. This effectively attenuates
+selected state-feedback columns; it does not inherit a global LQR stability
+proof. One full133s eight+0.9 recording passes all12 unchanged performance checks
+under both used and raw-current-native targets, with independent agreement.
+Platform settling starts2.09s after planned stop; final2s goalmax.0487mm,
+XY.0358mm/s and platform angular norm.000872rad/s. Unloaded A still spins
+−14.509rad/s. This is platform settling, not rest of every joint.
+
+The moving benefit comes from earlier G/H: gap pause10.285→2.865s and pathpeak
+228.55→146.19mm. Moving RMS32.76→38.43mm worsens. L itself changes only the
+goal. **Large pre-goal demands remain infeasible:** at73.655s shaft/shell-A
+requests−188.947/+238.200N m are clipped to−1.5/+.6N m. The straight departure,
+other initial phases, finite rotor momentum and contact handover remain open.
+Retain L as a case-specific research candidate, with original defaults unchanged.
+Sections43–47 explain the scope and the preserved failures.
+
+The preceding physical experiment, **I-97**, rejects a fixed conservative torque-only
 gap pulse for insufficient benefit: stall10.285→10.205s, two benefit checks fail,
 nine other paired checks pass. The extra is delivered; native balance feedback
 largely counters it (at29s shaftextra+.118Nm vsnativechange−.125Nm). This does
@@ -3337,3 +3399,280 @@ bodyreference. Earlyshaft/shelltargetsandlaterbeltactuationmustbothbeconsidered.
 Priorupstreamreferencecausalresultretained; uniqueactuator/slopeforcecauseunproved.
 
 [I98 signed command/force evidence](iterations/2026-11-29/sideways-command-audit/README.md).
+
+## 43. I-99 and I-100: separate gap recovery from belt-feedback causation
+
+The gap problem is not simply too little motor capacity. Native balance can
+counter extra torque, as I-97 demonstrated. I-99 therefore keeps the original
+G support-transfer posture maneuver but coordinates two balance consumers.
+After G first shifts, a separate control normal follows the raw estimator
+normal through a normalized first-order filter with time constant0.2s at5ms.
+The desired attitude before G's offset and static holding feedforward use that
+same normal. The observer, raw normal filter, support/load records, rolling
+feedforward, gain schedule, vertical reference and incoming-drive preview
+retain their original information and algorithms. This conditions the response
+to an estimate; it does not improve the estimate or predict future terrain.
+
+Fresh N133s, G45s and H133s Gazebo/DART recordings complete. N reproduces all79
+original I-91 fields; G reproduces all79 original I-95 G fields. The common45s
+view keeps later full-route peaks from relaxing prefix safety comparisons.
+N/G/H stall is10.285/2.815/2.865s, local timed peak227.31/83.44/87.15mm and
+acceleration peak2.214/5.655/3.478m/s². H is gentler than G after escape but
+still fails the paired45s error, acceleration and angular-speed checks. I-99
+prospectively allows absolute tilt15deg instead of the old paired tilt rule;
+the complete old vector is still reported and its tilt failure remains.
+
+On the full133s route, H passes all original I-91 moving/practical criteria.
+Pathpeak228.55→146.19mm, timedpeak297.67→153.11mm and peak angular speed
+4.243→1.671rad/s improve. PathRMS32.76→38.43mm, acceleration6.971→7.454m/s²
+and total accumulated absolute world-z rotation12.61→21.81rad worsen. These
+are different aspects of performance; a lower peak does not mean every metric
+improves. Score attitude against both the used target and the raw current native
+target at H's own state. Raw desired-up peak/RMS8.426/1.271deg versus used
+4.082/.716deg expose the extra filter lag; both moving screens pass.
+
+H fails final2s goal distance45.73mm, XY speed.25223m/s and total angular speed
+1.57755rad/s. Native's final hold passes in this one case but native fails four
+moving checks. Neither completes the entire acceptance screen. The user requires
+full angular settling, not only yaw or a momentary near-goal position. No H
+default promotion or across-phase robustness claim follows.
+
+I-100 separately removes only the belt-B LQR contribution before preview/sync
+during[20.590,21.000)s in the original straight−1 case. Feedforward, rolling
+references, joint feedback, gains, inferred contacts, preview and caps remain
+native; the raw−Ke field is retained with an explicit intervention delta.
+All48 nonzero removals survive preparation, maximum.53596m/s. Event path peak
+151.014→143.847mm and acceleration4.212→3.578m/s² improve modestly. Whole-route
+acceleration4.613→4.762m/s² worsens later. At21s native belt feedback is already
+zero, so there is no direct restoration step. Final rotation still fails.
+This supports a real but modest feedback-branch contribution in that window,
+not proof that belt force caused the entire departure or a deployable timegate.
+
+[I99 full results and videos](iterations/2026-11-29/coordinated-gap-recovery/README.md),
+[I100 belt-feedback counterfactual](iterations/2026-11-29/belt-feedback-transfer/README.md).
+
+## 44. I-101 and I-102: an improved optimization objective can still lose
+
+Before another physical trial, two independent saved-R/source audits test whether
+mutating the reference cache or nominal integrated state explains R's later
+jerk. It does not in this case: all9001 rows remain inferred touching with
+fade1; rolling-shaft error overwrites its nominal angle and shell angle errors
+are zero. Preview uses measured state. A proposed command-only rewrite is
+algebraically equivalent, with at most1.19e−14 arithmetic differences. I-101
+therefore records a rejected hypothesis and runs no physics. Do not present
+floating-point-induced contact changes as a meaningful controller fix.
+
+I-102 changes a genuinely different branch. Original R scales travel joint-rate
+references through `u(a)=base+a*direction`, chooses a feasible fraction with20/s
+recovery when available, and falls back to native `a=1` if no fraction satisfies
+the current pre-sync box. M retains that feasible branch exactly but chooses
+the infeasible fallback by minimizing `max_i |u_i(a)|/bound_i` on[0,1], choosing
+the largest fraction on ties. Endpoints and intersections of ten signed affine
+lines form a finite candidate set. An independent linear program validates it.
+Native1 is included, so the instantaneous optimum cannot have a larger worst
+normalized demand within roundoff. A result above1 is still infeasible; final
+clipping remains necessary. This is not constrained-horizon LQR or a guarantee
+about traction, actual velocity, balance or future state.
+
+Saved R has19 infeasible rows,18 material scalar improvements; worst fallback
+normalized peak15.019 becomes worst minimax2.229. New N/R/M physical45s runs
+complete and reproduce all79 historical N/R fields. M has six infeasible rows
+on its own changed trajectory. Its acceleration4.704m/s² fixes R's6.740m/s²
+paired regression, but pathpeak142.805mm loses R's68.622mm benefit (N151.014mm).
+M final XY48.064mm/s and total angular speed.34222rad/s also fail settling.
+Two unchanged paired checks fail: path benefit and final angular speed.
+The lower objective value is mathematically real but insufficient for the
+application. M is rejected, with source and negative evidence retained.
+
+First R/M command change is20.435s, state change20.440s. Later32s differences
+compare closed-loop histories; do not claim a same-state late-jerk isolation.
+No I-101 physical episode, no R/M combination with the belt mask, no parameter
+sweep and no source/default adoption are hidden in these results.
+
+[I101 negative scope audit](iterations/2026-11-29/reference-scope-audit/README.md),
+[I102 minimum-violation study](iterations/2026-11-29/minimum-violation-reference/README.md).
+
+## 45. I-103: returning to native balance alone worsens the finish
+
+In sealed H goal data123–133s, G's additional posture offset is zero throughout,
+but the.2s control-normal filter remains active. Raw/control separation reaches
+2.211deg and holding-torque difference.05386N m. At123s separation is only
+.001296deg while angular speed is already.4983rad/s. Persistent filtering is
+therefore a testable later contributor, not an established initial-spin cause.
+
+The approved J experiment composes exact H and changes only its goal/rest
+normal policy. After first H activation, require planned speed<=.005m/s and
+planned acceleration<=1e−12m/s² with G nonshift for.25s; ramp the.2s time
+constant to zero with a.5s quintic, then return the exact raw normal and disable
+the extra filter until explicit controller reset. Speed alone would qualify
+114.320s during motion, so the acceleration condition matters. No heading
+helper, rate target, gain, drive effort, contact estimator or cap changes.
+A smooth time constant does not guarantee smooth total torque or stability.
+
+One fresh full133s J reuses the just-sealed I-99 N/H comparisons, with exact
+source binding and79-field prefix parity required before the first changed
+command. Original I-91 used/raw target views, final2s and full angular criteria
+remain unchanged. J has122–133s force diagnostics; H lacks that goal trace,
+so paired goal-force attribution is unavailable. The earlier H paired prefix
+failures remain by construction.
+
+The physical comparison completes133s/26,601 states without falling. All79
+fields equal H before first command123.255s; physical state/observer/preceding
+input still match on that pre-actuation row, first state change123.260s.
+The release123.25–123.75s occurs as declared, then1851 rows use the exact raw
+normal. Final2s goalmax45.73→103.59mm, XY.25223→.36976m/s and full angular
+speed1.57756→2.15875rad/s worsen. Both used/raw target screens still fail only
+the two goal criteria. All earlier moving metrics remain exactly H. Reject J.
+Independent886 scalars,174 booleans and six strict vectors agree, maximum
+3.55e−15; recurrence/consumer/boundary checks pass. The negative result is a
+valid experiment, not a setup failure or a basis for changing stopping limits.
+
+[I103 declared goal-release study](iterations/2026-11-29/goal-balance-release/README.md).
+
+## 46. I-104: goal braking helps rotation but does not settle
+
+Before J's outcome, a conditional J+brake proposal is recorded. Saved H goal
+geometry shows1951/1951 rows eligible for the existing unloaded-shell reaction
+helper; direct yaw capacity.0926–.1498N m exceeds damping-only demand
+.0209–.0850N m. This ignores net feedback cancellation/headroom/contact changes
+and is not a stability prediction. H shell speeds reach5.98/5.45rad/s; torque
+bounds alone do not govern reaction-wheel momentum or establish indefinite hold.
+
+After J worsens stopping, amend the base prospectively to exact H+goal brake,
+retaining H's control-normal filter. Keep J's failure and the earlier proposal
+visible. After first H activation, planned low speed AND zero acceleration and
+G nonshift for.25s latch current heading; a.5s quintic enters the helper with
+fixed prior settings P.2,D.06, Perror cap.5rad, total shell torque cap.15N m,
+horizontal reaction budget.05N m, lever.12 and inferred unloaded-shell<=5%.
+No path-facing target, native initial-heading mutation, new observer, live
+terrain truth, gain change or cap increase. Actual heading command is recorded
+before native fade/clipping. This supplements LQR's existing rate feedback.
+
+One K133s is planned, reusing sealed N/H/J and requiring all79 H fields before
+the first helper effect and physical/observer/prior-input parity through that
+pre-actuation row. Original H prefix failures remain. All12 I-91 performance
+limits and both target views are unchanged. Original integrity `free_heading`
+must be reported false on nonzero helper rows, with separate explicitly checked
+goal-policy validity. There is no claim of identical free-heading-native
+control or automatic adoption.
+
+The first launch fails before workspace/plant creation because the copied parent
+resolves its route under the wrong module-relative root. Counts and feature rows
+are empty. Preserve that zero-physics attempt. A path-only correction and real
+parent-preflight contract precede stage02, which completes K133s/26,601 states,
+exit0 without falling. All79 H/K fields match before first helper123.255s;
+physical/observer/preceding input still match on that row, first state123.260s.
+This is one physical episode and two process attempts, not two trajectories.
+
+K retains all ten moving/complete criteria but fails the two goal criteria.
+Final2s total angular-speed RMS.914→.495rad/s and peak1.578→1.390 improve;
+XY.25223→.29797m/s and goal45.73→47.82mm worsen. Final instantaneous angular
+speed is about.584rad/s, so do not call it settled. Both target views agree.
+Independent1174 scalars,244 booleans and eight vectors agree, maximum3.55e−15.
+An initial verifier-only roundoff failure is preserved and corrected separately;
+controller/data/performance thresholds do not change. All1592 full/goal frames
+decode. No adoption or default change.
+
+A preregistered pressure diagnostic finds12 sampled B-helper rows(.060s held
+exposure) where B is inferred free but has positive actual last-solve pressure;
+A's1950 helper rows have none. This is pre-command simulator pressure, not an
+entire-hold loading guarantee or unique causal attribution. No sensor is added.
+
+[I104 design and proposal amendment](iterations/2026-11-29/goal-heading-brake/README.md).
+
+## 47. I-105: aligning the rotor objective restores goal settling in one case
+
+A registered post-recording K command audit identifies a specific algebraic
+conflict. Native shell-rate references remain zero, while the heading helper
+requires unloaded shells to spin and exchange angular momentum with the platform.
+At124s each measured shell rate is−5.9856rad/s. Its own LQR rate term is+.07624N m,
+combined joint-rate block+.06807, all native LQR+.03538, helper−.03670 and actual
+net−.001322 without clipping. The rate block opposes the helper on A1949/1949
+and B1764/1806 evaluated free rows. These identities show opposing requested
+torques; they do not prove that removing damping is safe or sufficient.
+
+L composes exact K and changes only a private reference in the actual feedback
+call. For a currently inferred-free eligible shell during the same goal ramp,
+use `r_used=r_native+ramp*(measured_rate-r_native)`. At full ramp that rotor's
+rate error is zero across all LQR command rows. Body attitude/rate/position
+feedback remains; the stored gain bank is unchanged. Since the reference depends
+on measured state, the effective feedback columns change. Do not claim unchanged
+closed-loop gains or inherit the original Riccati stability argument.
+
+Preserve outer raw rolling references, nominal state, preview inputs and held
+reference history. Native feedback writes its held vref on touching rows, so L
+restores only that entry to the raw reference after the private call; load/gain/
+feedforward updates remain. On dropout the prior cache stays unchanged. Select
+current measurement loads when touching, otherwise held loads. Raw/used/cache
+references, actual error/−Ke and complete command stages are logged and checked.
+The same-state raw−Ke counterfactual is pre-sync algebra, not a complete raw-K
+physical or preparation forecast. There is no new torque component or amplitude.
+
+One fresh L133s eight+0.9 uses exact simulated body/encoder state and inferred
+contacts, original torque caps and.60m/s operating belts,5/1ms. The corrected
+parent preflight is retained. Baseline N/H/J/K metrics may be reused only with
+fixed artifact/source/window/threshold hashes; L alone is newly scored. All12
+performance limits, both target views, final2s and full angular norm are unchanged.
+Original free-heading integrity remains false with separate declared-policy
+validation. All79 K/L fields must match before private-reference effect, with
+physical/observer/previous input through the first applied row. Eighteen combined
+contracts and the actual environment preflight pass before physical GO.
+
+No shell-speed/momentum governor or stable handover is added. An eligibility
+change can reinstate rate tracking abruptly; finite reaction momentum and
+contact identity uncertainty remain. This is the final planned physical trial
+in the current investigation, not a new estimator or a globally adopted controller.
+
+The physical L133s/26,601-state recording completes without falling. All79 K/L
+fields match before private-reference/command effect123.255s; physical state,
+observer and prior input match on that pre-actuation row, first state123.260s.
+Declared goal/reaction policy is valid. Original native-only free-heading
+integrity is truthfully false, with that `INVALID_EVIDENCE` classification kept
+separate. All12 unchanged application-performance checks pass in used and raw
+current native target views. This is a valid declared-policy case pass; do not
+rename it an unchanged native free-heading experiment.
+
+Position/speed/balance remain in the goal band from123s. Full platform rotation
+also enters its band at125.09s,2.09s after planned stop. The required2s dwell is
+confirmed127.09s with no later exit through133s. Final2s maximum goal error is
+.0487mm, XY speed.0358mm/s and platform3D angular speed.000872rad/s(.050deg/s).
+Final sample goal error.0114mm. These are ideal-state simulation results, not
+real robot accuracy. Final absolute tilt7.557deg tracks the terrain-relative
+target; its desired-up error is.000350deg. Balanced does not mean world-vertical.
+
+Independent1454 scalar and302 boolean comparisons plus ten gate vectors agree,
+maximum3.55e−15. Old N/H/J/K scores are reused after exact bindings; L alone is
+newly reduced. A verifier-only missing-serialized-flag assumption is preserved
+and corrected; direct numerical scope/gates/controller/tolerances are unchanged.
+The final report is independent completed_stage02. All1592 full/goal video
+frames decode; encoded-frame review checks state, actual references, clock and
+133s unheld. New explicit plaintext source copies and exact source archive are
+preserved for review/restoration.
+
+The K/L controlled comparison supports the inconsistent free-rotor objective
+as a contributor to the stopping regression. It does not solve all motion
+deviation. G/H already provided pathpeak228.55→146.19mm and gap pause10.285→
+2.865s. L inherits that entire moving trace; moving RMS32.76→38.43mm and whole
+acceleration6.971→7.454m/s² are worse than N within original thresholds. Original
+H paired0–45s failures remain failed, despite the later full application pass.
+
+The original actuator-feasibility concern remains serious. At73.655s, held
+shaft/shell-A references−826.309/+2976.011rad/s produce requests−188.947/
++238.200N m, delivered only−1.5/+.6N m by clipping. These peaks and.610s
+clipped exposure occur before L's goal intervention, identically H/K/L.
+The goal123–133s has zero clipping, acceleration peak.02289m/s² and speed
+.009485m/s. Earlier whole-run acceleration/speed/tilt peaks at66.92/73.915/
+101.555s are not new goal-recovery costs. Application success does not establish
+hard constrained optimization, feasible raw references or global stability.
+
+Unloaded A keeps reaction momentum: goal A/B rate magnitudes peak14.664/7.339
+rad/s and end−14.509/−.180rad/s while terminal platform norm is.0002266rad/s.
+The pressure diagnostic finds no sampled positive-normal-pressure mismatch in
+1950 helper rows per shell, with the same last-solve/whole-hold limitations as
+K. No speed/momentum governor, generic support transition or indefinite hold
+has been validated. The original straight departure and other initial phases
+remain untested by this new policy. Keep N defaults unchanged; retain L as a
+promising one-case candidate, with further matched feasibility/phase validation
+required before broader adoption. No further physics follows in this batch.
+
+[I105 design and exact information boundary](iterations/2026-11-29/goal-reaction-consistency/README.md).

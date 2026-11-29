@@ -1,0 +1,12 @@
+{
+  "iteration": "I-102",
+  "original_feasible_branch": "Exact original ReferenceEffortLimiter interval/recovery implementation, default recovery20scaleunits/s and tolerance1e-12",
+  "changed_branch": "Only no-feasible-scalar-interval fallback",
+  "objective": "Minimize max_i abs(base_i+alpha*direction_i)/physical_bound_i on0<=alpha<=1; choose largest minimizer",
+  "solver": "Endpoints and all valid pair intersections of10signednormalizedaffinelines; no parameter grid or dynamic forecast",
+  "tie_roundoff": "32*longdouble epsilon*max(1,minimum envelope peak); numeric comparison, not controller tuning",
+  "fallback_recovery": "Minimax objective takes priority over scalar recovery; log bypass and any upward recovery-rate override",
+  "reference_scope": "Retain exact original I95R actualvref/heldcache/nominalintegration mutation, native K/measured damping/FF/support/preview/clipping. I101 found command-only rewrite equivalent in original no-dropout case and it is not implemented here.",
+  "infeasibility": "feasible_scalar_exists staysfalse for absentinterval. projected_presync_feasible retains its original actualwithin-box tolerancecheck meaning; fallback_optimization_is_not_feasibility_certificate=true explicitlyqualifies it. Physical clipping remains mandatory.",
+  "qualification": "No worse instantaneous normalized request than nativealpha1, within disclosed arithmetic tolerance; no physical tracking/balance/acceleration or goal-settling guarantee. No Z combination or gain change."
+}

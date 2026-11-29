@@ -1,0 +1,61 @@
+{
+  "iteration": "I-103",
+  "utc": "2026-11-29T06:24:33.501870+00:00",
+  "physics_started": false,
+  "scope": "8 final focused feature contracts, not full repository suite. Two earlier runs each7pass/1floating test-expression failure retained, overlapping final tests; final test checks exact blend from logged tau and independent tau with1e-15 roundoff allowance. Policy sources unchanged by these test corrections.",
+  "tests_passed": 8,
+  "test_command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest -q results/goal_balance_release_20261129/feature/test_goal_filter.py results/goal_balance_release_20261129/feature/test_adapter.py",
+  "files": {
+    "results/goal_balance_release_20261129/feature/goal_filter.py": {
+      "bytes": 5022,
+      "sha256": "74dba3a88a6ecbd83a116c01905f308d63a8d3d3d218502213fd8665ee8e0c05"
+    },
+    "results/goal_balance_release_20261129/feature/adapter.py": {
+      "bytes": 3270,
+      "sha256": "d6921c2f7acb5e5efd278ccd1269cfd5a9a22482fb320399f582bc3a55c9ed3f"
+    },
+    "results/goal_balance_release_20261129/feature/settings.json": {
+      "bytes": 588,
+      "sha256": "7cb02900c40fea57910629d28360638b639868740c76e425f6dafb35dfe5169c"
+    },
+    "results/goal_balance_release_20261129/feature/test_goal_filter.py": {
+      "bytes": 3942,
+      "sha256": "8869e56c507a7052f394ebff29b7edf44217e6c8ef49b7583d05d0c57aecfcb4"
+    },
+    "results/goal_balance_release_20261129/feature/test_adapter.py": {
+      "bytes": 3084,
+      "sha256": "32739f1fc555045c552f39ea5778e0feda8cb6c36d1800fb5ed47f43278d9d69"
+    }
+  },
+  "exact_H_and_G_dependencies": {
+    "results/gap_coordinated_recovery_20261129/feature/normal_filter.py": {
+      "bytes": 2236,
+      "sha256": "68db24af21d29e5b85becad2a8f1ad6fa5f114e34d294053477ad6697392e128"
+    },
+    "results/gap_coordinated_recovery_20261129/feature/adapter.py": {
+      "bytes": 11349,
+      "sha256": "0481403b460ed2ac311cd2b0fbc002cfc88665902e2e8a40caab3d9ffbd3c033"
+    },
+    "results/gap_coordinated_recovery_20261129/feature/settings.json": {
+      "bytes": 1273,
+      "sha256": "463c30088a1eba9eb766c2a1217265647e1f88712806c2547e489611555aefd2"
+    },
+    "results/gap_coordinated_recovery_20261129/feature/frozen_stage01/receipt.json": {
+      "bytes": 2244,
+      "sha256": "c12dd6109f16a73272b19fc1bd1176d4fef27245fbb469ea3c9ebc9441719d75"
+    },
+    "results/gap_recovery_and_reference_20261128/gap/adapter.py": {
+      "bytes": 5258,
+      "sha256": "98e4329ad5b5a16778b48b957e23d6749256b517c56fc7e488d27470433b3cac"
+    },
+    "src/spherical_wheel/gap_recovery.py": {
+      "bytes": 11507,
+      "sha256": "f0ce82a4b1ced65ebf11652d64cfc8712262cd09d650e3810f9023f969aebadb"
+    },
+    "src/spherical_wheel/tilt_reference.py": {
+      "bytes": 8186,
+      "sha256": "598fe7e5f4a20d2933daf00f95526949fe0e73fb1eebc56b73b712de35dffa7d"
+    }
+  },
+  "qualification": "J composes frozen H. Exact H control normal until stop-intent dwell completes; .2-to-zero quintic tau release over.5s, then exact raw inactive until explicit reset. No new gains, drive effort, cap or yaw helper. All prior I99 prefix failures remain visible. A smooth tau is not a total reference/torque slew or passivity guarantee."
+}

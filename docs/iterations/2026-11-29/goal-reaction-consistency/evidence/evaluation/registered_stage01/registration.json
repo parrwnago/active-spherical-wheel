@@ -1,0 +1,98 @@
+{
+  "baseline_inputs": {
+    "results/goal_heading_brake_20261129/evaluation/completed_stage01/artifact_manifest.json": {
+      "bytes": 890,
+      "sha256": "67cd5087fbdcf55351003fd65dfe796ca9c65ec5ab0cca711347e7fc0fca58eb"
+    },
+    "results/goal_heading_brake_20261129/evaluation/completed_stage01/registered_before_arrays.json": {
+      "bytes": 3818,
+      "sha256": "b1ccd197879d2358c93e95df6a67b187c276bac530cb7f543bcb0485b44a47a7"
+    },
+    "results/goal_heading_brake_20261129/evaluation/completed_stage01/report.json": {
+      "bytes": 253669,
+      "sha256": "58e82ef6765fb46d7e2d7d9b36a1e3c3fd0a20148f1689d4ce202417e62e8967"
+    },
+    "results/goal_heading_brake_20261129/evaluation/completed_stage01/signals.npz": {
+      "bytes": 10275359,
+      "sha256": "f24fd01b0c909fcc4e57f4b944d4322deb1c7c24139e6b7b880bd780d3b92ee2"
+    },
+    "results/goal_heading_brake_20261129/evaluation/registered_stage01/registration.json": {
+      "bytes": 2417,
+      "sha256": "562ae8eaa3b27f84d6c4785777936fa99090a02a9bdb26af73a7355a06c213cd"
+    }
+  },
+  "definitions": {
+    "control_dt_s": 0.005,
+    "expected_rows": 26601,
+    "full_stop_s": 133.0,
+    "full_target_views": [
+      "used",
+      "raw_current_native"
+    ],
+    "goal_intent": {
+      "dwell_s": 0.25,
+      "not_G_shift": true,
+      "planned_acceleration_m_s2": 1e-12,
+      "planned_speed_m_s": 0.005,
+      "return_s": 0.5
+    },
+    "goal_policy": "Exact Kgoal heading brake/Hnormalfilter plus feedback-private eligible free-shell rate references ramped toward measured rate by same Kgoalramp. Outer raw/nominal/heldcache refs unchanged. Effective ratefeedback mask acrossLQRrows; no LQRstabilityproof.",
+    "initial_yaw_deg": 158,
+    "interpretation": "One freshL, correctedK/H/N/J reused. Native free_heading=false retained; original native-only integrity plus separate declared-reaction-policy validity. All12 physicalperformance thresholds unchanged.",
+    "iteration": "I-105",
+    "no_automatic_adoption": true,
+    "route": "eight",
+    "shaft_start_rad": 0.9,
+    "windows": {
+      "after": [
+        123.75,
+        133.0
+      ],
+      "before": [
+        122.0,
+        123.25
+      ],
+      "brake_entry": [
+        123.25,
+        123.75
+      ],
+      "final": [
+        131.0,
+        133.0
+      ],
+      "full": [
+        0.0,
+        133.0
+      ],
+      "goal": [
+        123.0,
+        133.0
+      ]
+    }
+  },
+  "iteration": "I-105",
+  "no_new_L_arrays_opened": true,
+  "sources": {
+    "results/baseline_trajectory_suite_20261128/evaluation/core.py": {
+      "bytes": 12582,
+      "sha256": "a3da29816ffc0cd93c1e13536ec105ef96345ac782d9b2b1e7007b6fb1dbb0a8"
+    },
+    "results/baseline_trajectory_suite_20261128/evaluation/definitions.json": {
+      "bytes": 3557,
+      "sha256": "2a85a0bd7cc2d81e9571f45130c2a4c29e42fedd5709f8adcaff84d3d13e737b"
+    },
+    "results/goal_reaction_consistency_20261129/evaluation/definitions.json": {
+      "bytes": 1242,
+      "sha256": "b7046b7f33197edf3643b9010b2b76a58e6ae93548ae941a231ad6e7a59b16cd"
+    },
+    "results/goal_reaction_consistency_20261129/evaluation/evaluate.py": {
+      "bytes": 11229,
+      "sha256": "85bd49e310afb5c737fc38e3fc3d78cacef90fc8adee112fc6cb010688272d7b"
+    },
+    "results/tangent_heading_routes_20261127/evaluation/metrics.py": {
+      "bytes": 24463,
+      "sha256": "ca4b71dc840c53f0bd59e38f60643500a3d1fb0bdab50d5ee062832cf130b4c1"
+    }
+  },
+  "utc": "2026-11-29T07:09:33.899446+00:00"
+}

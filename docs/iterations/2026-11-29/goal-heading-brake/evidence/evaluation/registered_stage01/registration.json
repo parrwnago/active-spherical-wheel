@@ -1,0 +1,76 @@
+{
+  "definitions": {
+    "control_dt_s": 0.005,
+    "expected_rows": 26601,
+    "full_stop_s": 133.0,
+    "full_target_views": [
+      "used",
+      "raw_current_native"
+    ],
+    "goal_intent": {
+      "dwell_s": 0.25,
+      "not_G_shift": true,
+      "planned_acceleration_m_s2": 1e-12,
+      "planned_speed_m_s": 0.005,
+      "return_s": 0.5
+    },
+    "goal_policy": "Exact H fullroute +separate latched-current goal heading brake; Hnormalfilter staysactive, no Jrelease. ExistingP.2,D.06,worldZref0,errorcap.5,motor.15Nm,rollbudget.05Nm,minlever.12,unload<=5%,positive inferred total,stopdwell.25/ramp.5.",
+    "initial_yaw_deg": 158,
+    "interpretation": "One newK; N/H/J reused. True nonzero heading ledger means native free_heading=false; original native-only integrity kept unchanged and separate declared-goal-policy validity reported. All12 physical performance thresholds unchanged.",
+    "iteration": "I-104",
+    "no_automatic_adoption": true,
+    "route": "eight",
+    "shaft_start_rad": 0.9,
+    "windows": {
+      "after": [
+        123.75,
+        133.0
+      ],
+      "before": [
+        122.0,
+        123.25
+      ],
+      "brake_entry": [
+        123.25,
+        123.75
+      ],
+      "final": [
+        131.0,
+        133.0
+      ],
+      "full": [
+        0.0,
+        133.0
+      ],
+      "goal": [
+        123.0,
+        133.0
+      ]
+    }
+  },
+  "iteration": "I-104",
+  "no_new_K_arrays_opened": true,
+  "sources": {
+    "results/baseline_trajectory_suite_20261128/evaluation/core.py": {
+      "bytes": 12582,
+      "sha256": "a3da29816ffc0cd93c1e13536ec105ef96345ac782d9b2b1e7007b6fb1dbb0a8"
+    },
+    "results/baseline_trajectory_suite_20261128/evaluation/definitions.json": {
+      "bytes": 3557,
+      "sha256": "2a85a0bd7cc2d81e9571f45130c2a4c29e42fedd5709f8adcaff84d3d13e737b"
+    },
+    "results/goal_heading_brake_20261129/evaluation/definitions.json": {
+      "bytes": 1258,
+      "sha256": "2a2b4006bc47722b0391c7811c2803f58068046915b4f2c709e5ef7867e88c1a"
+    },
+    "results/goal_heading_brake_20261129/evaluation/evaluate.py": {
+      "bytes": 8765,
+      "sha256": "800add238f8d681f82b05371fdebc65888ce5b0c8679fc554f335cc27cf5121f"
+    },
+    "results/tangent_heading_routes_20261127/evaluation/metrics.py": {
+      "bytes": 24463,
+      "sha256": "ca4b71dc840c53f0bd59e38f60643500a3d1fb0bdab50d5ee062832cf130b4c1"
+    }
+  },
+  "utc": "2026-11-29T06:44:51.431028+00:00"
+}
