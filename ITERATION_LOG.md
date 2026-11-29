@@ -7129,6 +7129,115 @@ The 6 controller tests are in `tests/test_dh_preview_controller.py`. The full
 suite on this branch, run with pytest, gave 699 passed and 9 skipped
 (`osqp`/Gazebo not installed).
 
+**Follow-up, DHP-02 below:** the map was replaced with native's own estimate,
+and the gain over native disappears. The DHP-01 numbers above stand as a
+map-based result.
+
+## DHP-02 / 2026-11-28 / implemented, run, analyzed; opt-in, default unchanged: DH-preview controller without a terrain map
+
+**Question:** The robot cannot know the terrain in advance. DHP-01 read the
+declared map for the ground normal at the current support, and at the rims for
+the centre's distance to the ground. It never looked ahead in the map. With the
+map removed and the same information as native hardware mode, is anything left
+of DHP-01's gain?
+
+**Change (`ground='native_estimate'`, opt-in; map mode unchanged):**
+
+- `run_offroad` hands the controller the `StateMirror`, as for native hardware
+  mode. The mirror carries state and applied inputs only, with no contacts and
+  no terrain.
+- The normal comes from native's `MomentumObserver`, `SupportLocator` and
+  `ContactEstimator`, run unchanged in a private hardware-mode
+  `OffroadController`. That controller's command is never computed.
+- Rim clearance assumes contact at the lowest rim point. Airborne means the
+  estimator's own load decision.
+- The prediction clone is map-free.
+- Tests check that the wrapper reproduces native's estimate bit for bit in
+  closed loop, and that map-free control never calls `Terrain.closest_point`,
+  `Terrain.evaluate` or `mj_contactForce`.
+- Map mode after the refactor: the 6 port-check jobs are bit-identical in all
+  31 arrays, and all 96 reference runs (48 jobs × native and DHP-01) match the
+  archived summary metrics exactly.
+
+**Conditions:** the DHP-01 ensemble (46 distinct jobs at +0.30 rad, plus two
+rough_figure8 phases), MuJoCo 3.16 and exact state. All three arms ran from one
+runner with single-threaded BLAS.
+
+**Observed outcome:**
+
+| arm | completed | stops | passed | RMS median | paired RMS vs native | vs DHP-01 |
+|---|---:|---:|---:|---:|---|---|
+| native | 46/46 | 0 | 35/46 | 20.3 mm | n/a | 11/33 |
+| DHP-01 (map) | 44/46 | 2 | 36/46 | 17.5 mm | 33/11 (p 0.0013) | n/a |
+| DHP-02 (no map) | 41/46 | 5 | 32/46 | 22.6 mm | 23/18 (p 0.53) | 13/27 (p 0.038) |
+
+- The estimated normal has median error 0.015° and worst-run p95 1.1° (exact
+  state and model).
+- End-of-run rocking: 6 of 43 completed runs (native 0 of 48).
+- Both extra phases pass.
+- Four of the five stops are on slick_figure8. Replicas at start phase
+  0.30 + k·1e-9 rad (k = 1..4) give these slick stop counts, including the
+  unperturbed run:
+
+  | arm | slick stops |
+  |---|---:|
+  | native | 0 of 25 |
+  | DHP-01 (map) | 8 of 25 |
+  | DHP-02 (no map) | 9 of 25 |
+
+  The slick falls are the DH-preview controller's own weakness, not an effect
+  of removing the map.
+- An oracle-normal diagnostic (true normal injected, evaluation only) still
+  falls on 3 of 4 slick seeds, so the estimate error is not the main cause.
+
+**Setup errors and corrections:**
+
+- The first map-free ensemble ran with multi-threaded OpenBLAS, because the
+  branch runner did not pin threads; the TheSphere launchers set
+  `OPENBLAS_NUM_THREADS=1`. The roundoff difference starts below 1e-6 N m at
+  the second command and then diverges.
+  - That run is superseded and kept locally as a noise-floor sample: completed
+    runs 43 against 41, 11 of 48 pass/fail flips, median per-job |dRMS| 1.6 mm.
+  - The first post-refactor port check failed for the same reason.
+  - The runner now pins single-threaded BLAS.
+- One rerun of the oracle diagnostic used fewer workers than jobs. Patches
+  stacked across jobs in one process and corrupted the axial-only mode; the
+  full-normal mode was unaffected. Fixed by subclassing the original class and
+  running one job per process. The fixed rerun reproduces the clean first run
+  exactly.
+
+**Compute:** idle machine, 3 jobs, 31,203 commands per arm. Mean / p95: native
+0.52 / 0.60 ms; DHP-02 0.52 / 0.68 ms. Isolated DH spikes reached 43–70 ms and
+did not reproduce in a rerun (worst there: the 6 ms first command).
+
+**What this establishes / what remains uncertain:**
+
+- *Established, in this benchmark:* DHP-01's tracking gain came with the
+  terrain map. With native's information, the DH-preview controller ties with
+  native on tracking and is less robust on slick ground. Single-run pass/stop
+  outcomes are below the noise floor, so replica rates and paired RMS are the
+  evidence to use.
+- *Not established:* any sensor-noise, bias, delay or model-error behaviour.
+  The estimate quality is a simulation upper bound. The mechanism of the
+  slick falls is also open.
+
+**Decision and next hypotheses:**
+
+- Do not pursue the DH-preview controller as a native replacement under the
+  no-map constraint. Keep it opt-in and experimental.
+- *Proposed, not run:* move the map-free heading-hold law (unloaded-shell speed
+  reference from the mass-matrix yaw row) into native as an opt-in. Native has
+  9 yaw-rate-only end-of-run settle violations, against 1–3 for the DH arms.
+  Test it on this ensemble with replicas.
+
+**Evidence:** [DHP-02 design, results, replicas, diagnostics and reproduction](docs/iterations/2026-11-28/dh-preview-map-free/README.md);
+[three-arm comparison](docs/iterations/2026-11-28/dh-preview-map-free/results/comparison.md),
+[slick replicas](docs/iterations/2026-11-28/dh-preview-map-free/results/slick_replicas.md),
+[oracle diagnostic](docs/iterations/2026-11-28/dh-preview-map-free/results/oracle_normal.md),
+[manifest](docs/iterations/2026-11-28/dh-preview-map-free/manifest.json).
+
+Raw runs remain local under the ignored `results/dh_preview/`.
+
 ## Evidence preservation and reproduction
 
 Compact report/plot/test snapshots live outside ignored `results/`. The dated

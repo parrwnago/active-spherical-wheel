@@ -11,7 +11,7 @@ from dataclasses import dataclass
 import mujoco
 import numpy as np
 
-from .offroad_gap_control import (TerrainGeometryGapDH, TerrainSamplingGapDH,
+from .offroad_gap_control import (TerrainGeometryGapDH, TerrainSamplingGapDH, rim_gaps,
                                   tangent_contact_cost_metrics)
 from .gap_control import rim_support_offsets
 from .fire_test_controller import quat_to_matrix
@@ -56,7 +56,11 @@ def geometric_gravity_torque(plant, normal, contact_tolerance_m=.0005):
     model, data = plant.model, plant.data
     radius = float(plant.config['geometry']['sphere_radius_m'])
     gap = float(plant.config['geometry']['equatorial_gap_half_m'])
-    _, _, distance = plant.terrain.closest_point(data.qpos[:3])
+    estimate = getattr(plant, 'ground_estimate', None)
+    # Map mode: the centre's distance to the terrain map. Map-free mode (a
+    # ground estimate is attached): contact is assumed at the lowest support
+    # point, and "airborne" is the estimator's own load decision.
+    distance = None if estimate is not None else plant.terrain.closest_point(data.qpos[:3])[2]
     joint = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, 'shell_A_joint')
     axis = data.xaxis[joint]
     offset = -radius*float(axis@normal)
@@ -70,7 +74,7 @@ def geometric_gravity_torque(plant, normal, contact_tolerance_m=.0005):
         weights = [1.]
     else:
         points = rim_support_offsets(axis, normal, radius, gap)
-        gaps = distance+points@normal
+        gaps = rim_gaps(plant, points, normal) if distance is None else distance+points@normal
         available = np.flatnonzero(gaps <= contact_tolerance_m)
         if not len(available):
             return np.zeros(5)
@@ -83,7 +87,10 @@ def geometric_gravity_torque(plant, normal, contact_tolerance_m=.0005):
             weight = float(np.clip((projection@(-radius*normal-points[1]))@difference/
                                    max(float(difference@difference), 1e-12), 0., 1.))
             names, offsets, weights = ['shell_A', 'shell_B'], list(points), [weight, 1.-weight]
-    if distance+min(float(point@normal) for point in offsets) > contact_tolerance_m:
+    if distance is None:
+        if estimate.estimate is not None and not estimate.estimate['loaded']:
+            return np.zeros(5)
+    elif distance+min(float(point@normal) for point in offsets) > contact_tolerance_m:
         return np.zeros(5)
     gravity = np.asarray(plant.config['simulation']['gravity_m_s2'], float)
     force = -float(model.body_subtreemass[plant.fork_id])*gravity

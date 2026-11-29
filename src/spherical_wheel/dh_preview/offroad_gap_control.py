@@ -21,8 +21,29 @@ from .gap_control import (FlatPredictionPlant, GapPolicy, GeometryGapDH,
 
 
 def terrain_normal(plant):
-    """Normal from the declared terrain map and pose, never solver reactions."""
+    """Normal from the declared terrain map and pose, never solver reactions.
+
+    Map-free mode: a plant carrying a ``ground_estimate`` (see
+    ground_estimate.py) returns the estimated normal and reads no map.
+    """
+    estimate = getattr(plant, 'ground_estimate', None)
+    if estimate is not None:
+        return np.array(estimate.normal, float)
     return plant.terrain.closest_point(plant.data.qpos[:3])[1]
+
+
+def rim_gaps(plant, points, normal):
+    """Clearance of each rim support point (offsets from the centre) from the ground.
+
+    Map mode: from the centre's signed distance to the terrain map. Map-free
+    mode: the ground plane passes through the lowest point, i.e. contact is
+    assumed; whether the wheel is loaded at all is the estimator's business.
+    """
+    if getattr(plant, 'ground_estimate', None) is not None:
+        heights = points@normal
+        return heights-float(np.min(heights))
+    distance = plant.terrain.closest_point(plant.data.qpos[:3])[2]
+    return distance+points@normal
 
 
 def terrain_rolling_reference(plant, velocity, normal=None):
@@ -134,6 +155,10 @@ class TerrainGeometryGapDH(GeometryGapDH, GroundReferencedBlend):
         return super().command()
 
     def update_normal(self):
+        if getattr(self.plant, 'ground_estimate', None) is not None:
+            # The estimate changes with time, not only with the centre position.
+            self.normal = terrain_normal(self.plant)
+            return
         centre = self.plant.data.qpos[:3]
         if not np.array_equal(centre, self._normal_centre):
             self.normal = terrain_normal(self.plant)
@@ -190,6 +215,34 @@ class TerrainPredictionPlant(FlatPredictionPlant):
             self.sync_ground()
             mujoco.mj_step(self.model, self.data)
         self._forward()
+
+
+class MapFreePredictionPlant(FlatPredictionPlant):
+    """Private state clone for map-free mode: no terrain map and no ground pose.
+
+    Built from the controller's ``StateMirror`` (contacts disabled). With
+    sampling disabled only the controller's own action at the CURRENT state is
+    evaluated on it, so it needs no ground and is never integrated. It shares
+    the live ground estimate, so its controller reads the same normal.
+    """
+    def __init__(self, live):
+        super().__init__(live)
+        self.ground_estimate = live.ground_estimate
+        self.terrain = None
+        self.ground = None
+
+    def step(self, u):
+        raise RuntimeError('The map-free clone has no ground model; physical roll-outs need a terrain')
+
+    def bad_contact(self):
+        raise RuntimeError('The map-free clone has no ground model')
+
+
+def prediction_plant(live):
+    """The private clone: map-backed (``TerrainPredictionPlant``) or map-free."""
+    if getattr(live, 'ground_estimate', None) is not None:
+        return MapFreePredictionPlant(live)
+    return TerrainPredictionPlant(live)
 
 
 def tangent_contact_cost_metrics(model, data):

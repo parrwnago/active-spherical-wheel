@@ -14,7 +14,7 @@ import mujoco
 import numpy as np
 
 from .gap_control import GapPolicy, SamplingParameters, contact_label, rim_support_offsets
-from .offroad_gap_control import (TerrainPredictionPlant, tangent_contact_cost_metrics,
+from .offroad_gap_control import (prediction_plant, rim_gaps, tangent_contact_cost_metrics,
                                   terrain_rolling_reference)
 from .tracking_gap_control import TrackingGeometryGapDH, balanced_up
 
@@ -69,8 +69,7 @@ def geometric_support(plant, normal):
         return dict(region='sphere', offset=offset, points=np.array([-radius*normal]),
                     gaps=np.zeros(1), axis=axis, half_gap=gap)
     points = rim_support_offsets(axis, normal, radius, gap)
-    distance = float(plant.terrain.closest_point(data.qpos[:3])[2])
-    return dict(region='rim', offset=offset, points=points, gaps=distance+points@normal,
+    return dict(region='rim', offset=offset, points=points, gaps=rim_gaps(plant, points, normal),
                 axis=axis, half_gap=gap)
 
 
@@ -216,7 +215,7 @@ class ModelBasedSamplingDH:
         self.params = params or SamplingParameters(execute_steps=20)
         self.model_options = model or CaptureModel()
         self.base = ComputedCaptureDH(plant, design, model=self.model_options)
-        self.prediction = TerrainPredictionPlant(plant)
+        self.prediction = prediction_plant(plant)
         self.roll = ComputedCaptureDH(self.prediction, design, model=self.model_options)
         self.base.task_path = self.roll.task_path = path
         self.preview_steps = int(preview_steps)

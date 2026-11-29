@@ -1,4 +1,4 @@
-"""Opt-in DH-preview controller (DHP-01): interface, information boundary and the new layers.
+"""Opt-in DH-preview controller (DHP-01/02): interface, information boundary and the new layers.
 
 These check declared behaviour and arithmetic on the MuJoCo plant. The evidence
 that the controller tracks better is the seed-ensemble campaign recorded in
@@ -11,9 +11,12 @@ import numpy as np
 import pytest
 
 from spherical_wheel import mobility
-from spherical_wheel.dh_preview import DEFAULT_SETTINGS, RUN_PARAMS, bound_controller
-from spherical_wheel.offroad_control import OffroadParams
+from spherical_wheel.dh_preview import DEFAULT_SETTINGS, RUN_PARAMS, NativeGroundEstimate, bound_controller, run_params
+from spherical_wheel.dh_preview.offroad_gap_control import MapFreePredictionPlant
+from spherical_wheel.mirror import StateMirror
+from spherical_wheel.offroad_control import OffroadController, OffroadParams
 from spherical_wheel.offroad_experiments import Workspace, place_on_ground
+from spherical_wheel.terrain import Terrain
 
 
 @pytest.fixture(scope='module')
@@ -117,3 +120,60 @@ def test_graze_avoidance_turns_toward_the_fall_line_on_a_bank(workspace):
     fall_line = np.arctan2(normal[1], normal[0])
     distance = lambda angle: abs((angle-fall_line+np.pi/2) % np.pi-np.pi/2)
     assert distance(base.heading_ref) < distance(start)
+
+
+def test_native_ground_estimate_reproduces_the_native_estimate(workspace, tmp_path):
+    # Native hardware mode runs the closed loop on its own mirror; the wrapper,
+    # on a second mirror, follows the same robot. Normals must agree exactly.
+    kind, shape, duration, clockwise = mobility.CASES['bank_circle']
+    plant = workspace.plant(mobility.terrain_for(kind, 7))
+    path = mobility.MobilityPath(shape, duration, clockwise=clockwise)
+    native = OffroadController(StateMirror(workspace.config, tmp_path/'native'), workspace.design,
+                               OffroadParams(mode='hardware'), .3)
+    place_on_ground(plant, native, path.origin, .3)
+    mirror = StateMirror(workspace.config, tmp_path/'wrapper')
+    mirror.follow(plant)
+    estimate = NativeGroundEstimate(OffroadController(mirror, workspace.design, OffroadParams(mode='hardware'), .3))
+    estimate.reset(.3)
+    for _ in range(300):  # 1.5 s on the 6 deg bank, including the start of the path
+        xy, velocity, acceleration = path(float(plant.data.time))
+        native.plant.follow(plant)
+        mirror.follow(plant)
+        applied, diagnostics = native.command(xy, velocity, acceleration)
+        estimate.update()
+        np.testing.assert_array_equal(estimate.normal, diagnostics['estimate']['normal'])
+        assert estimate.estimate['load_fraction'] == diagnostics['estimate']['load_fraction']
+        plant.step(applied)
+        native.after_step()
+
+
+def test_map_free_mode_reads_no_terrain_and_no_solver_force(workspace):
+    kind, shape, duration, clockwise = mobility.CASES['bank_circle']
+    plant = workspace.plant(mobility.terrain_for(kind, 7))
+    path = mobility.MobilityPath(shape, duration, clockwise=clockwise)
+    mirror = workspace.mirror()
+    with pytest.raises(ValueError):  # the map-free controller refuses the simulated plant
+        bound_controller(path, ground='native_estimate')(plant, workspace.design, OffroadParams(**RUN_PARAMS), .3)
+    controller = bound_controller(path, ground='native_estimate')(mirror, workspace.design,
+                                                                  OffroadParams(**run_params('native_estimate')), .3)
+    place_on_ground(plant, controller, path.origin, .3)
+    assert controller.plant.terrain is None and isinstance(controller.inner.prediction, MapFreePredictionPlant)
+    refuse = AssertionError('Map-free control touched a terrain map or a solved force')
+    true_normals, used_normals = [], []
+    for _ in range(300):
+        xy, velocity, acceleration = path(float(plant.data.time))
+        mirror.follow(plant)
+        with patch.object(Terrain, 'closest_point', side_effect=refuse), \
+                patch.object(Terrain, 'evaluate', side_effect=refuse), \
+                patch.object(mujoco, 'mj_contactForce', side_effect=refuse):
+            applied, diagnostics = controller.command(xy, velocity, acceleration)
+        assert np.all(np.isfinite(applied)) and np.all(np.abs(applied) <= plant.bounds+1e-12)
+        assert diagnostics['measurement'] is None and 'observed' in diagnostics
+        used_normals.append(diagnostics['estimate']['normal'])
+        true_normals.append(plant.ground['normal'].copy())
+        plant.step(applied)
+        controller.after_step()
+    assert plant.snapshot()['tilt_rad'] < np.radians(15)
+    # The estimate is not the map, but on this smooth bank it should be close to it.
+    error = np.degrees(np.arccos(np.clip(np.sum(np.array(used_normals)*np.array(true_normals), axis=1), -1., 1.)))
+    assert np.median(error) < 1.

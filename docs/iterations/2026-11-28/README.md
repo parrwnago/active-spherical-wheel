@@ -1,5 +1,26 @@
 # Research presentation notes — 2026-11-28
 
+**Separate lineage, DHP-02: without a terrain map, the opt-in DH-preview
+controller ties with native on tracking and is less robust.**
+[Map-free result, replicas and diagnostics](dh-preview-map-free/README.md).
+
+- *Change:* the robot cannot know the terrain in advance. DHP-02 replaces the
+  map with native's own observer estimate and runs on the same state mirror as
+  native.
+- *Results:*
+
+  | | completed | passed | moving RMS median |
+  |---|---:|---:|---:|
+  | DHP-02 | 41/46 | 32/46 | 22.6 mm |
+  | native | 46/46 | 35/46 | 20.3 mm |
+
+  Paired RMS against native is 23/18 (p 0.53).
+- *Robustness:* slick replicas fall in 9 of 25 runs without the map and 8 of 25
+  with it; native falls in 0 of 25.
+- *Noise floor:* roundoff alone flips 11 of 48 pass/fail outcomes, so single
+  runs are not evidence here.
+- *Decision:* not a native replacement; DHP-01's gain below is map-dependent.
+
 **Separate lineage, DHP-01: the opt-in DH-preview controller beats native on
 paired RMS in MuJoCo, with known terrain and exact state.**
 [Design, results, rejected candidates and reproduction](dh-preview-controller/README.md).

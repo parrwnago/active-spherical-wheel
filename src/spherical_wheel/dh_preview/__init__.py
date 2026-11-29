@@ -15,7 +15,15 @@ Behaviour is verified bit-identical to those campaigns (see the README).
 Entry points: ``controller.DHPreviewOffroadController`` / ``bound_controller``
 for ``offroad_experiments.run_offroad``; ``scripts/run-dh-preview-mobility.py``
 runs the MuJoCo mobility cases against the native ``hardware`` controller.
-"""
-from .controller import DEFAULT_SETTINGS, DHPreviewOffroadController, RUN_PARAMS, bound_controller
 
-__all__ = ['DEFAULT_SETTINGS', 'DHPreviewOffroadController', 'RUN_PARAMS', 'bound_controller']
+Ground information (``ground=``): ``'map'`` reads the declared terrain map
+(DHP-01); ``'native_estimate'`` uses no map, only the native hardware-mode
+ground estimate on the state mirror (DHP-02, ground_estimate.py). Pass
+``run_params(ground)`` to ``run_offroad`` so it hands over the matching plant.
+"""
+from .controller import (DEFAULT_SETTINGS, GROUND_SOURCES, RUN_PARAMS, RUN_PARAMS_MAP_FREE,
+                         DHPreviewOffroadController, bound_controller, run_params)
+from .ground_estimate import NativeGroundEstimate
+
+__all__ = ['DEFAULT_SETTINGS', 'GROUND_SOURCES', 'RUN_PARAMS', 'RUN_PARAMS_MAP_FREE', 'DHPreviewOffroadController',
+           'NativeGroundEstimate', 'bound_controller', 'run_params']

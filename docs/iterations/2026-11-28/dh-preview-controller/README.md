@@ -4,6 +4,14 @@ Status: **implemented as an opt-in package and evaluated on a MuJoCo five-seed
 terrain ensemble. The default controller and all existing modules are unchanged.
 No default change is proposed.**
 
+> **Follow-up, [DHP-02](../dh-preview-map-free/README.md): the gain over native
+> below depends on the terrain map.** The robot cannot know the terrain in
+> advance. With native's own observer estimate instead of the map, the same
+> controller ties with native on paired RMS (23/18, p = 0.53). It is also less
+> robust on slick ground with or without the map: in replicas it falls in about
+> a third of slick runs, and native never does. Read this entry as a map-based
+> study, not as a hardware-relevant improvement.
+
 DHP-01 belongs to a separate design lineage. It was developed in the TheSphere
 research repository and is ported here under `src/spherical_wheel/dh_preview/`.
 It uses the exact simulated state plus the known terrain map, so it does not
@@ -60,7 +68,8 @@ What the result does **not** show:
 
 DHP-01 is therefore a known-terrain, exact-state study. To make it a hardware
 candidate, it would first need a terrain/normal estimate and a support estimate
-in place of the map. That has not been done.
+in place of the map. DHP-02 does this with native's own estimator, and the gain
+over native disappears.
 
 ## Controller structure
 
@@ -376,8 +385,11 @@ src/spherical_wheel/dh_preview/
   fire_test_controller.py, dh_blend.py                   DH adapters, shell/belt blend, yaw-align supervisor
   balance_lqr.py, dynamics.py, kinematics.py             analytic DH-model LQR
   contact_pipeline.py, dh_support_estimation.py          geometric support and DH frames
-scripts/run-dh-preview-mobility.py   MuJoCo mobility cases: native hardware vs DH preview
-tests/test_dh_preview_controller.py  6 interface/behaviour tests
+  ground_estimate.py     map-free ground source: native hardware-mode estimate (added in DHP-02)
+scripts/run-dh-preview-mobility.py   MuJoCo mobility cases: native hardware vs DH preview (map / no map)
+scripts/run-dh-preview-replicas.py   roundoff-scale replicas (added in DHP-02)
+scripts/compare-dh-preview-arms.py   arm comparison over a seed ensemble (added in DHP-02)
+tests/test_dh_preview_controller.py  interface/behaviour tests (6 in DHP-01, 8 after DHP-02)
 ```
 
 The ported modules keep their original names, so some module docstrings cite
@@ -403,7 +415,10 @@ python -m pytest tests/test_dh_preview_controller.py
 
 - **Bit-identity:** the branch runner re-ran six archived jobs and compared all
   31 logged double-precision arrays with the TheSphere full-benchmark rollouts.
-  All six are bit-identical.
+  All six are bit-identical with single-threaded BLAS, which is how the
+  campaigns ran and what the runner now sets. Multi-threaded OpenBLAS changes
+  the roundoff (see DHP-02). In DHP-02 the runner also reproduced all 96 runs
+  (48 jobs × native and DHP-01) to the archive's exact summary metrics.
   - Five were DH-preview jobs: bank s7, rough_side_to_side s7,
     hills_eight_directions s1, slick s2 (which stops) and flat s7.
   - One was a hardware job: bank s7.

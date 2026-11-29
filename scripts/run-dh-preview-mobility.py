@@ -1,8 +1,15 @@
-"""MuJoCo mobility cases: native ``hardware`` vs the opt-in DH-preview controller (DHP-01).
+"""MuJoCo mobility cases: native ``hardware`` vs the opt-in DH-preview controller.
+
+Arms:
+  hardware             the native controller (default repository controller)
+  dh_preview           DHP-01 with the declared terrain map
+  dh_preview_estimate  DHP-02: the same controller with NO terrain map; it runs
+                       on the hardware-mode StateMirror and uses the native
+                       hardware-mode ground estimate (same information as native)
 
 Uses the unchanged ``run_offroad`` loop, ``mobility`` terrains/paths/pushes and
 ``mobility.evaluate`` gates, and the ``save_run`` layout. ``run_offroad``
-constructs ``OffroadController`` itself; for the DH-preview arm that name is
+constructs ``OffroadController`` itself; for the DH-preview arms that name is
 rebound in a private copy of the function's globals to the path-bound
 ``DHPreviewOffroadController``. No repository module is modified, and the
 default controller is unchanged.
@@ -10,23 +17,37 @@ default controller is unchanged.
 Examples (MuJoCo environment, from the repository root):
   MUJOCO_GL=egl python scripts/run-dh-preview-mobility.py --output results/dh_preview/showcase
   MUJOCO_GL=egl python scripts/run-dh-preview-mobility.py --seeds 7 1 2 3 4 --output results/dh_preview/seeds
+  MUJOCO_GL=egl python scripts/run-dh-preview-mobility.py --arms dh_preview_estimate --seeds 7 1 2 3 4 \\
+      --output results/dh_preview/map_free
+
+BLAS runs single-threaded, set below before numpy loads, as in the campaigns.
+Multi-threaded OpenBLAS changes the DH controller's matrix roundoff
+(differences start below 1e-6 N m at the second command), and the closed loop
+then diverges, so runs stop being bit-reproducible.
 """
-import argparse
-from concurrent.futures import ProcessPoolExecutor, as_completed
-import hashlib
-import json
-from pathlib import Path
-import subprocess
-import time
-from types import FunctionType
+import os
 
-from spherical_wheel import mobility
-from spherical_wheel.dh_preview import RUN_PARAMS, bound_controller
-from spherical_wheel.model import REPO_ROOT, load_config
-from spherical_wheel.offroad_control import OffroadParams
-from spherical_wheel.offroad_experiments import Workspace, run_offroad, save_run
+for _variable in ('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS', 'MKL_NUM_THREADS'):
+    os.environ.setdefault(_variable, '1')
 
-ARMS = ('hardware', 'dh_preview')
+import argparse  # noqa: E402  (after the BLAS thread setting)
+from concurrent.futures import ProcessPoolExecutor, as_completed  # noqa: E402
+import hashlib  # noqa: E402
+import json  # noqa: E402
+from pathlib import Path  # noqa: E402
+import subprocess  # noqa: E402
+import time  # noqa: E402
+from types import FunctionType  # noqa: E402
+
+from spherical_wheel import mobility  # noqa: E402
+from spherical_wheel.dh_preview import bound_controller, run_params  # noqa: E402
+from spherical_wheel.model import REPO_ROOT, load_config  # noqa: E402
+from spherical_wheel.offroad_control import OffroadParams  # noqa: E402
+from spherical_wheel.offroad_experiments import Workspace, run_offroad, save_run  # noqa: E402
+
+ARMS = ('hardware', 'dh_preview', 'dh_preview_estimate')
+DEFAULT_ARMS = ('hardware', 'dh_preview')
+GROUND = {'dh_preview': 'map', 'dh_preview_estimate': 'native_estimate'}
 
 
 def runner_with(controller_class):
@@ -50,16 +71,18 @@ def job_spec(case, seed, phase):
 def run_arm(arm, workspace, terrain, path, phase, pushes):
     if arm == 'hardware':
         return run_offroad(workspace, terrain, path, OffroadParams(mode='hardware'), phase=phase, pushes=pushes)
-    return runner_with(bound_controller(path))(workspace, terrain, path, OffroadParams(**RUN_PARAMS),
-                                               phase=phase, pushes=pushes)
+    ground = GROUND[arm]
+    return runner_with(bound_controller(path, ground=ground))(workspace, terrain, path,
+                                                              OffroadParams(**run_params(ground)),
+                                                              phase=phase, pushes=pushes)
 
 
 def run_job(job):
-    case, seed, phase, output, cache = job
+    case, seed, phase, output, cache, arms = job
     tag = f'{case}_s{seed}_p{phase:+.2f}'
     terrain, audit, path, pushes = job_spec(case, seed, phase)
     results = {}
-    for arm in ARMS:
+    for arm in arms:
         run_dir = Path(output)/tag/arm
         if (run_dir/'summary.json').exists():
             results[arm] = json.loads((run_dir/'summary.json').read_text())
@@ -73,19 +96,20 @@ def run_job(job):
     return dict(case=case, seed=seed, phase=phase, results=results)
 
 
-def report(output, rows):
+def report(output, rows, arms):
     lines = ['# DH-preview controller (DHP-01) vs native hardware: MuJoCo mobility cases', '',
-             'Exact simulated state; the DH-preview arm also uses the known terrain map. Original gates.', '',
+             'Exact simulated state in every arm. dh_preview also reads the known terrain map; '
+             'dh_preview_estimate and hardware use no map (native hardware-mode estimate). Original gates.', '',
              '| case | seed | phase | arm | completed | passed | moving RMS mm | final error mm | failed gates |',
              '|---|---:|---:|---|---|---|---:|---:|---|']
     for row in sorted(rows, key=lambda r: (r['case'], r['seed'], r['phase'])):
-        for arm in ARMS:
+        for arm in arms:
             s = row['results'][arm]
             gates = [k for k, v in s['mobility']['gates'].items() if not v]
             lines.append(f"| {row['case']} | {row['seed']} | {row['phase']:+.2f} | {arm} | {s['completed']} | "
                          f"{s['mobility']['passed']} | {1000*s['tracking']['rms_error_while_moving_m']:.1f} | "
                          f"{1000*s['tracking']['final_error_m']:.1f} | {', '.join(gates)} |")
-    for arm in ARMS:
+    for arm in arms:
         summaries = [row['results'][arm] for row in rows]
         lines.append('')
         lines.append(f"{arm}: completed {sum(s['completed'] for s in summaries)}/{len(summaries)}, "
@@ -98,6 +122,7 @@ def main():
     parser.add_argument('--cases', nargs='+', choices=list(mobility.CASES), default=list(mobility.CASES))
     parser.add_argument('--seeds', nargs='+', type=int, default=[7])
     parser.add_argument('--phases', nargs='+', type=float, default=[.3])
+    parser.add_argument('--arms', nargs='+', choices=ARMS, default=list(DEFAULT_ARMS))
     parser.add_argument('--workers', type=int, default=3)
     parser.add_argument('--design-cache', type=Path, help='existing flat gain library (control_schedule.npz) to reuse')
     parser.add_argument('--output', type=Path, default=REPO_ROOT/'results'/'dh_preview'/'mobility')
@@ -106,7 +131,7 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     sources = {str(p.relative_to(REPO_ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
                for p in sorted((REPO_ROOT/'src'/'spherical_wheel'/'dh_preview').glob('*.py'))+[Path(__file__).resolve()]}
-    manifest = dict(cases=args.cases, seeds=args.seeds, phases=args.phases, arms=ARMS, thresholds=mobility.TARGETS,
+    manifest = dict(cases=args.cases, seeds=args.seeds, phases=args.phases, arms=args.arms, thresholds=mobility.TARGETS,
                     source_sha256=sources, git_commit=subprocess.check_output(['git', 'rev-parse', 'HEAD'],
                                                                               cwd=REPO_ROOT, text=True).strip())
     manifest_path = output/'manifest.json'
@@ -115,7 +140,7 @@ def main():
     manifest_path.write_text(json.dumps(manifest, indent=1))
     print('Preparing the flat-ground gain library...', flush=True)
     design = Workspace(load_config(), output/'design', args.design_cache)
-    jobs = [(case, seed, phase, str(output), str(design.cache_path))
+    jobs = [(case, seed, phase, str(output), str(design.cache_path), tuple(args.arms))
             for case in args.cases for seed in args.seeds for phase in args.phases]
     rows, errors, started = [], [], time.time()
     with ProcessPoolExecutor(max_workers=max(1, args.workers)) as pool:
@@ -125,12 +150,12 @@ def main():
                 row = future.result()
                 rows.append(row)
                 print(f"[{len(rows)}/{len(jobs)}] {row['case']} seed={row['seed']} phase={row['phase']:+.2f} "
-                      f"passed={[row['results'][a]['mobility']['passed'] for a in ARMS]} "
+                      f"passed={[row['results'][a]['mobility']['passed'] for a in args.arms]} "
                       f"elapsed={time.time()-started:.0f}s", flush=True)
             except Exception as exc:
                 errors.append(f'{pending[future][:3]}: {type(exc).__name__}: {exc}')
                 print(errors[-1], flush=True)
-    report(output, rows)
+    report(output, rows, args.arms)
     if errors:
         raise SystemExit(1)
 
