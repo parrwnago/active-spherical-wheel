@@ -8738,6 +8738,55 @@ All previousBASEfilesunchanged; executedprotocol source and laterbinding/display
 reading/curation source labeledseparately. Earlierstudies/bundlespreserved.
 Currentcontext40, teammatehandoff anddatedpresentation/reproductionnotes updated.
 
+### I-110 proposed — 2026-11-29 / reduce the bank-entry transient
+
+**Question:** the user recognizes the recoverable I109 bank excursion as the
+terrain-transition problem and asks about reasonable perception or algorithms
+to prevent it. This entry records advice and a proposed diagnostic, not an
+implemented controller, registered protocol or completed physical experiment.
+The closed I109 recordings, criteria, sources, bundles and results are unchanged.
+
+Source review confirms native already uses estimated normal for desired lean
+and static holding feedforward, with unchanged flat-ground gain matrices.
+The120ms incoming-drive preview extrapolates the current local contact plane;
+it does not observe a new bank ahead. Momentum-observer bandwidth100rad/s,
+normal filter20ms and rim filter200ms/hold are distinct mechanisms. The C2
+bank-entry rise spans.20m (~3.3s at nominal.06m/s), so computation/filter lag
+alone is not established as the cause of29mm departure. Physical mesh facet
+normal, intrinsic equivalent-wrench normal and filtered controller normal are
+different quantities. Correct shell/belt identity does not settle this question.
+
+**Recommended sequence, still proposed:** first align those normal/contact
+signals, desired/actual lean, actual applied commands and lateral acceleration
+over the whole bank entry. If a controller comparison is warranted, distinguish
+an ideal-current-geometry diagnostic from genuinely future-geometry preview;
+declare each signal's role rather than calling all normal types one truth.
+Known simulated geometry is diagnostic information, not evidence of deployable
+perception. A future candidate could use terrain preview for a dynamically
+consistent balance transition with continuous posture/rate references and
+actuator feasibility, retaining LQR and observer-confirmed current support.
+Future slope must not blindly replace current holding torque before loading.
+No untested gain/filter/derivative addition is accepted as a fix.
+
+Four surrounding depth views and a pose-registered local height-map memory
+remain a reasonable way to obtain preview; exact simulated body state can be
+used now, without adding full SLAM. Adopt that sensor path only if the relevant
+information/controller interface first shows useful bank-entry benefit without
+hurting balance, acceleration, path following or final rotation settling.
+The prior I84 preparation channel was inactive; I85's mapped extra lean missed
+its recovery objective; I87/I88 rate candidates sharpened transients. Preserve
+those results rather than presenting cameras, extra lean or faster filtering
+as a newly established solution. A belt-load sensor reports support after
+loading and does not supply advance bank geometry. Reactive disturbance
+rejection remains an alternative for reducing error after contact, with no
+guarantee of canceling a previously unobserved disturbance before measurement.
+
+Related primary research: [Vaidya et al., slope/COM estimation and compensation
+for ballbot, ICRA2015](https://publications.ri.cmu.edu/operation-of-the-ballbot-on-slopes-and-with-center-of-mass-offsets),
+[Miki et al., perceptive/proprioceptive locomotion, Science Robotics2022](https://leggedrobotics.github.io/rl-perceptiveloco/).
+These motivate directions; neither validates this active hemisphere/belt robot.
+No new source implementation, simulation, parameter sweep or baseline change.
+
 ## Evidence preservation and reproduction
 
 Compact report/plot/test snapshots live outside ignored `results/`. The dated
