@@ -1,4 +1,4 @@
-# Reproducing I-99–I-111
+# Reproducing I-99–I-112
 
 Run commands from the repository root. Use a new output directory for every
 repeat. Do not overwrite a sealed run, regenerate its registration or describe
@@ -7,6 +7,82 @@ a current-source repeat as the historical experiment.
 **Recorded simulator:** Gazebo Harmonic(gz-sim8.10.0), DART6.19.5 via
 gz-physics7.5.0 with ODE collision. Older prose calling this backend Classic
 is a label error; the sealed experiments and results are unchanged.
+
+## I-112: conditional model validation, zero new Gazebo episodes
+
+[Fixed design, completed result, PDF and reports](bank-model-validation/README.md).
+Restore the exact root protocol source at original repository-relative paths,
+plus the registered I109 native flat/bank inputs, controller and Gazebo XMLs,
+meshes and canonical environment. The full local archive is
+`results/I112-bank-model-validation-full-evidence-20261129.tar.gz`; the compact
+reading ZIP alone is insufficient to restore dense arrays or the environment.
+The source archive distinguishes executed source, earlier failed versions and
+later comparison/explanation/curation source. Prior campaign archives remain
+unchanged. These are private MuJoCo model forecasts, not new Gazebo trajectories.
+
+Use producer registration **stage02**, root protocol frozen stage01, primary
+stage01 and independent **stage02**. Producer stage01's campaign-relative seal
+lookup fails before forecast execution and is retained; never regenerate it
+over the historical registration. This checks bindings without loading native
+numeric payloads or integrating a forecast:
+
+```bash
+env -u PYTHONPATH -u LD_LIBRARY_PATH -u LD_PRELOAD \
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  build/tools/bin/micromamba run -p build/gazebo-env python \
+  results/bank_model_validation_20261129/prediction/run_predictions.py \
+  --registration results/bank_model_validation_20261129/prediction/registered_stage02/registration.json \
+  --preflight-only
+```
+
+To repeat only scoring on the closed predictions, use new output directories:
+
+```bash
+env -u PYTHONPATH -u LD_LIBRARY_PATH -u LD_PRELOAD \
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  build/tools/bin/micromamba run -p build/gazebo-env python \
+  results/bank_model_validation_20261129/evaluation/evaluate.py \
+  --predictions results/bank_model_validation_20261129/prediction/completed_stage01 \
+  --output results/reproduce_i112_primary
+
+env -u PYTHONPATH -u LD_LIBRARY_PATH -u LD_PRELOAD \
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  build/tools/bin/micromamba run -p build/gazebo-env python \
+  results/bank_model_validation_20261129/verification/verify.py \
+  --predictions results/bank_model_validation_20261129/prediction/completed_stage01 \
+  --prediction-seal results/bank_model_validation_20261129/prediction/completed_stage01/outputs_sealed.json \
+  --output results/reproduce_i112_independent
+
+.venv/bin/python results/bank_model_validation_20261129/verification/compare.py \
+  --primary results/reproduce_i112_primary/report.json \
+  --independent results/reproduce_i112_independent/report.json \
+  --primary-series results/reproduce_i112_primary/signals.npz \
+  --independent-series results/reproduce_i112_independent/signals.npz \
+  --output results/reproduce_i112_comparison
+```
+
+No dynamics runs in these reducers; independent checks guard stepping and
+contact-solving entrypoints. To repeat the private forecasts themselves,
+replace `--preflight-only` in the first command with
+`--run --output results/reproduce_i112_predictions`. This integrates a new
+private model audit under the same conditions, not a new Gazebo controller
+experiment. Point both reducers and `--prediction-seal` at that new output.
+Never overwrite historical output directories or hide failed anchors.
+
+Final findings are **stage03**, a separately registered explanation-only
+wrapper over the frozen successful stage02 publication source. Stage01's
+relative-path invocation failure and QA stage01's summary-key failure remain
+preserved. Publication commands require absolute report/comparison/output
+paths; the wrapper also uses a fixed source-registration stage directory,
+so repeat publication only in a separately restored checkout with that later
+stage absent. No model, metric, criterion or recorded trajectory changed.
+Source PNG review and structural PDF checks are separate from PDF rasterization.
+
+The existing EstimatedPlanePredictor is absent from native LQR's 120 ms
+geometric preview and I111's C/P references. All four supplied-state model
+conditions fail accuracy with complete coverage/integrity; this blocks using
+that model for the proposed planner, not a claim to have diagnosed native's
+tracking error or a reason to alter the momentum observer automatically.
 
 ## I-111: closed ideal-preview bank comparison
 

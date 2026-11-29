@@ -1,0 +1,123 @@
+{
+  "iteration": "I-112",
+  "status": "authorized design, before new forecast outcome reads",
+  "question": "Does the unchanged current-estimated-plane predictor reproduce recorded native flat and bank motion sufficiently for further dynamic reference planning investigation?",
+  "known_prior_results": "I109/I110/I111 plant tracking and I90 rough-terrain model-screen results known. New flat/bank forecast errors not yet reduced. Not a blind physical experiment.",
+  "cases": [
+    "flat_N",
+    "bank_N"
+  ],
+  "baseline_campaign": "results/simple_terrain_handoff_20261129/campaign",
+  "recorded_plant": "Gazebo Harmonic8.10.0 DART6.19.5 gz-physics7.5.0 ODE collision",
+  "private_predictor": "Unchanged spherical_wheel.predictive_model.EstimatedPlanePredictor; private MuJoCo3.16.0 inferred-plane model only",
+  "new_Gazebo_episodes": 0,
+  "live_controller_changes": false,
+  "gain_redesign": false,
+  "planner_implementation": false,
+  "camera_or_ideal_map_arm": false,
+  "conditions": {
+    "shaft_start_rad": -1.0,
+    "yaw_start_rad": 0.0,
+    "heading": "free",
+    "path": "I109 +x 1.2m at0.06m/s",
+    "feedback_dt_s": 0.005,
+    "private_physics_dt_s": 0.001,
+    "operating_bounds": [
+      1.5,
+      0.6,
+      0.6,
+      0.6,
+      0.6
+    ],
+    "bound_units": [
+      "Nm",
+      "Nm",
+      "Nm",
+      "m/s",
+      "m/s"
+    ]
+  },
+  "anchors": {
+    "start_s": 5.0,
+    "last_start_s": 19.0,
+    "short_horizon_s": 0.005,
+    "short_stride_s": 0.005,
+    "short_anchors_per_map": 2801,
+    "long_horizon_s": 0.5,
+    "long_stride_s": 0.05,
+    "long_anchors_per_map": 281,
+    "long_recorded_nodes_per_anchor": 100,
+    "no_favorable_anchor_exclusions": true
+  },
+  "predictor_inputs": {
+    "initial_only": [
+      "current measured simulated qpos/qvel",
+      "current inferred contact point/normal",
+      "sum current inferred support loads",
+      "current inferred friction",
+      "previous applied command for load fit"
+    ],
+    "known_input_replay": "actual5ms held commands over future interval, retrospectively supplied from existing logs; no averaging",
+    "forbidden_within_horizon": [
+      "future measured qpos/qvel reset",
+      "future inferred point/normal/load/friction updates",
+      "physical contact truth",
+      "future actual terrain geometry"
+    ],
+    "plane_fit_max_offset_m": 0.003,
+    "plane_fit_iterations": 20,
+    "rollout_semantics": "preserve existing transition API: each5ms call resets integration/warmstart at OWN predicted q/v, keeps initial fitted plane; not continuous warmstart and not measured-state resetting"
+  },
+  "primary_endpoint_metrics": [
+    "root-world velocity increment",
+    "whole-COM-world velocity increment",
+    "body-world angular-velocity increment",
+    "body-up endpoint error"
+  ],
+  "dynamic_rules": {
+    "relative_rms_error": 0.2,
+    "relative_max_error": 0.35,
+    "required_rms_reduction_vs_constant_velocity_rate": 0.2,
+    "rms_limit": "max(RMSfloor, .20*actual_increment_RMS)",
+    "max_limit": "max(maxfloor, .35*actual_increment_max)",
+    "informative": "actual_increment_RMS > respective RMSfloor; otherwise no PASS claim",
+    "status": "any accuracy/integrity failure gives FAIL; if otherwise passes but excitation insufficient, INCONCLUSIVE; all four case/horizon conditions reported independently",
+    "baseline_improvement_applicability": "Only informative groups; otherwise null/not applicable. RMS/max/up/integrity checks still apply to every group. This is a pre-outcome status refinement from I90, not an accuracy-threshold change."
+  },
+  "engineering_floors": {
+    "short": {
+      "linear_rms_m_s": 0.0002,
+      "linear_max_m_s": 0.001,
+      "angular_rms_rad_s": 0.002,
+      "angular_max_rad_s": 0.01,
+      "up_rms_deg": 0.01,
+      "up_max_deg": 0.05
+    },
+    "long": {
+      "linear_rms_m_s": 0.002,
+      "linear_max_m_s": 0.01,
+      "angular_rms_rad_s": 0.02,
+      "angular_max_rad_s": 0.1,
+      "up_rms_deg": 0.5,
+      "up_max_deg": 2.0
+    }
+  },
+  "diagnostics": [
+    "long worst interior root/COM/angular/up errors across100fine nodes, not just endpoints",
+    "lateralY velocity signed errors/RMS/max",
+    "root/COMposition errors, with long cross-position5mmRMS/15mmmax descriptive screen only",
+    "private contact family/transition versus distinctly labeled actual interval pressure/contact observations",
+    "calibration residual/bracketing/failure without anchor exclusion"
+  ],
+  "constant_rate_baseline": "constant world angular velocity, integrate initial body orientation for up comparison; constant root/COM linear velocities for position and velocity",
+  "limits_of_inference": "Conditional recorded-input model check, not online controller forecast, perturbation/derivative validation, closed-loop stability or hardware evidence. An apparent PASS permits further model investigation; no automatic optimizer/gain change. A failure cannot uniquely distinguish terrain approximation/contact solver/calibration/model assumptions.",
+  "deliverables": [
+    "source/input bindings fixed before own array reductions",
+    "focused arithmetic/integration-boundary contracts",
+    "closed forecasts, primary report, independent verification and comparison",
+    "fixed all-condition findings PDF and plots",
+    "compact source/evidence + separate local dense archive",
+    "iteration/presentation/context updates, source-controlled documentation"
+  ],
+  "no_outcome_tuning": true
+}

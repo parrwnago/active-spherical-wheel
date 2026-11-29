@@ -6,11 +6,28 @@ The guide supplies the equations and presentation questions; this page explains
 the latest experiments, what to run and what remains unresolved.
 The [standalone ChatGPT context file](CHATGPT_CONTROL_CONTEXT.md) can be uploaded
 without the repository; it explains the selected pipeline, equations, boundaries,
-experiment history and common presentation questions through completed I-111
-(revision42).
+experiment history and common presentation questions through completed I-112
+(revision43).
 I-93 belt sensing remains a proposal, with no sensor implementation or test.
 
-**Latest I-111: keep native after the ideal-preview comparison.**
+**Latest I-112: validate the planning model before relying on optimization.**
+[Four-page findings, reports and exact method](iterations/2026-11-29/bank-model-validation/README.md).
+The separate current-plane MuJoCo predictor fails prospective accuracy checks
+on both existing native flat and bank recordings at 5 ms and 0.5 s. All
+2,801 short/281 long forecasts per map complete, with exact input/state/frame
+integrity. Root-velocity RMS errors are 2.004/1.975 mm/s at 5 ms and
+161.813/214.737 mm/s at 0.5 s (flat/bank). Long body-up RMS error is about
+16.6 deg. Independent 7,365 scalar and 92 signal-array comparisons agree.
+There are zero new Gazebo runs and no live controller/default changes.
+
+This is the private model proposed for future planning, absent from native
+LQR's existing 120 ms geometric preview and I111 C/P. Its error does not itself
+cause/explain their departures. The observer can estimate current forces well
+while this separate model predicts future motion poorly. Keep native and stop
+the conditional model-based planner/gain redesign until an adequate forward
+model is established. Source/criteria/setup history and negative result remain.
+
+**Prior I-111: keep native after the ideal-preview comparison.**
 [Results, full/entry videos and four-page PDF](iterations/2026-11-29/coordinated-terrain-preview/README.md).
 Three fresh, matched 32.5 s bank runs compare N original, C shaped current
 tilt with coordinated angular/rolling references, and P the same C plus ideal

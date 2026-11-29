@@ -1,0 +1,156 @@
+{
+  "definitions": {
+    "baseline": "Constant current root/wholeCOM world velocities and world angular velocity. Body-up baseline integrates the current angular rate over each horizon; attitude is not frozen. Baseline COMvelocity is constant independently of internaljoint rotation.",
+    "cases": [
+      "flat_N",
+      "bank_N"
+    ],
+    "conditions": {
+      "long": {
+        "expected_starts": 281,
+        "horizon_s": 0.5,
+        "horizon_steps": 100,
+        "start_stride_s": 0.05,
+        "up_direction_error_deg": {
+          "maximum_max": 2.0,
+          "rms_max": 0.5
+        },
+        "velocity": {
+          "max_floor": 0.01,
+          "relative_max": 0.35,
+          "relative_rms": 0.2,
+          "required_rms_reduction_vs_nochange": 0.2,
+          "rms_floor": 0.002,
+          "units": "m/s"
+        },
+        "world_angular_velocity": {
+          "max_floor": 0.1,
+          "relative_max": 0.35,
+          "relative_rms": 0.2,
+          "required_rms_reduction_vs_nochange": 0.2,
+          "rms_floor": 0.02,
+          "units": "rad/s"
+        }
+      },
+      "short": {
+        "expected_starts": 2801,
+        "horizon_s": 0.005,
+        "horizon_steps": 1,
+        "start_stride_s": 0.005,
+        "up_direction_error_deg": {
+          "maximum_max": 0.05,
+          "rms_max": 0.01
+        },
+        "velocity": {
+          "max_floor": 0.001,
+          "relative_max": 0.35,
+          "relative_rms": 0.2,
+          "required_rms_reduction_vs_nochange": 0.2,
+          "rms_floor": 0.0002,
+          "units": "m/s"
+        },
+        "world_angular_velocity": {
+          "max_floor": 0.01,
+          "relative_max": 0.35,
+          "relative_rms": 0.2,
+          "required_rms_reduction_vs_nochange": 0.2,
+          "rms_floor": 0.002,
+          "units": "rad/s"
+        }
+      }
+    },
+    "contact": "Name-based predicted contact families versus actual last-solve pressure at each control state, descriptive only. Private contact counts/pressure and Gazebo preceding1ms-solve loads are distinct timing/solver quantities; no hard primary family gate or calibrationfit exclusion.",
+    "control_dt_s": 0.005,
+    "coverage": "Every fixed start retained including calibration misses, unload/reload, failed prediction/invalid nodes. Expected counts2801/map short and281/map long. No nanmean/valid-subset PASS. Failed predictions keep explicit rows and block integrity.",
+    "cross_position_screen_long": {
+      "maximum_m": 0.015,
+      "rms_m": 0.005,
+      "scope": "Prospective descriptive endpoint screen only; cannot rescue failed dynamic adequacy. Worst interior cross errors and constantvelocity-position baseline reported separately."
+    },
+    "dynamic_gate": "I90: vector-errorRMS<=max(RMSfloor,.20*actualincrementRMS), vector-errorMax<=max(maxfloor,.35*actualincrementMax). Require20%RMSimprovement versusconstantvelocity/rate onlywhen actualincrementRMS>RMSfloor. All raw bounds/ratios reported; belowfloor group never creates PASS.",
+    "dynamic_vectors": [
+      "root_velocity",
+      "COM_velocity",
+      "world_angular_velocity"
+    ],
+    "information_boundary": "At each start, private EstimatedPlanePredictor receives only current recorded state/inferrednormal/point/load/friction and preceding actual input for calibration; fixed inferred plane over full horizon. Future replay command sequence is known from saved logs, so this is conditional plant validation, not an online forecast of future controller commands. Future measured state/contact/normal is evaluation-only.",
+    "integration_scope": "Original predictor.transition API retained: each5ms transition resets integration/warmstart at its OWN predicted q/v, not future measured q/v. Private MuJoCo predictions are not new Gazebo episodes.",
+    "interior": "At long horizon report each start's worst error over all100 future5ms nodes, with RMS/max across those perstart maxima; preserve error-at-each-elapsed-node summary. Endpoint gates are not a wholetrajectory accuracy certificate.",
+    "iteration": "I-112",
+    "last_start_s": 19.0,
+    "lateral": "Report signed worldY increment and error mean/RMS/max forroot andCOM at endpoint and interiors; descriptive, no new component acceptance gate.",
+    "no_rescue": "Calibration residual/bracket/fit diagnostics do not exclude starts or override model gates. AllconditionsmustPASS to pass this supplied-state adequacy screen; anyFAILstops conditional nextstep, and uninformativenessdoesnotcertify it.",
+    "scope": "Conditional saved-input plant-model validation only. No new Gazebo episodes, planner, gain redesign or controller/default change.",
+    "start_s": 5.0,
+    "status": "FAIL if any accuracy or integrity gate fails, even when uninformative. Otherwise INCONCLUSIVE if any dynamic vector actualincrementRMS<=itsfloor; improvement gate for that group is null/notapplicable. Otherwise PASS. All four map/horizon conditions remain separate; no favorable subset rescues overall model gate.",
+    "status_final": "FINAL root-approved before numeric prediction outcomes",
+    "time_tolerance_s": 1e-08
+  },
+  "inputs": {
+    "results/simple_terrain_handoff_20261129/campaign/bank_N/precision.npz": {
+      "bytes": 6897205,
+      "sha256": "efe5c3458b6ff9566cb816fd56f99a5238834cf23afd220b80aaccfd0c2414ac"
+    },
+    "results/simple_terrain_handoff_20261129/campaign/bank_N/rollout.npz": {
+      "bytes": 3085963,
+      "sha256": "f62d50ed69736f015eb8fa8d7bf4e0f9d2ee1096bc5357d745bffb367fea4c4c"
+    },
+    "results/simple_terrain_handoff_20261129/campaign/bank_N/workspace/gazebo/mirror/model.xml": {
+      "bytes": 27656,
+      "sha256": "01795549e99d14c16984996af4e86d7949e9e351bd4cf0e1b97a709d55b18b36"
+    },
+    "results/simple_terrain_handoff_20261129/campaign/flat_N/precision.npz": {
+      "bytes": 6804636,
+      "sha256": "90c7218ce3545edb0720d3bc62177f39b59b8e908b931f1321ed655bafaf4e19"
+    },
+    "results/simple_terrain_handoff_20261129/campaign/flat_N/rollout.npz": {
+      "bytes": 3037407,
+      "sha256": "73b9e7fa40088e343a3cec0c242b2c7cfe8a901aa9419d5ed9db9ac58a834b17"
+    },
+    "results/simple_terrain_handoff_20261129/campaign/flat_N/workspace/gazebo/mirror/model.xml": {
+      "bytes": 27656,
+      "sha256": "01795549e99d14c16984996af4e86d7949e9e351bd4cf0e1b97a709d55b18b36"
+    },
+    "results/simple_terrain_handoff_20261129/campaign/outputs_sealed.json": {
+      "bytes": 654442,
+      "sha256": "7d65ee8fd7ab651a257f46238936b4393b89691ac44d100cd688463ef2e2e4c1"
+    }
+  },
+  "iteration": "I-112",
+  "new_prediction_outcomes_opened": false,
+  "scope": "Primary arithmetic freezes before new predictions; conditional recorded-input validation, no planner/gain change.",
+  "sources": {
+    "results/bank_model_validation_20261129/evaluation/core.py": {
+      "bytes": 7061,
+      "sha256": "c16b40489f4fa0cf101f274dbb10b9254f270ff8e80658be09c26ee0181773fc"
+    },
+    "results/bank_model_validation_20261129/evaluation/definitions.json": {
+      "bytes": 4897,
+      "sha256": "a0dae91af6f2849587a1ceeb31c9a0d8880451473909da8df067f390daadda75"
+    },
+    "results/bank_model_validation_20261129/evaluation/evaluate.py": {
+      "bytes": 10075,
+      "sha256": "90fac934a7d3093955eb61aa464ca7613fee23681086e7edb34ceba27d47d638"
+    },
+    "results/bank_model_validation_20261129/evaluation/test_contracts.py": {
+      "bytes": 2423,
+      "sha256": "4fee4cb3ab9404dbfd8e91611e3d96e23657c86330f2b2361605672415a7046d"
+    },
+    "results/bank_model_validation_20261129/protocol/design_scope.json": {
+      "bytes": 5430,
+      "sha256": "f90e1b5aebe8e5cf955c2326219e652ad27d3b4ec312f7ec8daf47385836a8ea"
+    },
+    "results/baseline_recovery_trace_20261128/analysis/core.py": {
+      "bytes": 11855,
+      "sha256": "22d31a2275cb6e4cd7bacf8f3902755fa752c734e779a1123f8b433331a34b3a"
+    },
+    "results/local_balance_response_20261128/evaluation/core.py": {
+      "bytes": 5772,
+      "sha256": "4dd087f1103985b6bb1344d8c079790b4ba6564410a4524385059bbb2f3652ee"
+    },
+    "results/slope_response_trace_20261128/analysis/core.py": {
+      "bytes": 9870,
+      "sha256": "d2f063d5edbabe40b50bac94b9407c080d08bd2e1e3e5fc6d9aa23763809387f"
+    }
+  }
+}

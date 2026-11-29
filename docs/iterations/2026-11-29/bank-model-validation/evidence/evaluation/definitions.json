@@ -1,0 +1,87 @@
+{
+  "iteration": "I-112",
+  "scope": "Conditional saved-input plant-model validation only. No new Gazebo episodes, planner, gain redesign or controller/default change.",
+  "cases": [
+    "flat_N",
+    "bank_N"
+  ],
+  "start_s": 5.0,
+  "last_start_s": 19.0,
+  "control_dt_s": 0.005,
+  "time_tolerance_s": 1e-08,
+  "conditions": {
+    "short": {
+      "horizon_s": 0.005,
+      "horizon_steps": 1,
+      "start_stride_s": 0.005,
+      "expected_starts": 2801,
+      "velocity": {
+        "rms_floor": 0.0002,
+        "max_floor": 0.001,
+        "relative_rms": 0.2,
+        "relative_max": 0.35,
+        "required_rms_reduction_vs_nochange": 0.2,
+        "units": "m/s"
+      },
+      "world_angular_velocity": {
+        "rms_floor": 0.002,
+        "max_floor": 0.01,
+        "relative_rms": 0.2,
+        "relative_max": 0.35,
+        "required_rms_reduction_vs_nochange": 0.2,
+        "units": "rad/s"
+      },
+      "up_direction_error_deg": {
+        "rms_max": 0.01,
+        "maximum_max": 0.05
+      }
+    },
+    "long": {
+      "horizon_s": 0.5,
+      "horizon_steps": 100,
+      "start_stride_s": 0.05,
+      "expected_starts": 281,
+      "velocity": {
+        "rms_floor": 0.002,
+        "max_floor": 0.01,
+        "relative_rms": 0.2,
+        "relative_max": 0.35,
+        "required_rms_reduction_vs_nochange": 0.2,
+        "units": "m/s"
+      },
+      "world_angular_velocity": {
+        "rms_floor": 0.02,
+        "max_floor": 0.1,
+        "relative_rms": 0.2,
+        "relative_max": 0.35,
+        "required_rms_reduction_vs_nochange": 0.2,
+        "units": "rad/s"
+      },
+      "up_direction_error_deg": {
+        "rms_max": 0.5,
+        "maximum_max": 2.0
+      }
+    }
+  },
+  "dynamic_vectors": [
+    "root_velocity",
+    "COM_velocity",
+    "world_angular_velocity"
+  ],
+  "dynamic_gate": "I90: vector-errorRMS<=max(RMSfloor,.20*actualincrementRMS), vector-errorMax<=max(maxfloor,.35*actualincrementMax). Require20%RMSimprovement versusconstantvelocity/rate onlywhen actualincrementRMS>RMSfloor. All raw bounds/ratios reported; belowfloor group never creates PASS.",
+  "status": "FAIL if any accuracy or integrity gate fails, even when uninformative. Otherwise INCONCLUSIVE if any dynamic vector actualincrementRMS<=itsfloor; improvement gate for that group is null/notapplicable. Otherwise PASS. All four map/horizon conditions remain separate; no favorable subset rescues overall model gate.",
+  "baseline": "Constant current root/wholeCOM world velocities and world angular velocity. Body-up baseline integrates the current angular rate over each horizon; attitude is not frozen. Baseline COMvelocity is constant independently of internaljoint rotation.",
+  "interior": "At long horizon report each start's worst error over all100 future5ms nodes, with RMS/max across those perstart maxima; preserve error-at-each-elapsed-node summary. Endpoint gates are not a wholetrajectory accuracy certificate.",
+  "lateral": "Report signed worldY increment and error mean/RMS/max forroot andCOM at endpoint and interiors; descriptive, no new component acceptance gate.",
+  "cross_position_screen_long": {
+    "rms_m": 0.005,
+    "maximum_m": 0.015,
+    "scope": "Prospective descriptive endpoint screen only; cannot rescue failed dynamic adequacy. Worst interior cross errors and constantvelocity-position baseline reported separately."
+  },
+  "coverage": "Every fixed start retained including calibration misses, unload/reload, failed prediction/invalid nodes. Expected counts2801/map short and281/map long. No nanmean/valid-subset PASS. Failed predictions keep explicit rows and block integrity.",
+  "information_boundary": "At each start, private EstimatedPlanePredictor receives only current recorded state/inferrednormal/point/load/friction and preceding actual input for calibration; fixed inferred plane over full horizon. Future replay command sequence is known from saved logs, so this is conditional plant validation, not an online forecast of future controller commands. Future measured state/contact/normal is evaluation-only.",
+  "integration_scope": "Original predictor.transition API retained: each5ms transition resets integration/warmstart at its OWN predicted q/v, not future measured q/v. Private MuJoCo predictions are not new Gazebo episodes.",
+  "contact": "Name-based predicted contact families versus actual last-solve pressure at each control state, descriptive only. Private contact counts/pressure and Gazebo preceding1ms-solve loads are distinct timing/solver quantities; no hard primary family gate or calibrationfit exclusion.",
+  "no_rescue": "Calibration residual/bracket/fit diagnostics do not exclude starts or override model gates. AllconditionsmustPASS to pass this supplied-state adequacy screen; anyFAILstops conditional nextstep, and uninformativenessdoesnotcertify it.",
+  "status_final": "FINAL root-approved before numeric prediction outcomes"
+}

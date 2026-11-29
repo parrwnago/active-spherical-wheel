@@ -1,0 +1,50 @@
+"""I112 primary saved-input model adequacy reducer; no dynamics or model fitting."""
+from pathlib import Path
+import argparse,hashlib,importlib.util,json,shutil
+import numpy as np
+ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent;BASE=HERE.parent;REG=HERE/'registered_stage01/registration.json';I109=ROOT/'results/simple_terrain_handoff_20261129'
+spec=importlib.util.spec_from_file_location('i112_primary_math',HERE/'core.py');core=importlib.util.module_from_spec(spec);spec.loader.exec_module(core)
+def bind(p):return dict(bytes=Path(p).stat().st_size,sha256=hashlib.sha256(Path(p).read_bytes()).hexdigest())
+def clean(x):
+ if isinstance(x,dict):return {str(k):clean(v) for k,v in x.items()}
+ if isinstance(x,(list,tuple)):return [clean(v) for v in x]
+ if isinstance(x,np.ndarray):return clean(x.tolist())
+ if isinstance(x,np.generic):return clean(x.item())
+ if isinstance(x,float) and not np.isfinite(x):return None
+ return x
+def save(p,x):
+ with Path(p).open('x') as f:json.dump(clean(x),f,indent=2,sort_keys=True,allow_nan=False);f.write('\n')
+def load(p):
+ with np.load(p,allow_pickle=False) as z:return {k:z[k].copy() for k in z.files}
+def old_paths(case):
+ b=I109/'campaign'/case;return dict(precision=b/'precision.npz',rollout=b/'rollout.npz',model=b/'workspace/gazebo/mirror/model.xml')
+def register():
+ REG.parent.mkdir(exist_ok=False);d=json.loads((HERE/'definitions.json').read_text());sources=[Path(__file__),HERE/'core.py',HERE/'definitions.json',HERE/'test_contracts.py',BASE/'protocol/design_scope.json',core.I90,core.I86,core.com.LEGACY_PATH];inputs=[p for case in d['cases'] for p in old_paths(case).values()]+[I109/'campaign/outputs_sealed.json']
+ save(REG,dict(iteration='I-112',definitions=d,sources={str(p.relative_to(ROOT)):bind(p) for p in sources},inputs={str(p.relative_to(ROOT)):bind(p) for p in inputs},new_prediction_outcomes_opened=False,scope='Primary arithmetic freezes before new predictions; conditional recorded-input validation, no planner/gain change.'))
+ for p in sources:q=REG.parent/'source'/p.relative_to(ROOT);q.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(p,q)
+def integrity(p,actual,friction,condition,d):
+ n,L=len(p['source_index']),condition['horizon_steps'];indices=np.asarray(p['source_index'],int);nodes=np.asarray(p['node_source_index'],int);expected=np.rint(np.arange(condition['expected_starts'])*condition['start_stride_s']/d['control_dt_s']).astype(int)+int(round(d['start_s']/d['control_dt_s']));wanted=indices[:,None]+np.arange(L+1);q,v=p['predicted_qpos'],p['predicted_qvel'];rules={}
+ def exact(a,b):return np.asarray(a).shape==np.asarray(b).shape and np.asarray(a).dtype==np.asarray(b).dtype and np.asarray(a).tobytes()==np.asarray(b).tobytes()
+ rules['complete_fixed_start_grid']=bool(n==condition['expected_starts'] and np.array_equal(indices,expected));rules['node_index_grid']=bool(np.array_equal(nodes,wanted));rules['source_clock']=bool(np.allclose(p['time_s'],actual['time_s'][indices],atol=d['time_tolerance_s'],rtol=0));rules['node_clocks']=bool(np.allclose(p['node_time_s'],actual['time_s'][nodes],atol=d['time_tolerance_s'],rtol=0));rules['horizon_clock']=bool(np.all(abs(p['horizon_s']-condition['horizon_s'])<1e-12) and np.all(p['horizon_steps']==L) and np.array_equal(p['end_source_index'],indices+L));rules['trajectory_shape']=q.shape==(n,L+1,10) and v.shape==(n,L+1,9);rules['all_prediction_calls_succeeded']=bool(np.all(p['prediction_success']));rules['all_nodes_valid']=bool(np.all(p['trajectory_valid']));rules['all_holds_completed']=bool(np.all(p['completed_holds']==L));rules['finite_predictions']=bool(np.isfinite(q).all() and np.isfinite(v).all());rules['unit_prediction_quaternions']=bool(np.all(abs(np.linalg.norm(q[...,3:7],axis=-1)-1)<=1e-6));rules['exact_initial_state']=exact(q[:,0],actual['exact_qpos'][indices]) and exact(v[:,0],actual['exact_qvel'][indices]);rules['exact_previous_applied']=exact(p['previous_applied'],actual['exact_previous_applied'][indices]);rules['exact_replay_commands']=exact(p['replay_commands'],actual['exact_applied'][nodes[:,:-1]]);rules['replay_indices']=bool(np.array_equal(p['replay_source_index'],nodes[:,:-1]));rules['replay_clock']=bool(np.allclose(p['replay_time_s'],actual['time_s'][nodes[:,:-1]],atol=d['time_tolerance_s'],rtol=0));rules['all_source_commands_held']=bool(np.all(actual['command_held_after_row'][nodes[:,:-1]]));rules['estimated_plane_inputs_current']=bool(np.allclose(p['estimated_normal'],actual['exact_estimated_normal'][indices],atol=1e-12,rtol=0) and np.allclose(p['estimated_point'],actual['exact_estimated_contact_point_m'][indices],atol=1e-12,rtol=0));rules['estimated_load_current']=bool(np.allclose(p['estimated_load_N'],actual['exact_estimated_support_loads_N'][indices].sum(axis=1),atol=1e-12,rtol=0));rules['estimated_friction_current']=bool(np.array_equal(p['estimated_friction'],friction[indices]));rules['calibration_calls_completed']=bool(np.all(p['calibration_success']));rules['source_model_unchanged']=bool(np.all(p['source_model_unchanged']));rules['start_arguments_unchanged']=bool(np.all(p['start_arguments_unchanged']));return rules
+
+def contact_summary(p,actual):
+ names=p['private_family_names'].tolist();assert names==['shell_A','shell_B','belt_A','belt_B','rim_A','rim_B','fork','other'];pressure=p['private_pressure_loads_N'][:,1:];fold=np.stack([pressure[...,0]+pressure[...,4],pressure[...,1]+pressure[...,5],pressure[...,2],pressure[...,3]],axis=-1);truth=np.maximum(actual['truth_patch_loads_N'][p['node_source_index'][:,1:]],0);valid=np.isfinite(fold).all(axis=-1);predcode=np.where(fold.sum(axis=-1)>1e-9,np.argmax(fold,axis=-1),4);actualcode=np.where(truth.sum(axis=-1)>1e-9,np.argmax(truth,axis=-1),4);evaluable=valid[:,-1];mismatch=(predcode[:,-1]!=actualcode[:,-1])&evaluable;result=dict(family_names=['shell_A_or_rim','shell_B_or_rim','belt_A','belt_B','no_positive_patch_pressure'],endpoint_evaluable=int(evaluable.sum()),endpoint_unknown=int((~evaluable).sum()),endpoint_dominant_family_mismatch=int(mismatch.sum()),predicted_other_pressure_endpoint_N=core.stats(pressure[:,-1,6:].sum(axis=-1)),timing='Private later nodes: last1ms solve after own5ms transition. Actual: preceding last1ms DART solve at control timestamp. Families/normal loads are descriptive across distinct solvers; initial privatecalibration forwardcontacts excluded.')
+ if predcode.shape[1]>1:
+  result['predicted_family_transitions_per_horizon']=core.stats(np.sum(predcode[:,1:]!=predcode[:,:-1],axis=1));result['actual_family_transitions_per_horizon']=core.stats(np.sum(actualcode[:,1:]!=actualcode[:,:-1],axis=1))
+ return result
+
+def run(a):
+ reg=json.loads(REG.read_text());d=reg['definitions']
+ for group in ['sources','inputs']:
+  for name,value in reg[group].items():assert bind(ROOT/name)==value,name
+ out=a.output.resolve();out.mkdir(exist_ok=False);predfiles=[a.predictions.resolve()/case/(mode+'.npz') for case in d['cases'] for mode in d['conditions']];other=[a.predictions.resolve()/case/'metadata.json' for case in d['cases']]+[a.predictions.resolve()/'outcome.json',a.predictions.resolve()/'artifact_manifest.json'];save(out/'registered_before_arrays.json',dict(registration=bind(REG),inputs={str(p.relative_to(ROOT)):bind(p) for p in predfiles+other},future_actual_states_consumer_only=True));reports={};series={}
+ for case in d['cases']:
+  paths=old_paths(case);actual=load(paths['precision']);friction=load(paths['rollout'])['estimated_friction'];properties,_=core.com.model_properties(paths['model']);metadata=json.loads((a.predictions/case/'metadata.json').read_text())
+  for mode,rule in d['conditions'].items():
+   p=load(a.predictions/case/(mode+'.npz'));checks=integrity(p,actual,friction,rule,d);signals=core.derive(p,actual['exact_qpos'][p['node_source_index']],actual['exact_qvel'][p['node_source_index']],properties,d['control_dt_s']);report=core.summarize(signals,rule,checks,rule['expected_starts']);report.update(case=case,condition=mode,contact=contact_summary(p,actual),calibration=dict(completed=int(np.sum(p['calibration_success'])),fit_bracketed=int(np.sum(p['load_fit_bracketed'])),fit_within_tolerance=int(np.sum(p['load_fit_within_tolerance'])),normal_load_residual_N=core.stats(p['normal_load_residual_N']),qualification='Fit failures/calibration residuals do not exclude anchors or override accuracy. Calibration exception blocks integrity; unbracketed or imperfect fit stays evaluable.'),predictor_information_scope=metadata['source_boundary'])
+   if mode=='long':screen=d['cross_position_screen_long'];x=report['cross_position_error_m'];report['descriptive_cross_position_screen']=dict(rms_limit_m=screen['rms_m'],max_limit_m=screen['maximum_m'],passed=bool(x['rms'] is not None and x['rms']<=screen['rms_m'] and x['maximum']<=screen['maximum_m']),scope=screen['scope'])
+   key=case+'__'+mode;reports[key]=report;series[key]={**signals,'time_s':p['time_s'],'node_time_s':p['node_time_s'][:,1:],'prediction_success':p['prediction_success']}
+ overall='FAIL' if any(x['status']=='FAIL' for x in reports.values()) else 'INCONCLUSIVE' if any(x['status']=='INCONCLUSIVE' for x in reports.values()) else 'PASS';save(out/'report.json',dict(iteration='I-112',definitions=d,conditions=reports,overall_status=overall,all_conditions_pass=overall=='PASS',new_Gazebo_episodes=0,planner_or_gain_redesign=False,conclusion_scope='Conditional fixed-current-plane model adequacy only; even PASS is not multistep derivative/stability/controller/hardware certification.'))
+ np.savez_compressed(out/'signals.npz',**{condition+'__'+name:value for condition,s in series.items() for name,value in s.items()});save(out/'artifact_manifest.json',{p.name:bind(p) for p in out.iterdir() if p.is_file()});print(json.dumps(dict(overall_status=overall,conditions={k:dict(status=v['status'],rows=v['rows']) for k,v in reports.items()})))
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('--register',action='store_true');p.add_argument('--predictions',type=Path);p.add_argument('--output',type=Path);a=p.parse_args();register() if a.register else run(a)

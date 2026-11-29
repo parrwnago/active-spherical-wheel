@@ -1,0 +1,43 @@
+{
+  "calibration_command": "anchor exact_previous_applied",
+  "calibration_iterations": 20,
+  "cases": [
+    "flat_N",
+    "bank_N"
+  ],
+  "contact_timing": "Node0 private mj_forward calibration contact state; later nodes capture last1ms native solve contacts after each5ms transition, not freshly forwarded endpoint contacts.",
+  "control_dt_s": 0.005,
+  "design_belt_cap_m_s": 0.3,
+  "failure_policy": "Retain every anchor and partial trajectory; calibration miss never excludes. Exceptions fail affected horizon but remaining anchors continue.",
+  "forecast_commands": "exact_applied per original5ms row, retrospective known-input sequence, not an online forecast",
+  "horizons_s": [
+    0.005,
+    0.5
+  ],
+  "initial_plane": "anchor exact_estimated_normal/exact_estimated_contact_point_m/sum exact_estimated_support_loads_N/rollout estimated_friction",
+  "initial_state": "selected anchor exact_qpos/exact_qvel only",
+  "internal_reset": "Original transition resets private integration/warmstart at OWN predicted q/v every5ms; no measured-state or plane reset within horizon.",
+  "iteration": "I-112",
+  "last_start_tick": 3800,
+  "long_anchors_per_case": 281,
+  "long_horizon_holds": 100,
+  "long_stride_ticks": 10,
+  "max_plane_offset_m": 0.003,
+  "model": "unchanged EstimatedPlanePredictor",
+  "no_Gazebo": true,
+  "no_future_measured_state_or_estimate": true,
+  "no_live_controller_or_observer": true,
+  "no_true_contacts_or_terrain": true,
+  "operating_bounds": [
+    1.5,
+    0.6,
+    0.6,
+    0.6,
+    0.6
+  ],
+  "physics_dt_s": 0.001,
+  "short_anchors_per_case": 2801,
+  "short_long_reuse": "For every tenth dense anchor calibrate once/run100 holds; first hold supplies short result. Other anchors run one hold. Total5602calibrations;562long trajectories share first5ms withshort, not6164independent trials. Allsuccess implies306200private1ms integrationsteps.",
+  "short_stride_ticks": 1,
+  "start_tick": 1000
+}

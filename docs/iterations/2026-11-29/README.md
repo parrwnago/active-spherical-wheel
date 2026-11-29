@@ -4,7 +4,25 @@
 inputs are tracked, which dense archives are local, and how to repeat numeric
 checks or launch a new comparison without overwriting prior evidence.
 
-**Latest I-111: known terrain plus this preview method did not improve tracking.**
+**Latest I-112: the proposed planning model fails its accuracy screen.**
+[Completed model audit, PDF and reports](bank-model-validation/README.md).
+Use the two existing I109 native flat/bank recordings, no new Gazebo episode.
+Every fixed start is retained: 2,801 short 5 ms and 281 long 0.5 s forecasts
+per map, exact original input holds, no future measured-state/contact reset.
+All forecasts complete and all integrity checks pass, but all four conditions
+fail dynamic accuracy. Root-velocity RMS error flat/bank is 2.004/1.975 mm/s
+at 5 ms and 161.813/214.737 mm/s at 0.5 s; long body-up RMS error is about
+16.6 deg. Independent 7,365 scalars and 92 arrays agree. Keep native; do not
+use this model for the conditional planner/gain redesign.
+
+Presentation distinction: this private dynamics model is absent from native
+LQR/120 ms geometric preview and I111 C/P. Its failure does not establish the
+cause of their departures. Current force observation and future motion/contact
+prediction are different tests. Small 5 ms pose/up error can coexist with bad
+dynamic-increment prediction and a poor longer forecast. All negative results
+and setup corrections are retained; no defaults changed.
+
+**Prior I-111: known terrain plus this preview method did not improve tracking.**
 [Completed comparison, two videos and four-page PDF](coordinated-terrain-preview/README.md).
 Exactly three new 32.5 s bank runs: N original; C shapes current observer tilt
 and coordinates angular/rolling references; P adds bounded ideal-map contrast
@@ -21,14 +39,15 @@ was simulated. N reproduces all 50 original bank arrays exactly; independent
 policy/map/frame checks pass and 3,327 metric comparisons agree. Preserve
 failed setup stages and the unsuccessful candidates. No defaults changed.
 
-**I-112 proposed only:** before another preview heuristic, check whether a
+**I-112 proposal history:** before another preview heuristic, check whether a
 small lateral lean/translation model predicts this bank's motion and response
 to changed commands. I90's earlier rough-terrain model screen failed; its
 result should not be ignored or relabeled as a completed simple-bank test.
-If an adequate model is established, an offline balance-and-travel plan could
-provide references to the existing LQR. No controller change, new reduction,
-simulation or promising-result claim accompanies this proposal. Full-route
-tracking, balance and goal/rotation settling would remain required.
+If an adequate model were established, an offline balance-and-travel plan could
+provide references to the existing LQR. The completed check above fails, so
+that conditional implementation does not proceed. The original proposal is
+preserved separately from the completed model result. Full-route tracking,
+balance and goal/rotation settling remain required for any future controller.
 
 **Prior I-110: bank departure includes early loaded-belt control action.**
 [Four-page PDF, aligned timeline and evidence](bank-entry-diagnosis/README.md).

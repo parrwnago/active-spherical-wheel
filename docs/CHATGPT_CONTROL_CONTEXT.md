@@ -1,6 +1,6 @@
 # Active spherical wheel: standalone context for another ChatGPT
 
-**Revision 42 — 29 November 2026, through completed I-111.** The selected controller
+**Revision 43 — 29 November 2026, through completed I-112.** The selected controller
 architecture remains the original native N. The 0.30 m/s belt-cap setup is the
 reference baseline; I-82's 0.60 m/s operating-cap variant is the leading
 experimental capacity setting after passing the current case's comparison.
@@ -9,7 +9,29 @@ This is a study and discussion
 document, not a claim that every retained experiment is part of the operating
 controller. It is intended to remain useful without access to the repository.
 
-**Latest I-111: ideal terrain preview made motion smoother but tracking worse.**
+**Latest I-112: the separate planning predictor fails on flat and bank logs.**
+Reusing the closed I109 native recordings, the unchanged current-estimated-plane
+MuJoCo predictor replays exact recorded 5 ms inputs at every start from 5–19 s.
+There are 2,801 short 5 ms and 281 long 0.5 s forecasts per map, with no future
+measured-state/contact corrections inside a forecast. Every forecast completes;
+all input/frame/model/source checks pass. All four conditions fail prospective
+dynamic-accuracy criteria, with adequate excitation. No new Gazebo episode.
+
+Root-velocity RMS errors flat/bank: 2.004/1.975 mm/s at 5 ms versus allowed
+0.434/0.521; at 0.5 s, 161.813/214.737 mm/s versus allowed 5.662/5.219.
+Long body-up RMS error is 16.556/16.675 deg. Independent reductions agree on
+7,365 scalar comparisons and 92 signal arrays. Stop planning/gain redesign
+under this model; keep native. Section 54 explains the method and scope.
+
+This private dynamics predictor is absent from native LQR's 120 ms geometric
+drive preview and I111's C/P reference methods. Its failure does not itself
+explain their tracking deviations. Accurate current-wrench estimation and
+accurate future contact dynamics are different capabilities. Flat-ground
+failure shows changing terrain is not required for this forecast mismatch;
+the respective roles of contact representation, calibration and solver/model
+differences remain unresolved. No model-aware controller improvement is claimed.
+
+**Prior I-111: ideal terrain preview made motion smoother but tracking worse.**
 Three fresh 32.5 s Gazebo Harmonic/DART bank runs compare original N, C with
 shaped current tilt and coordinated angular/rolling references, and P with
 the same method plus a bounded ideal-map 0.5 s future-minus-current tilt
@@ -4240,3 +4262,85 @@ excursion unavoidable. Better dynamically planned posture and travel remain a
 future possibility; no additional tuning or physical run is claimed here.
 
 [Fixed design, reports, full/entry videos, PDF and reproduction](iterations/2026-11-29/coordinated-terrain-preview/README.md).
+
+## 54. I-112: current-plane planning model fails on flat and bank recordings
+
+The user approves the immediate model check before any new dynamic reference
+planner. Reuse I109 native flat_N/bank_N only: phase −1 rad, yaw 0/free heading,
+straight +x 1.2 m route at 0.06 m/s, 0.6 m/s operating belt caps and unchanged
+LQR/momentum observer/feedforward. The recorded plant is Gazebo Harmonic/DART.
+New computations use the unchanged EstimatedPlanePredictor in private MuJoCo
+3.16.0. No new Gazebo episode, live controller, observer update, gain redesign,
+camera pipeline or planner is run.
+
+Every 5 ms start from 5.000 through 19.000 s gets a 5 ms prediction (2,801 per
+map); every tenth start gets a 0.5 s prediction (281 per map). Initialize only
+with that start's measured simulated q/v, inferred contact point/normal/load,
+friction and previous applied command for scalar plane-offset calibration
+(existing ±3 mm, 20 iterations). Replay each actual recorded 5 ms command;
+future command values are retrospectively known test inputs, not an online
+forecast. No future measured state, normal, load or physical contact corrects
+the trajectory. The fitted plane stays fixed. Existing transition calls reset
+their own integration/warmstart at their own predicted q/v every 5 ms; this API
+behavior is preserved, not changed to continuous integration warmstart.
+
+A long forecast shares its first node with its short counterpart. There are
+5,602 calibrations, 61,240 unique 5 ms model holds and 306,200 private 1 ms
+steps, with all starts/nodes/inputs complete and no exclusions. Shared prefixes
+are byte exact. Every forecast call completes; completion is not adequacy.
+All bound 83 sources/429 inputs remain unchanged, as do old campaign files.
+
+Before forecasts, retain I90's dynamic error limits: RMS error no more than
+max(floor, 20% of actual increment RMS), peak no more than max(floor, 35% of
+actual increment peak), and at least 20% RMS improvement over constant current
+velocity/rate when the actual increments are informative. At 5 ms use linear
+floors 0.2/1 mm/s, angular 0.002/0.010 rad/s, up limits 0.01/0.05 deg. At 0.5 s
+use 2/10 mm/s, 0.020/0.100 rad/s and 0.5/2 deg. These are fixed study adequacy
+assumptions. Accuracy/integrity failure takes precedence; otherwise insufficient
+excitation yields INCONCLUSIVE, with improvement not applicable. All groups
+are informative here, so this qualification does not determine the result.
+
+| Case / horizon | Root velocity RMS error (mm/s) | Allowed (mm/s) | COM velocity RMS error (mm/s) | Angular RMS error (rad/s) | Up RMS error (deg) |
+|---|---:|---:|---:|---:|---:|
+| Flat / 5 ms | 2.004 | 0.434 | 1.111 | 0.008460 | 0.001462 |
+| Bank / 5 ms | 1.975 | 0.521 | 1.233 | 0.008217 | 0.001460 |
+| Flat / 0.5 s | 161.813 | 5.662 | 188.069 | 2.001292 | 16.556 |
+| Bank / 0.5 s | 214.737 | 5.219 | 150.769 | 2.070056 | 16.675 |
+
+All four conditions FAIL dynamic accuracy, with every input/frame/current-plane/
+model-integrity check passing. Root/COM velocities and angular velocities are
+world-vector norms, not lateral departure distances. Short up errors pass,
+but short position/attitude agreement does not validate predicted increments.
+Long constant-current-velocity root error RMS is only 28.310/26.094 mm/s,
+making the nonlinear forecast about 5.72/8.23 times worse (flat/bank). Long
+lateral position error RMS is 13.659/28.415 mm, peak 105.640/130.345 mm; those
+are descriptive and cannot rescue failure. Worst interiors over all 100 nodes
+remain reported. Initial load fitting brackets at every start and meets its
+existing tolerance at 2,769/2,801 flat and 2,726/2,801 bank starts; misses stay
+scored. Matching one scalar load is insufficient to validate future dynamics.
+
+Independent analytical COM versus MuJoCo subtree kinematics agrees on 7,365
+selected scalars and 92 shared arrays, max discrepancy 2.84e-14. Named robot
+masses/inertias/frames/joint axes/q-v indices match between controller and
+Gazebo XML despite different numeric terrain-body IDs. Final producer 9,
+primary 3 and independent 8 focused contracts have separate scopes; earlier
+overlapping executions are not added or called a full repository suite.
+Preserve the producer count correction, seal-relative-path preflight failure
+and correction, and publication relative-path CLI failure. Final PDF stage03
+is a later explanation-only wrapper over frozen successful stage02; no model,
+recording, criterion or metric is changed. Source PNG pages and PDF structure
+are checked separately from rasterized PDF review.
+
+**Decision:** stop planning or gain redesign under this model and keep native.
+This private predictor is absent from native LQR's existing 120 ms geometric
+drive preview and I111 C/P, so its failure does not itself cause or explain
+their deviations. It identifies a barrier to a proposed next approach. Current
+wrench estimation from measured motion and forward prediction of contact/motion
+are distinct; the I110 observer result remains valid. Flat-ground failure
+shows changing terrain is not required, but does not uniquely identify plane
+representation, calibration, contact solver differences, warmstart semantics
+or other assumptions as the cause. The bank's future geometry was not supplied;
+no ideal-map forward model was tested. Altered-input response and stability
+would remain unvalidated even after a successful nominal replay.
+
+[Fixed design, four-page findings, closed reports and reproduction](iterations/2026-11-29/bank-model-validation/README.md).

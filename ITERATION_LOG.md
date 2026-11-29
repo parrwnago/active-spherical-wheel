@@ -9130,6 +9130,160 @@ was reused. Evidence for this proposal is the unchanged I90/I110/I111 record.
 The completed I111 bundles/receipts remain historical snapshots at007d0f6;
 this later proposal does not revise their outputs or acceptance criteria.
 
+### I-112 authorized design — 2026-11-29 / fixed-window flat and bank model audit
+
+User authorizes the immediate model check. Reuse closed I109 native flat_N and
+bank_N only; no Gazebo episode, live LQR/observer/default change, camera arm,
+gain redesign or planner. Private MuJoCo integrates the unchanged existing
+EstimatedPlanePredictor, distinct from the recorded Gazebo Harmonic/DART plant.
+At each anchor use current simulated q/v, inferred point/normal/load/friction,
+fit under previous applied command, and replay exact future 5 ms recorded
+inputs without averaging. This is offline known-input plant validation, not
+an online forecast of future feedback outputs. No future measured state,
+contact/estimate update or actual terrain geometry enters the forecast.
+Existing transition() resets its own integration/warmstart at predicted q/v
+every 5 ms; preserve that API behavior and the fixed initial plane.
+
+Before forecast outcomes, fix starts5.000–19.000 inclusive: every5ms for5ms
+predictions (2,801/map), every50ms for0.5s predictions (281/map,100fine nodes
+each). All starts/failures retained. Score root and whole-COM world velocity
+increments, world angular increments and body-up errors independently for
+each map/horizon against constant velocity/rate. Long worst-interior and
+lateral-Y errors, contact-family changes and fit residuals remain diagnostic.
+
+Inherit I90's20%RMS/35%max relative dynamic error rules and20%RMS improvement.
+Short linear floors0.2/1mm/s, angular.002/.010rad/s, up.01/.05deg. Long floors
+2/10mm/s,.020/.100rad/s, up.5/2deg. These are prospective engineering adequacy
+choices, not hardware facts. Actual dynamic increments must exceed RMSfloor
+for informativity; otherwise no PASS. Accuracy/integrity failure remains FAIL,
+otherwise insufficient excitation is INCONCLUSIVE. Baseline improvement is
+not applicable for uninformative groups; RMS/max/up/integrity still apply to
+all groups. This pre-outcome refinement from I90 changes reporting semantics,
+not accuracy limits. Long cross-position5/15mm
+is descriptive, not an alternative acceptance gate. Known prior I109 tracking
+and I90 model outcomes are acknowledged; new forecast errors not yet read.
+
+Primary/independent COM/frame reductions, focused contracts and source/input
+snapshots precede root GO. No outcome tuning or favorable-window rescue.
+An adequate nominal replay would still not establish altered-input derivatives
+or stability. [Fixed study design](docs/iterations/2026-11-29/bank-model-validation/README.md);
+machine scope `results/bank_model_validation_20261129/protocol/design_scope.json`.
+Status implemented-in-progress, no new numerical result yet.
+
+### I-112 preforecast closure — 2026-11-29
+
+Final producer9 focused contracts pass (includes earlier8 plus one seal-path
+guard; not17); primary3 and independent8 have separate scopes. Independent
+earlier7 overlaps final8. The producer's initial receipt incorrectly says9
+for its actual8-test stage; preserve receipt and explicit count correction,
+do not invent a test or add repeats. Named robot masses/inertias/body frames,
+joint axes and q/v addresses match between the controller and Gazebo XMLs on
+both maps; this is static scalar coverage, not additional physical trials.
+
+Producer stage01 preflight fails before payload reads/integration: original
+I109 seal paths are relative to campaign, not study root. Preserve exact
+registered source/exit1/error. Stage02 fixes only the namespace lookup while
+checking all original file hashes and adds its focused guard. Canonical
+preflight then exits0/empty stderr with source/input identities unchanged.
+Environment verified Python3.12.16/NumPy1.26.4/MuJoCo3.16.0. No model, accuracy
+criterion or forecast retry is involved in this setup correction.
+
+Whole protocol freezes83source/429input files plus four consumer/producer
+registrations and receipts before forecasts, SHA
+`252be026f34252a07d3959e167ab549e65b2b1d2aa07e2051ec73d025d814c34`.
+Root GO launches one durable producer for both cases/horizons with actual
+observed-exit receipt. A long forecast shares its first node with the short
+forecast at281/map starts; these are not independent trials. Total5,602start
+calibrations; if all holds complete,306,200private1ms model steps. Zero new
+Gazebo episodes, no LQR/observer/gain/default/planner change. Frozen consumer
+sources stay unchanged; any later comparison/curation source is labeled later.
+Status forecasts running; no adequacy result asserted here.
+
+### I-112 completed — 2026-11-29 / integrity passes, all model conditions fail
+
+**Experiment:** the frozen current-plane predictor audit completes with actual
+exit0/empty stderr. All2,801 short and281 long forecasts on each of the two
+closed I109 native flat/bank recordings complete with every node/hold retained.
+Shared first-node histories are byte exact. There are5,602calibrations and
+61,240unique5ms modelholds/306,200private1ms MuJoCo steps; zero new Gazebo
+episodes. Sources83/inputs429, seven receipts and four registrations remain
+unchanged. Producer seal SHA
+`76ae428ebd1a01da2610acca2796446ffc57ef892a1d94958e248f165376a272`.
+
+**Outcome:** all four case/horizon conditions FAIL prospective dynamic accuracy,
+while all input/state/current-plane/frame/model/coverage integrity checks pass.
+Every dynamic group is informative; no low-excitation classification rescues
+a case. Root velocity RMS error flat/bank at5ms is2.004/1.975mm/s versus
+allowed.434/.521mm/s; COM1.111/1.233mm/s and worldangular.008460/.008217rad/s
+also miss their respective dynamic criteria. Short up RMS≈.00146deg passes,
+showing why small short-step pose/up errors alone do not establish adequacy.
+
+At0.5s rootvelocity RMS error flat/bank is.161813/.214737m/s versus allowed
+.005662/.005219; COM.188069/.150769m/s; worldangular2.001292/2.070056rad/s;
+up16.556/16.675deg. Constant-current-velocity root RMS error is only
+.028310/.026094m/s, so the nonlinear forecast is about5.72/8.23times worse.
+These are3Dworldvelocity norms, not actual lateral departure. Long cross
+position RMS13.659/28.415mm, peak105.640/130.345mm is descriptive, not an
+alternate gate. Whole100node interior diagnostics remain preserved.
+
+All initial load fits bracket; existing tolerance passes2,769/2,801flat and
+2,726/2,801bank starts. Misses remain scored. A good initial scalar force fit
+does not validate future motion. Different-solver endpoint support-family
+mismatches32/281flat and46/281bank are descriptive, not a unique causal proof.
+Independent COM/frame/reductions agree on7,365selected scalars and92shared
+arrays, maximum difference2.84e-14; those are comparisons, not tests.
+
+**Decision/limitation:** stop conditional dynamic reference planning/gain
+redesign under this model; keep native LQR, momentum observer, FF and120ms
+geometric preparation. This private dynamic predictor is absent from native
+and I111C/P, so its failure does not itself cause/explain their departures.
+Current-wrench observation and forward contact/motion prediction are distinct;
+I110's observer evidence remains valid. Flat failure shows changing physical
+terrain is not required for the forecast mismatch, but does not uniquely
+separate current-plane representation/calibration/contact solver/warmstart/
+other assumptions. No ideal-map forward model or changed-command derivative
+validation is claimed. No outcome tuning, new gain/controller/camera/planner
+implementation or acceptance change follows.
+
+**Setup/publication:** retain failed producer stage01 preflight and exactsource,
+corrected producer stage02, actual8-test count correction and final9(includes8),
+primary3 and independent8(overlapping earlier7). No fullrepo suite claim.
+Publication stage01 relative CLI path fails before report reads; same frozen
+source with absolutepaths succeeds in stage02. Final findingsstage03 is a
+separately bound later explanation-only wrapper clarifying predictor scope;
+all numerical reports/criteria unchanged. Failed/successful prior stages remain.
+Publication QA stage01 fails on a comparator-count summary-key lookup after
+its artifact checks; preserve source/error and corrected QA stage02. No
+forecast, model, metric or gate changes accompany that presentation fix.
+
+**Evidence:** [completed study and PDF](docs/iterations/2026-11-29/bank-model-validation/README.md),
+primary/independent/comparison reports, producer closure review, exact source,
+all-condition plots and [reproduction](docs/iterations/2026-11-29/REPRODUCE.md).
+Current context revision43 and dated presentation/teammate notes distinguish
+this failed planning-model gate from the unchanged successful native fixture
+runs. Original I90/I109/I110/I111 evidence and bundles remain immutable.
+
+### I-112 archive closure — 2026-11-29
+
+Compact120files/7,947,539bytes. Exact source/metadata archive124verifiedmembers/
+486,397bytes SHA
+`77a0b551c1d6db5caff74c60def86867d5bfff57758d4ddf264d25f1af77928a`.
+Root83frozen sources appear once; differing earlier failed/tested and later
+sources are separately labeled. Identical nested code snapshots are replaced
+by hash/path cross-references in this source archive and remain at original
+paths in the full raw archive. Full local archive813verifiedmembers/
+91,895,674bytes SHA
+`5ce88a457c1134adbe6e894206e181e85b453df09dbbe362f932525c09b63772`.
+It includes426externalinputs/59,502,120bytes, not the simulator environment.
+Every tar member's size/hash is verified. Original new-study file set/bytes,
+bound old inputs and earlier campaign archives remain unchanged. Root review,
+producer closure, all four failed conditions, final findingsstage03 and
+QAstage02 remain explicit. No new video is generated because no new Gazebo
+robot motion was recorded. The selected reading ZIP includes the PDF/plots,
+compact evidence/source, current context43, notes and study guide; its external
+receipt and validation remain beside the study README. No model/controller/
+observer/gain/default changes accompany closure.
+
 ## Evidence preservation and reproduction
 
 Compact report/plot/test snapshots live outside ignored `results/`. The dated
