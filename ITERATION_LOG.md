@@ -6998,6 +6998,137 @@ repeated raw files from the final97-file compact export. Keep raw arrays in
 the closed raw archive and record final packaging source separately. No physics,
 analysis rule or result changes; the final visual ZIP is stage02.
 
+## DHP-01 / 2026-11-28 / implemented, run, analyzed; opt-in package, default unchanged: DH-preview controller with heading hold, traction guard and slope-graze avoidance
+
+**ID series:** DHP IDs mark a separate DH-preview controller lineage, developed
+in the TheSphere research repository and ported here as
+`src/spherical_wheel/dh_preview/`. They do not continue the I-series, which
+tracks the native controller. Nothing in the I-series is changed or superseded.
+
+**Question:** The original combined DH preview has an analytic DH-model LQR,
+geometric balance references, damped rolling-reference allocation and a 120 ms
+DH-FK rim-side preview at the gap. On a five-seed MuJoCo ensemble it tracked
+worse than native hardware and fell more often. Why, and which bounded changes
+fix it without changing gains, cost weights, input bounds or the preview rule?
+
+**Change and parameter values (all three layers are opt-in):**
+
+1. Heading hold through free-shell momentum. The unloaded shell's speed
+   *reference* is `w_free + (M55/M5f)(r - r_des)`, with M the MuJoCo mass-matrix
+   yaw row.
+   - Heading gain 0.8.
+   - Frozen below 0.02 m/s task speed.
+   - Target cap 3.5 rad/s.
+   - Faded out between 26 and 16 mm from the gap.
+2. Shell traction guard. When a shell's speed deviates more than 2 rad/s from
+   its rolling-consistent rate (full state, geometric contact), its torque
+   becomes `-0.05 N m s/rad * deviation`, clipped.
+3. Slope-graze avoidance. On a slope steeper than 5°, if `asin(|n·fork_y|)`
+   exceeds 10° (1° hysteresis), the heading reference turns toward the fall
+   line at 0.06 rad/s.
+
+**Baseline / revision:** native `hardware` mode and the original combined DH
+preview, on upstream runtime `5d96001`, whose src/config are identical to
+`ae8293a`, this branch's base. The branch port reproduces six archived jobs
+bit-identically: five DH-preview and one hardware, 31 logged arrays each.
+
+**Simulator, measurements, routes, initial conditions:** MuJoCo 3.16 with the
+unchanged `run_offroad`, `mobility.CASES` and `mobility.evaluate`. The jobs:
+
+- all 10 cases on terrain seeds 7/1/2/3/4 at start phase +0.30 rad, with
+  flat_circle counted once, giving 46 distinct jobs;
+- rough_figure8 seed 7 at −1.00 and +0.90 rad.
+
+This is not the upstream robustness suite (seeds 7/23/41, four phases). DHP-01
+uses exact state and the known terrain map. Native uses exact state with its
+own observer and locator, and reads no contact.
+
+**Acceptance criteria:** original gates. The primary comparison is paired
+moving RMS with a two-sided exact sign test, a small-sample screen. Pass counts
+are reported with their failing gates. An earlier equivalence check showed that
+roundoff alone flips pass/fail on single runs, while moving RMS moves by at
+most 0.54 mm.
+
+**Observed outcome, 46 jobs:**
+
+| configuration | completed | stops | passed | RMS median | paired RMS vs hardware |
+|---|---:|---:|---:|---:|---|
+| hardware | 46/46 | 0 | 35/46 | 20.3 mm | n/a |
+| original DH preview | 40/46 | 6 | 26/46 | 27.6 mm | 11/29 (p 0.006) |
+| DHP-01 | 44/46 | 2 | 36/46 | 17.5 mm | 33/11 (p 0.0013) |
+
+DHP-01 has lower RMS than the original DH preview in 34 of 39 paired jobs.
+Rejected or superseded on a 20-job ablation or a 5-seed bank screen:
+
+- side fix, incoming-part synchronization, unloaded-shell brake, and all three
+  together;
+- heading v1 (5 stops), tangent heading (45.8 mm);
+- shell/belt hysteresis and low-pass (4–5 of 5 bank stops), and a ±3° band (no
+  gain);
+- a full fall-line turn and a fast graze turn (each fails the RMS gate on every
+  completed bank seed).
+
+**Regressions kept visible:**
+
+- Physical stops on bank s2 and slick s2.
+- bank_circle median RMS 44 mm against 24 mm for native. Graze avoidance trades
+  bank tracking for one fewer stop.
+- 7 of 46 completed runs end rocking across the equatorial gap: tilt 2.5–4.6°,
+  up to 0.33 m/s, with the support alternating between shells after the
+  reference stops. The count is 0 for native and 3 of 42 for the original.
+- rough_figure8 s7 fails at both extra phases; native passes both.
+- The known sphere-band wrong-shell allocation is retained, because correcting
+  it alone did not help.
+
+Compute per command, mean / p95 / worst: DHP-01 0.79 / 1.19 / 23.4 ms;
+native 0.91 / 1.08 / 17.9 ms. Compute is not injected into the physics.
+
+**Setup errors and corrections:**
+
+- The shared virtual environment resolves `spherical_wheel` to an older clone.
+  Branch tests and the port check therefore run with the worktree `src` first on
+  `PYTHONPATH`.
+- A first initial-state comparison wrongly included the first input sample. It
+  was corrected to compare state only, and all states were identical.
+- Running the suite rewrote `generated/mass_properties.json` with a last-digit
+  float change (0.36 → 0.36000000000000004). The file was restored, not
+  committed.
+
+**What this establishes / what remains uncertain:**
+
+- *Established:* on this ensemble, with exact state and a known map, the three
+  layers make the DH-preview lineage track better than native in paired
+  comparison and remove four of its six stops.
+- *Not established:* any sensor-limited, Gazebo or hardware benefit. Also not
+  established: the cause of the end-of-run rocking (hypothesis: a rest pose
+  inside the 16 mm preview band sustains a limit cycle across the gap), or
+  whether v2 + traction without graze avoidance is better over the full
+  ensemble.
+- *Overlap with upstream mechanisms:* layer 1 is related to
+  `heading_reference='fall_line'` shell steering, and layer 2 to
+  `_fade_when_unloaded`. Upstream notes that the unloaded shell's roll reaction
+  helps hold side slopes, which may bear on the bank regression.
+
+**Decision and next hypotheses:**
+
+- Keep DHP-01 as an opt-in research package and do not change the default.
+- Next, rest-pose control at least 16 mm from the gap, tested on the seven
+  rocking jobs and then on the full ensemble.
+- Run v2 + traction without graze avoidance on the full ensemble.
+- Replace the map with an estimate before any hardware-facing claim.
+
+**Evidence:** [DHP-01 design, results, rejected candidates and reproduction](docs/iterations/2026-11-28/dh-preview-controller/README.md);
+[full benchmark](docs/iterations/2026-11-28/dh-preview-controller/results/full_benchmark.md),
+[ablation](docs/iterations/2026-11-28/dh-preview-controller/results/ablation_4cases.md),
+[figure](docs/iterations/2026-11-28/dh-preview-controller/full_benchmark_by_seed.png),
+[manifest with campaign SHA-256](docs/iterations/2026-11-28/dh-preview-controller/manifest.json).
+
+Rollouts and videos remain local to the TheSphere repository. To reproduce:
+`MUJOCO_GL=egl python scripts/run-dh-preview-mobility.py --seeds 7 1 2 3 4 --output results/dh_preview/seeds`.
+The 6 controller tests are in `tests/test_dh_preview_controller.py`. The full
+suite on this branch, run with pytest, gave 699 passed and 9 skipped
+(`osqp`/Gazebo not installed).
+
 ## Evidence preservation and reproduction
 
 Compact report/plot/test snapshots live outside ignored `results/`. The dated

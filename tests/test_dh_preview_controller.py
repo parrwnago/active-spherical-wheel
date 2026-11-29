@@ -1,0 +1,119 @@
+"""Opt-in DH-preview controller (DHP-01): interface, information boundary and the new layers.
+
+These check declared behaviour and arithmetic on the MuJoCo plant. The evidence
+that the controller tracks better is the seed-ensemble campaign recorded in
+docs/iterations/2026-11-28/dh-preview-controller/README.md, not these tests.
+"""
+from unittest.mock import patch
+
+import mujoco
+import numpy as np
+import pytest
+
+from spherical_wheel import mobility
+from spherical_wheel.dh_preview import DEFAULT_SETTINGS, RUN_PARAMS, bound_controller
+from spherical_wheel.offroad_control import OffroadParams
+from spherical_wheel.offroad_experiments import Workspace, place_on_ground
+
+
+@pytest.fixture(scope='module')
+def workspace(tmp_path_factory):
+    return Workspace(directory=tmp_path_factory.mktemp('dh_preview'))
+
+
+def placed(workspace, case='flat_circle', seed=7, settings=None):
+    kind, shape, duration, clockwise = mobility.CASES[case]
+    plant = workspace.plant(mobility.terrain_for(kind, seed))
+    path = mobility.MobilityPath(shape, duration, clockwise=clockwise)
+    controller = bound_controller(path, settings)(plant, workspace.design, OffroadParams(**RUN_PARAMS), .3)
+    place_on_ground(plant, controller, path.origin, .3)
+    return plant, controller, path
+
+
+def step(plant, controller, path, count):
+    for _ in range(count):
+        xy, velocity, acceleration = path(float(plant.data.time))
+        applied, diagnostics = controller.command(xy, velocity, acceleration)
+        plant.step(applied)
+        controller.after_step()
+    return applied, diagnostics
+
+
+def test_default_settings_are_the_evaluated_candidate():
+    assert DEFAULT_SETTINGS == dict(heading=dict(heading_mode='graze', rest_speed_m_s=.02,
+                                                 free_target_cap_rad_s=3.5, max_turn_rate=.06), slip={})
+
+
+def test_control_never_reads_solver_forces_and_respects_bounds(workspace):
+    plant, controller, path = placed(workspace)
+    control = controller.recorder.command
+
+    def guarded():
+        # The solver contact is measured afterwards for the run log only.
+        with patch.object(mujoco, 'mj_contactForce', side_effect=AssertionError('Control read a solved force')):
+            return control()
+    controller.recorder.command = guarded
+    for _ in range(300):  # 1.5 s, including the start of the path at 1 s
+        xy, velocity, acceleration = path(float(plant.data.time))
+        applied, diagnostics = controller.command(xy, velocity, acceleration)
+        assert np.all(np.isfinite(applied)) and np.all(np.abs(applied) <= plant.bounds+1e-12)
+        assert set(diagnostics) >= {'requested', 'estimate', 'measurement', 'reference_quat'}
+        plant.step(applied)
+        controller.after_step()
+    assert plant.snapshot()['tilt_rad'] < np.radians(15)
+
+
+def test_traction_guard_leaves_a_rolling_shell_and_pulls_back_a_spinning_one(workspace):
+    plant, controller, _ = placed(workspace)
+    base = controller.inner.base
+    base.command()
+    assert base.slip_diagnostics == {}                      # at rest: rolling-consistent
+    loaded = 0 if base.axial_offset() >= 0 else 1           # start phase +0.30 rad -> one shell carries the load
+    plant.data.qvel[7+loaded] += 8.                         # spin the loaded shell off the ground-matching rate
+    mujoco.mj_forward(plant.model, plant.data)
+    command = base.command()
+    deviation = base.slip_diagnostics[loaded]
+    assert deviation > base.slip_threshold
+    assert command[1+loaded] == pytest.approx(np.clip(-base.slip_gain*deviation, -.6, .6))
+
+
+def test_heading_reference_uses_the_free_shell_to_oppose_yaw_rate(workspace):
+    settings = dict(heading=dict(heading_mode='hold'), slip=None)   # no rest freeze, so the law acts at t=0
+    plant, controller, _ = placed(workspace, settings=settings)
+    base = controller.inner.base
+    base.command()
+    plant.data.qvel[5] += .2                                 # the platform starts to yaw
+    mujoco.mj_forward(plant.model, plant.data)
+    before = plant.data.qvel.copy()
+    base.command()
+    info = base.heading_diagnostics
+    free = info['free_dof']
+    column, unit = np.zeros(plant.model.nv), np.zeros(plant.model.nv)
+    unit[5] = 1.
+    mujoco.mj_mulM(plant.model, plant.data, column, unit)
+    # Conserved yaw-row momentum: moving the free shell by dw changes the yaw rate by -(M5f/M55) dw.
+    predicted = -column[free]/column[5]*(info['free_reference']-before[free])
+    assert predicted*before[5] < 0
+
+
+def test_graze_avoidance_stays_put_on_level_ground(workspace):
+    plant, controller, path = placed(workspace)
+    step(plant, controller, path, 1)
+    base = controller.inner.base
+    reference = base.heading_ref
+    step(plant, controller, path, 60)
+    assert not base.graze_turning
+    assert base.heading_ref == reference
+
+
+def test_graze_avoidance_turns_toward_the_fall_line_on_a_bank(workspace):
+    plant, controller, path = placed(workspace, case='bank_circle')
+    base = controller.inner.base
+    start = base._psi()
+    step(plant, controller, path, 60)
+    assert base.graze_turning                               # 6 deg bank, fork y on the slope: the cap edge is grazed
+    assert abs(base.heading_ref-start) > 0.               # the reference has started to turn
+    normal = np.asarray(base.normal)
+    fall_line = np.arctan2(normal[1], normal[0])
+    distance = lambda angle: abs((angle-fall_line+np.pi/2) % np.pi-np.pi/2)
+    assert distance(base.heading_ref) < distance(start)

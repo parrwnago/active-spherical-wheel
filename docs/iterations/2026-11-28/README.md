@@ -1,5 +1,32 @@
 # Research presentation notes — 2026-11-28
 
+**Separate lineage, DHP-01: the opt-in DH-preview controller beats native on
+paired RMS in MuJoCo, with known terrain and exact state.**
+[Design, results, rejected candidates and reproduction](dh-preview-controller/README.md).
+
+- *Benchmark:* 46 distinct mobility jobs (10 cases, terrain seeds 7/1/2/3/4,
+  +0.30 rad, original gates).
+- *Results:*
+
+  | | completed | passed | moving RMS median |
+  |---|---:|---:|---:|
+  | DHP-01 | 44/46 | 36/46 | 17.5 mm |
+  | native hardware | 46/46 | 35/46 | 20.3 mm |
+
+  Paired RMS is lower than native in 33 of 44 jobs (p 0.0013), and lower than
+  the original DH preview in 34 of 39.
+- *New layers:* heading hold through free-shell momentum, a shell traction
+  guard, and slow slope-graze avoidance.
+- *Regressions kept:*
+  - two physical stops;
+  - bank_circle RMS 44 mm against 24 mm;
+  - 7 of 46 completed runs rock across the gap after the reference stops (native 0);
+  - both extra rough_figure8 phases fail.
+- *Scope:* MuJoCo only, more information than native; it is not the upstream
+  robustness suite.
+- *Decision:* opt-in package only. The I-series native baseline and the default
+  are unchanged.
+
 **Latest: I-89 does not support holding feedforward as the recovery fix.**
 [Plain-language result, PDF, plots and video](holding-feedforward-probe/README.md).
 One matched native/holding-only106.5 s pair preserves the initial contact kick
