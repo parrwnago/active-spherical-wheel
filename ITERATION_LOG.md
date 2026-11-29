@@ -8888,6 +8888,38 @@ stage01; its exactsource.py remains preserved, currentstage02 never substituted.
 Currentcontext41/teammatehandoff/datedpresentationandreproduction notes updated.
 No controller/default, oldstudyartifact orpreviousbundle changes.
 
+### I-111 proposed — 2026-11-29 / terrain preview for coordinated balance preparation
+
+After I110 the user reconsiders four surrounding depth cameras and a HAMR-like
+elevation map: a reactive balance command during unseen terrain change is not
+itself proof of a controller bug. Agree with that distinction, while retaining
+the qualification that I110 does not prove the entire29mm excursion necessary
+or the LQR response optimal. Observed forward geometry can supply advance
+information; predicting exact future support loads, friction and slip remains
+a different, uncertain task.
+
+**Proposed hypothesis only:** first test ideal known-bank geometry through a
+coordinated wheel-motion/lean/lean-rate transition interface, with current
+support and holding compensation consistent with present contact. A map alone
+does not make native LQR anticipatory. Preparing lean on flat ground also
+requires motion; score pre-entry departure as well as bank departure, balance,
+acceleration and final settling so error is not merely moved earlier. Separate
+better current-geometry information from actual advance preview. This is an
+ideal-information diagnostic, not a guaranteed optimal-performance upper bound.
+
+Reuse existing four-view pose-registered terrain memory only if that interface
+demonstrates benefit; do not repeat I85's heuristic extra2deg lean as a new
+method. I84/I85 reject particular uses of geometry, not mapping generally.
+Exact simulated body pose remains acceptable; no full SLAM is required for a
+simulation diagnostic. No implementation, new numerical reduction, physical
+trial, accepted parameter/protocol or default change accompanies this proposal.
+
+Primary external reference checked2026-11-29: [HAMR/COMPA repository](https://github.com/cedrichld/hamr_holonomic_robot)
+documents simulated RGB-D point clouds and2.5D terrain/traversability planning.
+Its rocker-supported multiwheel base and stabilized gimbal differ from this
+single-wheel balancing system; it is a mapping reference, not validation of
+the proposed balance transition or proof of a four-camera implementation there.
+
 ## Evidence preservation and reproduction
 
 Compact report/plot/test snapshots live outside ignored `results/`. The dated

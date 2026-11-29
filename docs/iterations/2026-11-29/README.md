@@ -22,6 +22,13 @@ Independent COM/force/timing/frame checks agree, with failed analysis setup
 stages preserved. Present observation, mechanism hypotheses and untested fixes
 separately. The original I109 acceptance results below remain unchanged.
 
+**Proposed I-111, not run:** the user reconsiders four-view elevation mapping
+for advance balance preparation. First establish the value of known upcoming
+geometry through coordinated wheel/lean references, including any pre-entry
+motion cost; then reuse the existing map pipeline. I84/I85 did not establish
+a general failure of mapping. This is future work, with no new controller,
+camera trial or baseline adoption.
+
 **Latest physical I-109: controlled flat/ramp/bank tests favor keeping native.**
 [Completed six-case comparison and three videos](simple-terrain-handoff/README.md).
 At the user's request, replace the rough Mars map with a flat control, a6deg
