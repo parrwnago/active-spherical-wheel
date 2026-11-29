@@ -6,8 +6,8 @@ The guide supplies the equations and presentation questions; this page explains
 the latest experiments, what to run and what remains unresolved.
 The [standalone ChatGPT context file](CHATGPT_CONTROL_CONTEXT.md) can be uploaded
 without the repository; it explains the selected pipeline, equations, boundaries,
-experiment history and common presentation questions through the I-93 proposal
-(revision 28), with completed evidence through I-92.
+experiment history and common presentation questions through I-94 (revision 29).
+I-93 belt sensing remains a proposal, with no sensor implementation or test.
 
 ## Current system
 
@@ -76,6 +76,21 @@ actuates the selected research loop. Those modules/experiments are retained as
 research history. There is limited kinematic prediction in the active preview.
 
 ## What the latest experiments show
+
+**Latest: I-94 proves a gap-hold contribution; the ablation is not adopted.**
+[PDF, comparison video and evidence](iterations/2026-11-28/gap-hold-probe/README.md).
+One45s native/release pair retains original LQR/observer/gains/bounds and133s
+reference. Nativeall79paritypasses. Releasing the axial normal hold only during
+the specified moving-rim event shortens pause10.285→1.155s and25–40s timedpeak
+227.31→38.85mm. It also increases tilt8.38→11.37°,whole45s acceleration
+2.21→5.20m/s² andangularpeak33.29→59.57°/s, creates0.380s clipping andworsens45s
+timederror6.76→23.86mm. It is mechanism evidence, not a full-route or goal test.
+Native already has separate two-rim records/XYconstraints. The next proposed
+design is explicit bounded posture/load transfer, retaining rest-normal
+protection; it is not implemented. Late-eightdeparture remains separate.
+Production/defaults andI-91acceptance remain unchanged. Final video includes
+the posthoc tail showing later regression; its terminal-caption correction
+is preserved as a separate media stage.
 
 **I-93 is proposed, not tested: add per-belt load verification.**
 [Design proposal and limits](iterations/2026-11-28/belt-load-sensing-proposal/README.md).

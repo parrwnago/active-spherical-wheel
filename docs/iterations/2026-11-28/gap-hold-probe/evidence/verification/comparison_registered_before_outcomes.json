@@ -1,0 +1,36 @@
+{
+  "iteration": "I-94",
+  "utc": "2026-11-29T02:43:11.197612+00:00",
+  "source": {
+    "results/gap_hold_probe_20261128/verification/compare_primary.py": {
+      "bytes": 4679,
+      "sha256": "3f7f58cf1596642adf5c66955d847c23c965196ba9ff1d36e8e96d7220e5da08"
+    },
+    "results/gap_hold_probe_20261128/verification/verify.py": {
+      "bytes": 15494,
+      "sha256": "e57bc8487fac003a502c98f61d3345109f7fa15bf7af54eabb8117d4dfa2907b"
+    }
+  },
+  "scalar_absolute_tolerance": 1e-08,
+  "paired_stat_keys": [
+    "maximum",
+    "rms"
+  ],
+  "key_map": {
+    "timed_error_m": "timed_error_m",
+    "geometric_error_m": "geometric_error_m",
+    "xy_speed_m_s": "xy_speed_m_s",
+    "velocity_tracking_error_m_s": "timed_velocity_residual_m_s",
+    "own_up_error_deg": "native_up_error_deg",
+    "saved_native_up_error_deg": "saved_native_up_error_deg",
+    "absolute_tilt_deg": "absolute_tilt_deg",
+    "total_angular_speed_rad_s": "total_angular_speed_rad_s"
+  },
+  "window_map": {
+    "intervention": "intervention",
+    "after_release": "after_release",
+    "full_prefix": "whole_prefix"
+  },
+  "scope": "Registered before either new outcome report was read; physics may already be running. Comparison is arithmetic agreement, not additional experiments.",
+  "differences": "Independent acceleration requires both finite-difference endpoints within each window; primary only requires trailing endpoint. Compare full-prefix acceleration only. Independent occupancy integrates actual recorded dt versus primary sample_count*.005."
+}

@@ -1,0 +1,77 @@
+{
+  "iteration": "I-94",
+  "utc": "2026-11-29T02:41:14.007206+00:00",
+  "source": {
+    "results/gap_hold_probe_20261128/verification/verify.py": {
+      "bytes": 15494,
+      "sha256": "e57bc8487fac003a502c98f61d3345109f7fa15bf7af54eabb8117d4dfa2907b"
+    },
+    "results/gap_hold_probe_20261128/verification/definitions.json": {
+      "bytes": 2948,
+      "sha256": "d1557e3e10bdf89cd774f3ebc3ecfaf7e3b4bfa3b460cdad166dade1af614e52"
+    },
+    "results/gap_hold_probe_20261128/verification/test_contracts.py": {
+      "bytes": 1456,
+      "sha256": "521c26b22868bda95a37532d96db8c81876a5aacbc492e2e7962bcaf72791f60"
+    },
+    "results/tangent_heading_routes_20261127/runtime/route.py": {
+      "bytes": 9362,
+      "sha256": "512a3fd7c8a034f85745d6c2f90485a7c5c632dde3578061103e91fe0405b55e"
+    }
+  },
+  "existing_inputs": {
+    "results/baseline_trajectory_suite_20261128/campaign/runs/eight_p090_N/child/campaign/runs/eight_p090_N/precision.npz": {
+      "bytes": 34361338,
+      "sha256": "e79ec68b6393f0e233e0265a9da46e3f73836c185d068178d5044f104ec6e612"
+    },
+    "results/baseline_trajectory_suite_20261128/campaign/outputs_sealed.json": {
+      "bytes": 1155141,
+      "sha256": "717386a32e0dc91392128906a0f2945210368ff52b8d3ff2a826c020d67418dd"
+    }
+  },
+  "definitions": {
+    "iteration": "I-94",
+    "scope": "Independent evaluation of one 45 s native/release-hold causal pair; not full-route controller acceptance",
+    "case_id": "eight_p090_N",
+    "duration_s": 45.0,
+    "control_dt_s": 0.005,
+    "expected_rows": 9001,
+    "clock_tolerance_s": 1e-08,
+    "intervention_window_s": [
+      25.0,
+      40.0
+    ],
+    "intervention_window_policy": "Include 25 s, exclude 40 s; floating clock tolerance only, no tolerance on physical speed thresholds",
+    "requested_speed_for_suppression_m_s": 0.01,
+    "low_motion_actual_speed_strictly_below_m_s": 0.001,
+    "low_motion_desired_speed_strictly_above_m_s": 0.01,
+    "low_motion_minimum_descriptive_span_s": 0.5,
+    "metric_windows_s": {
+      "intervention": [
+        25.0,
+        40.0
+      ],
+      "after_release": [
+        40.0,
+        45.0
+      ],
+      "full_prefix": [
+        0.0,
+        45.0
+      ]
+    },
+    "metric_windows_policy": "State extrema/RMS include both endpoints; held-command and low-motion occupancies exclude the final endpoint and integrate held dt. Low-motion span separately uses last-minus-first sample time.",
+    "fixed_progress_direction": "Unit saved-native reference velocity at exactly 25 s; project root XY displacement from its own 25 s state at 40 and 45 s onto this same direction. Also report displacement vector and path length; this is not nearest-path progress or goal arrival.",
+    "path_geometry": "Original analytic I76 eight, fixed 4097-point segment polyline, no data-dependent reanchor",
+    "attitude_scores": "Body-up angle to own native-controller target AND same-time saved I91 native target; absolute angle to world vertical",
+    "acceleration": "Wheel-centre 3D velocity difference over 10 control intervals (50 ms); both endpoints must lie in metric window",
+    "rotation": "Full root angular-speed norm and absolute world-Z component; 40-45 s is still original moving reference, not a goal hold",
+    "saturation": "abs(request)>own input bounds+1e-12, held rows only; integrate each and any channel. Preserve total applied clipping identity.",
+    "native_parity": "All 79 old I91 precision fields byte-exact through 45 s, except command_held_after_row[-1] must be false in truncated run whereas original full episode was still held",
+    "candidate_prefix": "All common fields equal before first changed numeric record; physical q/qvel/observer/previous-applied inputs equal through first changed emitted command state. No change before first eligible suppression row. Any first changed estimated-normal row must be eligible for intervention.",
+    "candidate_policy": "Suppress ONLY estimator hold_axis when native_hold_axis and requested XY speed>0.01 m/s and 25<=t<40; rim normal time constant remains 0.2 s, all other controller/observer/limits remain original",
+    "acceptance": "Integrity/parity and registered-policy checks determine valid causal evidence. Metrics and paired deltas are descriptive, without a new post-outcome benefit gate. One shortened phase cannot establish robust improvement or full trajectory/goal/rotation acceptance."
+  },
+  "new_physics_arrays_opened": false,
+  "scope": "Evaluator and metric definitions registered before new native/candidate outcomes; no outcome-based performance gate."
+}

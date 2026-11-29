@@ -1,5 +1,18 @@
 # Research presentation notes — 2026-11-28
 
+**Latest: I-94 identifies a gap-control tradeoff with a matched causal probe.**
+[Findings PDF, video and complete result](gap-hold-probe/README.md).
+Suppressing only the moving two-rim axial-normal hold shortens the sampled
+pause10.285→1.155s and lowers25–40s timedpeak227.31→38.85mm. Native matches all79
+I-91prefixfields; firstcommand/stateeffects27.905/27.910s. Both45sprefixesfinish.
+But tilt8.38→11.37°,whole-prefix acceleration2.21→5.20m/s², angularpeak
+33.29→59.57°/s,new0.380s clipping andworse45stimederror remain. Own-target
+balance improvement changes thetarget; saved-nativeup errorpeaks9.055°.
+This establishes contribution ofthehold rule,not betterterrainnormalor robust
+gapcontroller. Nativealready models bothrims; no shellsensorneededforthisprobe.
+Keepbaseline. Explicitbounded support transfer is proposed; all-phase/full133s
+andgoalsettling are untested. Posthoc videoextensionincludeslaterregressions.
+
 **I-93 is a proposal, not a new result: verify belt load with added sensing.**
 [Design and evidence boundary](belt-load-sensing-proposal/README.md).
 The user's per-belt sensor idea could constrain support routing and improve

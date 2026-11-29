@@ -7471,6 +7471,118 @@ repository `8249bb5`. Nine completed routes / one full-screen success unchanged.
 Documentation links/source locations checked; no new experiment reproduction
 command or test count exists. The proposal is distinct from completed I-92.
 
+## I-94 — moving two-rim normal-hold causal probe
+
+**Date / initial status:** 2026-11-28; preparing an isolated diagnostic after
+the user requests solving both the gap pause and controller-side deviation.
+No result or accepted change at this registration.
+
+**Question / source finding:** Native already supplies two rim records and
+stacks separate world-XY rolling rows. I-92's averaged map was a conditioning
+diagnostic, not the actual complete native solve. `_rim_support` deliberately
+requests axial-normal hold when both shell shares exceed 5%, support lies near
+the gap and actual speed is below 0.02 m/s. This protects stationary balance
+without distinguishing a robot trying to travel. Could that hold prolong the
+moving stall? Historical stationary gap offsets and anti-tipping behavior are
+relevant prior evidence, not proof of the current cause.
+
+**Registered design:** One native45s prefix, then one matched treatment, original
+I-91 eight +0.9/yaw158° rough-stress site, B060 operating caps, original gains,
+LQR, observer, contact records, feedforward and 120ms preview. In [25,40)s only,
+when nativehold is true and requestedXYspeed>0.01m/s, suppress only hold_axis in
+ContactEstimator.update. Keep 0.2s rim filter and all other settings. Time gate
+isolates the event; not a general controller policy. Filter change may affect
+lean/holding/preview, so not a lean-only ablation. Require native all79 I-91
+parity through45s, terminal-mask exception, before treatment. Freeze source,
+definitions and preflight before new physics; preserve exact prefixes/first
+effect and optional1ms force trace. No sensor or joint-reference fix combined.
+
+**Outcomes specified before physics:** lowmotion spans (<1mm/s actual,
+>10mm/s requested) in25–40s, fixed focus27.5–40, state40 before release and45
+after release. Report path/timed error, own/saved-native up error, absolute tilt,
+speed/acceleration/full rotation, jumps and clipping. No new adoption gate;
+45s of133s cannot establish arrival/settling. Preserve regressions and no tuning
+after outcomes. Earlier mixed/rejected broad methods remain separate.
+
+**Evidence:** [I-94 question, protocol and source distinctions](docs/iterations/2026-11-28/gap-hold-probe/README.md).
+Primary source/definitions registered before physics; full runner/preflight
+and completed evidence will be appended when available. Baseline unchanged.
+
+**I-94 completed — causal benefit with retained regressions:** Two actual exit-0
+45 s / 9,001-row Gazebo/DART prefixes complete without reported physical failure.
+Native all79 I-91 fields reproduce exactly, apart from the registered final
+held-mask shortening. Both arms record12,500 completed1ms solves/2,500holds.
+105source/87input hashes remain unchanged; physics protocol SHA256
+`493554389ebb4ce1112b746b3a5fa4b2293870961081d99c723ff9dd2a8cdfef`.
+The1303-file campaign seal SHA256 is
+`17e89657ba76ecfe046f0858c19b953a55ca8de25d2fd0636520619a793afe0b`.
+No production/default files changed and no other physics trial was launched.
+
+The first changed command/filtered normal/reference is27.905s; physical state
+first differs27.910s. Physical/observer inputs match through the first changed
+command state. Only291commandrows suppress the nativehold flag. Near-stationary
+sampled span falls **10.285→1.155s** (28.115–38.400→28.115–29.270); sampled
+occupancy10.290→1.165s in25–40. Primary path-distance peak in25–40 falls
+**86.536→14.633mm**, timedpeak**227.313→38.845mm**. At40s timederror
+129.618→14.264mm. The held-normal rule and its downstream normal/lean/holding/
+preview response causally contribute to the long pause in this case. This is
+not evidence that released raw direction is a more accurate terrain normal.
+
+Tradeoffs are material: whole45s absolute tilt8.377→11.373°,50ms acceleration
+2.214→5.204m/s²,full angularspeed33.29→59.57°/s,clipping0→0.380s on shellB.
+45s timederror worsens6.759→23.863mm. Own-target up-error improvements must be
+qualified by9.055° peak to saved-native target; its target changed. Candidate
+angularpeak41.305s andaccelerationpeak42.040s are after the interventionwindow.
+Both arms already request/passholdfalse at39.995/40/40.005, so clock restoration
+does not directly flip a flag there. Later closed-loop histories differ; do
+not attribute those peaks automatically to an abrupt40s release. Full45s
+geometricpeak stillimproves95.380→34.556mm. Keepbenefitsandregressions together.
+
+New native force context: in fixed30–38s all admitted contacts are shell-only,
+no belt/body rows and no admittedzero-pressure nonzero-tangent rows. At35.4
+normal pressures3.165/14.974N andall6normals identical; nativeholdtrue. Allsigned
+vectors were retained irrespective ofpressure. Twozero-pressure tangential
+shellB rows occur at earlier28.115s entry, so do not extendthefixedwindowabsence
+toall entry instants. Independentspotcheck ofthese frame/window summaries
+matches exactly. Force samples are not labelled exact solver impulses.
+
+Independent validity checks pass: nativeparity, candidateprefix/firsteffect,
+holdpolicy/normal/clock records andboth12500substep inputalignments. Primary
+andindependent agree on115comparable scalar quantities to2.66e−12. Four
+arithmetic/timing contracts plus10runner contracts are distinctselectedscopes,
+not fullreposuite orextraphysics. Accelerationwindow definitions differ near40:
+primary ends-in-window vsindependent bothendpoints-in-window; nativeafter40
+maxima1.857/1.334m/s² differ for thatdeclaredreason. Main table uses common
+wholeprefix2.214→5.204. Preservebothdefinitions,not a fabricatednumericalmatch.
+
+**I-94 decision:** Mechanism demonstrated, ablation experimental andnotadopted.
+45s is part of theoriginal133sreference, not arrival/settling acceptance. Keep
+nativecomparison andI-91score unchanged. Nextdesign is an explicitbounded
+posture/loadtransfer for persistenttwo-rim travelstall, retaining estimator's
+reststabilityprotection andsmoothreturn. Configuration trigger, direction,
+amplitude/rate/limits andall-phase/full-route validation remain proposed,
+notimplemented. Neither late-eightdeparture nor straightreferencefeasibility
+is claimed solved. No shell force sensor isneeded to identifythis rule's effect;
+the I-93 sensorproposal remains separate anduntested.
+
+Three-pagefindingsPDF/plot andrecorded-posecomparison preserveboth sides.
+Originalpre-outcome27–42sclip retained. A separatelyregistered posthoc extension
+through45s shows laterregressions, withselection explicit. Its firsttailstage
+had a misleading final45s caption sayingtheunheldcommand acts afterward;
+preserveit andcorrectonlythatterminalcaption in a newmedia stage. No data,
+physics or metric change. The finalmovie is thecaption-correctedextendedstage.
+
+**I-94 preservation completed:** 96 compact evidence files (4,289,095 bytes),
+121-member exact source archive and 1,838-member complete local project bundle.
+The full bundle is112,925,068 bytes, SHA256
+`2974c6a046881c6d61522a7a4c522498772254e702dfb038d1df3deef17b9dde`;
+every member size/hash verified. ReviewZIP includes final caption-corrected
+361-frame/18.05s movie, PDF, reports and context. Original301-frame clip and
+both tail-source stages remain; overlapping frame counts are not added.
+Three-page PDF, scientific plot and encoded later-motion frame inspected.
+Compact/link/source/archive checks are evidence QA, not new physical tests.
+Context revision29 and dated presentation notes retain the tradeoffs.
+
 ## Evidence preservation and reproduction
 
 Compact report/plot/test snapshots live outside ignored `results/`. The dated

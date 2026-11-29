@@ -1,0 +1,60 @@
+{
+  "commands": [
+    [
+      "native",
+      "native45_stage01",
+      [
+        "/home/parrwnago/active-spherical-wheel/build/tools/bin/micromamba",
+        "run",
+        "-p",
+        "/home/parrwnago/active-spherical-wheel/build/gazebo-env",
+        "python",
+        "/home/parrwnago/active-spherical-wheel/results/gap_hold_probe_20261128/runner/run_probe.py",
+        "--protocol",
+        "/home/parrwnago/active-spherical-wheel/results/gap_hold_probe_20261128/protocol/frozen_stage01/protocol.json",
+        "--variant",
+        "native",
+        "--output",
+        "/home/parrwnago/active-spherical-wheel/results/gap_hold_probe_20261128/campaign/native45_stage01",
+        "--run"
+      ]
+    ],
+    [
+      "release",
+      "release45_stage01",
+      [
+        "/home/parrwnago/active-spherical-wheel/build/tools/bin/micromamba",
+        "run",
+        "-p",
+        "/home/parrwnago/active-spherical-wheel/build/gazebo-env",
+        "python",
+        "/home/parrwnago/active-spherical-wheel/results/gap_hold_probe_20261128/runner/run_probe.py",
+        "--protocol",
+        "/home/parrwnago/active-spherical-wheel/results/gap_hold_probe_20261128/protocol/frozen_stage01/protocol.json",
+        "--variant",
+        "release",
+        "--output",
+        "/home/parrwnago/active-spherical-wheel/results/gap_hold_probe_20261128/campaign/release45_stage01",
+        "--run",
+        "--native",
+        "/home/parrwnago/active-spherical-wheel/results/gap_hold_probe_20261128/campaign/native45_stage01"
+      ]
+    ]
+  ],
+  "environment_overrides": {
+    "set": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "unset": [
+      "PYTHONPATH",
+      "LD_LIBRARY_PATH",
+      "LD_PRELOAD"
+    ]
+  },
+  "iteration": "I-94",
+  "protocol_sha256": "493554389ebb4ce1112b746b3a5fa4b2293870961081d99c723ff9dd2a8cdfef",
+  "sequencing": "Native mustexit0andall79prefixmatchbeforecandidate. No retry/sweep.",
+  "source_sha256": "e2a5e0f77012b99163fa49f8d5a9094d600fd506c14624bf17d1f932b3355381",
+  "utc": "2026-11-29T02:41:50.181100+00:00"
+}

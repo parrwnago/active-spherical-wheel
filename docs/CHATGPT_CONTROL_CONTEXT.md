@@ -1,6 +1,6 @@
 # Active spherical wheel: standalone context for another ChatGPT
 
-**Revision 28 — 28 November 2026, through I-93 proposal; results through I-92.** The selected controller
+**Revision 29 — 28 November 2026, through I-94.** The selected controller
 architecture remains the original native N. The 0.30 m/s belt-cap setup is the
 reference baseline; I-82's 0.60 m/s operating-cap variant is the leading
 experimental capacity setting after passing the current case's comparison.
@@ -9,7 +9,16 @@ This is a study and discussion
 document, not a claim that every retained experiment is part of the operating
 controller. It is intended to remain useful without access to the repository.
 
-**I-93 is a proposed addition, not a completed test:** the user suggests
+The latest completed experiment, **I-94**, gives causal evidence that the native
+low-speed two-rim normal hold prolongs the gap pause while travel is requested.
+One45s native/release pair keeps all other algorithms/limits fixed; native
+reproduces all79 I-91prefix fields. Pause10.285→1.155s and25–40s timedpeak
+227.31→38.85mm improve, while tilt, later acceleration/rotation, clipping and
+45s timederror regress. This is a mechanism probe, not an adopted controller
+or full133s acceptance. A bounded explicit support-transfer maneuver is proposed,
+not implemented. Section38 preserves the causal scope and all tradeoffs.
+
+**I-93 remains a proposed addition, not a completed test:** the user suggests
 per-belt force sensing to verify support. It could constrain contact records
 used by feedforward, gain weights and handover while retaining the observer
 and unloaded-drive preparation. No sensor is modeled or implemented; a sensor
@@ -3021,3 +3030,92 @@ Keep I-91's motion, balance, arrival and full rotation-settling screens, and
 inspect departure/recovery and command continuity. No such comparison is run.
 
 [I-93 proposal, source locations and primary references](iterations/2026-11-28/belt-load-sensing-proposal/README.md).
+
+
+## 38. I-94: a resting-rim hold can prolong requested travel
+
+The user requests solving the two-rim gap pause and attributes departure to
+control. I-94 tests one existing rule before proposing more sensing. Native
+already creates separate rim records and stacks separate world-XY rolling
+constraints; I-92's averaged-map condition was only a diagnostic. No claim that
+the native controller ignores the second loaded rim is justified.
+
+Native `_rim_support` requests axial-normal hold near the gap when each shell
+has over 5% of load and actual speed is below 0.02 m/s. Holding this component
+avoids stationary positive feedback: load shifts on two rims change a
+wrench-equivalent direction even without terrain change, which can produce
+further leaning toward the loaded rim. That protection does not distinguish
+a requested stop from requested travel. It may stabilize an unwanted rest.
+
+One registered native/release Gazebo/DART pair uses original I-91 eight +0.9,
+yaw158°, rough-stress site, 0.60 operating belts and original0.30-based gains.
+Both physically stop at45s on the unchanged133s reference. Only in[25,40)s,
+when nativehold is true and requestedXYspeed>0.01m/s, release passes false for
+hold_axis to the estimator. Keep0.2s rimfilter, LQR, observer, rolling/holding
+feedforward, preview, contact records andlimits. Filter changes naturally
+affect lean, holding andpreview plane; not a lean-only or force-only probe.
+The clock gate is diagnostic, not a deployable policy.
+
+Both actual exits0,45s/9001rows, no reportedfall. Each records12500 physical1ms
+solves. Native all79 I-91prefixfields are bit exact, with declared shortened
+terminalheldmask. Treatment physical/observer inputs match through first changed
+command27.905s; firstphysicalstatechange27.910. There are291suppressedholdrows.
+Protocol/source/input hashes remain unchanged; no production/default change.
+
+| Measure / window | Native | Release moving hold |
+| --- | ---: | ---: |
+| Low-motion sampled span |10.285s|1.155s|
+| Low-motion sample exposure25–40s |10.290s|1.165s|
+|25–40s path-distance peak |86.54mm|14.63mm|
+|25–40s timed-error peak |227.31mm|38.85mm|
+|Whole45s absolute tilt peak |8.38°|11.37°|
+|Whole45s 50ms acceleration peak |2.214m/s²|5.204m/s²|
+|Whole45s full angular peak |33.29°/s|59.57°/s|
+|Clipped-command exposure |0|0.380s shellB|
+|45s timed error |6.76mm|23.86mm|
+
+Native low-motion span28.115–38.400s becomes28.115–29.270s. This establishes
+a causal contribution of the held-normal rule and its downstream response to
+the long pause in this case. It does not mean released raw direction is a more
+accurate terrain normal. Own-target up error improves, but target differs:
+candidate peak error to saved-native target9.055°, with greater absolute tilt.
+Do not score the candidate as unchanged or uniformly improved balance.
+
+At40s timederror129.62→14.26mm; later motion becomes sharper. Candidate angular
+peak occurs41.305s andaccelerationpeak42.040s. Both arms already have native and
+passed holdfalse at39.995/40/40.005s, so the clock boundary does not directly
+flip a hold flag. Do not automatically blame later oscillation on abrupt40s
+restoration. It reflects different later control/contact histories. Neither
+45s state is a goal hold. Whole-prefix path peak95.38→34.56mm still improves;
+retain this benefit along with regressions.
+
+New native1ms forces confirm only admitted shellcontacts in fixed30–38s, no
+belt/bodycontactrows andno zero-pressure/nonzero-tangent rows there. At35.4s
+normal loads3.165/14.974N andall6actualcontactnormals areidentical. Allsigned
+forces are retained regardless ofpressure. Twozero-pressure tangential shellB
+rows do occur at28.115s entry, so do not extendabsence toallentry instants.
+Independent frame/window force reconstruction matches exactly. Exportedforce
+samples are not exactimpulses. Thisfinding is local to the gap, not allhandover.
+
+Independent policy, prefix, normal/clock andsubstep held-input checks pass.
+Primary/independent agree on115 shared scalar metrics within2.66e−12. Ten
+runnercontracts andfourseparate arithmetic/timingcontracts pass, not a fullrepo
+suite oradditionalphysicaltrials. Accelerationwindow definitions differ near40:
+primaryends-in-window vsindependentbothendpoints-in-window. Nativeafter40
+max1.857/1.334m/s² differs for thatdeclaredreason; whole-prefix valuesagree.
+
+Decision: keepnative baseline; ablation notadopted. A cleaner proposed control
+would explicitly shift bounded posture/load to release a rim during persistent
+two-rim travelstall, thenblendback, retaining estimatorrestprotection. Trigger,
+direction/amplitude/rate/limits andall-phasefullroute/goalscreen remain
+unimplemented. No shellforcesensor isneeded to establishthis rule's effect.
+I-93sensorproposal, late-eightdeparture andstraightreferencefeasibility remain
+separate. I-91's ninecompletions/onefullscreensuccess remain unchanged.
+
+The original pre-outcome27–42s recordedposemovie is preserved. A posthoc
+extensionthrough45s explicitly shows laterregressions. Its firsttailstage had
+a wronggeneric45s caption saying theunheldemittedcommand actsafterward;
+preserveit andcorrectonlytheterminalcaption in a newmediastage. No physics or
+data changed. Use thecaption-corrected extendedfilm in theindex.
+
+[I-94 findings PDF, full comparison and exact evidence](iterations/2026-11-28/gap-hold-probe/README.md).
