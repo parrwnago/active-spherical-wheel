@@ -6,11 +6,35 @@ The guide supplies the equations and presentation questions; this page explains
 the latest experiments, what to run and what remains unresolved.
 The [standalone ChatGPT context file](CHATGPT_CONTROL_CONTEXT.md) can be uploaded
 without the repository; it explains the selected pipeline, equations, boundaries,
-experiment history and common presentation questions through completed I-105
-(revision36).
+experiment history and common presentation questions through I-106/I-107
+saved-data audits (revision37).
 I-93 belt sensing remains a proposal, with no sensor implementation or test.
 
-**Latest I-105: the combined candidate passes one complete declared case.**
+**Latest saved-data verification: abrupt belt commands and sideways belt action.**
+[I-107 belt transition audit](iterations/2026-11-29/belt-speed-transition-audit/README.md)
+confirms belt B0→.56049m/s in5ms at20.925s while carrying18.12N, then
+.57879→0 at21s when support switches to shell B. The large steps mostly come
+from support-dependent LQR feedback; preview blending is zero at those rows.
+Loaded belt command kinematics and sampled forces point toward departure during
+parts of the event. Its total causal contribution remains unresolved; I-100
+only removed one feedback contribution briefly. No final total-belt slew limit
+is active in the native least-squares pipeline.
+
+[I-106 gap speed audit](iterations/2026-11-29/gap-speed-hypothesis/README.md)
+keeps the faster-entry hypothesis open: at27.9s actual35mm/s already exceeds
+desired24.5mm/s, then contact/hold transfer accompanies a sharp slowdown.
+All five compared policies share the same approach reference and caps; none
+tests higher entry momentum. The earlier extra-torque trial acts after stall.
+Native stall torque is unsaturated. Do not equate raising a cap with delivering
+more usable drive, or label the initial arrest purely a controller/terrain fault.
+Both audits reuse sealed recordings, with no new physics or controller changes.
+
+**Backend correction for presentation:** the recorded simulator is Gazebo
+Harmonic8.10.0 with DART6.19.5/gz-physics7.5.0 and ODE collision. Older prose
+saying Classic used the wrong simulator-family name; closed artifacts and
+numeric results remain unchanged.
+
+**Latest physical I-105: the combined candidate passes one complete declared case.**
 [Findings, videos and exact source](iterations/2026-11-29/goal-reaction-consistency/README.md).
 [Tracked findings PDF](iterations/2026-11-29/goal-reaction-consistency/evidence/analysis/findings_stage01/I105-reaction-rotor-feedback-findings.pdf)
 and [the new-mode code snapshot](iterations/2026-11-29/goal-reaction-consistency/evidence/analysis/reading_source_snapshots_stage02/results/goal_reaction_consistency_20261129/feature/adapter.py)

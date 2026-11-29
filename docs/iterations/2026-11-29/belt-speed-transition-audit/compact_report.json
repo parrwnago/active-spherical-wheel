@@ -1,0 +1,415 @@
+{
+  "iteration": "I-107",
+  "simulator": "Gazebo Harmonic/gz-sim8+DART (source/GAZEBO.md verified; not Classic)",
+  "question": "Did loadedbeltBactsideways,andisthetotalbeltspeedhandoffabrupt?",
+  "baseline": "Original nativeLQR/momentumobserver/inferredcontactfeedforward+120msgeometricpreview, straight\u22121/yaw113, operatingcaps[1.5,.6,.6,.6,.6],5mscontrol/1msphysics",
+  "new_physical_cases": 0,
+  "first_raw_1ms_nonzero_beltB_force_s": 20.606000000000186,
+  "first_5ms_recorded_pressure_beltB_over_5percent_weight_s": 20.615000000000183,
+  "first_5ms_inferred_beltB_over_5percent_weight_s": 20.605000000000185,
+  "normal_load_threshold_N": 0.9123300000000001,
+  "timeline_N": [
+    {
+      "time_s": 20.600000000000186,
+      "actual_support": "shell B",
+      "inferred_support": "shell B",
+      "actual_loads_N": [
+        0.0,
+        17.447924760599257,
+        0.0,
+        0.0
+      ],
+      "inferred_loads_N": [
+        0.0,
+        17.84642596292165,
+        0.0,
+        0.0
+      ],
+      "preceding_belt_B_m_s": 0.0,
+      "new_belt_B_m_s": 0.002090634360118904,
+      "step_m_s": 0.002090634360118904,
+      "command_step_divided_by_5ms_m_s2": 0.4181268720237808,
+      "LQR_B_m_s": 0.0,
+      "rolling_FF_B_m_s": 0.0,
+      "sync_delta_B_m_s": 0.002090634360118904,
+      "sync_weight_B": 1.0,
+      "gain_B_row_norm": 0.0,
+      "LQR_B_state_blocks_m_s": {
+        "body_position": 0.0,
+        "body_attitude": 0.0,
+        "joint_position": 0.0,
+        "body_linear_rate": 0.0,
+        "body_angular_rate": 0.0,
+        "joint_rate": 0.0
+      },
+      "last_solve": {
+        "time_s": 20.600000000000186,
+        "hold_start_s": 20.595000000000187,
+        "held_belt_B_m_s": 0.0,
+        "B_cross_force_N": 0.0
+      },
+      "following_hold": {
+        "first_force_sample_s": 20.601000000000187,
+        "last_force_sample_s": 20.605000000000185,
+        "B_cross_force_range_N": [
+          0.0,
+          0.0
+        ]
+      },
+      "material_command_B_world_m_s": [
+        -0.0015821918482505665,
+        -0.0013436053780690768,
+        -0.00024929013430757845
+      ],
+      "compatible_root_B_world_m_s": [
+        0.0015821918482505665,
+        0.0013436053780690768,
+        0.00024929013430757845
+      ],
+      "compatible_root_B_cross_m_s": -0.001981403721024721,
+      "actual_body_cross_m_s": 0.0036038877053970048
+    },
+    {
+      "time_s": 20.605000000000185,
+      "actual_support": "shell B",
+      "inferred_support": "belt B",
+      "actual_loads_N": [
+        0.0,
+        17.776815000034755,
+        0.0,
+        0.0
+      ],
+      "inferred_loads_N": [
+        0.0,
+        0.0,
+        0.0,
+        17.819063123835086
+      ],
+      "preceding_belt_B_m_s": 0.002090634360118904,
+      "new_belt_B_m_s": 0.2556146518295473,
+      "step_m_s": 0.2535240174694284,
+      "command_step_divided_by_5ms_m_s2": 50.70480349388568,
+      "LQR_B_m_s": 0.23483035789528495,
+      "rolling_FF_B_m_s": 0.020784293934262364,
+      "sync_delta_B_m_s": 0.0,
+      "sync_weight_B": 0.0,
+      "gain_B_row_norm": 6.747524964590399,
+      "LQR_B_state_blocks_m_s": {
+        "body_position": 0.013173119224202718,
+        "body_attitude": 0.15673131113971558,
+        "joint_position": -2.2196527380848772e-15,
+        "body_linear_rate": 0.0017820830985748454,
+        "body_angular_rate": 0.06305836590446677,
+        "joint_rate": 8.547852832725869e-05
+      },
+      "last_solve": {
+        "time_s": 20.605000000000185,
+        "hold_start_s": 20.600000000000186,
+        "held_belt_B_m_s": 0.002090634360118904,
+        "B_cross_force_N": 0.0
+      },
+      "following_hold": {
+        "first_force_sample_s": 20.606000000000186,
+        "last_force_sample_s": 20.610000000000184,
+        "B_cross_force_range_N": [
+          -16.321510533566574,
+          0.0
+        ]
+      },
+      "material_command_B_world_m_s": [
+        -0.19342476068658482,
+        -0.16433497903557664,
+        -0.030326998675349548
+      ],
+      "compatible_root_B_world_m_s": [
+        0.19342476068658482,
+        0.16433497903557664,
+        0.030326998675349548
+      ],
+      "compatible_root_B_cross_m_s": -0.2422592227987101,
+      "actual_body_cross_m_s": -0.0030211818145338236
+    },
+    {
+      "time_s": 20.615000000000183,
+      "actual_support": "belt B",
+      "inferred_support": "shell B",
+      "actual_loads_N": [
+        0.0,
+        0.0,
+        0.0,
+        11.290382262061636
+      ],
+      "inferred_loads_N": [
+        0.0,
+        16.98254946141269,
+        0.0,
+        0.0
+      ],
+      "preceding_belt_B_m_s": 0.2581327992761128,
+      "new_belt_B_m_s": 0.0,
+      "step_m_s": -0.2581327992761128,
+      "command_step_divided_by_5ms_m_s2": -51.62655985522257,
+      "LQR_B_m_s": 0.0,
+      "rolling_FF_B_m_s": 0.0,
+      "sync_delta_B_m_s": 0.0,
+      "sync_weight_B": 0.0,
+      "gain_B_row_norm": 0.0,
+      "LQR_B_state_blocks_m_s": {
+        "body_position": 0.0,
+        "body_attitude": 0.0,
+        "joint_position": 0.0,
+        "body_linear_rate": 0.0,
+        "body_angular_rate": 0.0,
+        "joint_rate": 0.0
+      },
+      "last_solve": {
+        "time_s": 20.615000000000183,
+        "hold_start_s": 20.610000000000184,
+        "held_belt_B_m_s": 0.2581327992761128,
+        "B_cross_force_N": -12.66645848021299
+      },
+      "following_hold": {
+        "first_force_sample_s": 20.616000000000184,
+        "last_force_sample_s": 20.620000000000182,
+        "B_cross_force_range_N": [
+          -0.7580146316741949,
+          0.0
+        ]
+      },
+      "material_command_B_world_m_s": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "compatible_root_B_world_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "compatible_root_B_cross_m_s": 0.0,
+      "actual_body_cross_m_s": -0.04067141611189125
+    },
+    {
+      "time_s": 20.800000000000146,
+      "actual_support": "shell B",
+      "inferred_support": "shell B",
+      "actual_loads_N": [
+        0.0,
+        18.057760995327016,
+        0.0,
+        0.0
+      ],
+      "inferred_loads_N": [
+        0.0,
+        18.085023493210226,
+        0.0,
+        0.0
+      ],
+      "preceding_belt_B_m_s": 0.028373950232359876,
+      "new_belt_B_m_s": 0.03016697286258164,
+      "step_m_s": 0.001793022630221762,
+      "command_step_divided_by_5ms_m_s2": 0.3586045260443524,
+      "LQR_B_m_s": 0.0,
+      "rolling_FF_B_m_s": 0.0,
+      "sync_delta_B_m_s": 0.03016697286258164,
+      "sync_weight_B": 1.0,
+      "gain_B_row_norm": 0.0,
+      "LQR_B_state_blocks_m_s": {
+        "body_position": 0.0,
+        "body_attitude": 0.0,
+        "joint_position": 0.0,
+        "body_linear_rate": 0.0,
+        "body_angular_rate": 0.0,
+        "joint_rate": 0.0
+      },
+      "last_solve": {
+        "time_s": 20.800000000000146,
+        "hold_start_s": 20.795000000000147,
+        "held_belt_B_m_s": 0.028373950232359876,
+        "B_cross_force_N": 0.0
+      },
+      "following_hold": {
+        "first_force_sample_s": 20.801000000000148,
+        "last_force_sample_s": 20.805000000000145,
+        "B_cross_force_range_N": [
+          -3.299324508296434,
+          0.0
+        ]
+      },
+      "material_command_B_world_m_s": [
+        -0.023507504195533026,
+        -0.018625295319835224,
+        -0.0032468249779836695
+      ],
+      "compatible_root_B_world_m_s": [
+        0.023507504195533026,
+        0.018625295319835224,
+        0.0032468249779836695
+      ],
+      "compatible_root_B_cross_m_s": -0.02891625436330696,
+      "actual_body_cross_m_s": -0.017338564395482686
+    },
+    {
+      "time_s": 20.92500000000012,
+      "actual_support": "belt B",
+      "inferred_support": "belt B",
+      "actual_loads_N": [
+        0.0,
+        0.0,
+        0.0,
+        18.119903213787982
+      ],
+      "inferred_loads_N": [
+        0.0,
+        0.0,
+        0.0,
+        18.357080295845048
+      ],
+      "preceding_belt_B_m_s": 0.0,
+      "new_belt_B_m_s": 0.5604884449986277,
+      "step_m_s": 0.5604884449986277,
+      "command_step_divided_by_5ms_m_s2": 112.09768899972553,
+      "LQR_B_m_s": 0.5461932065658925,
+      "rolling_FF_B_m_s": 0.014295238432735115,
+      "sync_delta_B_m_s": 0.0,
+      "sync_weight_B": 0.0,
+      "gain_B_row_norm": 6.729503000490011,
+      "LQR_B_state_blocks_m_s": {
+        "body_position": 0.02614812555347606,
+        "body_attitude": 0.29627009398865994,
+        "joint_position": 3.882760169084708e-15,
+        "body_linear_rate": 0.05875205596630109,
+        "body_angular_rate": 0.16009071133567848,
+        "joint_rate": 0.00493221972177299
+      },
+      "last_solve": {
+        "time_s": 20.92500000000012,
+        "hold_start_s": 20.920000000000122,
+        "held_belt_B_m_s": 0.0,
+        "B_cross_force_N": -0.24038504969697494
+      },
+      "following_hold": {
+        "first_force_sample_s": 20.926000000000123,
+        "last_force_sample_s": 20.93000000000012,
+        "B_cross_force_range_N": [
+          -13.406218223667771,
+          0.0
+        ]
+      },
+      "material_command_B_world_m_s": [
+        -0.45680795121379825,
+        -0.3205933355321683,
+        -0.05190092385680951
+      ],
+      "compatible_root_B_world_m_s": [
+        0.45680795121379825,
+        0.3205933355321683,
+        0.05190092385680951
+      ],
+      "compatible_root_B_cross_m_s": -0.5457597319665913,
+      "actual_body_cross_m_s": -0.0179103154204433
+    },
+    {
+      "time_s": 21.000000000000107,
+      "actual_support": "shell B",
+      "inferred_support": "shell B",
+      "actual_loads_N": [
+        0.0,
+        21.486574905428473,
+        0.0,
+        0.0
+      ],
+      "inferred_loads_N": [
+        0.0,
+        16.198702302636637,
+        0.0,
+        0.0
+      ],
+      "preceding_belt_B_m_s": 0.5787874270950933,
+      "new_belt_B_m_s": 0.0,
+      "step_m_s": -0.5787874270950933,
+      "command_step_divided_by_5ms_m_s2": -115.75748541901866,
+      "LQR_B_m_s": 0.0,
+      "rolling_FF_B_m_s": 0.0,
+      "sync_delta_B_m_s": 0.0,
+      "sync_weight_B": 0.0,
+      "gain_B_row_norm": 0.0,
+      "LQR_B_state_blocks_m_s": {
+        "body_position": 0.0,
+        "body_attitude": 0.0,
+        "joint_position": 0.0,
+        "body_linear_rate": 0.0,
+        "body_angular_rate": 0.0,
+        "joint_rate": 0.0
+      },
+      "last_solve": {
+        "time_s": 21.000000000000107,
+        "hold_start_s": 20.995000000000108,
+        "held_belt_B_m_s": 0.5787874270950933,
+        "B_cross_force_N": 0.0
+      },
+      "following_hold": {
+        "first_force_sample_s": 21.001000000000108,
+        "last_force_sample_s": 21.005000000000106,
+        "B_cross_force_range_N": [
+          0.0,
+          0.0
+        ]
+      },
+      "material_command_B_world_m_s": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "compatible_root_B_world_m_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "compatible_root_B_cross_m_s": 0.0,
+      "actual_body_cross_m_s": -0.25343770029174917
+    }
+  ],
+  "N_family_switches_20p43_to21": 32,
+  "prior_bound_results": {
+    "N_event_path_peak_mm": 151.0140007321482,
+    "Z_event_path_peak_mm": 143.84673838145343,
+    "R_local_path_peak_mm": 68.62234571844873,
+    "M_local_path_peak_mm": 142.80466374040265,
+    "qualification": "Previouslycompletedboundresults, no newtrial. N/Zevent20\u201324; R/Mlocal20.4\u201324. ZonlyablatesspecificbeltBfeedback, notallbeltmotion."
+  },
+  "contact_velocity_and_force_ranges": {
+    "N": {
+      "nonzero_held_command_and_force_rows": 134,
+      "compatible_cross_min_m_s": -0.5780797604174283,
+      "compatible_cross_max_m_s": 0.0008046129308815778,
+      "belt_B_cross_sample_force_integral_Ns": -0.9973011593195947
+    },
+    "R": {
+      "nonzero_held_command_and_force_rows": 136,
+      "compatible_cross_min_m_s": -0.43977386358389725,
+      "compatible_cross_max_m_s": 0.0009622150262871364,
+      "belt_B_cross_sample_force_integral_Ns": -1.7010859165601984
+    },
+    "Z": {
+      "nonzero_held_command_and_force_rows": 219,
+      "compatible_cross_min_m_s": -0.022194402445742424,
+      "compatible_cross_max_m_s": -0.01599062112821184,
+      "belt_B_cross_sample_force_integral_Ns": -0.10014330032436498
+    },
+    "M": {
+      "nonzero_held_command_and_force_rows": 103,
+      "compatible_cross_min_m_s": -0.4929976839915839,
+      "compatible_cross_max_m_s": -0.01329647667703464,
+      "belt_B_cross_sample_force_integral_Ns": -0.8607437193306703
+    }
+  },
+  "source_limit_checks": [
+    "rolling_acceleration_limits ispassedtoexperimentalbounded/feasibleallocatoronly; nativeleast_squares createsno suchallocator",
+    "Evenreference-onlyallocationlimitswouldnotconstrainalllaterLQR/sync/fadecomponents",
+    "Finalnativecommand applieshardboxclipwithoutglobalbeltvelocityslewlimit; Gazebobeltservoprescribessurfacevelocityperhold"
+  ],
+  "evidence_scope": "Commandsarerawrecordedunits;5msfinite-differenceissurface-speedcommandstep, notrotor/motoracceleration. Projectedmaterial/root-compatiblevelocityisnotforce/actualbodyvelocity. Forceonwheelincludesnormal/passivefriction, notallmotorforce. No belt/terrain causalpercentage.",
+  "proposed_not_implemented": "OneprospectivelyregisteredN-versus-total-beltB-slewprobe afterfeedback+preview, initializedfromactualpreviousheldinput, samecaps/othercontrol. A3m/s\u00b2 numericalassumptionwouldlimit5msstep to.015m/s; exacttrigger/release/safetygatesmustbefrozenbeforeanyphysics. NewtesthasNOTbeenimplemented/run. Itcanremove/delayneededbalanceaction; oldZisnotthisexperiment.",
+  "preservation": "Registeredstage01read-onlyreducerfailedonZmissingexplicitseparatemaskdelta, afterN/R. Bothsource/outputspreserved. Stage02bindsZsidecarandcorrectactualledger. Same3focusedcontracts rerun, countsnotadded; no oldscientificresultsaltered."
+}

@@ -8370,6 +8370,104 @@ Relocatedreadingcopiesnottheoriginalrunnablelayout;fullsourcearchive/reproguide
 explainsrestoration. Priorindividualbundlesimmutable;newconsolidatedI99–I105
 readingcopywillcarryfinalglobalcontext36andselectedclipswithfullrawseparate.
 
+### I-106 — 2026-11-29 / analyzed saved-data gap-speed hypothesis
+
+Question: user suggests low approach speed causes the stuck gap transition.
+Change: read-only reduction of sealed N/I94-R/I95-G/I97-E/I99-H; no new
+physical episodes, controller/default changes, tuning or acceptance gates.
+Baseline: I91 eight+0.9rad/yaw158deg, same terrain and5ms control/1ms physics;
+torque caps1.5/.6/.6N m, belt operating caps.6/.6m/s. Exact registered source
+and input hashes are preserved with the compact audit.
+
+All five planned XY path/velocity arrays and20–27.9s approach speed statistics
+agree. Native actual34.993mm/s already exceeds desired24.500mm/s at27.9s,
+then falls to.785mm/s by28.115s around the two-rim/contact/hold transition.
+This does not separate initial impact, friction and controller braking.
+At35.4s actual.000120mm/s versus desired21.478; new motor torques use only
+2.09/9.71/36.50%of the limits. Both rims correctly inferred; belts inactive;
+native45s clipping exposure zero. A higher cap alone leaves this unsaturated
+command unchanged. Joint-rate references are not direct motor-speed commands.
+
+Earlier E adds torque only AFTER stall. At29s extra shaft+.11837N m meets
+native pre-sync command difference−.12506 (LQR−.125034), net applied difference
+−.00669. Its old
+10.285→10.205s pause and rejected decision remain. R/G/H shorten pause at
+the same approach reference/caps with their old regressions retained. None
+tests higher entry momentum. Decision: keep faster coherent approach as an
+untested hypothesis; do not conclude a motor-capacity shortfall or claim a fix.
+Any later trial must score actual spatial-entry speed, exit and recovery.
+Pre-registration print-syntax and reading-metadata setup errors are retained;
+neither involved physics. [Report, plot/PDF, exact source, reproduction](docs/iterations/2026-11-29/gap-speed-hypothesis/README.md).
+
+### I-107 — 2026-11-29 / analyzed saved-data belt-speed transition
+
+Question: user suspects loaded belt sideways action and nonsmooth transition
+at the straight departure. Change: static model/kinematic and arithmetic
+reduction of sealed I95/I98 N/R, I100 Z and I102 M. No physics or live
+controller/observer/preview replay. Same straight−1rad/yaw113deg route,
+native estimated-contact mode,5ms/1ms and1.5/.6/.6N m,.6/.6m/s caps.
+N/R duplicate all79 recorded fields match the previously bound runs.
+
+At20.605s inferred support switches shellB→beltB while actual last solve is
+still shellB; new B .002091→.255615m/s. First actual1ms belt force AND
+normal>5%weight are20.606s; first5ms sampled pressure row is20.615s, correcting
+the older coarse timing description. Actual and inferred surfaces switch
+repeatedly; this is not evidence for pure constant computation delay.
+At20.925s B0→.560488m/s in5ms while actual/inferred B load18.120/18.357N.
+LQR.546193 +rollingFF.014295, syncweight/transitiondelta0. At21s B.578787→0
+as support changes to shellB. These large steps are support-dependent LQR
+output, not preview blending. Native least_squares does not use the bounded
+reference allocator; final total speed has magnitude clipping but no slew cap.
+The belt model prescribes surface speed without belt-motor inertia. Command
+slew is not robot acceleration.
+
+Loaded B belt-only equivalent translation and actual sampled forces act toward departure
+during parts of the event; at20.925 equivalent cross−.54576m/s. Complete root
+kinematics also include body rotation and joint motion. State precedes
+new input: observed motion at21 cannot be blamed on newly emitted zero speed.
+At20.8 one solve has no B force, which cannot exonerate the whole transition.
+Retain zero-normal tangential-force rows; integrals are not causal percentages.
+The earlier joint-reference spike precedes belt loading, but chronology alone
+does not establish the main burst's physical cause. I100's short B-LQR-only
+ablation151.014→143.847mm remains a modest branch-specific causal effect.
+All-belt speed suppression/full causal separation remains untested. Neither
+terrain-only nor belt-only explanation is established. Do not add naive
+smoothing as a proven fix; it can retain obsolete speed through a transition.
+
+Stage01 audit omitted Z's additional feedback-mask ledger and failed closure;
+source/registration/failure preserved. Stage02 includes bound Z sidecar delta;
+same three selected arithmetic contracts pass, overlapping rather than six
+tests or the repo suite. Root separately cross-checks selected speeds, command
+components and loads against original native NPZs. Its first report-row lookup
+missed20.925 in the largest-step list; source/failure retained, corrected
+lookup passes with unchanged data/tolerances. Zero new physics throughout.
+Decision: record verified nonsmooth/outward belt action; total-speed causal
+probe and faster spatial-entry comparison are proposed only, with no adoption.
+[Belt audit and exact reproduction](docs/iterations/2026-11-29/belt-speed-transition-audit/README.md).
+
+### I-106/I-107 simulator-name erratum — 2026-11-29
+
+Recorded summaries, bridge source and installed backend identify Gazebo
+Harmonic(gz-sim8.10.0), DART6.19.5 via gz-physics7.5.0 with ODE collision.
+Some earlier prose saying Gazebo Classic used the wrong simulator-family name.
+Preserve closed reports/snapshots/PDFs/archives, all raw data and old decisions;
+this correction changes no physics or metric. Current context revision37 and
+dated presentation notes carry the correction and new findings.
+
+### I-106/I-107 evidence closure — 2026-11-29
+
+Gap compact manifest16entries/exactsource12members verified; belt original
+five-file manifest, both registered source hash sets and31-member source ZIP
+verified. The unchanged10-member local I107 review ZIP remains separate from
+older I99–I105 bundles. Two exact PDF reading copies plus original curation
+receipt are additionally tracked under belt reading_stage02; original closed
+curation/source/bundle untouched. Root selected original-NPZ checks agree,
+including final CLI-enabled stage03; this is not an independent full force
+reconstruction or another experiment. All529 checked local Markdown links
+resolve. Three repeated focused belt contracts are not added as disjoint counts.
+No new physics or default promotion. [Validation receipt](docs/iterations/2026-11-29/followup_validation.json),
+[root arithmetic stages and reproduction](docs/iterations/2026-11-29/gap-belt-followup-verification/README.md).
+
 ## Evidence preservation and reproduction
 
 Compact report/plot/test snapshots live outside ignored `results/`. The dated

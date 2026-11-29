@@ -4,7 +4,38 @@
 inputs are tracked, which dense archives are local, and how to repeat numeric
 checks or launch a new comparison without overwriting prior evidence.
 
-**Latest I-105: one full figure-eight+0.9 case now passes the declared screen.**
+**Latest I-106/I-107: verified belt steps; faster gap entry remains untested.**
+[Gap-speed facts and plot](gap-speed-hypothesis/README.md),
+[belt-speed/support/force audit](belt-speed-transition-audit/README.md).
+[Tracked four-page belt audit PDF](belt-speed-transition-audit/reading_stage02/I107-belt-speed-transition-audit.pdf)
+and [readable native transition plot](belt-speed-transition-audit/native_belt_handoff.png)
+can be opened directly from the checkout.
+[Independent selected NPZ checks](gap-belt-followup-verification/README.md)
+and [evidence/link/archive validation](followup_validation.json) accompany
+the new audits. These do not rerun the physical or full repository suites.
+These are saved-data audits, with zero new physics and no controller/default
+change. Belt B steps0→.56049m/s in5ms at20.925s while carrying18.12N; it later
+steps.57879→0 at21s as support changes to shell B. The dominant term is the
+support-dependent LQR output, not preview blending. During parts of the loaded
+transition both compatible belt motion and recorded belt force act toward
+departure. A frame showing zero belt force cannot rule out this contribution.
+The earlier brief B-LQR-only removal changes peak departure151.01→143.85mm;
+it does not isolate all belt action. More direct total-speed intervention and
+then a contact-aware smooth-transfer policy remain proposed, not implemented.
+
+At the gap, actual34.99mm/s exceeds desired24.50mm/s at27.9s, then falls below
+1mm/s by28.115s around the contact/hold transition. Native torque is not clipped.
+All five compared policies have the same approach reference; the earlier torque
+boost starts after the stall. Thus neither more approach momentum nor its
+recovery cost has been tested. Initial impact/friction/controller effects remain
+unseparated. Do not present the gap as fixed or insufficient motor capacity as
+established. The existing I-105 case pass below remains scoped to its policy.
+
+**Simulator label erratum:** recorded Gazebo Harmonic(gz-sim8.10.0), DART6.19.5
+via gz-physics7.5.0, ODE collision; some older prose incorrectly says Classic.
+Closed source/data/reports/bundles remain intact. This is a wording correction.
+
+**Latest physical I-105: one full figure-eight+0.9 case now passes the declared screen.**
 [Full video, goal close-up, PDF and source](goal-reaction-consistency/README.md).
 [Tracked findings PDF](goal-reaction-consistency/evidence/analysis/findings_stage01/I105-reaction-rotor-feedback-findings.pdf),
 [primary report](goal-reaction-consistency/evidence/evaluation/completed_stage01/report.json),

@@ -1,0 +1,12 @@
+Selected root arithmetic check exited 1 at the assertion requiring an exact
+20.925s report snapshot. That row is in the report's largest-step list, rather
+than the compact snapshot list used by the first root lookup.
+No numeric mismatch or physical/controller change. Original source and input
+registration are retained. Correct the lookup scope, not data or tolerances.
+
+Traceback (most recent call last):
+  File "/home/parrwnago/active-spherical-wheel/docs/iterations/2026-11-29/verify_gap_belt_followup.py", line 66, in <module>
+    main()
+  File "/home/parrwnago/active-spherical-wheel/docs/iterations/2026-11-29/verify_gap_belt_followup.py", line 51, in main
+    assert abs(row["time_s"] - target) < 1e-8
+AssertionError

@@ -1,6 +1,6 @@
 # Active spherical wheel: standalone context for another ChatGPT
 
-**Revision 36 — 29 November 2026, through completed I-105.** The selected controller
+**Revision 37 — 29 November 2026, through saved-data audits I-106/I-107.** The selected controller
 architecture remains the original native N. The 0.30 m/s belt-cap setup is the
 reference baseline; I-82's 0.60 m/s operating-cap variant is the leading
 experimental capacity setting after passing the current case's comparison.
@@ -8,6 +8,30 @@ Original configuration, LQR gain design and repository defaults remain unchanged
 This is a study and discussion
 document, not a claim that every retained experiment is part of the operating
 controller. It is intended to remain useful without access to the repository.
+
+**Latest audit: the user's abrupt belt-speed observation is confirmed.**
+In the existing straight −1rad run, belt B goes from0 to.56049m/s in one5ms
+control step at20.925s, while actual/inferred belt load is18.12/18.36N.
+At21s it goes from.57879m/s to zero as support changes to shell B. The large
+steps are mainly support-dependent LQR output, with zero preview blending at
+these rows. Loaded belt commands and sampled forces act toward the departure
+side during parts of this transition. This verifies sideways belt action and
+nonsmooth output, not a unique cause or an amount of departure attributable to
+the belt. I-100 removed only one feedback branch briefly; it was not an all-belt
+counterfactual. See section49 and the new audit plots.
+
+**Faster gap entry remains a plausible, untested hypothesis.** At27.9s native
+already moves34.99mm/s against a24.50mm/s target, then slows below1mm/s by28.115s.
+The stall is unsaturated; earlier extra torque starts after it is stuck and is
+largely countered by balance feedback. All five compared policies had exactly
+the same planned path/speed. They did not test greater approach momentum.
+Contact impact, friction and controller action are not separated as causes of
+the initial arrest. Sections48–49 record zero new physics or default changes.
+
+**Simulator-name correction:** the recorded backend is Gazebo Harmonic
+(gz-sim8.10.0), DART6.19.5 via gz-physics7.5.0, with ODE collision detection.
+Some older prose incorrectly called it Gazebo Classic. Preserve those closed
+artifacts as history; this label correction changes no data or experiment.
 
 **I-99 is a promising moving-response candidate, not an accepted controller.**
 Keep the exact G gap posture maneuver; condition only the normal used by desired
@@ -373,6 +397,12 @@ while native support loads, gain routing, normal and support torque remain in
 use. Neither is a particle filter or an adopted replacement for the support locator.
 
 ## 1. Mechanism, state, and simulator
+
+The recorded Gazebo campaigns use **Gazebo Harmonic(gz-sim8.10.0),
+DART6.19.5 via gz-physics7.5.0, ODE collision detection**. Earlier MuJoCo
+studies are separate, and a MuJoCo state mirror supplies controller/model queries
+without making the Gazebo plant a MuJoCo simulation. Older documentation using
+the name Classic for these Harmonic recordings is incorrect.
 
 The robot is a balancing platform supported by a ball-like wheel. A fork
 connects the upper platform to a common shaft/carrier. The carrier rotates
@@ -3676,3 +3706,102 @@ promising one-case candidate, with further matched feasibility/phase validation
 required before broader adoption. No further physics follows in this batch.
 
 [I105 design and exact information boundary](iterations/2026-11-29/goal-reaction-consistency/README.md).
+
+## 48. I-106: higher gap-entry momentum has not been tested
+
+This is a new reduction of existing native N, I94 release R94, I95 posture G95,
+I97 extra-torque E97 and I99 coordinated-normal H99 records. Zero new physical
+episodes or controller changes. Route eight, initial shaft+0.9rad, initial
+yaw158deg, same terrain,5ms control/1ms physics, torque caps1.5/.6/.6N m and
+belt speed caps.6/.6m/s. The five planned XY paths and velocity arrays are
+exactly equal over the common interval. Their actual20–27.9s approach speed
+statistics also agree. These are policy comparisons, not faster-entry trials.
+
+At27.900s native XY speed34.993mm/s exceeds desired24.500mm/s. At28.115s it
+has fallen to.785mm/s while desired remains24.578mm/s. This coincides with
+two-rim contact and the normal-hold transition; initial impact/friction/control
+effects are not separated. Prior I94 ablation supports the hold's contribution
+to prolonging the stall, not the claim that it alone caused the initial arrest.
+
+At35.4s desired21.478mm/s contrasts with actual.000120mm/s. New torques are
+[.03132,.05824,.21902]N m, using[2.09,9.71,36.50]%of the caps; native45s has
+no clipping. Both rims are correctly inferred and loaded, and belts are zero.
+Shaft/shell rates are LQR state references, not direct speed-servo commands.
+Balance, position, velocity and holding contributions combine into torque;
+large rate error does not force that torque to reach its bound. Torque headroom
+alone does not establish usable travel authority under the contact constraints.
+
+I97's extra shaft torque starts after the stall. At29s extra+.11837N m meets
+native pre-sync command difference−.12506N m (LQR−.125034N m), leaving net
+applied difference−.00669N m.
+Its stall changes10.285→10.205s. Earlier R94/G95/H99 policies shorten that
+pause at the same approach reference and caps, with their old regressions
+retained. The audit neither rejects more entry momentum nor proves it safe.
+A coherent faster-entry trial must measure actual speed at the same spatial
+entry, successful exit, tilt, acceleration and subsequent recovery. Merely
+raising an inactive torque cap or adding another post-stall pulse does not
+test that hypothesis. This next physical comparison is proposed only.
+
+[Facts, numeric report, plot/PDF, exact source and reproduction](iterations/2026-11-29/gap-speed-hypothesis/README.md).
+
+## 49. I-107: abrupt belt commands and outward belt action are real
+
+This saved-data audit reuses straight−1rad native N, reference guard R,
+B-LQR-only diagnostic Z and minimum-violation M. Yaw113deg, original moderate
+terrain route, same5ms/1ms clocks and1.5/.6/.6N m,.6/.6m/s caps. No physics,
+controller, observer, gain or preview replay. Static kinematic model queries
+transform recorded inputs and contact normals; truth is evaluation-only.
+
+In native N at20.605s the inferred support changes from shell B to belt B,
+while the last actual solve is still shell B. Belt speed goes.002091→.255615m/s,
+of which.234830 is LQR and.020784 rolling feedforward. At20.606s the next1ms
+solve first records actual belt-B force and normal load above5%weight. The
+first5ms sampled control row above that pressure threshold is20.615s; these
+different sampling clocks explain the earlier20.615 wording. At20.615s the
+inference is shell B despite actual belt loading, and the new belt speed drops
+to zero. Actual and inferred surfaces subsequently switch repeatedly. This
+does not isolate constant computation delay as the cause.
+
+At20.925s belt B jumps0→.560488m/s in5ms with actual/inferred belt loads
+18.120/18.357N. Its components are LQR.546193 plus rolling feedforward.014295;
+preview blend and transition delta are zero. The LQR's body/position block is
+.541261 and measured-joint-rate block+.004932m/s. At21s belt B changes
+.578787→0 as actual/inferred support is shell B. These large steps primarily
+reflect support-dependent LQR output appearing/disappearing, not a preview
+blend discontinuity. Native least-squares allocation does not instantiate the
+bounded allocator; its nominal rolling_acceleration_limits do not bound the
+total post-LQR belt input. Final clipping enforces speed magnitude only.
+The simulated belt prescribes contact surface speed without rotor inertia or
+a motor acceleration model. Input difference divided by5ms is commanded
+surface-speed slew, **not measured robot acceleration**.
+
+Positive belt material velocity follows tangential carrier Y. Its belt-only
+equivalent pure-translation root contribution has the opposite sign; complete
+no-slip root motion also includes body rotation and joint motion. Viewing
+texture travel alone reverses the belt contribution's interpretation.
+At20.925s belt B's equivalent root cross component is
+−.54576m/s, toward the observed departure side. Actual recorded belt force also
+acts outward during parts of the loaded transfer. Both normal and tangential
+force parts matter; retain zero-normal/nonzero-tangential records. Command
+kinematics are no-slip predictions, not actual robot velocity or motor force.
+Sampled force integrals are not exact solver impulses or causal percentages.
+
+Recorded state precedes the new command. At21s the already observed cross
+speed−.25344m/s cannot be attributed to the zero command newly emitted then;
+the preceding held belt speed was+.57879m/s. At20.8s the last solve has no
+belt force, but that frame cannot exonerate loaded belt action earlier/later.
+The earlier20.430–20.590 joint-reference event precedes actual belt force;
+this chronology does not by itself identify the physical cause of the main
+lateral burst.
+
+I100's controlled brief removal of only B-LQR reduces departure151.014→
+143.847mm. That is evidence for that branch's contribution under that window,
+not an all-belt causal test. Total final B speed suppression over the full
+departure window would be a cleaner next diagnostic before designing smoothing.
+Zero speed still permits friction/braking; it is not force-free contact. All
+actual overrides must reach the plant/mirror/observer consistently, and release
+transients must be evaluated separately. A naive rate cap can keep an outdated
+speed through a contact switch and delay necessary balance corrections.
+Neither this counterfactual nor a new smoothing controller was run here.
+
+[Chronology, plots/PDFs, reports, exact source and reproduction](iterations/2026-11-29/belt-speed-transition-audit/README.md).
