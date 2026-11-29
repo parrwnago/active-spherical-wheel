@@ -1,0 +1,58 @@
+{
+  "alpha_transition_s": 0.12,
+  "belt_B_slew_m_s2": 3.0,
+  "combination_tested": false,
+  "configuration_triggered_not_time_gated": false,
+  "control_dt_s": 0.005,
+  "descriptive_probe_no_adoption_gate": true,
+  "design_bounds": [
+    1.5,
+    0.6,
+    0.6,
+    0.3,
+    0.3
+  ],
+  "enable_control_index": 4000,
+  "enable_time_s": 20.0,
+  "iteration": "I-108",
+  "jobs": [
+    {
+      "capture_s": [
+        20.0,
+        24.0
+      ],
+      "case_id": "straight_m100_N",
+      "job_id": "straight_m100_N",
+      "nominal_stop_s": 45.0,
+      "physical_stop_s": 45.0,
+      "route": "straight",
+      "variant": "N"
+    },
+    {
+      "capture_s": [
+        20.0,
+        24.0
+      ],
+      "case_id": "straight_m100_N",
+      "job_id": "straight_m100_S",
+      "native_job": "straight_m100_N",
+      "nominal_stop_s": 45.0,
+      "physical_stop_s": 45.0,
+      "route": "straight",
+      "variant": "S"
+    }
+  ],
+  "no_default_change": true,
+  "no_restoration_before_terminal": true,
+  "operating_bounds": [
+    1.5,
+    0.6,
+    0.6,
+    0.6,
+    0.6
+  ],
+  "physics_dt_s": 0.001,
+  "policy": "After control index4000 (20s), only final belt-B output uses raw kinematic preview matching with a120ms inferred-load blend and a3m/s^2 total speed slew; persist through45s terminal with no24s restoration. Native inputs/components and other four outputs unchanged.",
+  "policy_control_index": 4,
+  "stage": "belt preparation to loaded feedback continuity"
+}

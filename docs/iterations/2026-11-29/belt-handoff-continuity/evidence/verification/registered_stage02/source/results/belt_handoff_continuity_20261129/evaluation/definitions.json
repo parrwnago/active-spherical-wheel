@@ -1,0 +1,77 @@
+{
+  "iteration": "I-108",
+  "route": "straight",
+  "shaft_start_rad": -1.0,
+  "initial_yaw_deg": 113,
+  "full_stop_s": 45.0,
+  "expected_rows": 9001,
+  "control_dt_s": 0.005,
+  "physics_dt_s": 0.001,
+  "enabled_from_control_index": 4000,
+  "enabled_from_s": 20.0,
+  "no_restoration_before_end": true,
+  "B_slew_limit_m_s2": 3.0,
+  "B_step_limit_m_s": 0.015,
+  "load_takeover_fraction": 0.05,
+  "takeover_time_s": 0.12,
+  "windows": {
+    "before": [
+      0.0,
+      19.995
+    ],
+    "event": [
+      20.0,
+      24.0
+    ],
+    "followup": [
+      24.0,
+      45.0
+    ],
+    "full": [
+      0.0,
+      45.0
+    ],
+    "final": [
+      43.0,
+      45.0
+    ]
+  },
+  "snapshots_s": [
+    19.995,
+    20.0,
+    20.43,
+    20.6,
+    20.605,
+    20.615,
+    20.925,
+    21.0,
+    24.0,
+    35.0,
+    43.0,
+    45.0
+  ],
+  "interpretation": "Diagnostic enabled after20s; configuration/load-and-preview-based persistent matching/feedback handoff thereafter, only total finalB output changed. Not a general adoption or stability proof.",
+  "acceleration": "50ms root velocity difference with both endpoints in each window. Command finite differences are not robot acceleration.",
+  "angle": "Own native target and savedN target atmatchedphysicalclock, absolute tilt separate.",
+  "paired_continuation": {
+    "event_geometric_peak_strictly_lower": true,
+    "B_held_step_bound_m_s": 0.015,
+    "no_new_I91_strict_failure": true,
+    "whole_peaks_no_worse": [
+      "acceleration_50ms_3d_m_s2",
+      "absolute_tilt_deg",
+      "total_angular_speed_rad_s"
+    ],
+    "final_peaks_no_worse": [
+      "goal_distance_m",
+      "xy_speed_m_s",
+      "total_angular_speed_rad_s"
+    ],
+    "numeric_tolerance": 1e-09
+  },
+  "acceptance": "All12 originalI91 performancechecks keptunchanged; pairedcontinuation checksseparate. No global/defaultpromotion.",
+  "upstream_all79_before_s": 20.0,
+  "physical_observer_priorinput_exact_through_s": 20.0,
+  "exclude_terminal_unheld_from_command_step_and_exposure": true,
+  "no_outcome_tuning": true
+}

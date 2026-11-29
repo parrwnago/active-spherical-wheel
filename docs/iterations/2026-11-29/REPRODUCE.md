@@ -1,4 +1,4 @@
-# Reproducing I-99–I-107
+# Reproducing I-99–I-108
 
 Run commands from the repository root. Use a new output directory for every
 repeat. Do not overwrite a sealed run, regenerate its registration or describe
@@ -7,6 +7,41 @@ a current-source repeat as the historical experiment.
 **Recorded simulator:** Gazebo Harmonic(gz-sim8.10.0), DART6.19.5 via
 gz-physics7.5.0 with ODE collision. Older prose calling this backend Classic
 is a label error; the sealed experiments and results are unchanged.
+
+## I-108: closed belt-handoff comparison
+
+[Design, results, source and media](belt-handoff-continuity/README.md) preserve
+one native/S pair. The exact archive uses `registered_executed_source/` for
+the114frozen sources, `registered_input_metadata/` for small bound settings,
+and a separately labeled later curator. Restore original paths in a separate
+checkout plus the bound dense inputs and simulator environment. A compact
+source archive is not the complete environment or the old I91 raw campaign.
+
+These commands check bindings and reduce already recorded cases; they do not
+start a new physical trajectory:
+
+```bash
+env -u PYTHONPATH -u LD_LIBRARY_PATH -u LD_PRELOAD \
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  build/tools/bin/micromamba run -p build/gazebo-env python \
+  results/belt_handoff_continuity_20261129/runner/run_case.py \
+  --protocol results/belt_handoff_continuity_20261129/protocol/frozen_stage01/protocol.json \
+  --job straight_m100_S --preflight-only
+
+.venv/bin/python results/belt_handoff_continuity_20261129/evaluation/evaluate.py \
+  --native results/belt_handoff_continuity_20261129/campaign/straight_m100_N \
+  --candidate results/belt_handoff_continuity_20261129/campaign/straight_m100_S \
+  --output results/reproduce_i108_primary
+
+.venv/bin/python results/belt_handoff_continuity_20261129/verification/verify.py \
+  --native results/belt_handoff_continuity_20261129/campaign/straight_m100_N \
+  --candidate results/belt_handoff_continuity_20261129/campaign/straight_m100_S \
+  --output results/reproduce_i108_independent
+```
+
+Use the final primary/independent stage03 registrations and media stage02;
+earlier versions are retained prephysics metadata revisions. Do not replace
+registrations or existing output folders. Source changes produce a new study.
 
 ## I-106/I-107: audits without new physics
 

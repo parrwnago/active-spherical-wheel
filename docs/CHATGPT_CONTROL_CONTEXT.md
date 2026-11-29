@@ -1,6 +1,6 @@
 # Active spherical wheel: standalone context for another ChatGPT
 
-**Revision 38 — 29 November 2026, through I-106/I-107 and the handoff clarification.** The selected controller
+**Revision 39 — 29 November 2026, through completed I-108.** The selected controller
 architecture remains the original native N. The 0.30 m/s belt-cap setup is the
 reference baseline; I-82's 0.60 m/s operating-cap variant is the leading
 experimental capacity setting after passing the current case's comparison.
@@ -8,6 +8,24 @@ Original configuration, LQR gain design and repository defaults remain unchanged
 This is a study and discussion
 document, not a claim that every retained experiment is part of the operating
 controller. It is intended to remain useful without access to the repository.
+
+**Latest I-108 tests the user's smooth belt-handoff idea.** Two fresh45s
+straight−1rad cases complete with exact native baseline and pre-intervention
+histories. Only belt B changes after20s: reuse measured-state matching, blend
+toward loaded native feedback with a120ms bounded load weight, and limit actual
+total speed change to.015m/s per5ms. All other control laws, observer and gains
+remain native. This is an opt-in diagnostic, not a default change.
+
+Belt speed steps shrink.578787→.015m/s, but event path peak improves only
+151.014→146.930mm. Event acceleration improves4.212→3.622m/s². Final2s XY
+speed46.562→2.350mm/s improves, while goal distance10.619→18.005mm worsens,
+failing the frozen paired non-worsening check. S passes11/12original performance
+checks versus N9/12; **both still fail full-platform rotation settling**.
+Total angular-speed maximum improves.29609→.11437rad/s, but world-Z spin
+worsens.04764→.11366rad/s. Do not call that improved yaw settling.
+Keep native defaults; preserve this setting as a completed negative/mixed
+experiment. Independent510report comparisons agree. Section50 gives the policy,
+scope and limitations; gap faster entry and total-belt blackout remain untested.
 
 **Latest audit: the user's abrupt belt-speed observation is confirmed.**
 In the existing straight −1rad run, belt B goes from0 to.56049m/s in one5ms
@@ -3818,3 +3836,79 @@ continuous balance takeover is a plausible design question, not an implemented
 fix. [Plain explanation and source](iterations/2026-11-29/belt-speed-transition-audit/reading_stage02/HANDOFF_EXPLANATION.md).
 
 [Chronology, plots/PDFs, reports, exact source and reproduction](iterations/2026-11-29/belt-speed-transition-audit/README.md).
+
+## 50. I-108: smooth takeover improves commands more than path departure
+
+The user authorizes implementing the preceding matching/handoff idea. This
+completed experiment uses the original straight−1rad/yaw113deg moderate route,
+same Gazebo Harmonic/DART plant,5ms/1ms clocks, torque limits1.5/.6/.6N m and
+belt limits.6/.6m/s. Both fresh N/S recordings complete45s/9001rows, observed
+exit0 without a reported physical failure. This is separate from the I105
+figure-eight+0.9 candidate and does not include its gap/goal-heading features.
+
+S is a result-owned post-command adapter protecting only belt B. Before20s
+it returns native output exactly. After rounded index4000 it continues through
+the end, with no24s hard restoration. The clock enable isolates the known
+event; it is not a general deployable trigger. The live LQR computes its raw
+demand unchanged, and all gains, errors, references, contact/observer/normal
+updates and existing120ms preview remain native. Online data are simulated
+body/joint state and inferred contacts; no solver truth or terrain map is used.
+
+Reuse the existing belt preview matching target `m` when preview blend>0 or
+inferred belt-B load fraction>=.05; otherwise use zero. Let alpha target be
+`clip(load_fraction/.05,0,1)`. Start alpha0 at enable and move toward its target
+by at most `dt/.120` per update without resetting on support switches. Desired
+speed is `(1-alpha)*m + alpha*native_applied_B`. Clip final speed to the
+intersection of the amplitude box and the actual previous applied B±.015m/s.
+The3m/s² and120ms settings are numerical assumptions, not measured motors.
+Missing/degenerate geometry falls back to native desired speed while the slew
+limit stays active; no such fallback occurs in this trial. Invalid data fail.
+
+Keep raw native requested/applied/clipping in the sidecar and record a separate
+post-native delta. The actual used B reaches the plant, mirror and next observer
+interval. Other channels are unchanged at the same state; their native commands
+naturally diverge after physical states differ. This changes closed-loop control
+and has no inherited global LQR stability guarantee. Scalar slew does not bound
+contact forces, body acceleration or changes in world-frame drive direction.
+
+N matches all79 original I91 fields. N/S all79 match4000pre20s rows, and the
+physical state/observer/prior input match through20s. First input change20.000s;
+first recorded q/v difference20.610s. At20.605 raw native B.255615m/s is
+replaced by.017091m/s from preceding.002091, using matching.008172 and
+alpha.04167. The command continuity implementation works as specified.
+
+Maximum held B step20–45s falls.578787→.015000m/s. Event path peak changes
+151.014→146.930mm, only4.084mm. Event50ms acceleration4.212→3.622m/s² and
+whole4.613→4.541 improve; whole tilt8.38890deg and angular peak1.480095rad/s
+are unchanged. Final2s XY maximum46.562→2.350mm/s improves, but goal distance
+10.619→18.005mm worsens. The latter remains below the absolute20mm threshold
+but fails the prospectively fixed paired non-worsening check. No threshold
+is changed after outcomes.
+
+S passes11/12 original application performance checks, versus native9/12;
+it passes path and final position/speed/balance but still fails full rotation.
+Final angular norm maximum.296092→.114371rad/s remains above.05. Final
+absolute world-Z spin.047639→.113657rad/s worsens. Total angular norm is not
+yaw rate, and maximum over43–45s is not the single terminal value. Do not
+claim improved yaw settling from the total-norm result. Neither case satisfies
+the user's complete stop requirement.
+
+Native feedback-input routing and separately declared policy validity pass;
+original native-output identity is trueN/falseS, with original native-only
+INVALID_EVIDENCE retained for S. Own used target equals raw-current-native
+target because references are unchanged. Saved-N attitude errors are descriptive
+at matching clocks, not a separately applied reference or a duplicate exported
+strict vector. Independent510report comparisons agree, max4.44e−16; each
+capture verifies4000actual1ms solves/800holds. Ten feature, seven runner and
+four independent arithmetic contracts are scoped checks; repeated earlier
+stages overlap. Full451/event81 frames decode under prospectively fixed windows.
+
+Decision: do not replace the baseline with this setting. Preserve the smoother
+output and the mixed/negative trajectory result. It does not rule out belt
+influence: loaded feedback remains and joint/contact histories change after
+divergence. Matching, load blend and slew changed together; their individual
+effects are not isolated. The upstream joint-reference burst remains native.
+No tuning sweep, total-belt blackout, higher gap-entry speed trial, broader
+trajectory validation, default promotion or additional physical retry ran.
+
+[Completed study, videos, source and reading report](iterations/2026-11-29/belt-handoff-continuity/README.md).

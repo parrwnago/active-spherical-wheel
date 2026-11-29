@@ -4,7 +4,29 @@
 inputs are tracked, which dense archives are local, and how to repeat numeric
 checks or launch a new comparison without overwriting prior evidence.
 
-**Latest I-106/I-107: verified belt steps; faster gap entry remains untested.**
+**Latest I-108: command continuity works; trajectory benefit is small.**
+[Full/event videos and completed comparison](belt-handoff-continuity/README.md).
+The matched45s native/S straight−1rad pair keeps gains/observer/caps unchanged.
+Only final belt B changes after20s using matching, continuous load weighting
+and a.015m/s step limit. Actual steps.578787→.015m/s; event path peak151.014→
+146.930mm and acceleration4.212→3.622m/s² improve. Final2s goal10.619→18.005mm
+worsens despite much lower XY speed. Both fail full rotation; world-Z spin is
+worse even though the full angular norm is lower. S11/12original performance
+checks pass, but its paired non-worsening goal check fails. Do not adopt.
+
+For the presentation, distinguish **smooth actuator commands** from **good
+motion recovery**. This controlled result supports the first, with only a
+small departure benefit. It does not prove that belt, terrain or shell action
+is innocent. Preserve the native baseline and the unsuccessful/mixed iteration.
+Independent510report comparisons agree; full/event videos use fixed windows.
+The earlier I-105 single-case figure-eight pass remains valid in its own scope.
+[Tracked I108 findings PDF](belt-handoff-continuity/evidence/analysis/findings_stage01/I108-belt-handoff-findings.pdf)
+and [world-Z spin qualification](belt-handoff-continuity/evidence/analysis/reading_qualification.md)
+are available directly. The selected video/context reading bundle is
+`results/I108-belt-handoff-continuity-review-20261129.zip`; dense raw evidence
+and exact-source reproduction requirements remain separate.
+
+**I-106/I-107: verified belt steps; faster gap entry remains untested.**
 [Gap-speed facts and plot](gap-speed-hypothesis/README.md),
 [belt-speed/support/force audit](belt-speed-transition-audit/README.md).
 [Tracked four-page belt audit PDF](belt-speed-transition-audit/reading_stage02/I107-belt-speed-transition-audit.pdf)

@@ -8489,6 +8489,121 @@ or independent LQR correction. Keep earlier causal/trajectory limitations.
 No new physics, controller change, tuning, tests or acceptance decision.
 [Explanation, source and saved evidence](docs/iterations/2026-11-29/belt-speed-transition-audit/reading_stage02/HANDOFF_EXPLANATION.md).
 
+### I-108 — 2026-11-29 / approved handoff implementation and preregistration
+
+Question: user proposes compatible belt speed before contact and continuous
+loaded takeover; I107 shows early preview already exists but large LQR steps
+appear when inferred belt support becomes active. Implement one opt-in S
+diagnostic, no core/default change. Two fresh N/S45s original straight−1rad,
+yaw113deg Harmonic/DART,5ms/1ms,caps1.5/.6/.6N m,.6/.6m/s, native estimated
+contact/observer/gain bank/FF/120ms preview. No truth or terrain map online.
+
+S changes final beltB only after index4000(20s), remaining enabled toend45s.
+Existing preview matching target is active for preview blend>0 ORinferredbelt
+fraction>=.05, else0. Alpha targetclip(fraction/.05), bounded alpha change
+dt/.120, persistent through chatter. Desired=(1−alpha)matching+alpha*native
+appliedB; total amplitude/slew intersection uses ACTUAL prior input±.015m/s
+(3m/s² numericalassumption). Missing/degenerate geometry falls back to native
+desired with slew still active and recorded; invalid data fails explicitly.
+No24s hard restoration. All native components remain available, and a separate
+post-native delta closes used requested/applied/clipping/actualinput ledger.
+
+Before outcomes fix original12performancechecks, Nall79 parity, N/Sall79
+pre20 and physical/observer/priorinput through20s; fixedevent20–24/full45/
+final43–45. Continuation requires lower eventpathpeak, .015heldstep bound,
+no new original failures and nonworse wholeacceleration/tilt/angular peaks
+and finalgoal/XY/angular maxima (1e−9 numeric tolerance). Full2× andevent1×
+videos fixed beforephysics. A pass remains one research case. Alpha+matching+
+slew combined cannot isolate individual effects; oldbaselinefailures preserved.
+Implementation/contracts/evaluation/media/preflight/freeze precede root GO.
+Status now implementation, no physical outcome. Blackout/gap fasterapproach
+remain separate unrun proposals. [Declared study](docs/iterations/2026-11-29/belt-handoff-continuity/README.md).
+
+### I-108 prephysics closure — 2026-11-29 / one fixed N/S pair authorized
+
+Final feature10, runner7 and independent arithmetic4 focused contracts pass;
+earlier9feature, exploratory7runner and repeatedstages overlap, not additive
+test totals or a full repo suite. Rootreviewcorrects reconstructed-ledger
+roundoff checks beforephysics, retaining directcopies/actualclip bytechecks;
+initial9-contractsource preserved. Alpha zero at firstenabledrow, then bounded
+dt/.120; exact scope/fallback/actualpreviousinput/otherchannels match design.
+Primary/independent registrationsstage03 andmediastage02 preserve earlier
+prephysicsmetadata versions: explicit unchangednativeoutputtrueN/falseS,
+matching/alpha/outputcaption and comparable actualBstep field. No outcome tuning.
+
+Protocol114sources/99inputs SHA
+`82d08d4a70eb7080317fd42369eab83a92208d69fa555b86ce7e137b406592b7`.
+Actualenvironment serial N/Spreflightstage02 both exit0/fullbindingunchanged.
+Stage01 both preflightsexit0 butparallelmamba causes cachelockwarning and an
+overlystrictstderr-emptyreceiptassertion fails; preserve outputs and correct
+execution toserial, no controller/source/physics change. Rootauthorizes exactly
+onefreshN45, thenoneS45 onlyafterNvalidall79/actualexit0. No simultaneous
+physics,parameter sweep,extraarm or automatically retried physical episode.
+Fixed full/eventmedia andalloriginalperformancegates remain unchanged.
+
+### I-108 completed — 2026-11-29 / smoother output, small path gain, not retained
+
+Exactly N45/S45 fresh Harmonic/DART episodes, no retries, bothactualexit0,
+45s/9001rows/nofall. Nall79I91exact; S4000pre20rowsall79exact andphysical/
+observer/priorinputthrough20.000. Firstinputchange20.000, firstq/v20.610.
+Each4000actual1mssolves/800holds/zerofailedholds. All114sources/99inputs
+unchanged. Campaign1326files/252,922,440bytes seal SHA
+`436cd5b04d8d4ec507f9706ce001cdf5686d47aa3f73c31f4236ca0d13212abe`.
+
+TotalBheldstep20–45 reduces.578787→.015000m/s (with1e−12float allowance),
+5000enabledheldrows,359nonzeroactualoutputdeltarows,zerogeometryfallbacks.
+At20.605 rawnativeB.255615, matching.008172,alpha.04167; emitted.017091
+fromprevious.002091. Nativecomponents/gain/error/refs/observer/preview stayraw;
+post-native delta reconstructs actualinputs. S originalnativeoutputunchanged
+false/originalnative-onlyINVALID_EVIDENCE remains explicit, declaredpolicyvalid.
+
+Event20–24pathpeak151.014→146.930mm, only4.084mm better; event50msacceleration
+4.212→3.622m/s² andwhole4.613→4.541 improve. Wholetilt8.38890deg/angular
+1.480095rad/s peaks unchanged. Final2sgoalmax10.619→18.005mm worsens andis
+SOLEfailedpairedcontinuationcheck; finalXY46.562→2.350mm/s/fullangularnorm
+.296092→.114371rad/s improve. Bothstillfailfullrotation<=.05rad/s. Final
+absolute worldZspin.047639→.113657rad/s WORSENS; do not claimyawsettling
+improvesfromthetotalnormresult. S11/12originalperformancechecks vsN9/12;
+S passespath/finalposition-speed-balance, stillfailsrotation. Goal18mmwithin
+absolute20mmcriteriondoesnoterasepairednonworseningfailure.
+
+Independent510reportfieldsagree,max4.44e−16; actualheldinput/command/policy
+scope checks pass. Usedtarget is rawcurrentnativebydesign because references
+are unchanged; savedNtargeterrors are descriptive, not an additional controller
+target or separately exported duplicate strictvector. N's emptyactivepolicy
+slewflag is vacuous; actualsameclockN/Sstep comparison is the meaningful one.
+Fourindependent arithmeticcontracts separatefrom10feature/7runner; repeated
+earlierstagesnotadded. No metrics/gates/tuning/physical rerun after outcome.
+
+Decision: reject thissettingunderthefrozenpairedcriteria; keepnative defaults.
+Outputcontinuityworks, buttherecoverydepartureisnearlyunchanged. Do not infer
+beltsareinnocent: loadedfeedback remains andclosed-loopcontact/othercommands
+diverge. Combinedmatching/loadblend/slewdoesnotisolatewhichmechanismhelps.
+Gap higherentryspeed andtotalbeltblackoutnotrun. Preserve allgoodandbadresults.
+[Completed study, videos and design](docs/iterations/2026-11-29/belt-handoff-continuity/README.md).
+
+### I-108 evidence/media closure — 2026-11-29
+
+Full451/event81frames all decode; recordedpose/clock/4bodies111geoms checks
+pass. Rootreviewencoded20.600/20.950event and35/45fullframes pluseventplot
+agreeswithreportedmatching/alpha/raw/usedcontrols andterminalUNHELDlabel.
+FullMP4SHA`1efca040685d4c69b17c5b4f8a3da26cfc69ffef334033c958e15bbc3077e7c2`,
+eventSHA`136e66597935c1e23637d240ea9a9d7a7a1dc587a3d37621526eb7382bba7b8d`.
+FourpagefindingsPDFpreserved; separatequalificationexplicitlyrecords worse
+worldZspin. pdftoppm unavailableexit127; sourcefigureQA is not PDF rasterQA.
+An inlineQAmetadata syntaxerror occursbeforeoutput, corrected andqualified;
+no controller, metric, gate, PDF or physicalepisode changes.
+
+Compact371files/6,830,068bytes, exactsource199verifiedmembers/540,725bytesSHA
+`583cc819f36417669dcc0b8c8da60bb63c21228bef9b919a0a047e5e8082beec`.
+Full local archive1843verifiedmembers/100,416,305bytesSHA
+`3b5d4cfdb968ba1db9e4710de76f8c9c48e00ceaee019b9dac8438513519df4a`.
+Allrawexistingfilesunchanged; earlierstudies/bundlesuntouched. Currentcontext39
+anddatedpresentationnotesretainmixedresult/pairedfailure/rotationfailure.
+SelectedreadingZIP`results/I108-belt-handoff-continuity-review-20261129.zip`
+containsvideos/currentcontext/compactstudy, not fullrawbaseline/environment.
+Its separate receipt records finalmemberhashes; defaultcontrollerunchanged.
+
 ## Evidence preservation and reproduction
 
 Compact report/plot/test snapshots live outside ignored `results/`. The dated

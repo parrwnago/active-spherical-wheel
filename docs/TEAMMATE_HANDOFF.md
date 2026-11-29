@@ -6,11 +6,24 @@ The guide supplies the equations and presentation questions; this page explains
 the latest experiments, what to run and what remains unresolved.
 The [standalone ChatGPT context file](CHATGPT_CONTROL_CONTEXT.md) can be uploaded
 without the repository; it explains the selected pipeline, equations, boundaries,
-experiment history and common presentation questions through I-106/I-107
-saved-data audits and handoff clarification (revision38).
+experiment history and common presentation questions through completed I-108
+(revision39).
 I-93 belt sensing remains a proposal, with no sensor implementation or test.
 
-**Latest saved-data verification: abrupt belt commands and sideways belt action.**
+**Latest I-108: smooth belt output, small path benefit, stopping still incomplete.**
+[Full/event videos, results and exact policy](iterations/2026-11-29/belt-handoff-continuity/README.md).
+One fresh native/S45s pair uses original straight−1rad/yaw113deg and unchanged
+caps/gains/observer. S reuses matching, introduces loaded feedback continuously
+and bounds actual final belt-B steps after20s. Steps.578787→.015m/s; event
+path151.014→146.930mm and acceleration4.212→3.622m/s² improve. Final2s XY
+speed46.562→2.350mm/s improves, but goal distance10.619→18.005mm worsens,
+failing its paired check. S passes11/12original performance checks, still
+failing full rotation. World-Z spin worsens despite a lower full angular norm.
+Keep native defaults; this setting is not retained as a baseline replacement.
+Two completed physical episodes and independently agreeing reports are scoped
+evidence. It is not a general contact-transition solution or a gap-speed test.
+
+**Prior saved-data verification: abrupt belt commands and sideways belt action.**
 [I-107 belt transition audit](iterations/2026-11-29/belt-speed-transition-audit/README.md)
 confirms belt B0→.56049m/s in5ms at20.925s while carrying18.12N, then
 .57879→0 at21s when support switches to shell B. The large steps mostly come

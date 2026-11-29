@@ -1,0 +1,20 @@
+{
+  "iteration": "I-91",
+  "scope": "Prospective fixed-controller simulation demonstration screen across nine route/start cases. Not hardware validation, stability certification or automatic user visual approval.",
+  "routes": ["straight", "arc", "eight"],
+  "phases_rad": [-1.0, 0.3, 0.9],
+  "case_order": ["eight_m100_N", "straight_m100_N", "straight_p030_N", "straight_p090_N", "arc_m100_N", "arc_p030_N", "arc_p090_N", "eight_p030_N", "eight_p090_N"],
+  "clock": {"control_dt_s": 0.005, "start_s": 3.0, "moving_duration_s": {"straight": 32.0, "arc": 32.0, "eight": 120.0}, "goal_hold_s": 10.0, "final_window_s": 2.0, "grid_tolerance_s": 1e-8},
+  "geometry": {"samples": 4097, "source": "Original frozen I76 metrics.geometric_polyline for straight/arc/eight.", "distance": "Exact finite-segment minimum on the fixed full uniform-parameter polyline; not exact analytic distance.", "crossing_limit": "Global geometric distance on eight can hide a wrong lobe/progress. Independent timed error is retained and screened."},
+  "bounds": {"design": [1.5, 0.6, 0.6, 0.3, 0.3], "operating": [1.5, 0.6, 0.6, 0.6, 0.6], "units": ["N m", "N m", "N m", "m/s", "m/s"]},
+  "practical_screen": {"moving_geometric_rms_m": 0.05, "moving_geometric_peak_m": 0.15, "moving_timed_rms_m": 0.075, "full_timed_peak_m": 0.25, "native_up_peak_deg": 10.0, "native_up_rms_deg": 3.0, "absolute_tilt_peak_deg": 25.0, "planar_speed_peak_m_s": 0.5, "acceleration_50ms_3d_peak_m_s2": 8.0},
+  "settling": {"goal_distance_m": 0.02, "xy_speed_m_s": 0.02, "native_up_error_deg": 2.0, "absolute_tilt_deg": 15.0, "total_angular_speed_rad_s": 0.05, "historic_world_z_speed_rad_s": 0.05, "required_final_span_s": 2.0, "hold_dwell_s": 2.0},
+  "rotation_requirement": "User requests actual rotation to stop. Primary final2s gate uses full platform angular-speed norm, invariant between body/world frames; there is no desired yaw angle. Historic world-Z settling is reported separately and cannot substitute for full rotation stop.",
+  "recovery_band": {"geometric_distance_m": 0.02, "timed_velocity_residual_m_s": 0.02, "native_up_error_deg": 2.0, "absolute_tilt_deg": 15.0, "dwell_s": 2.0, "qualifying_exit_s": 0.1},
+  "recovery_interpretation": "Descriptive whole-route on-path/clocked-motion band excursions and returns. Time since first qualifying departure or planned goal-hold start is not measured latency from an identified physical terrain impact. No spatial branch forecast or exact contact causation claim.",
+  "commands": "Exclude final emitted unheld command from held duration/clipping/step metrics. Report own and original .30-cap clipping/exceedance, actual applied bounds, exact clipping and prior-input identity. Clipping duration is descriptive, not proof of infeasibility or a gate requiring zero saturation.",
+  "decision": "INVALID_EVIDENCE if schema/clock/measurement-boundary/native-controller/reference/command integrity fails. Otherwise PASS_FIXED_BASELINE_SCREEN only if all primary performance gates, including final full-angular settling, pass in every one of nine cases. Any performance failure yields LIMITATIONS_REMAIN; no case/window exclusion or outcome tuning. All nine run regardless of performance.",
+  "threshold_qualification": "Fixed engineering demonstration preferences approved before new runs. Existing B060 eight−1 residual rotation is already known; this broader campaign is not blind discovery of that limitation. User visual acceptability and final stopping decision remain separate.",
+  "no_controller_tuning": true,
+  "no_hardware_claim": true
+}

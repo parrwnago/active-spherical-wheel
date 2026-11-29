@@ -1,0 +1,109 @@
+{
+  "definitions": {
+    "B_slew_limit_m_s2": 3.0,
+    "B_step_limit_m_s": 0.015,
+    "acceleration": "50ms root velocity difference with both endpoints in each window. Command finite differences are not robot acceleration.",
+    "acceptance": "All12 originalI91 performancechecks keptunchanged; pairedcontinuation checksseparate. No global/defaultpromotion.",
+    "angle": "Own native target and savedN target atmatchedphysicalclock, absolute tilt separate.",
+    "control_dt_s": 0.005,
+    "enabled_from_control_index": 4000,
+    "enabled_from_s": 20.0,
+    "exclude_terminal_unheld_from_command_step_and_exposure": true,
+    "expected_rows": 9001,
+    "full_stop_s": 45.0,
+    "initial_yaw_deg": 113,
+    "interpretation": "Diagnostic enabled after20s; configuration/load-and-preview-based persistent matching/feedback handoff thereafter, only total finalB output changed. Not a general adoption or stability proof.",
+    "iteration": "I-108",
+    "load_takeover_fraction": 0.05,
+    "no_outcome_tuning": true,
+    "no_restoration_before_end": true,
+    "paired_continuation": {
+      "B_held_step_bound_m_s": 0.015,
+      "event_geometric_peak_strictly_lower": true,
+      "final_peaks_no_worse": [
+        "goal_distance_m",
+        "xy_speed_m_s",
+        "total_angular_speed_rad_s"
+      ],
+      "no_new_I91_strict_failure": true,
+      "numeric_tolerance": 1e-09,
+      "whole_peaks_no_worse": [
+        "acceleration_50ms_3d_m_s2",
+        "absolute_tilt_deg",
+        "total_angular_speed_rad_s"
+      ]
+    },
+    "physical_observer_priorinput_exact_through_s": 20.0,
+    "physics_dt_s": 0.001,
+    "route": "straight",
+    "shaft_start_rad": -1.0,
+    "snapshots_s": [
+      19.995,
+      20.0,
+      20.43,
+      20.6,
+      20.605,
+      20.615,
+      20.925,
+      21.0,
+      24.0,
+      35.0,
+      43.0,
+      45.0
+    ],
+    "takeover_time_s": 0.12,
+    "upstream_all79_before_s": 20.0,
+    "windows": {
+      "before": [
+        0.0,
+        19.995
+      ],
+      "event": [
+        20.0,
+        24.0
+      ],
+      "final": [
+        43.0,
+        45.0
+      ],
+      "followup": [
+        24.0,
+        45.0
+      ],
+      "full": [
+        0.0,
+        45.0
+      ]
+    }
+  },
+  "iteration": "I-108",
+  "known_baseline": {
+    "bytes": 11033299,
+    "sha256": "ff77722bedf41b88dcee71e2a6e1e7b490ef6ae868682b6cc85b7a4661762473"
+  },
+  "new_arrays_opened": false,
+  "scope": "Prospective definitions and primary arithmetic; performance12unchanged, pairedcontinuationseparate.",
+  "sources": {
+    "results/baseline_trajectory_suite_20261128/evaluation/core.py": {
+      "bytes": 12582,
+      "sha256": "a3da29816ffc0cd93c1e13536ec105ef96345ac782d9b2b1e7007b6fb1dbb0a8"
+    },
+    "results/baseline_trajectory_suite_20261128/evaluation/definitions.json": {
+      "bytes": 3557,
+      "sha256": "2a85a0bd7cc2d81e9571f45130c2a4c29e42fedd5709f8adcaff84d3d13e737b"
+    },
+    "results/belt_handoff_continuity_20261129/evaluation/definitions.json": {
+      "bytes": 2031,
+      "sha256": "551968ddee914275df7980180982aedfeea51cc72f56dbb344a3c2382f448e21"
+    },
+    "results/belt_handoff_continuity_20261129/evaluation/evaluate.py": {
+      "bytes": 12071,
+      "sha256": "c86f10b6f662451205b0e8883a14457bb1d9e87a0bdf34299c21760b5249bda4"
+    },
+    "results/tangent_heading_routes_20261127/evaluation/metrics.py": {
+      "bytes": 24463,
+      "sha256": "ca4b71dc840c53f0bd59e38f60643500a3d1fb0bdab50d5ee062832cf130b4c1"
+    }
+  },
+  "utc": "2026-11-29T08:32:10.903398+00:00"
+}
