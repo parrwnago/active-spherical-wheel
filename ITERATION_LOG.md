@@ -7773,6 +7773,33 @@ Selectionsunchangedafteroutcomes; separateinputpathreceiptbindsvalidN+retryS.
 FindingsPDFstage01 preserved, stage02onlyimprovesresult-firstwording/spacing.
 No morephysics/defaultchange orclaimbothuserissuesaresolved.
 
+### I-97 — 2026-11-29 / proposed, existing-record clarification only
+
+**Question:** User suspects low speed/insufficient torque at the gap, and slope/
+belt motion in the straight151→69mm comparison. Separate insufficient requested
+escape effort, approach momentum and physical actuator capacity. No newphysics,
+raw-array reduction, controller implementation, parameters or acceptedfix.
+
+**Existing evidence:** Native eight+.9,35.4s desires21.48mm/s but barelymoves;
+appliedshaft/shelltorques[.03128,.05824,.21914]Nm below[1.5,.6,.6]. No clipping
+in native45sprefix. Two loadedrims andinactivebeltcommands. I94/I95earlierescape
+usesunchangedcaps butregresseslater. Same-statecap-onlyincrease withfixeddesign
+wouldnotchangecurrentcommand; strongerusefuleffort remainsplausible, notproven.
+
+**Proposed discriminator:** Separate smoothboundedadditionaljoint-rate tracking
+torque duringobservabletwo-rimstall, preservingposture/observer/hold/gains/path/
+caps. Freeze direction/amplitude/ramp/duration/safety/pairedcriteria before any
+trial. Measureusefultravelvsbodyrotation/slip/loadtransfer. Do not simultaneously
+raiseapproachspeed orcaps. This isnot implemented orrun.
+
+**Straight qualification:** Existing20.430–20.585referencecluster precedes first
+recordedbeltBpressure~20.615 inthistransfer; laterpressure andprecedingbeltcommands
+overlap. Provenupstreamreferencecontributiondoesnotexcludelaterbelt/terrainroles.
+Lastsolve5mspressuresarenotall1msforces orcausalshares. No belt-only or slope-only
+cause established; baselineandI95/I96rejectionsunchanged.
+
+**Evidence:** [I97 proposed diagnostic and sourced clarification](docs/iterations/2026-11-29/gap-drive-strength/README.md).
+
 ## Evidence preservation and reproduction
 
 Compact report/plot/test snapshots live outside ignored `results/`. The dated
