@@ -1,0 +1,20 @@
+{
+  "iteration": "I-111",
+  "variants": ["C", "P"],
+  "control_dt_s": 0.005,
+  "preview_lead_s": 0.5,
+  "preview_contrast_limit_deg": 2.0,
+  "time_constant_s": 0.08,
+  "max_rate_deg_s": 15.0,
+  "activation_time_s": 0.0,
+  "max_tilt_deg": 28.0,
+  "drive_reference_bounds": [20.0, 20.0, 20.0, 0.6, 0.6],
+  "rolling_preference_scale": [5.0, 5.0, 5.0, 0.3, 0.3],
+  "bounded_solver_tolerance": 1e-12,
+  "bounded_solver_max_iterations": 100,
+  "numerical_policy_validity": "Any bounded-solver failure invalidates declared coordination acceptance, even though the explicit clipped-reference fallback can keep the episode running. Bound activity/residual is separately reported and prevents an exact-rolling claim when nonzero.",
+  "scope": "C shapes the entire native current equivalent-contact lean and coordinates its minimal-up angular rate with current-contact rolling references. P adds only the bounded future-minus-current ideal-map terrain-tilt contrast before the SAME reference generator.",
+  "holding_scope": "Current observer normal/current inferred or dropout-held loads retain native holding torque, gain routing, vertical velocity rule and preview plane. No future holding torque or future contact/load state.",
+  "cache_scope": "USED rolling references/feedforward persist in native held cache and after_step nominal drive propagation. Raw incoming references are same-state/candidate-history diagnostic copies, not an independent native trajectory.",
+  "limits_scope": "15deg/s chart speed, 28deg tilt disk, 2deg contrast and20rad/s/.6m/s drive references are numerical study assumptions. Reference shaping and bounded least squares do not establish dynamic feasibility or stability. No additional acceleration/slew law."
+}

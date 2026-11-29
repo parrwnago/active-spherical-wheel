@@ -1,0 +1,63 @@
+{
+  "added_checks": [
+    "raw shaper target = disk28deg(native tilt + recorded contrast), with exact native target branch for zero contrast",
+    "P query times t and t+.5",
+    "C contrast/pair/query absence",
+    "projection and query metadata consistency"
+  ],
+  "existing_frozen_verifier_independent_map_checks": [
+    "P_nominal_current_station",
+    "P_nominal_future_station",
+    "P_current_analytic_bank_normal",
+    "P_future_analytic_bank_normal",
+    "P_map_tilt_difference_raw",
+    "P_map_tilt_difference_bounded"
+  ],
+  "future_normal_role": "Declared ideal analytic geometry along nominal reference; never future actual robot/contact/load data.",
+  "inputs": {
+    "results/coordinated_terrain_preview_20261129/campaign/bank_C/feature_rows.jsonl": {
+      "bytes": 97143664,
+      "sha256": "6eeeffcd012abf625dc6890cb6e1a4db02cf142473fae0af6dc4a5d712d24a9b"
+    },
+    "results/coordinated_terrain_preview_20261129/campaign/bank_C/outcome.json": {
+      "bytes": 850,
+      "sha256": "8db083f7d03a687b6051d8b7e51733424fb89add56dd6a03e0092aaa3511590a"
+    },
+    "results/coordinated_terrain_preview_20261129/campaign/bank_P/feature_rows.jsonl": {
+      "bytes": 100047291,
+      "sha256": "fb6ea8acdcc4e6770094c4f64eab7f5cfdbc5c7b5e424de15eb2686fe1de7fa8"
+    },
+    "results/coordinated_terrain_preview_20261129/campaign/bank_P/outcome.json": {
+      "bytes": 850,
+      "sha256": "d6b5b0b5b31b930ddcdddb2ae27be8613c75678a5b86839dc6d440246c911ff4"
+    },
+    "results/coordinated_terrain_preview_20261129/feature/settings.json": {
+      "bytes": 1734,
+      "sha256": "3b08e5ea6abb13ee5e26356a3c8e1cd32ab125ec37255c6402e806d7cbf7ff9b"
+    },
+    "results/coordinated_terrain_preview_20261129/protocol/frozen_stage01/protocol.json": {
+      "bytes": 39522,
+      "sha256": "f751bf829306347a9ddce4306e1e602e90fb49fb40a9a17c897b4121d6f34366"
+    },
+    "results/coordinated_terrain_preview_20261129/verification/registered_stage01/registration.json": {
+      "bytes": 10991,
+      "sha256": "3156b045c918c1f895160ee2d8ac9f4e2e8c3c9346ed49ae96d8ed069cbb2725"
+    },
+    "results/coordinated_terrain_preview_20261129/verification/verify.py": {
+      "bytes": 17446,
+      "sha256": "20edfff8712acaa0256afd6f8ffa6ac9abe001d71264fdd568735773df1e4422"
+    }
+  },
+  "iteration": "I-111",
+  "no_default_or_performance_gate_change": true,
+  "no_physics": true,
+  "own_numeric_JSONL_payloads_opened": false,
+  "scope": "Later targeted saved-data integrity only. Postfreeze and postsummary; known N/C/P outcomes already available to investigators. NOT a blind preregistration, performance-gate revision, tuning experiment, new controller or physical replay.",
+  "source": {
+    "results/coordinated_terrain_preview_20261129/analysis/map_math_check.py": {
+      "bytes": 7334,
+      "sha256": "8959103006f9f158b9d37a985f8cccdef1c47a7b9f94e131daa7f2998be6095e"
+    }
+  },
+  "tolerance": 1e-12
+}

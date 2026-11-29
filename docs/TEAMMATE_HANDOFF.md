@@ -6,11 +6,29 @@ The guide supplies the equations and presentation questions; this page explains
 the latest experiments, what to run and what remains unresolved.
 The [standalone ChatGPT context file](CHATGPT_CONTROL_CONTEXT.md) can be uploaded
 without the repository; it explains the selected pipeline, equations, boundaries,
-experiment history and common presentation questions through completed I-110
-(revision41).
+experiment history and common presentation questions through completed I-111
+(revision42).
 I-93 belt sensing remains a proposal, with no sensor implementation or test.
 
-**Latest I-110: the bank's early lateral control action is verified.**
+**Latest I-111: keep native after the ideal-preview comparison.**
+[Results, full/entry videos and four-page PDF](iterations/2026-11-29/coordinated-terrain-preview/README.md).
+Three fresh, matched 32.5 s bank runs compare N original, C shaped current
+tilt with coordinated angular/rolling references, and P the same C plus ideal
+terrain preview 0.5 s ahead. Lateral peaks are 28.913/43.204/68.303 mm; moving
+geometric RMS is 11.242/17.496/28.262 mm. All pass the original 12 absolute
+checks, including goal arrival and full-platform settling, in both attitude
+target views. P makes acceleration/tilt/angular-speed peaks lower but tracking
+worse; it fails the declared improvement and relative RMS guards. C also
+regresses. Neither is adopted. Original core code, observer, gains, caps and
+defaults remain unchanged; the selected architecture is native LQR/observer/FF.
+
+N reproduces all 50 prior bank arrays exactly. Independent reference, frame,
+rolling, map and input-chain checks pass; 3,327 report values agree. These
+are three physical episodes, not 3,327 tests. No camera/SLAM was simulated.
+This rejects one fixed reference interface, not all terrain perception. Park
+camera complexity for the final baseline and retain the negative iteration.
+
+**Prior I-110: the bank's early lateral control action is verified.**
 [Findings PDF, aligned plot and source](iterations/2026-11-29/bank-entry-diagnosis/README.md).
 This uses the three existing native I109 recordings; no new physical test or
 controller change. At7s loadedbeltA is commanded23.359mm/s along a direction
@@ -23,7 +41,7 @@ This separates whole-robot translation from posture-related motion, not their
 causal shares. Keep native and cameras parked. A coupled balance/rolling
 reference change needs a separate experiment; earlier rate-only failures remain.
 
-**Latest physical I-109: native baseline succeeds on flat, ramp and cross-bank fixtures.**
+**Prior I-109: native baseline succeeds on flat, ramp and cross-bank fixtures.**
 [Three videos, controlled geometry and all six results](iterations/2026-11-29/simple-terrain-handoff/README.md).
 Native N versus the B-only smoother S0 runs the same1.2m straight line from
 flat ground through a6deg ramp/bank and onto flat ground, then holds10s.

@@ -1,0 +1,144 @@
+{
+  "iteration": "I-111",
+  "maps": [
+    "bank"
+  ],
+  "variants": [
+    "N",
+    "C",
+    "P"
+  ],
+  "start_xy_m": [
+    0.0,
+    0.0
+  ],
+  "goal_xy_m": [
+    1.2,
+    0.0
+  ],
+  "heading_deg": 0.0,
+  "shaft_start_rad": -1.0,
+  "initial_yaw_deg": 0.0,
+  "control_dt_s": 0.005,
+  "physics_dt_s": 0.001,
+  "expected_complete_rows": 6501,
+  "start_s": 1.0,
+  "moving_end_s": 22.5,
+  "end_s": 32.5,
+  "final_start_s": 30.5,
+  "markers_x_m": [
+    0.25,
+    0.45,
+    0.75,
+    0.95
+  ],
+  "practical_screen": {
+    "moving_geometric_rms_m": 0.05,
+    "moving_geometric_peak_m": 0.15,
+    "moving_timed_rms_m": 0.075,
+    "full_timed_peak_m": 0.25,
+    "native_up_peak_deg": 10.0,
+    "native_up_rms_deg": 3.0,
+    "absolute_tilt_peak_deg": 25.0,
+    "planar_speed_peak_m_s": 0.5,
+    "acceleration_50ms_3d_peak_m_s2": 8.0
+  },
+  "settling": {
+    "goal_distance_m": 0.02,
+    "xy_speed_m_s": 0.02,
+    "native_up_error_deg": 2.0,
+    "absolute_tilt_deg": 15.0,
+    "total_angular_speed_rad_s": 0.05,
+    "historic_world_z_speed_rad_s": 0.05,
+    "required_final_span_s": 2.0,
+    "hold_dwell_s": 2.0
+  },
+  "windows_s": {
+    "whole": [
+      0.0,
+      32.5
+    ],
+    "moving": [
+      1.0,
+      22.5
+    ],
+    "reference_terrain": [
+      5.916666666666667,
+      17.583333333333332
+    ],
+    "after_reference_terrain": [
+      17.583333333333332,
+      22.5
+    ],
+    "goal": [
+      22.5,
+      32.5
+    ],
+    "final": [
+      30.5,
+      32.5
+    ],
+    "prebank_clock": [
+      0.0,
+      5.916666666666667
+    ],
+    "focus": [
+      5.0,
+      13.0
+    ]
+  },
+  "position_geometry": "Exact distance to finite straightsegment[0,0]\u2192[1.2,0]. Signedcross=worldY; signedalongclock=worldX\u2212referenceX.",
+  "reference_markers": "TimesreferenceXreachesfixeda,b,c,d; actualwheelcentreXcrossingsreportedseparately. Neitherisverifiedcontactonset/impactlatency.",
+  "contact": "DominantfamilyargmaxandnormalizedloadshareTVdiagnostics; preservebothrims/multicontactqualification. Truthdiagnosticonly.",
+  "force": "Sumalladmittedrawcontactforcesincludingzero-normalnonzerotangent. Reportnormal/tangentand signedworldX/Y sampledforce*1ms; notexactsolverimpulseoractuatorcausalshares.",
+  "command": "Onlyheldrows for commandsteps/exposure; terminalnewcommandunheld. Torque(Nm) versus beltspeed(m/s) separated. Actualpriorinputchain mandatory.",
+  "application_gate_scope": "Same12absoluteI91applicationperformancecriteria, declarednewrouteclock. ThisisnewfixturecampaignnotoldMarsparity; noautomaticadoption.",
+  "comparison": "Nall50I109nativefieldsbyte-exact; CvsNcombinesreference shapingandcoordination; PvsCisolatesdeclaredmapcontrast. Allfull32.5s/censoredfailuresreported; noautomaticadoption.",
+  "physical_terrain": "All3same.010mtrianglemesh,visual[-.3,1.5,-.4,.4],physical[-.6,1.8,-.7,.7]; rampcenterlinegrade<=6degflat\u2192raisedflat; bankcrossslope<=6degbutresultantslopeincludesoff-centerlongitudinaltwist. NoMarsrocks/frictionpatches/TERRAINholes; robot hemisphereequatorialgap/seamunchanged.",
+  "no_default_change": true,
+  "model_qualification": "Analyticmirror/evaluate andphysical10mmfacetsdiffer; staticcorridor\u00b1.15height/normal/curvatureauditseparate. ActualDARTcontactnormals/forcesdiagnostictruth, notanalyticplane.",
+  "reference_qualification": "Originalnative_up_error_deg usesactualbodyversusUSEDdesired reference; parallelraw-current-native target angle/applicationview andsavedNtargetangle reported separately. NominalpathXY/velocity/accelerationunchanged; avoidmovingtargetsuccessclaim.",
+  "terrain_access": "C none. P onlydeclaredidealmapcontrast fromanalyticfixture atnominalcurrent/futureXY, notactualcontacttruth/futureforce. Normaldiffersfromphysicalfacets. Nativeobserver/gains/currentholding/verticalvref unchanged.",
+  "status": "FINAL",
+  "paired_hypothesis": {
+    "P_vs_N_cross_peak_reduction": 0.2,
+    "P_vs_C_cross_peak_reduction": 0.1,
+    "windows": [
+      "moving",
+      "whole"
+    ],
+    "full_recording_required": true,
+    "scope": "Pbenefitrequiresbothrelativecomparisons; CversusNdescriptive diagnostic, noautomaticpromotion."
+  },
+  "continuation_guard": {
+    "all_12_absolute_checks_must_pass": true,
+    "numeric_tolerance": 1e-09,
+    "whole_peak_multiplier": 1.1,
+    "whole_peak_keys": [
+      "acceleration_50ms_3d_m_s2",
+      "absolute_tilt_deg",
+      "total_angular_speed_rad_s"
+    ],
+    "moving_RMS_multiplier": 1.05,
+    "moving_RMS_keys": [
+      "geometric_error_m",
+      "timed_error_m"
+    ],
+    "final_additive_margins": {
+      "goal_distance_m": 0.002,
+      "xy_speed_m_s": 0.002,
+      "total_angular_speed_rad_s": 0.005
+    },
+    "scope": "PrephysicsI111engineeringmargins, nothardwarefacts. Preserveoriginalabsolutecriteria; marginsdo notrelax12thresholds.",
+    "absolute_views_required": [
+      "used",
+      "raw_current_native"
+    ]
+  },
+  "feature_roles": {
+    "N": "OriginalI109baseline",
+    "C": "Nativeobserver-derivedtilt\u2192TiltReference(tau=.08s,maxrate15deg/s), coordinatedfullangularvelocity and\u03a9\u00d7rrolling allocation; noidealterrain.",
+    "P": "SameCplusidealmapfuture-minus-currenttiltcontrast atnominalroute(t+.5)versus(t), normbounded2deg; retainsnativecontact/rimoffset."
+  },
+  "conditional_allocation": "UnconstrainedLSunlessdrivejointreferencesexceed20rad/s orbeltspeedrefs.6m/s; boundedLSwhenneeded, explicitvelocityresidual. Coordinationisnotdynamicfeasibilitycertification."
+}

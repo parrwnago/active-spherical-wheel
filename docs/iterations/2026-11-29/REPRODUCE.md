@@ -1,4 +1,4 @@
-# Reproducing I-99–I-110
+# Reproducing I-99–I-111
 
 Run commands from the repository root. Use a new output directory for every
 repeat. Do not overwrite a sealed run, regenerate its registration or describe
@@ -7,6 +7,75 @@ a current-source repeat as the historical experiment.
 **Recorded simulator:** Gazebo Harmonic(gz-sim8.10.0), DART6.19.5 via
 gz-physics7.5.0 with ODE collision. Older prose calling this backend Classic
 is a label error; the sealed experiments and results are unchanged.
+
+## I-111: closed ideal-preview bank comparison
+
+[Design, results, PDF and videos](coordinated-terrain-preview/README.md) preserve
+exactly three new episodes, N/C/P. Restore the executed protocol source and its
+registered dependencies at original repository-relative paths in a separate
+checkout, plus the bound inputs and simulator environment. The source archive
+distinguishes executed source from development/later analysis/curation source.
+The dense archive is
+`results/I111-coordinated-terrain-preview-full-evidence-20261129.tar.gz`.
+It includes 42 external registered input files separately (old bank baseline,
+gain data, validated meshes/plugins); it does not recreate the environment or
+entire older campaigns. The reading ZIP alone is insufficient.
+
+Use frozen protocol stage01, primary/independent/comparison completed stage01,
+and full/focus media stage01. Do not rerun registration over closed folders.
+This checks frozen bindings without a physical trajectory:
+
+```bash
+env -u PYTHONPATH -u LD_LIBRARY_PATH -u LD_PRELOAD \
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  build/tools/bin/micromamba run -p build/gazebo-env python \
+  results/coordinated_terrain_preview_20261129/runner/run_case.py \
+  --protocol results/coordinated_terrain_preview_20261129/protocol/frozen_stage01/protocol.json \
+  --job bank_N --preflight-only
+```
+
+Reduce saved recordings with the independent verifier first, then bind its
+closed report into primary scoring. These commands do not simulate dynamics
+and refuse existing output directories:
+
+```bash
+env -u PYTHONPATH -u LD_LIBRARY_PATH -u LD_PRELOAD \
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  build/tools/bin/micromamba run -p build/gazebo-env python \
+  results/coordinated_terrain_preview_20261129/verification/verify.py \
+  --campaign results/coordinated_terrain_preview_20261129/campaign \
+  --output results/reproduce_i111_independent
+
+env -u PYTHONPATH -u LD_LIBRARY_PATH -u LD_PRELOAD \
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  build/tools/bin/micromamba run -p build/gazebo-env python \
+  results/coordinated_terrain_preview_20261129/evaluation/evaluate.py \
+  --campaign results/coordinated_terrain_preview_20261129/campaign \
+  --verification-report results/reproduce_i111_independent/report.json \
+  --output results/reproduce_i111_primary
+
+.venv/bin/python results/coordinated_terrain_preview_20261129/verification/compare.py \
+  --primary results/reproduce_i111_primary/report.json \
+  --independent results/reproduce_i111_independent/report.json \
+  --output results/reproduce_i111_comparison
+```
+
+For a separately authorized physical repeat, run serially with new directories:
+N with `--run --output results/new_i111_campaign/bank_N`; then C with
+`--native results/new_i111_campaign/bank_N --run --output results/new_i111_campaign/bank_C`;
+then P with that same `--native` and
+`--current results/new_i111_campaign/bank_C --run --output results/new_i111_campaign/bank_P`.
+Use the matching `--job bank_N/bank_C/bank_P` and same protocol/environment
+prefix above. Each new result must pass its own source/input and prefix checks.
+Do not relabel a changed source/setting/gate as this historical comparison.
+
+The later map-math supplement uses fixed registration/output paths: run its
+`register` then `run` actions only in a separately restored checkout where
+those supplement stages are absent. It is explicitly post-summary integrity
+checking, not blind registration or a new physical test. Original 12 absolute
+checks, both attitude-target views, full-platform rotation, and the additional
+predeclared paired criteria remain unchanged. All three complete/pass absolute
+checks; C/P are rejected for regressions relative to native.
 
 ## I-110: saved bank-entry diagnosis, no new physical episode
 

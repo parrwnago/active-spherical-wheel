@@ -1,0 +1,15 @@
+{
+  "iteration": "I-111 independent verification",
+  "scope": "Independent inherited I109 application arithmetic plus current-state reference/frame/contact-point kinematics. No controller/policy import or dynamics/observer update.",
+  "cases": ["bank_N", "bank_C", "bank_P"],
+  "windows_s": {"whole": [0.0,32.5], "focus": [5.0,13.0], "prebank_clock": [0.0,5.916666666666667], "final": [30.5,32.5]},
+  "tolerances": {"recorded_identity":1e-11,"point_jacobian":1e-10,"world_body_rate_rad_s":3e-8,"rotation_matrix":1e-10,"reference_up_derivative":3e-8,"allocation_KKT":2e-7},
+  "reference_rate": "Independent central Rodrigues derivative along theta_dot, epsilon1e-6s; remove spin parallel desired-up in equilibrium frame, rotate to world, then ACTUAL body frame. Check updot=omega_world×up. Carried yaw is intentionally excluded, so full quaternion derivative equality is NOT asserted.",
+  "rolling": "Recompute MJC point translational Jacobians from recorded state/body/point, belt axis from recorded geometry rotation. RHS=-nominal_vXY-J_bodyrot*omega_body. Compare supplied matrix/rhs/drive residual. Conditional bounded LS checked by box KKT; no exact zero residual claim under limits or inconsistent multi-contact.",
+  "native": "All50 fresh N precision arrays byte-exact to immutable I109 bank_N; C/P current-state/observer/prior input initially equal. C/P all nonmetadata fields exact before first nonzero map contrast; state/observer/prior equal at contrast row, new references may differ.",
+  "attitude_views": "Same original12absolute limits independently evaluated on USED target and same-state raw-current-native target. Saved-N desired angle is separate diagnostic.",
+  "command": "Direct recorded requested→clip→applied equality; regrouped component ledger checked close1e-11. Actual previous-input/heldsubsteps verified, terminal command unheld.",
+  "boundaries": "N/C no map online; P separate declared ideal-map provider only, old blanket no_truth_or_terrain flag false. Native original output/feedback policy true onlyN. Current observer/sensed contact/holding/gains preserved per runner guards; never conflate candidate declared validity with native output unchanged.",
+  "tests": ["minimal_up_world_actual_body_frame_and_spin", "MJC_body_plus_internal_joint_point_velocity", "box_constrained_KKT_active_signs"],
+  "physics_episodes": 0
+}

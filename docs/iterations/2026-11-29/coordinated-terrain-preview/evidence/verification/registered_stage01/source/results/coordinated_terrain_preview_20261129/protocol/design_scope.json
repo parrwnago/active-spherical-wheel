@@ -1,0 +1,38 @@
+{
+  "iteration": "I-111",
+  "utc": "2026-11-29T10:49:26.671437+00:00",
+  "status": "authorized design before new physical outcomes; implementation/contracts/freeze/preflight must precede rootGO",
+  "cases": [
+    "bank_N",
+    "bank_C",
+    "bank_P"
+  ],
+  "fixture": "Immutable I109 bank, phase\u22121rad/yaw0/freeheading, common1.2m+x path .06m/s,32.5s with stop22.5/hold10",
+  "native": "Same original LQR/gain bank/momentumobserver/currentholding/rolling120mslocalpreview; operatingcaps1.5/.6/.6Nm/.6/.6m/s;Nmustmatchall50I109precisionarrays",
+  "C": "Native current observer-derived tilt passed through existing TiltReference cascade tau.08s/maxrate15deg/s/activation0, FULL angularreference coordinated with current-inferred-record rollingRHS including bodyrotation; no idealmap",
+  "P": "Same C plus ideal known-map future-minus-current tiltcontrast along NOMINAL route(t+.5,t), contrastnorm<=2deg, whole native tilt disk<=28deg; no futurephysicalstate/contact/load",
+  "map_boundary": "P diagnostic idealterrain geometry only, not depth-camera capture/visibility/SLAM; old blanket no_truth_or_terrain flag falseP with separate declared information guard. Current normal/holding/gain/contact routing remain observer-derived.",
+  "scope_qualification": "Kinematically coordinated/shaped references, not a certified dynamically feasible trajectory optimizer or a full rotor/torque-speed model. C\u2212N combines shaping andcoordination; P\u2212C isolates extra preview on that shared method.",
+  "reference_limits": {
+    "joint_rad_s": 20.0,
+    "belt_m_s": 0.6,
+    "fallback": "Nativepreference-scaled bounded least squares ONLYifunconstrainedresult exceedslimits; residual/boundactivity logged, exactrollingidentity notclaimedwhenlimitsactive"
+  },
+  "primary": "P, C diagnostic only. No automatic controller/default adoption.",
+  "benefit": {
+    "P_vs_N_whole_and_moving_abs_cross_peak_ratio_max": 0.8,
+    "P_vs_C_whole_and_moving_abs_cross_peak_ratio_max": 0.9
+  },
+  "guards": {
+    "original12absolute": "UNCHANGED I109 thresholds on fixed routeclock and final30.5\u201332.5, used AND rawcurrentnative attitudeviews",
+    "whole_50ms_accel_abs_tilt_full_angular_peaks_ratio_max_vs_N": 1.1,
+    "moving_geometric_and_timed_RMS_ratio_max_vs_N": 1.05,
+    "final_goal_max_allowance_m_vs_N": 0.002,
+    "final_XY_speed_max_allowance_m_s_vs_N": 0.002,
+    "final_full_angular_max_allowance_rad_s_vs_N": 0.005,
+    "note": "Predeclared engineering margins, not measured hardware. Also require originalabsolute limits. Fullwindowcross prevents hiding departurebeforebank. Pre-entry0\u2192nominalx=.25 crossing5.9166667 descriptive, not contactonset."
+  },
+  "media": "Full0\u201332.5 threepanels2x andfocus5\u201313 threepanels1x; samephysicalmesh/clock, no outcome-selected windows",
+  "execution": "Exactly3freshserialepisodes N thenC thenP, no tuning/retry/newarms afteroutcomes; retain incomplete/falls/setupfailures with explicitphysical-vs-postprocessingstatus",
+  "prior_trials": "I85extra mappedlean andI87/I88rate-only failures preserved. Newmethod changes fullangular+rollingrefs together, not merely rate/lead parameterretuning."
+}

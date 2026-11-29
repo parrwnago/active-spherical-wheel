@@ -1,6 +1,6 @@
 # Active spherical wheel: standalone context for another ChatGPT
 
-**Revision 41 — 29 November 2026, through completed I-110.** The selected controller
+**Revision 42 — 29 November 2026, through completed I-111.** The selected controller
 architecture remains the original native N. The 0.30 m/s belt-cap setup is the
 reference baseline; I-82's 0.60 m/s operating-cap variant is the leading
 experimental capacity setting after passing the current case's comparison.
@@ -9,7 +9,24 @@ This is a study and discussion
 document, not a claim that every retained experiment is part of the operating
 controller. It is intended to remain useful without access to the repository.
 
-**Latest I-110: the bank transient includes early commanded belt motion.**
+**Latest I-111: ideal terrain preview made motion smoother but tracking worse.**
+Three fresh 32.5 s Gazebo Harmonic/DART bank runs compare original N, C with
+shaped current tilt and coordinated angular/rolling references, and P with
+the same method plus a bounded ideal-map 0.5 s future-minus-current tilt
+contrast. N reproduces all 50 I109 arrays exactly. All three pass the original
+12 absolute checks in both used-target and same-state raw-native-target views,
+including goal arrival and final full-platform rotation settling.
+
+Lateral peaks N/C/P are 28.913/43.204/68.303 mm; moving geometric RMS is
+11.242/17.496/28.262 mm. P lowers peak acceleration, tilt and angular speed,
+but fails both the improvement criterion and relative RMS tracking guards.
+C also regresses. Keep native; do not adopt either candidate or build cameras
+on this evidence. Independent policy/map/frame checks pass, and 3,327 metric
+comparisons agree. One fixed reference method failed; this does not disprove
+terrain mapping generally or show the native excursion is unavoidable.
+Section 53 gives the policy, evidence and limits. No core/default/gain change.
+
+**Prior I-110: the bank transient includes early commanded belt motion.**
 Saved-data diagnosis of all3native I109 cases, no new physics/controller/sensor.
 At7s loadedbeltA requests+23.359mm/s versusrolling-only−.0277mm/s. Its surface
 direction corresponds to about−23.356mm/s downhill rootY motion under a
@@ -27,10 +44,10 @@ not causal percentages. The robot translates and reorients while largely
 following its balance reference. All normal/holding/rolling/load reconstruction
 checks pass; no clipping. Independent analytic/MuJoCo kinematics and selected
 force/frame/command checks agree. Section52 explains the timing and limits.
-Keep LQR/momentumobserver/feedforward and park cameras. Coordinated balance/
-rolling reference consistency is a future hypothesis, not an implemented fix.
+I110 retained LQR/momentumobserver/feedforward and parked cameras. Its proposed
+coordinated balance/rolling experiment is now completed and rejected in I111.
 
-**Latest physical I-109: the native baseline passes three simple controlled maps.**
+**Prior I-109: the native baseline passes three simple controlled maps.**
 Six fresh32.5s Gazebo Harmonic/DART recordings compare native N and I108's
 B-only smoother S0 enabled from time0 on flat, uphill ramp and cross-bank.
 All use the same1.2m straight+x reference at.06m/s, shaft−1rad/yaw0/free
@@ -4138,3 +4155,88 @@ Original I109 data/bundles remain unchanged, with new audit evidence separately
 archived and original dense inputs bound to their existing archive.
 
 [Findings PDF, timeline, source and reproduction](iterations/2026-11-29/bank-entry-diagnosis/README.md).
+
+## 53. I-111: ideal preview through coordinated references — completed negative result
+
+Following I110, the user suggested four surrounding depth cameras and terrain
+memory to prepare for a bank before reaching it. Rather than add perception
+first, test one control interface with ideal known geometry. Exactly three
+serial Gazebo Harmonic/DART recordings use I109's immutable 10 mm bank mesh,
+same 1.2 m +x route at 0.06 m/s, phase −1 rad, yaw 0/free heading, 5 ms control,
+1 ms physics, 0.6 m/s operating belt caps and original gains/observer. Each
+finishes 32.5 s, including a 10 s goal hold. No retries or outcome tuning.
+
+N is native and reproduces all 50 I109 bank arrays byte exactly. C shapes the
+whole observer-derived native desired tilt with the existing two-stage filter
+(tau 0.08 s, rate limit 15 deg/s, activation 0, tilt disk 28 deg), then supplies
+its angular-rate reference to both LQR velocity feedback and rolling contact
+kinematics. C therefore combines shaping, approximately 0.16 s cascade lag,
+and coordination; it is not an isolated test of coordination alone.
+
+P adds ideal-map future-minus-current terrain-only tilt contrast along the
+nominal reference at t+0.5 s versus t, bounded to 2 deg before the same shaper.
+It preserves the current equivalent-contact/rim contribution. Current inferred
+support still supplies gain routing, holding compensation and vertical motion;
+future slope is not used as current holding torque. No camera/SLAM, future
+actual robot state, contact load or physical contact truth enters control.
+The analytic map differs slightly from triangulated physical facets. C/P
+histories match in all 49 compared precision arrays for 1,084 rows before
+nonzero preview contrast at 5.420 s (the differing no-map flag is excluded),
+including physical/observer/prior-input state at activation.
+
+Desired-up angular motion excludes carried actual yaw derivative and is
+expressed in the actual body frame. With current inferred contact Jacobians,
+the reference allocation includes body rotation:
+`M_drive * drive_ref = -v_ref_xy - J_rotation * omega_ref_body`.
+Use native drive preferences and conditional bounded least squares only if
+unconstrained joint 20 rad/s or belt 0.6 m/s reference limits would be exceeded.
+These are assumed study limits. This is kinematic reference coordination,
+not constrained LQR, dynamic trajectory optimization or a motor torque-speed
+model. In fact no fallback, active bound, solver failure or clipping occurs.
+C/P still have 226/95 nonzero rolling residual rows (>1e-8 across 6,501 rows).
+These are compatibility residuals, not measured slip or physical causal shares;
+N's zero residual field is a no-new-allocator sentinel.
+
+| Metric | N | C | P |
+|---|---:|---:|---:|
+| Whole and moving lateral peak (mm) | 28.913 | 43.204 | 68.303 |
+| Moving geometric RMS (mm) | 11.242 | 17.496 | 28.262 |
+| Moving timed RMS (mm) | 13.779 | 23.180 | 29.454 |
+| Whole 50 ms acceleration peak (m/s²) | 1.902 | 1.744 | 1.124 |
+| Whole absolute tilt peak (deg) | 7.145 | 8.207 | 5.980 |
+| Whole full angular-speed peak (rad/s) | 0.44610 | 0.42766 | 0.31388 |
+| Final 2 s maximum goal distance (mm) | 0.311 | 1.584 | 0.988 |
+| Final 2 s maximum full angular speed (rad/s) | 0.006817 | 0.021073 | 0.011377 |
+
+All pass the original 12 absolute checks, including path/balance/arrival and
+full-platform rotation settling, in both USED-target and same-state raw-native
+target views. The latter means native target at each candidate's own state and
+history, not another physical rollout. Nevertheless P's lateral peak is 136.2%
+worse than N and 58.1% worse than C, failing the predeclared 20%/10% reductions.
+Both candidates fail relative tracking-RMS guards; C also fails relative tilt
+and final-angular guards. Those relative failures do not mean absolute settling
+failed. P reduces some motion peaks while worsening tracking; do not adopt it.
+
+Pre-entry nominal-window peaks are only 1.124/1.558/1.558 mm, and whole-window
+scoring counts preparation motion. The nominal 5.916667 s marker is not actual
+contact onset. Descriptive held-start exposure can extend to 5.920 s; it is not
+a delay estimate. Independent policy/frame/Jacobian/LS/map checks pass; 3,327
+metric comparisons agree within 2.84e-14. A later post-summary shaper/clock
+integrity supplement passes without changing performance gates. Actual used
+inputs are verified through plant, mirror and next observer interval.
+
+Feature 8, runner 14 and independent analytic 3 focused contracts passed in
+separate scopes; earlier repeats overlap. Static 476 scalar/model/Jacobian
+checks are not 476 tests. Setup errors and their prephysics corrections remain
+visible. No full-repository suite claim. Videos contain the full run at 2x and
+fixed 5–13 s at 1x, with matched clocks and actual terrain mesh. Four PDF source
+PNGs were visually reviewed; PDF structure, not rasterized PDF, was checked.
+
+Keep native LQR/momentum observer/inferred-contact feedforward and the existing
+120 ms local-plane drive preparation. Park cameras for the final baseline.
+This rejects one fixed method on one bank/configuration, not terrain mapping
+generally. It does not establish a unique cause or prove native's 29 mm
+excursion unavoidable. Better dynamically planned posture and travel remain a
+future possibility; no additional tuning or physical run is claimed here.
+
+[Fixed design, reports, full/entry videos, PDF and reproduction](iterations/2026-11-29/coordinated-terrain-preview/README.md).

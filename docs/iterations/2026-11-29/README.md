@@ -4,7 +4,24 @@
 inputs are tracked, which dense archives are local, and how to repeat numeric
 checks or launch a new comparison without overwriting prior evidence.
 
-**Latest I-110: bank departure includes early loaded-belt control action.**
+**Latest I-111: known terrain plus this preview method did not improve tracking.**
+[Completed comparison, two videos and four-page PDF](coordinated-terrain-preview/README.md).
+Exactly three new 32.5 s bank runs: N original; C shapes current observer tilt
+and coordinates angular/rolling references; P adds bounded ideal-map contrast
+at nominal t+0.5 s versus t. Lateral peaks are 28.913/43.204/68.303 mm, with
+moving geometric RMS 11.242/17.496/28.262 mm. All pass the original 12 absolute
+checks in both attitude-target views, including goal arrival and rotation
+settling. P lowers acceleration, tilt and angular-speed peaks, but increases
+tracking error. Its benefit and relative RMS criteria fail. Keep native.
+
+The presentation lesson is that advance geometry still needs a suitable
+dynamic control interface. This particular kinematic coordination/shaping
+method failed; it does not establish that cameras cannot help. No camera/SLAM
+was simulated. N reproduces all 50 original bank arrays exactly; independent
+policy/map/frame checks pass and 3,327 metric comparisons agree. Preserve
+failed setup stages and the unsuccessful candidates. No defaults changed.
+
+**Prior I-110: bank departure includes early loaded-belt control action.**
 [Four-page PDF, aligned timeline and evidence](bank-entry-diagnosis/README.md).
 The same three native I109 recordings are diagnosed without new physics or a
 controller change. At7s loadedbeltA requests+23.359mm/s, almost entirely LQR
@@ -22,14 +39,13 @@ Independent COM/force/timing/frame checks agree, with failed analysis setup
 stages preserved. Present observation, mechanism hypotheses and untested fixes
 separately. The original I109 acceptance results below remain unchanged.
 
-**Proposed I-111, not run:** the user reconsiders four-view elevation mapping
-for advance balance preparation. First establish the value of known upcoming
-geometry through coordinated wheel/lean references, including any pre-entry
-motion cost; then reuse the existing map pipeline. I84/I85 did not establish
-a general failure of mapping. This is future work, with no new controller,
-camera trial or baseline adoption.
+**I-111 proposal history:** the user reconsidered four-view elevation mapping
+for advance balance preparation. The completed ideal-information test above
+preceded any new camera work and counted pre-entry motion. I84/I85 and I111
+reject specific interfaces, not mapping in general. The original proposal,
+fixed protocol and later negative result remain separately recorded.
 
-**Latest physical I-109: controlled flat/ramp/bank tests favor keeping native.**
+**Prior I-109: controlled flat/ramp/bank tests favor keeping native.**
 [Completed six-case comparison and three videos](simple-terrain-handoff/README.md).
 At the user's request, replace the rough Mars map with a flat control, a6deg
 longitudinal ramp ending on a raised flat plateau, and a0→6→0deg cross-bank.

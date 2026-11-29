@@ -1,0 +1,37 @@
+{
+  "iteration": "I-111",
+  "status": "FINAL",
+  "cases": [
+    "bank_N",
+    "bank_C",
+    "bank_P"
+  ],
+  "products": [
+    {
+      "name": "full",
+      "physical_window_s": [
+        0.0,
+        32.5
+      ],
+      "playback_speed": 2.0,
+      "fps": 20,
+      "physical_step_s": 0.1
+    },
+    {
+      "name": "focus",
+      "physical_window_s": [
+        5.0,
+        13.0
+      ],
+      "playback_speed": 1.0,
+      "fps": 20,
+      "physical_step_s": 0.05
+    }
+  ],
+  "panels": "Three horizontally aligned N/C/P, samephysicalclock/worldupcamera/physicalmesh; exactrecordedposes, blankcensoredarms.",
+  "terrain": "UseactualrunphysicalOBJ; retainalltoptriangles; display-onlyskirtsbelowground. NooldMarsreuse.",
+  "selection": "Fixedfullandfocus, nooutcomechosenwindows/cuts. Selectedphysicalframes0/1/5/6/7/8.7/10.5/13/22.5/30.5/32.5 asavailableonfixedgrid.",
+  "captions": "Physicaltime; actualcrossY(mm),alongX(m), nominalpatherror, ownusedtargeterror/absolutetilt/fullangularspeed, actualandinferredsupport; C/P referencecurrentversusleadangle/rate; exactunits.",
+  "no_dynamics": true,
+  "roles": "C observercurrenttiltshaping+coordination, noidealquery; P sameCplusbounded.5sfuture\u2212currentidealmaptiltcontrast. Nnative."
+}

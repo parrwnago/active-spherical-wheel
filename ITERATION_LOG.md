@@ -8920,6 +8920,166 @@ Its rocker-supported multiwheel base and stabilized gimbal differ from this
 single-wheel balancing system; it is a mapping reference, not validation of
 the proposed balance transition or proof of a four-camera implementation there.
 
+### I-111 authorized design — 2026-11-29 / ideal preview before cameras
+
+User authorizes best project next step. Implement one controlled bank study,
+not a new camera pipeline: N native, C coordinated current-information refs,
+P sameC plus ideal known-terrain preview. Same immutable I109 bank/straight
+route32.5s/−1rad/yaw0/freeheading/caps/gains; full1ms trace. FreshN mustmatch
+all50original I109precisionarrays. Each candidate keeps current observer,
+contact/gain routing, holding compensation and original LQR matrices.
+
+C sends native observer-derived rawtilt through existing TiltReference cascade
+tau.08s/max15deg/s/activation0 and coordinates its whole body angular-rate
+reference with the rolling allocation's bodyrotation contact velocity. P adds
+future-minus-current ideal-map tilt contrast at NOMINAL route(t+.5,t), capped
+at2deg, before the same shaper. Whole native28deg tilt disk retained. Preserve
+equivalent-contact/rim offset rather than replacing it by mesh-facet normal.
+C contains shaping+coordination (~.16s cascade lag), so C−N does not isolate
+coordination alone. P−C tests preview on the same method. Ideal map is explicit
+simulator geometry access, not camera/SLAM or future-state/load prediction.
+
+Currentholding/normal/verticalvelocity/gain still use observer support. Rolling
+uses current inferred points with RHS including Jrot*Omega_body. Conditional
+native-preference boundedLS fallback only if20rad/s joint/.6m/s belt references
+would exceed study limits; residual/bound activity remain visible. This is a
+kinematically coordinated reference test, not certified dynamic feasibility,
+hard constrained LQR or a validated motor torque-speed model. Native gains,
+core source/defaults and prior negative trials remain unchanged.
+
+PrimaryP requires20%lower full/moving lateral peaks vsN AND10%lower vsC.
+All12I109absolute thresholds unchanged for used andraw-current-native target
+views, including full-platform finalrotation. Additional predeclared margins:
+whole acceleration/tilt/angularpeaks<=1.10N; movinggeometric/timedRMS<=1.05N;
+finalgoal<=N+2mm, XYspeed<=N+2mm/s, fullangular<=N+.005rad/s, alsooriginal
+absolute bounds. These are newstudy engineering choices, not hardwarefacts
+or retrospective revisions of old gates. Pre-entry to nominalstation5.9167s
+andwholepath errors counted; no movingerror earlier tohide failure. Earlier
+unfrozen infinitesimal-nonregression draft superseded before new outcomes.
+
+Exactly3freshserialepisodes after source/contracts/registration/actualenv
+preflight androotGO, no automatic retry/tuning/newarms. Candidate native-only
+identity flags musttruthfullyfalse where refs/output differ; P old no-mapflag
+false with separate declared-information guard. Raw andusedrefs/commands/cache
+and actualinput propagation audited. Fixed full2x/focus5–13s1x threepanelvideos.
+Statusimplementation; no new physical result yet. Scope at
+`results/coordinated_terrain_preview_20261129/protocol/design_scope.json`.
+
+### I-111 prephysics closure — 2026-11-29 / three fixed runs released
+
+Approved feature8focused contracts, final runner14 and independent3analytic
+contracts pass in canonical environment. Earlier feature8 repeats andrunner
+11/12/13 stages overlap; do notadd them orcall this the fullrepo suite.
+Reference/model integration smoke binds74sources/5inputs, issues exactlyone
+nativecommand eachN/C/P andguards allphysics/design-stepping entrypoints.
+Capturedinitial trim/gain seed is explicitly reused, not independentdesign
+validation. N matcheswithin1e−12 (largestqpos1.39e−17,command2.03e−22);
+C/Pzero-contrastcommands/referencesbyteexact. No physicalsteps inthissmoke.
+
+Static named-model476scalar/topology/Jacobian checks pass, not476tests.
+Two XML paths were initially ambiguous; controller mirror includes anextra
+terrain-contactbody/geom versusGazebo mirror, shiftingnumericIDs. Preserve
+staticstages01/02 andfix explicitpaths/name-basedrobotchecks instage03.
+SingleoldN-row verifier smoke passes. PytestROS-plugin collection setuperror
+preserved; pluginautoload-disabled canonicalcommand passes. Static3panel
+sceneusesoldNinitialpose placeholders, notnewN/C/Pphysicalresults; rootreview
+confirmsreadability/actualterrainmesh. No renderer/source metrics changedafterfreeze.
+
+Whole protocol156sources/80inputs SHA
+`f751bf829306347a9ddce4306e1e602e90fb49fb40a9a17c897b4121d6f34366`.
+Firstregistration-onlyattempt names a nonexistentoptionallegacyExactPhysics.cc;
+preservefailedsource/error, restoreoriginalif-existscheck withbinarybindings
+stillrequired, thenfreeze. No model orphysicsstartedbeforecorrection.
+ThreeSERIALactual-environmentpreflights exit0/emptystderr/allbindingsunchanged.
+RootGOexactlyN→C→P32.5s;Nmustfull/all50I109exactbeforeC. Scientificfalls/
+incomplete candidatesretained; setup/integrityerrorstopbeforerepeat. No outcome
+tuning/newarms. Independentpolicy/numericalverification precedesprimarypaired
+decision. Source/gain/cap/defaults remainasdeclared.
+
+### I-111 completed — 2026-11-29 / preview smoother, tracking worse; keep native
+
+**Question/change:** execute the fixed N/C/P bank comparison authorized above,
+testing current-tilt shaping plus angular/rolling coordination, then ideal
+nominal-path preview contrast, before adding cameras. Exact protocol/gains/
+caps/initial conditions remain as frozen. P is primary; C diagnostic. Simulator
+is Gazebo Harmonic 8.10/DART 6.19.5 with ODE collision; MuJoCo is a mirror and
+renderer, not the physical plant. Exactly three serial episodes complete
+32.5 s/32,500 solves/6,500 holds each with actual exit 0, no physical failure,
+retry, extra arm or outcome tuning. N reproduces all 50 I109 bank arrays byte
+exactly. C/P prefix is exact in 49 compared arrays for 1,084 rows before
+contrast at 5.420 s (different no-map flag excluded); physical,
+observer and prior input fields also match at activation.
+
+**Observed outcome:** N/C/P whole and moving lateral peaks are
+28.913/43.204/68.303 mm. Moving geometric RMS is 11.242/17.496/28.262 mm;
+moving timed RMS 13.779/23.180/29.454 mm. All original 12 absolute checks pass
+in both used-target and same-state raw-current-native target views, including
+the final 30.5–32.5 s window's full-platform rotation. Final-window goal maxima
+are 0.311/1.584/0.988 mm, XY speed 1.403/0.663/1.133 mm/s, full angular speed
+0.006817/0.021073/0.011377 rad/s. Completion and absolute success do not imply
+an improvement over native.
+
+P fails every declared lateral benefit comparison (136.2% worse than N,
+58.1% worse than C). Both candidates fail relative geometric/timed RMS guards;
+C also fails relative tilt and final-angular guards, while remaining below
+the original absolute limits. P lowers whole acceleration peak 1.902→1.124
+m/s², tilt 7.145→5.980 deg and full angular speed 0.44610→0.31388 rad/s.
+Smoother peaks do not compensate for worse path tracking. Whole lateral RMS
+9.023/14.146/22.947 mm and absolute cross-error area 0.1590/0.2585/0.3865 m·s
+support that distinction. Prebank peaks 1.124/1.558/1.558 mm remain counted;
+no 2/5/10 mm prebank exposure. Held-start exposure extends at most 3.333 ms
+beyond nominal entry marker; not an impact/computation-latency measurement.
+
+**Integrity:** independent map stations/C2 normals/tilt contrast, frame/up
+derivative, contact Jacobians, rolling RHS, LS and raw/used target checks pass.
+Primary and independent reports agree on 3,327 selected values, maximum
+discrepancy 2.84e-14; not 3,327 tests. Later post-summary shaper-input/query-clock
+audit checks every C/P row and passes without modifying frozen consumers,
+criteria or physics. No clipping, active bounds, fallback or solver failure.
+C/P have 226/95 rolling residual rows above 1e-8 among 6,501 control rows;
+these measure compatibility, not slip/causal force. N's zero is a sentinel.
+Actual used-input propagation and unchanged source/input bindings pass.
+Campaign seal SHA `0336a2c484adc73c09cf10993e95d6e0d1da3d1c3afc635b1d899b42d3b48dc0`.
+
+**Decision/limitation:** reject both fixed candidates, preserve their negative
+results and keep native LQR, observer, feedforward and 120 ms local geometric
+drive preparation. Park camera complexity. C combines filter lag and reference
+coordination; it is not a coordination-only causal test. P uses nominal future
+geometry, not optimized dynamic preparation. Correct kinematics do not certify
+dynamic feasibility. One bank/phase/yaw/speed does not refute terrain mapping
+or establish the native excursion as necessary. No default/core/gain changes.
+
+**Evidence:** [design/result/media index](docs/iterations/2026-11-29/coordinated-terrain-preview/README.md),
+closed primary/independent/comparison and supplemental/root-review reports,
+two fixed videos (326+161 decoded frames), four-page findings PDF, preserved
+source/setup/test stages and [reproduction](docs/iterations/2026-11-29/REPRODUCE.md).
+Four PDF source PNGs visually reviewed; structural PDF check only, no PDF
+rasterization claim. Feature 8/runner 14/independent 3 contracts have distinct
+scopes; overlapping development repeats and 476 static scalar checks are not
+added as tests. The initial real-command smoke reuses captured gain/trim and
+steps no physics. Earlier failed setup/registration stages remain preserved.
+
+### I-111 archive closure — 2026-11-29
+
+Compact evidence 363 files/6,426,536 bytes. Exact source archive 354 verified
+members/1,083,570 bytes, SHA
+`8413ad4f511e6d42b6d2c4631a855f753fc2568e1ea3cc6b1ff3852c52660658`.
+Full local archive 2,878 verified members/185,048,098 bytes, SHA
+`5b5d4a89a597c02e59c92283476f450d2800ba01067f2cfeadee6a446d335787`.
+It includes 42 exact external inputs/26,625,763 bytes separately, not the full
+simulator environment or entire earlier campaigns. Original BASE file set and
+bytes, old inputs and earlier archives remain unchanged. Root review and later
+shaper/clock supplement are included. Curator final-schema media path/QA
+assumptions were corrected before its first invocation; original curator
+source/correction notes are preserved, not a physical failure or retry.
+
+Current context revision 42, teammate handoff, dated presentation and
+reproduction notes now cover the completed negative I111 result. New selected
+reading ZIP preserves these notes, compact evidence, source, study guide and
+both videos; dense raw/environment remain separate. Its member/hash receipt
+and final evidence/link validation are stored beside the study README. No
+default/core/gain change or new simulation accompanies documentation closure.
+
 ## Evidence preservation and reproduction
 
 Compact report/plot/test snapshots live outside ignored `results/`. The dated

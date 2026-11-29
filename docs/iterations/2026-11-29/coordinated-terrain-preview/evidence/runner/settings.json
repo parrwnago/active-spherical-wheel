@@ -1,0 +1,75 @@
+{
+  "candidate": "C: current observed native tilt shaped with coordinated angular/rolling references. P: same C plus bounded .5s known-terrain future-minus-current tilt contrast along nominal route.",
+  "control_dt_s": 0.005,
+  "design_bounds": [
+    1.5,
+    0.6,
+    0.6,
+    0.3,
+    0.3
+  ],
+  "duration_s": 32.5,
+  "expected_rows": 6501,
+  "goal_hold_s": 10.0,
+  "iteration": "I-111",
+  "jobs": [
+    {
+      "capture_s": [
+        0.0,
+        32.5
+      ],
+      "job_id": "bank_N",
+      "native_job": "bank_N",
+      "phase_rad": -1.0,
+      "physical_stop_s": 32.5,
+      "terrain_id": "bank",
+      "variant": "N",
+      "yaw_deg": 0.0
+    },
+    {
+      "capture_s": [
+        0.0,
+        32.5
+      ],
+      "job_id": "bank_C",
+      "native_job": "bank_N",
+      "phase_rad": -1.0,
+      "physical_stop_s": 32.5,
+      "terrain_id": "bank",
+      "variant": "C",
+      "yaw_deg": 0.0
+    },
+    {
+      "capture_s": [
+        0.0,
+        32.5
+      ],
+      "job_id": "bank_P",
+      "native_job": "bank_N",
+      "phase_rad": -1.0,
+      "physical_stop_s": 32.5,
+      "terrain_id": "bank",
+      "variant": "P",
+      "yaw_deg": 0.0
+    }
+  ],
+  "native_I109_all50_parity_required": true,
+  "no_default_change": true,
+  "old_Mars_parity_claim": false,
+  "operating_bounds": [
+    1.5,
+    0.6,
+    0.6,
+    0.6,
+    0.6
+  ],
+  "parameters": {
+    "mode": "hardware",
+    "rolling_allocation": "least_squares",
+    "track_contact_point": false
+  },
+  "physics_dt_s": 0.001,
+  "planned_stop_s": 22.5,
+  "source_of_contacts": "Exact body/encoder state, native momentum observer and inferred geometry online; truth for setup/evaluation only.",
+  "terrain_access": "N/C: no online map. P: separate declared ideal map provider only; no physical solved-contact truth online."
+}
