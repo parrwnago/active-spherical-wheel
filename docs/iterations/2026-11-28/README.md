@@ -1,5 +1,20 @@
 # Research presentation notes — 2026-11-28
 
+**Latest: I-92 verifies separate mechanisms in the four video observations.**
+[Findings PDF, timelines and exact evidence](video-event-audit/README.md).
+Saved logs show a genuine two-rim pause at eight +0.9,28.115–38.400s, with
+accurate observer load sharing and no belt actuation/saturation. Late-eight
++0.3/+0.9 lose lean tracking on shells before the strongest shell/belt switching;
+at103.90s the actual pressure is shell-only although estimates name belts.
+Straight−1 shares the old I-77 initiating reference burst; the old causal
+intervention supports its contribution. +0.3 is already returning in both
+supplied frames; +0.9 starts departing on a shell with no similar singularity,
+then its loaded-belt motion at22.4s brings it back. Distinguish current pressure,
+inferred dominant label and preceding command. These are retrospective simulator
+findings, not complete belt-force/observer-delay proof. No new physics or tuning;
+keep baseline and I-91's1/9 full-screen result. Multi-contact matters in the
+observed gap, without claiming a complete dynamic explanation for its stall.
+
 **Latest: I-91 completes all nine routes/starts, but reliable stopping remains open.**
 [Three phase-comparison videos, findings PDF and all results](baseline-trajectory-suite/README.md).
 Fixed B060 native LQR/observer/feedforward completes every 45/45/133 s schedule.

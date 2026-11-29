@@ -6,7 +6,7 @@ The guide supplies the equations and presentation questions; this page explains
 the latest experiments, what to run and what remains unresolved.
 The [standalone ChatGPT context file](CHATGPT_CONTROL_CONTEXT.md) can be uploaded
 without the repository; it explains the selected pipeline, equations, boundaries,
-experiment history and common presentation questions through I-91 (revision 26).
+experiment history and common presentation questions through I-92 (revision 27).
 
 ## Current system
 
@@ -75,6 +75,21 @@ actuates the selected research loop. Those modules/experiments are retained as
 research history. There is limited kinematic prediction in the active preview.
 
 ## What the latest experiments show
+
+**Latest: I-92 checks the four baseline video observations without new physics.**
+[Findings PDF, timelines and exact reports](iterations/2026-11-28/video-event-audit/README.md).
+The eight +0.9 pause is real two-rim support,28.115–38.400s, with good observer
+load/point agreement and unsaturated nonzero joint torques. At late-eight103.9s,
+the +0.3/+0.9 physical loads are shell-only although inferred labels say belt;
+lean tracking degrades before the subsequent violent switching. At straight20.8
+all phases load shell B; at22.4 only+.9 loads a belt and is returning toward
+the line. The−1 initiating reference burst exactly matches the old I-77 event;
+old causal evidence supports a contribution, not a new .60-cap remedy. +.3 is
+recovering from an earlier reference/transfer event; +.9 departs first on a
+shell without a comparable singularity. Kinematic decomposition explains the
+rolling-motion components, not signed force causes. No simple universal belt
+or computational-delay explanation is established. Baseline and I-91 acceptance
+results remain unchanged; no new controller/estimator/tuning campaign is started.
 
 **Latest: I-91 completes all nine routes/starts, but reliable stopping remains open.**
 [Three phase-comparison videos, findings PDF and all results](iterations/2026-11-28/baseline-trajectory-suite/README.md).

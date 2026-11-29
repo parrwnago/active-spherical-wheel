@@ -1,6 +1,6 @@
 # Active spherical wheel: standalone context for another ChatGPT
 
-**Revision 26 — 28 November 2026, through I-91.** The selected controller
+**Revision 27 — 28 November 2026, through I-92.** The selected controller
 architecture remains the original native N. The 0.30 m/s belt-cap setup is the
 reference baseline; I-82's 0.60 m/s operating-cap variant is the leading
 experimental capacity setting after passing the current case's comparison.
@@ -9,7 +9,19 @@ This is a study and discussion
 document, not a claim that every retained experiment is part of the operating
 controller. It is intended to remain useful without access to the repository.
 
-The latest campaign, **I-91**, keeps the selected B060 native controller fixed
+The latest audit, **I-92**, checks four user-observed video moments from sealed
+I-91 logs without new physics or controller changes. The +0.9 eight really
+pauses on both equatorial rims for28.115–38.400s, with good contact estimation.
+Late-eight+.3/+.9 first lose lean tracking on a shell; at103.9s physical pressure
+is shell-only although inferred labels name belts. Later switching and clipped
+LQR belt feedback are real, but isolated belt-force causation is unproved.
+Straight phases differ: −1 shares the old causally investigated reference burst,
++.3 is already recovering in supplied frames, and+.9 departs on shell before
+belt transfer without a comparable singularity. Its loaded-belt motion at22.4s
+is toward the path. Section36 explains the evidence and limits; do not blame
+every sideways motion on belt traction or assume every estimate error is delay.
+
+The latest physical campaign, **I-91**, keeps the selected B060 native controller fixed
 and runs straight, quarter-turn arc and figure-eight on the original map patch,
 each from shaft −1/+0.3/+0.9 rad. All nine physical schedules complete; all final
 goal samples are within 13.245 mm. But only 7/9 hold final position/speed/balance,
@@ -2852,3 +2864,107 @@ include all original schedules and goal holds, with no progress realignment,
 body stabilization or extra simulated motion; raw recorded Gazebo poses only.
 
 [I-91 three videos, findings PDF, all cases and exact source stages](iterations/2026-11-28/baseline-trajectory-suite/README.md).
+
+
+## 36. I-92: what the four supplied baseline video frames actually show
+
+This is retrospective analysis of the unchanged I-91 Gazebo/DART B060 native
+recordings. No new physics integration, gain tuning, estimator or acceptance
+threshold. User frames are physical times eight 103.90 and 35.40 s, straight
+20.80 and 22.40 s; videos play at 2×. The phase typed +9.0 is +0.9 rad. All
+prior I-91 motion and settling failures remain.
+
+At late-eight 103.900 s, physical pressure is shell B 9.84 N for +0.3 and
+shell A 18.20 N for +0.9, with zero belt pressure in that last-solve sample.
+The observer selects belt B/A. Preceding held belt commands are +0.373/+0.342
+m/s; the HUD commands act afterward. In +0.3, the preceding 0.373 is incoming
+preparation, while the new 1.075 request follows a switched feedback mode.
+Nearby actual shell/belt switching and LQR requests near 1.8 m/s clipped to
+0.6 are real. Do not infer that a belt is loaded whenever its command is
+nonzero, or that it never contributed earlier.
+
+After returning to shell support, native up error crosses 2° at 102.890 s
+(+0.3) / 102.565 s (+0.9), while desired up has changed only 0.0030°/0.0023°.
+Lateral speed exceeds 0.05 m/s at 103.105 s versus renewed physical belt
+pressure at 103.220 s in +0.3. Both crossings occur at 102.760 s in +0.9,
+with ordering unresolved within 5 ms. Initially the body departs from an
+almost fixed desired lean. The inferred belt-family assignment in +0.3
+occurs at 103.210 s, before physical pressure at 103.220 s: disagreement is
+not consistently late. Coupled balance loss, contact switching and saturation
+are observed; computation delay and isolated belt-force causation are unproved.
+
+At eight +0.9, 35.400 s, shell A/B both carry 3.165/14.974 N at local x =
++9.9955/−10.0045 mm, matching the two ±10 mm equatorial rim boundaries. The
+ideal spherical footpoint lies in the gap. The observer sees 3.141/14.957 N,
+with equivalent-point error 0.195 mm. The HUD's shell B label shows dominant
+support, not a complete family list. An equivalent point between the rims
+is a resultant, rather than a third physical contact. Actual speed stays
+below 1 mm/s while desired speed exceeds 10 mm/s from 28.115–38.400 s, then
+it escapes; speed at 40 s is 118.3 mm/s. Belts are zero; joint torques are
+nonzero and unsaturated. This is meaningful simultaneous loaded contact.
+
+Its averaged XY map condition of about 1.16 is well conditioned. Separate
+frozen-pose kinematics give native-reference vertical point velocities
++1.891/−1.521 mm/s. With body angular reference fixed at zero, the best 3D
+joint fit still leaves a combined 2.405 mm/s residual (native 2.431). This
+suggests contact compatibility matters beyond the mean XY allocation; it
+does not prove the complete dynamic cause or permanent jamming. Normal
+projections use a shared aggregate normal; individual rim normals are absent.
+The full 3D residual is independent of that choice. Body rotation, support
+transfer or slip can enable escape, as observed.
+
+At straight 20.800 s, all phases physically load shell B. Their cross-path
+velocities are −17.3/+19.4/+47.3 mm/s for −1/+0.3/+0.9. At 22.400 s, −1/+0.3
+still load shell B with belts zero; +0.9 loads belt B 18.190 N. Its cross error
++47.0 mm and cross velocity −34.2 mm/s show return toward the line. +0.3 is
+returning in both supplied frames. The three histories differ:
+
+- **−1:** the shared I-77 burst occurs at 20.430–20.585 s. Raw references are
+  +26.056/−91.896 rad/s and condition 571.82 at 20.585, with correct contact
+  and point error 0.140 mm. The joint-velocity LQR block requests
+  +5.473/−7.324 N m; total +4.741/−7.190 clips to +1.5/−0.6 N m. Direct
+  comparison with actual I-77 causal native data gives an exact state,
+  reference and pressure prefix through 20.995 s. Emitted input first differs
+  at 20.685 s, state at 21.000 s. The old 0.30-cap cluster intervention reduced
+  the later peak 148.934→21.979 mm, evidence of contribution in that trial.
+  Current 0.60-cap peak is 151.014 mm at 22.575 s. No new causal trial or
+  universal cure is claimed.
+- **+0.3:** an earlier 18.940 s spike has condition 822.12, references
+  +5.680/−18.306 rad/s and shell request −1.283 clipped to −0.6 N m. Later
+  transfer oscillation precedes the 124.601 mm peak at 20.560 s, then return.
+  Separate causal contributions remain unresolved. Current and old states
+  and pressure exactly match all 45 s despite 43 changed emitted belt rows;
+  six have precommand belt pressure. Do not label them all unloaded or infer
+  interval traction from instantaneous pressure.
+- **+0.9:** condition stays below 4.08 and references below 2.114 rad/s in
+  16–25 s. At 20.470 s, measured shell B speed is 7.619 versus reference
+  1.688 rad/s, outward cross speed 129.7 mm/s, correct assignment, belts zero
+  and no clipping. First belt pressure is 20.855 s, after departure starts.
+  The peak is 59.718 mm at 21.830 s; loaded-belt motion at 22.400 s returns
+  toward the path. Its complete preceding force cause remains open.
+
+Known-model Jacobian identities separate measured root translation, horizontal
+root angular motion, vertical spin, shaft and shell rotation at physical
+pressure points. At straight 20.8 s, loaded shell point XY speed is below
+0.5 mm/s in all three cases despite lateral body motion, consistent with
+rolling. At eight 103.9 s, measured shell rotation kinematically balances
+much of the lateral translation. This does not decompose forces or prove
+which motor caused acceleration. Belt-loaded carrier-point results omit
+material speed and are not complete slip measurements.
+
+Exact source/input hashes precede each reduction. Six full-case command timing,
+ledger and clipping checks pass, as do twelve frame selections and point
+identities within 1.11e−16 m/s, independently reviewed. Straight stateless
+support reconstruction matches loads/points in 5,403 rows. MuJoCo 3.16.0 is
+used for kinematics/Jacobians only, with no new physical rollout or contact
+solve. Saved last-solve pressure at 5 ms sampling is not complete interval
+force; individual normals/vector forces are missing. No full-repository
+suite result is claimed. The earlier PDF/source remains preserved before
+expanded stage 02. Compact reports are tracked, with a full local audit bundle.
+
+Decision: retain the baseline and I-91 score (nine completions, one of nine
+passes all screens). Distinguish reference feasibility, two-rim compatibility
+and the late-eight balance/contact-mode event. This audit starts no further
+controller, estimator or tuning campaign.
+
+[I-92 findings PDF, timelines, sources and reproduction](iterations/2026-11-28/video-event-audit/README.md).

@@ -7301,6 +7301,138 @@ goal holds retained. All nine display geometry checks (four named robot bodies,
 111 geoms) pass. Findings PDF/plots inspected; teammate context revision 26 and
 presentation notes retain all failed cases. No production/default files changed.
 
+## I-92 — distinguish the four observed baseline video events
+
+**Date / status:** 2026-11-28; implemented and analyzed retrospective diagnostics;
+baseline retained. No new physical experiment or controller candidate.
+
+**Question / hypothesis:** The user identifies sudden late-eight departure,
+the +0.9 rad robot pausing across the gap, and sideways straight-path motion.
+Does belt traction, changed hemisphere contact/lean, bad allocation or another
+baseline mechanism explain each? Verify saved data rather than treating similar
+video motion as one cause. The typed +9.0 phase is the video's +0.9 rad.
+
+**Conditions / comparison:** Closed I-91 B060 native Gazebo/DART records,
+original gain-scheduled LQR, momentum observer, inferred-contact rolling/holding
+feedforward and 120 ms geometric preparation. Body q/v is exact simulation state;
+live contacts/loads/normal remain inferred. Original configuration/gain design
+0.30 m/s, physical/mirror operating belts 0.60 m/s. No heading helper, camera,
+dynamic forecast, estimator replacement or default change. Control 5 ms,
+physics 1 ms. Original moderate straight/yaw113°/45 s and rough-stress
+eight/yaw158°/133 s; all three shaft starts −1/+0.3/+0.9. Fixed first diagnostic
+windows straight16–25 s, eight100–106 s and gap25–45 s, plus labelled follow-up
+anchors after inspecting those histories. User frames physical20.80/22.40,
+35.40 and103.90 s; 2× playback does not change the physical clock.
+
+**Implemented / evidence rules:** Registered exact diagnostic sources and sealed
+input hashes before each numeric reduction. Read saved arrays and evaluate known
+model kinematics/Jacobians only; no dynamics integration/contact-force solver or
+new controller update. Straight stateless support reconstruction reproduces
+logged inferred loads/points exactly. Pair current state with preceding held
+input; new displayed command acts afterward. Separate pressure-by-family truth
+from dominant inferred HUD label. Thresholds locate descriptive events; no new
+physical acceptance or adoption gate. No trial is promoted by this analysis.
+
+**Late-eight observation:** +0.3 returns to shell at102.575 s, exceeds2° native
+up error102.890, lateral0.05m/s103.105, renewed physical belt pressure103.220.
+The lateral crossing precedes that pressure sample115ms. +0.9 returns102.115,
+exceeds2°102.565; lateral/belt crossings share102.760, unresolved within5ms.
+Desired up changes only0.0030°/0.0023° by the two up-error crossings. This starts
+as loss of tracking of an almost fixed lean, not a sudden requested lean change.
+Subsequent real shell/belt switching includes LQR-dominated belt requests near
+1.8m/s, clipped0.6. At103.900, actual pressure is shell B9.84N / shell A18.20N
+for+.3/+.9, while inferred support is belt B/A. Preceding belt speeds
+.373/.342m/s differ from the HUD's newcommands; +.3 preceding command is
+preparation, newrequest1.075 reflects switched feedback. Inferred belt onset
+103.210 precedes physical103.220 in+.3, so simple late estimation/computation
+delay is not established. Coupled balance/contact-mode/saturation sequence is
+observed; isolated force cause remains open.
+
+**Gap observation:** +.9 has actual loaded rim points at carrier-local
+x=+9.9955/−10.0045mm, matching ±10mm gap boundaries. At35.4, shell A/B loads
+3.165/14.974N; inferred3.141/14.957, equivalent-point error0.195mm. The dominant
+shell B HUD hides a second loaded rim, not a failed observer detection. Both
+belts zero; nonzero motor torques unsaturated. Speed<1mm/s with reference>10mm/s
+from28.115–38.400s, then escape (118.3mm/s at40s). This is real meaningful
+simultaneous support. Averaged XY map condition1.16 is well conditioned, but
+does not enforce both full3D contacts. Native reference implies opposing
+vertical rim point velocities+1.891/−1.521mm/s; best3D joint fit with zero body
+angular reference still has2.405mm/s combined residual, versus native2.431.
+This suggests contact compatibility matters, not proof of permanent wedging
+or a complete torque explanation for the pause. Individual normals/forces are
+missing; shared-normal projections are approximate, full3D residual independent
+of normal choice. Movement with body rotation/support transfer/slip remains possible.
+
+**Straight observation:** At20.8 all phases physically load shell B, even where
+the HUD has nonzero belt speeds. At22.4 −1/+.3 still load shell B; +.9 really
+loads belt B18.190N and moves back toward the path (crosserror+47.0mm,
+crossvelocity−34.2mm/s). +.3 is recovering in both frames. The histories differ:
+
+- −1 repeats seven >20rad/s reference rows20.430–20.585. At20.585, raw
+  shaft/shell B references+26.056/−91.896rad/s, mapcondition571.82, correct
+  support andpoint error0.140mm. Joint-rate LQR requests+5.473/−7.324Nm; total
+  +4.741/−7.190 clips+1.5/−.6Nm. Direct comparison with actual I-77 causal native
+  data establishes exact q/v/request/reference/pressure prefix through20.995s;
+  emitted belt command firstdiffers20.685, state21.000. Existing old.30-cap
+  cluster intervention reduced20.4–24s peak148.934→21.979mm. This supports an
+  initiating contribution, not a new.60 causal trial or a universal cure.
+  Current departure peaks151.014mm at22.575.
+- +.3 has earlier18.940s condition822.12, references+5.680/−18.306rad/s and
+  shell B request−1.283Nm clipped−.6. Later transfer oscillation precedes
+ 124.601mm peak at20.560; separate contributions remain unresolved. Old/current
+  q/v/pressure are bit identical throughout45s despite43changed emitted rows;
+  six coincide with contemporaneous belt pressure. Do not call all unloaded or
+  infer interval traction from the precommand pressure snapshot.
+- +.9 has condition<4.08 andjointreference<2.114rad/s over16–25s. At20.470,
+  crossspeed129.7mm/s, actualshell B7.619 versusreference1.688rad/s, correct
+  assignment, bothbeltszero, no clipping. Firstbelt pressure20.855 after
+  departure begins. Peak59.718mm at21.830;22.4 is recovery. Excess shell/body
+  motion is established; its full preceding force cause remains open.
+
+**Independent checks:** Six full-case preceding-input, command-component and
+clipping identities pass, with twelve exact frame selections. Known-model
+pressure-point motion decomposes into root translation, horizontal angular
+motion, vertical spin and shaft/shell rotation; identities close within1.11e−16m/s,
+independently reviewed. At straight20.8 all loaded shell point XY speeds<.5mm/s
+despite lateral root motion. At eight103.9 measured shell rotation balances most
+of lateral translation kinematically. This is not independent force attribution;
+belt material speed omitted in carrier-point rows must not be called full slip.
+Straight reconstruction covers5,403 sampled rows, not new simulations or test
+cases. No new full-repository suite claim. All reports/plots/PDF, links and
+archive contents checked; source/input integrity retained.
+
+**Limitations / setup history:** Last-physics-solve pressure sampled every5ms
+does not provide complete1ms interval force history. Missing per-contact normals
+and force vectors prevent signed belt-traction partition or unique causal
+ordering between samples. No computation-delay conclusion. A bare `python`
+cosmetic edit in the gap task exited127 before changing source; registered
+analysis then ran in the existing environment. Summary PDF stage01 is retained;
+its exact source was preserved before stage02 added finished per-phase straight
+findings. Earlier results were not overwritten.
+The final Git whitespace check flagged registered CSV CRLF line endings; retain
+those bytes and rerun with CR-at-EOL allowed, keeping ordinary whitespace checks.
+
+**Outcome / decision:** User's two-rim pause is verified; belt-only explanations
+for all lateral motion are unsupported. Retain separate reference-feasibility,
+gap compatibility and balance/contact-mode questions. Baseline stays fixed;
+I-91 nine completions and1/9 full-screen acceptance remain unchanged. No new
+controller, estimator, tuning or physical campaign follows automatically.
+
+**Evidence:** [I-92 findings PDF, timelines, exact reports, sources and reproduction](docs/iterations/2026-11-28/video-event-audit/README.md).
+Compact evidence is tracked; complete local audit bundle/member bindings are
+identified in that index's curation receipt. Original I-91 physical recordings
+and their immutable archive remain separate.
+
+**I-92 preservation completed:** 62 compact evidence files (6,681,356 bytes);
+238-member complete local audit bundle, 8,872,085 bytes, SHA256
+`9256e4a024eb189663efc7117bf84ee7602893b6d5a15fa7d5f319fde8e809f5`.
+Every archive member and compact file size/hash verified; 36 Markdown file links
+resolve. Final six-page PDF has three narrative and three plot pages; narrative
+previews and scientific plots visually inspected. Independent frame-pressure
+comparisons and read-only source/narrative review agree. This is evidence QA,
+not additional controller trials or full-repo test-suite counts. Context revision
+27 and dated presentation notes retain the distinctions and unresolved causes.
+
 ## Evidence preservation and reproduction
 
 Compact report/plot/test snapshots live outside ignored `results/`. The dated
