@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/parrwnago/active-spherical-wheel/results/local_balance_response_20261128/prediction/run_predictions.py", line 285, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/home/parrwnago/active-spherical-wheel/results/local_balance_response_20261128/prediction/run_predictions.py", line 282, in main
+    run(ap.parse_args())
+  File "/home/parrwnago/active-spherical-wheel/results/local_balance_response_20261128/prediction/run_predictions.py", line 234, in run
+    start = load_start_inputs(PRECISION, ROLLOUT)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/parrwnago/active-spherical-wheel/results/local_balance_response_20261128/prediction/run_predictions.py", line 129, in load_start_inputs
+    if not np.array_equal(logtime, start['time_s']): raise AssertionError('Rollout/current-state clock differs')
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Rollout/current-state clock differs

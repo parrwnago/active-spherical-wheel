@@ -1,0 +1,182 @@
+{
+  "affine_drift": "Nonlinear held-command transition retains all nominal drift; no zero-equilibrium substitution.",
+  "current_friction_clock_alignment": {
+    "max_clock_quantization_difference_s": 3.662132982640287e-06,
+    "no_interpolation_or_row_shift": true,
+    "precision_time_dtype": "float64",
+    "rollout_time_dtype": "float32",
+    "same_index_serialization_identity": true,
+    "serialization_source": "offroad_experiments.save_run casts float64 arrays to float32"
+  },
+  "engine": "private MuJoCo local-plane prediction",
+  "future_target_states_contacts_commands_supplied": false,
+  "iteration": "I-90",
+  "mujoco_version": "3.16.0",
+  "point_source": "exact_estimated_contact_point_m",
+  "runtime_model_setup": {
+    "clipped_callback_matches_expected": true,
+    "config": "results/current_belt_capacity_20261128/campaign/runs/B060/child/campaign/_workspaces/eight_m100_N/mirror/model_config.json",
+    "floor_mocap_id": 0,
+    "geometry": {
+      "belt_A_smooth": {
+        "id": 10,
+        "private_conaffinity": 2,
+        "private_contype": 1,
+        "private_user": [
+          1.0,
+          0.11565465836,
+          0.12,
+          4.0,
+          0.12
+        ],
+        "source_conaffinity": 2,
+        "source_contype": 1,
+        "source_user": [
+          1.0,
+          0.11565465836,
+          0.12,
+          4.0,
+          0.12
+        ]
+      },
+      "belt_B_smooth": {
+        "id": 12,
+        "private_conaffinity": 2,
+        "private_contype": 1,
+        "private_user": [
+          -1.0,
+          0.11565465836,
+          0.12,
+          4.0,
+          0.12
+        ],
+        "source_conaffinity": 2,
+        "source_contype": 1,
+        "source_user": [
+          -1.0,
+          0.11565465836,
+          0.12,
+          4.0,
+          0.12
+        ]
+      },
+      "floor": {
+        "id": 1,
+        "private_conaffinity": 1,
+        "private_contype": 2,
+        "private_user": [
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.12
+        ],
+        "source_conaffinity": 1,
+        "source_contype": 2,
+        "source_user": [
+          1.0,
+          0.0,
+          0.0,
+          -1.0,
+          0.12
+        ]
+      },
+      "shell_A_smooth": {
+        "id": 61,
+        "private_conaffinity": 2,
+        "private_contype": 1,
+        "private_user": [
+          1.0,
+          0.01,
+          0.11565465836,
+          2.0,
+          0.12
+        ],
+        "source_conaffinity": 2,
+        "source_contype": 1,
+        "source_user": [
+          1.0,
+          0.01,
+          0.11565465836,
+          2.0,
+          0.12
+        ]
+      },
+      "shell_B_smooth": {
+        "id": 111,
+        "private_conaffinity": 2,
+        "private_contype": 1,
+        "private_user": [
+          -1.0,
+          0.01,
+          0.11565465836,
+          2.0,
+          0.12
+        ],
+        "source_conaffinity": 2,
+        "source_contype": 1,
+        "source_user": [
+          -1.0,
+          0.01,
+          0.11565465836,
+          2.0,
+          0.12
+        ]
+      }
+    },
+    "hfield_visual_contact_masks_zero": true,
+    "model_config_design_belt_cap_m_s": 0.3,
+    "model_xml": "results/current_belt_capacity_20261128/campaign/runs/B060/child/campaign/_workspaces/eight_m100_N/mirror/model_offroad.xml",
+    "nbody": 6,
+    "ngeom": 113,
+    "no_live_terrain": true,
+    "nq": 10,
+    "nu": 3,
+    "nv": 9,
+    "operating_bounds": [
+      1.5,
+      0.6,
+      0.6,
+      0.6,
+      0.6
+    ],
+    "private_contact_enabled": true,
+    "runtime_install": "install_terrain_contact(model, config) before private model copy",
+    "source_contact_disabled": true,
+    "source_fingerprint": "4eb5a122e985a979c03dbf961d0ceb8916e2d8f1383d84e1ede9a63af8fdd3a4",
+    "timestep_s": 0.001
+  },
+  "scope": "46 one-step5ms predictions, not a multistep closed-loop or gain-stability validation.",
+  "settings": {
+    "calibration_command": "exact_previous_applied",
+    "calibration_iterations": 20,
+    "control_dt_s": 0.005,
+    "design_belt_cap_m_s": 0.3,
+    "expected_anchors": 46,
+    "forecast_command": "exact_applied",
+    "friction_source": "rollout.estimated_friction",
+    "future_endpoint_supplied_to_current_prediction": false,
+    "horizon_s": 0.005,
+    "iteration": "I-90",
+    "load_source": "sum(exact_estimated_support_loads_N)",
+    "max_plane_offset_m": 0.003,
+    "model": "existing_EstimatedPlanePredictor",
+    "no_anchor_exclusion": true,
+    "normal_source": "exact_estimated_normal",
+    "operating_bounds": [
+      1.5,
+      0.6,
+      0.6,
+      0.6,
+      0.6
+    ],
+    "physics_dt_s": 0.001,
+    "plane_point_source": "exact_estimated_contact_point_m",
+    "start_tick": 21104,
+    "stop_tick_exclusive": 21150,
+    "true_contacts_or_terrain_supplied": false
+  },
+  "single_step_reset_each_anchor": true,
+  "source_engine": "recorded Gazebo/DART native N",
+  "source_root_registration_sha256": "58f3439209c511975f6c352d7a3bc29c2e568733d597e6eb090e556298dc33ae"
+}

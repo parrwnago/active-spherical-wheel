@@ -6998,6 +6998,166 @@ repeated raw files from the final97-file compact export. Keep raw arrays in
 the closed raw archive and record final packaging source separately. No physics,
 analysis rule or result changes; the final visual ZIP is stage02.
 
+## I-90 / 2026-11-28 / completed model screen, conditional gain trial stopped: local balance response
+
+**Question:** Does the baseline's local feedback response suit the sloped,
+moving configuration during the remaining velocity excursion? The controller
+adapts desired lean and static holding torque from inferred contact, while
+the gain library is designed on flat ground. This source fact makes a response
+mismatch plausible; I-89 does not establish it as the cause.
+
+**Proposed first step, no new physical campaign:** Reuse the closed I-86 and
+I-89 native 1 ms/5 ms records around 105.52–105.75 s. Check local prediction
+of velocity and attitude under the actual held inputs before using that model
+to select gains. Retain the nonzero affine drift at moving states. Reconstruct
+the actual feedback coordinates, heading transforms, derived rolling shaft
+error and zeroed cyclic errors. Changing observer/normal/reference states add
+feedback paths; a frozen-normal A−BK eigenvalue calculation alone does not
+certify the live loop. Physical contact truth can evaluate the model but must
+not supply a proposed operating controller.
+
+**Conditional later experiment:** If prediction is credible, design one
+coherent LQR recovery candidate with documented Q/R and a slope/contact-aware
+local model. Keep the momentum observer, native target rule, feedforward,
+preparation and actuator limits fixed. Hand-scaling one angular-velocity gain
+is not a newly optimized LQR. Candidate parameters and numerical prediction/
+performance criteria are not selected or tested in this proposal; freeze them
+before any candidate outcome. Start with the same I-82 B060 eight/−1 rad,
+yaw 158° case and original design versus 0.60 m/s operating-cap distinction.
+Require improved local velocity recovery with no worse native-target balance,
+path tracking, sharp acceleration, spin or clipping; only a successful pilot
+opens other initial phases and routes. Completion alone is not acceptance.
+
+**Prior overlaps / decision:** I-57 validated short differential input response
+at other states, not this complete local balance response. I-59 found the
+startup shaft-row swap negligible. I-51/I-52 changed lookup phase within a
+flat gain bank and had mixed results; do not repeat that switch as a new
+terrain-conditioned design. I-87/I-88 changed desired rate rather than the
+feedback gain design. Keep those rejected candidates and I-89's negative
+holding result. Root-versus-COM motion is a kinematic accounting identity,
+not evidence that changing the controlled point fixes wheel-path recovery.
+
+No new simulator run, controller implementation, gain calculation, test count
+or accepted improvement is claimed. Selected native LQR/observer/feedforward
+and defaults remain unchanged. Evidence: current
+[feedback and gain construction](src/spherical_wheel/offroad_control.py),
+[LQR design](src/spherical_wheel/control.py), and the
+[I-89 result](docs/iterations/2026-11-28/holding-feedforward-probe/README.md).
+
+**User-authorized implementation stage:** Begin the necessary model gate using
+the unchanged EstimatedPlanePredictor. Its private MuJoCo model uses the original
+B060 generated mocap-plane model and installed clipped patches; it does not
+advance the measured mirror or run a new Gazebo trajectory. Use exact simulated
+q/v, current inferred normal/contact point/load/friction, previous applied input
+to calibrate plane offset, then the current emitted applied input for a 5 ms
+held prediction. Preserve the full nonzero affine motion; no future terrain,
+contact truth, forces or commands are prediction inputs. The older soft-penalty
+velocity model is not substituted: its absolute offset is explicitly approximate,
+and I-57 mostly validated differential input effects.
+
+**Prospective adequacy rules:** Include all 46 holds starting 105.520 through
+105.745 s, ending through 105.750 s. Translational delta-velocity RMS error must
+be at most max(0.2 mm/s, 20% of actual increment RMS), maximum error at most
+max(1 mm/s, 35% of actual maximum increment). For WORLD angular-velocity
+increments the corresponding floors are 0.002/0.010 rad/s, with the same
+20%/35% fractions. Each resolved group must improve RMS over a constant-current
+velocity/rate prediction by at least 20%; unresolved groups stop the conditional
+gain-design path as noninformative. Predicted versus actual up-direction
+endpoint error RMS must be at most 0.01°, maximum at most 0.05°. These are
+engineering model-adequacy assumptions, not statistical or stability guarantees.
+All anchors, including dropouts and failed plane-load fits, enter the decision;
+calibration residuals are reported rather than used to discard samples.
+
+Freeze implementation, tests, exact input bindings and rules before prediction
+outcomes. Seal predictions before endpoint scoring. Independently reconstruct
+world-frame errors, rules and actual feedback/error-coordinate bookkeeping.
+Any failed integrity, accuracy or informativeness gate stops this proposed
+gain redesign: no gate tuning, alternative model or second trial to pass.
+Passing is only permission to investigate gains, not proof of gain-mismatch
+causation or full observer/reference-loop accuracy. No outcome, candidate gain
+set, new physical campaign or controller/default change is claimed at this stage.
+
+**Setup failure retained before predictions:** Registered stage01 exits 1 while
+loading inputs, before constructing the predictor or forecasting an anchor.
+Its clock check incorrectly required bit equality between float64 precision
+timestamps and float32 compact-rollout timestamps. Source inspection confirms
+save_run casts float64 log fields to float32 and that both describe the same
+pre-command row. Correct the check to exact equality after the documented
+serialization cast; do not widen the physical-time tolerance or shift rows.
+Preserve frozen stage01, failed output/real exit/log, and exact tested source.
+Add accepted-rounded-clock and rejected-row-shift contracts, then use a distinct
+stage02 registration/output with unchanged model, inputs, settings and adequacy
+criteria. No numerical prediction outcome motivated this setup correction.
+
+
+**Completed I-90 assessment / 2026-11-28:** One successful private MuJoCo 3.16.0
+batch predicts all 46 supplied native states over 5 ms each. Starts are
+105.520–105.745 s, final endpoint 105.750 s. Original source logs are I-89 N,
+exact I-82 B060 / I-76 eight / shaft −1 rad / yaw 158° / rough-stress Mars
+Gazebo/DART; original 0.30 design and 0.60 operating belt caps. Use existing
+EstimatedPlanePredictor and original generated offroad/clipped-contact setup.
+All state/previous-current input/estimate guards pass, model and source arguments
+remain unchanged, all predictions finite. This is 46 independent supplied-state
+forecasts, not a continuous 0.230 s rollout or new Gazebo campaign.
+
+**Result:** STOP_LOCAL_MODEL_INADEQUATE, 14/18 combined checks pass. All eight
+integrity checks, both informative/improvement checks per group and both
+body-up gates pass. Four dynamic RMS/max gates fail. Linear increment error
+RMS 2.05645 versus allowed 0.71972 mm/s; maximum 10.45993 versus 3.90119 mm/s.
+WORLD-angular increment error RMS 0.00654535 versus 0.00343109 rad/s; maximum
+0.01944554 versus 0.01411006 rad/s. Actual increment RMS is 3.59861 mm/s and
+0.01715547 rad/s. Remaining errors are 57.15% / 38.15%, versus 20% relative RMS
+allowance. Partial utility remains: 42.85% / 61.85% better than constant
+velocity/rate. Body-up RMS/max 0.00110046° / 0.00297096° and position RMS
+5.74 micrometres look small because each 5 ms starts again from measured state;
+pose agreement does not establish sufficiently accurate recovery dynamics.
+
+**Where / limitations:** Worst errors occur in 105.520–105.525 s, containing
+an empty-contact solve ending 105.525 s. Another ends 105.724 s. The following
+20-hold early window contains no empty solve yet also misses dynamic RMS:
+linear 0.776 versus 0.410 mm/s, angular 0.003519 versus 0.002310 rad/s. No
+samples are excluded. All 46 plane fits bracket, 45 satisfy existing tolerance;
+start 105.525 s misses by +6.02309 N (16.57092 inferred versus 22.59401 private).
+That fit follows the worst prediction and does not explain its earlier error.
+Current-plane/contact/solver approximations remain possible sources; this trial
+does not isolate their effects, indict the observer or prove gain mismatch.
+
+**Independent evidence:** All 20 corresponding scalar metrics and ten adequacy
+decisions agree to 1.23e−15. Native feedback error and tangent-vref reconstruct
+exactly for all 46 anchors; −Kerror within 2.22e−16. This checks implemented
+bookkeeping, not physical correctness of gains or full closed-loop stability.
+Twenty-nine selected contracts pass (9 prediction, 12 evaluation, 8 independent);
+previous 7-test stages overlap and are not added. No full-repository-suite claim.
+
+**Setup follow-up retained:** First attempted execution exits 1 before predictor
+construction due the documented float64/float32 clock serialization difference.
+Exact source/failure is preserved; stage02 checks exact dtype-cast identity and
+rejects shifted rows. The new registration helper also briefly changed an
+external I-89 stage01 path to nonexistent stage02; its pre-registration failure
+and source are preserved, then corrected before freeze. Independent strict-floor
+boundary correction precedes outcomes. No model, parameter or gate is adjusted
+to pass; one successful 46-prediction batch follows the corrected setup.
+
+**Decision:** Honor the model gate and stop conditional LQR gain design here.
+No gains calculated, no new Gazebo controller pair, no controller/default
+promotion. Keep original LQR/momentum observer/feedforward. This is a failed
+model-adequacy screen with useful partial prediction, not a failed new LQR or
+proof that LQR cannot improve. A proposed future design needs an adequate local
+response model or a separately declared empirical method; neither is executed
+in this iteration. Main registration binds 75 sources / 141 inputs; closed
+seven-file prediction seal SHA256
+`7217dafade5623b9eb485b4f077f16ae50b354aced72603291856416da7fa2d7`.
+
+**Evidence:** [I-90 PDF, plot, reports, source stages and reproduction](docs/iterations/2026-11-28/local-balance-response/README.md).
+
+**I-90 preservation completed:** 85 compact evidence files plus manifest,
+164-member exact source/diagnostic archive. Full raw archive has 436 regular
+members, 60,228,412 bytes, every member size/hash verified; SHA256
+`7a3a2b63a858cff08bedac1168a36269ac33cd9f4fec974a33c14cafd99f7eed`.
+PDF layout and scientific plot are visually inspected. The review bundle includes
+revision 25 context and teammate notes. Original NPZ/model assets remain in the
+explicitly named local full archive. No production/default files changed.
+
 ## Evidence preservation and reproduction
 
 Compact report/plot/test snapshots live outside ignored `results/`. The dated

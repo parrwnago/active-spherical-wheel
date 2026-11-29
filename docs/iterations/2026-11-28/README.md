@@ -1,5 +1,17 @@
 # Research presentation notes — 2026-11-28
 
+**Latest: I-90 fails the model gate before conditional LQR redesign.**
+[Plain-language findings PDF, plot and independent checks](local-balance-response/README.md).
+All 46 one-step private predictions complete; four dynamic-accuracy gates fail,
+14/18 checks pass. Linear increment RMS error 2.056 versus allowed 0.720 mm/s;
+world-angular 0.006545 versus 0.003431 rad/s. The model beats constant velocity,
+but tiny pose errors do not establish dynamics accuracy when every 5 ms starts
+from measured state. The loaded early window also fails, beyond the initial
+contact-free solve. Native feedback bookkeeping reconstructs exactly, without
+proving gains are the cause. Preserve setup clock/path and strict-boundary fixes.
+Stop the conditional gain trial, retain baseline. No new Gazebo trajectory,
+candidate gain set, parameter retry or controller/default change.
+
 **Latest: I-89 does not support holding feedforward as the recovery fix.**
 [Plain-language result, PDF, plots and video](holding-feedforward-probe/README.md).
 One matched native/holding-only106.5 s pair preserves the initial contact kick

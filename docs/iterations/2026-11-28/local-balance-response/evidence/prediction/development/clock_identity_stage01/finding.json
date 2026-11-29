@@ -1,0 +1,16 @@
+{
+  "iteration": "I-90",
+  "utc": "2026-11-29T01:01:39.848275+00:00",
+  "failure_before_model_predictions": true,
+  "source_verified_equal_to_root_frozen_stage01": true,
+  "source_sha256": {
+    "test_run_predictions.py": "dee10ec012fc5a363000911a3a1d73c363d6757fe439b417be112e22215d297d",
+    "settings.json": "3a33ef079189b41be9d92323e988203f704e93f682b99d8ea2f9b579d1c6df8b",
+    "run_predictions.py": "878509f104350a4f1d78f103adab024977234d50cf89ff8f5c0c037765ff9e4f"
+  },
+  "cause": "save_run serializes float64 log arrays as float32; exact64-vs32 clock comparison incorrectly rejected the same pre-command row.",
+  "correction": "Require exact equality after casting selected precision times to saved rollout time dtype; no interpolation/tolerance or row shift.",
+  "no_model_or_gate_change": true,
+  "clock_metadata_inspected_only": true,
+  "note": "Root moved failure logs while this source snapshot was being created; original source was preserved first and failure-log copies were then obtained from the root-preserved failed stage."
+}

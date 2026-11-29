@@ -1,0 +1,23 @@
+{
+  "iteration": "I-90",
+  "scope": "Prospective one-step estimated-plane plant prediction adequacy screen; not a feedback stability certificate, gain-design success or controller acceptance test.",
+  "nominal_start_s": 105.52,
+  "nominal_last_start_s": 105.745,
+  "control_dt_s": 0.005,
+  "expected_rows": 46,
+  "time_tolerance_s": 1e-8,
+  "unit_quaternion_tolerance": 1e-6,
+  "dynamic_increment_gate": {
+    "velocity": {"rms_floor": 0.0002, "max_floor": 0.001, "relative_rms": 0.2, "relative_max": 0.35, "required_rms_reduction_vs_nochange": 0.2, "units": "m/s"},
+    "world_angular_velocity": {"rms_floor": 0.002, "max_floor": 0.01, "relative_rms": 0.2, "relative_max": 0.35, "required_rms_reduction_vs_nochange": 0.2, "units": "rad/s"}
+  },
+  "up_direction_error_deg": {"rms_max": 0.01, "maximum_max": 0.05},
+  "windows_by_command_start_s": {"initial_kick": [105.52,105.535], "early_balance": [105.535,105.635], "late_balance": [105.635,105.75]},
+  "selection": "All46 native5ms starts105.520..105.745 inclusive; endpoints105.525..105.750. No exclusion for unload/reload, calibration misses, contacts or prediction error.",
+  "alignment": "Command at rowt produces state at t+.005. Predictor receives only state/estimates at t and command issued at t; estimated-plane calibration uses previous actual command. Evaluation alone reads endpoint state/reference.",
+  "frame": "Free-base linear velocity worldXYZ. Free-base angular velocity is body-frame, transformed by each own qpos quaternion before comparison. Up-direction error is angle between predicted and actual bodyup; yaw is not penalized by that angle.",
+  "baseline": "Constant current world linear/angular velocity. The attitude baseline integrates current body angular velocity for5ms; it does not freeze attitude. Dynamic increment error equals endpoint error because startstate is common.",
+  "resolution": "Floors are fixed engineering adequacy assumptions, not hardware noise or statistical significance. Actual increment vectorRMS must exceed itsRMSfloor to qualify as informative for gain redesign.",
+  "calibration": "Residual/bracket/fit fraction remain diagnostics and cannot exclude samples or override prediction gates. No100percentfitgate.",
+  "causal_limit": "A pass validates this supplied-state five-millisecond prediction screen only. It does not validate multistep forecasts, input derivatives, observers, gain schedules, switched-contact stability, a bareA-BK calculation or a new controller. A failure stops conditional gain redesign under this model."
+}
