@@ -1,0 +1,57 @@
+{
+ "iterations": [
+  "DHP-03",
+  "CG-01"
+ ],
+ "branch": "bgong/native-g1-nryd",
+ "simulators": "MuJoCo 3.16.0 (single-threaded BLAS); Gazebo Harmonic gz-sim 8.10.0 (asw-gz env), Mars yard leo_simulator-ros2 a8a134a",
+ "source_sha256": {
+  "scripts/compare-dh-preview-arms.py": "1b9583f5b7c56448db58acc3e52a286fa9b23aab8f64d778a4ce12fdc864129d",
+  "scripts/run-dh-preview-mobility.py": "8bcde768732d2169a34554224ef638483c760eb239d99490a5525173c24e5c9e",
+  "scripts/run-dh-preview-replicas.py": "f95851d6906121cd38564a61f13e274a47b06fe8e24f80d15d4186c7bd740054",
+  "scripts/run-nryd-mars.py": "261ce99ef204d22a9090cb9dad1a5b720b24e712783b5ac5fc445bfa053afbbb",
+  "src/spherical_wheel/dh_preview/__init__.py": "5948b62581ba54c9b35810e3c5d69c6b80627a9acfa8a8babaddb88144f404c8",
+  "src/spherical_wheel/dh_preview/balance_lqr.py": "d6ffb3e67c96c2c41b8021328bee6019f40aa3659dcdc742e6e83f88b5185309",
+  "src/spherical_wheel/dh_preview/cap_switch.py": "ce938e6c65e1935ad004c7695e38ba4d2c7c44770751175d90896bcd493e33cb",
+  "src/spherical_wheel/dh_preview/combined_guidance.py": "4cdb8a63db7cc3c1b98aa939f714541f73a0a0e3f5f1e6895c69fbfbc398e6b7",
+  "src/spherical_wheel/dh_preview/contact_pipeline.py": "acbc2611d0ba91ceae4aae5624e74ba886cb11a37cc39e71918f091496053c48",
+  "src/spherical_wheel/dh_preview/controller.py": "0f9363582ea8376dde28ec55d4efb95485f3ff3338958bfe8de8ca1a0b8e8afc",
+  "src/spherical_wheel/dh_preview/damped_capture_sampling.py": "aea353b9bf314f3d419e943cae86d84d7fa8d0235175a468429d6a6db1a92ca9",
+  "src/spherical_wheel/dh_preview/dh_blend.py": "19349052ed883c3b0d1bf3d8edd1d6e6e2e4ea507d988825bad8bbfb5ce088aa",
+  "src/spherical_wheel/dh_preview/dh_preview_policy.py": "8cafe00bbb35801d68337f63952a98b20f80bfb06f77224a65f96ac4b94593b0",
+  "src/spherical_wheel/dh_preview/dh_support_estimation.py": "a38eb0899b32acad6bd2d488cb54f3818f7a2d729e31950270930b6247a6e6c4",
+  "src/spherical_wheel/dh_preview/dynamics.py": "118d0bd572f1a45c11b9d95989d2cc1f91d51d16bc7bee00855c1f9e297e5c6f",
+  "src/spherical_wheel/dh_preview/fire_test_controller.py": "3419957149725a6a3c115bd69302537cd44d425b474ac5e5d5cf8006c97e11a0",
+  "src/spherical_wheel/dh_preview/gap_control.py": "5deb750885d62bc3480dd6170608da6904b60cf7abf55223134be02f6eec2bc3",
+  "src/spherical_wheel/dh_preview/ground_estimate.py": "006b958327b21cfc14a1a681185b3422bd58410c6d068eb24a415bf3c399245c",
+  "src/spherical_wheel/dh_preview/heading_control.py": "25531182b39405bb16e2c94bf53db2121ae182fb8a473ef0416aaf096db26259",
+  "src/spherical_wheel/dh_preview/kinematics.py": "8af41b314a61c6c296e80d47c5c9f42bc69030daeeb3211b7967d63a27664f6b",
+  "src/spherical_wheel/dh_preview/model_based_sampling.py": "b273a46fb0b1ffe13cb818066f823b56f691cb31203920b52a9445db7dd7fbb4",
+  "src/spherical_wheel/dh_preview/native_heading.py": "c0bfe215e147727d80883af7eed71bbdbfcbd5afe2e343d3f1af64343038acce",
+  "src/spherical_wheel/dh_preview/offroad_gap_control.py": "6cfd2bb440d91c44f071dd3909138a23a5dc4dfb428812868a57e185f5e73b83",
+  "src/spherical_wheel/dh_preview/phase_capture_sampling.py": "1340b325188ac80b35a4402573be6f05a8ac002c109d04a629a0a28a07edb9fc",
+  "src/spherical_wheel/dh_preview/regulated_capture_sampling.py": "0cd60699240e7ae29d51ae457e951763c9561afad1170e7b66318c60b1e00d28",
+  "src/spherical_wheel/dh_preview/tracking_gap_control.py": "8be42316dce8ba7eddc54a6741ddf21ce590f1745bee347ab1864a0f06416810",
+  "src/spherical_wheel/dh_preview/velocity_capture_sampling.py": "51aae0c07ea5af8c78bdcb55a1ed74349363922667c6a50b46d4abccd0a1ab1a",
+  "tests/test_dh_preview_controller.py": "b562352b514c07daa0a68c690354f93c95f1d67c3877f6d2df0a4ba65e06c8ef"
+ },
+ "local_runs": [
+  "results/dh_preview/{dhp03_*,guided_*,gnryd_*,nryd2_*}",
+  "results/gazebo/{mars_nryd_fresh (NRYD v1), mars_nryd2 (native + NRYD v2), mars_guided}"
+ ],
+ "superseded": [
+  "NRYD gated-only version MuJoCo runs (44/46, replicas 92/100) deleted from local results; numbers recorded in ITERATION_LOG",
+  "results/gazebo/mars_nryd (shared-worker run, run-order contaminated)"
+ ],
+ "evidence": [
+  "dhp03_fast_replan.md",
+  "mars_yard.md",
+  "mujoco_dhp03_sampling.md",
+  "mujoco_guidance_nryd.json",
+  "mujoco_guidance_nryd.md",
+  "mujoco_guidance_vs_dhp01.md",
+  "mujoco_nryd.md",
+  "replicas.json",
+  "replicas.md"
+ ]
+}

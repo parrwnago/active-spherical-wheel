@@ -31,6 +31,7 @@ from ..contact_sensing import measure_contact
 from ..offroad_control import OffroadController, OffroadParams
 from .balance_lqr import AnalyticBalanceLQR, Weights
 from .cap_switch import cap_preview_variant
+from .contact_pipeline import optional_sampler_class
 from .gap_control import SamplingParameters
 from .ground_estimate import NativeGroundEstimate
 from .model_based_sampling import CaptureModel
@@ -47,6 +48,10 @@ RUN_PARAMS = dict(mode='terrain_aware', schedule_on_ground_normal=False,
 # ... or, for ground='native_estimate', the StateMirror (as for native hardware mode).
 RUN_PARAMS_MAP_FREE = dict(RUN_PARAMS, mode='hardware')
 GROUND_SOURCES = ('map', 'native_estimate')
+# Support-side policy near the gap: 'dh_preview' (DHP-01/02: 120 ms DH-FK
+# preview plus the settings' layers) or 'sampling' (the original combined
+# controller with private MuJoCo roll-outs; settings do not apply).
+POLICIES = ('dh_preview', 'sampling')
 
 
 def run_params(ground='map'):
@@ -109,11 +114,18 @@ class DHPreviewOffroadController:
     Feedback comes from the analytic DH-model LQR.
     """
     def __init__(self, plant, design, params=None, phase=None, record_diagnostics=False, *,
-                 path, settings=None, analytic_design=None, ground='map'):
+                 path, settings=None, analytic_design=None, ground='map', policy='dh_preview',
+                 execute_steps=20):
         if record_diagnostics:
             raise ValueError('Use the common run log; hardware-only diagnostic columns are not produced')
         if ground not in GROUND_SOURCES:
             raise ValueError(f'ground must be one of {GROUND_SOURCES}')
+        if policy not in POLICIES:
+            raise ValueError(f'policy must be one of {POLICIES}')
+        self.policy = policy
+        if execute_steps < 1:
+            raise ValueError('execute_steps must be positive')
+        self.execute_steps = int(execute_steps)  # control steps (5 ms) each plan or preview choice is held
         mapped = getattr(plant, 'terrain', None) is not None
         if mapped != (ground == 'map'):
             raise ValueError("ground='map' needs the simulated plant, 'native_estimate' the StateMirror; "
@@ -125,7 +137,7 @@ class DHPreviewOffroadController:
         else:
             # Native hardware mode on the same mirror; only its estimator runs.
             placement = OffroadController(plant, design, OffroadParams(mode='hardware'), phase)
-            self.ground_estimate = NativeGroundEstimate(placement)
+            self.ground_estimate = NativeGroundEstimate(placement, rollouts=policy == 'sampling')
         self.ordinary, self.lean_factor = placement.ordinary, placement.lean_factor
         self.carrier_id = placement.carrier_id
         self.analytic_design = analytic_design or AnalyticBalanceLQR(weights=Weights(yaw_rate_rad_s=2.))
@@ -137,10 +149,15 @@ class DHPreviewOffroadController:
             # The mirror already follows the placed robot (place_on_ground).
             self.ground_estimate.reset(phase)
             self.plant.ground_estimate = self.ground_estimate
-        sampler = cap_preview_variant(**self.settings)
+        if self.policy == 'dh_preview':
+            sampler, sampling = cap_preview_variant(**self.settings), False
+        else:
+            # The original combined sampling controller ("Combined/sample"), as the
+            # TheSphere adapter built it: private MuJoCo roll-outs choose the support side.
+            sampler, sampling = optional_sampler_class(), True
         self.inner = sampler(self.plant, self.analytic_design, self.path,
-                             params=SamplingParameters(execute_steps=20, recovery_horizon_steps=256),
-                             model=CaptureModel(), preview_steps=256, sampling_enabled=False)
+                             params=SamplingParameters(execute_steps=self.execute_steps, recovery_horizon_steps=256),
+                             model=CaptureModel(), preview_steps=256, sampling_enabled=sampling)
         self.recorder = RawCommandRecorder(self.inner)
         self.command_times = []
 
@@ -172,9 +189,10 @@ class DHPreviewOffroadController:
         pass
 
 
-def bound_controller(path, settings=None, ground='map'):
-    """A class with ``run_offroad``'s constructor signature, path and ground source already bound."""
+def bound_controller(path, settings=None, ground='map', policy='dh_preview', execute_steps=20):
+    """A class with ``run_offroad``'s constructor signature, path, ground source and policy bound."""
     class Bound(DHPreviewOffroadController):
         def __init__(self, *args, **kwargs):
-            super().__init__(*args, path=path, settings=settings, ground=ground, **kwargs)
+            super().__init__(*args, path=path, settings=settings, ground=ground, policy=policy,
+                             execute_steps=execute_steps, **kwargs)
     return Bound

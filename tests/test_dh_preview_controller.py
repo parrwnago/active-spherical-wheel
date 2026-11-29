@@ -4,6 +4,7 @@ These check declared behaviour and arithmetic on the MuJoCo plant. The evidence
 that the controller tracks better is the seed-ensemble campaign recorded in
 docs/iterations/2026-11-28/dh-preview-controller/README.md, not these tests.
 """
+from contextlib import contextmanager
 from unittest.mock import patch
 
 import mujoco
@@ -12,7 +13,7 @@ import pytest
 
 from spherical_wheel import mobility
 from spherical_wheel.dh_preview import DEFAULT_SETTINGS, RUN_PARAMS, NativeGroundEstimate, bound_controller, run_params
-from spherical_wheel.dh_preview.offroad_gap_control import MapFreePredictionPlant
+from spherical_wheel.dh_preview.offroad_gap_control import EstimatedPlanePredictionPlant, MapFreePredictionPlant
 from spherical_wheel.mirror import StateMirror
 from spherical_wheel.offroad_control import OffroadController, OffroadParams
 from spherical_wheel.offroad_experiments import Workspace, place_on_ground
@@ -22,6 +23,14 @@ from spherical_wheel.terrain import Terrain
 @pytest.fixture(scope='module')
 def workspace(tmp_path_factory):
     return Workspace(directory=tmp_path_factory.mktemp('dh_preview'))
+
+
+@contextmanager
+def no_terrain_map():
+    """Fail on any terrain-map query made inside the block."""
+    refuse = AssertionError('Map-free control touched a terrain map')
+    with patch.object(Terrain, 'closest_point', side_effect=refuse), patch.object(Terrain, 'evaluate', side_effect=refuse):
+        yield
 
 
 def placed(workspace, case='flat_circle', seed=7, settings=None):
@@ -177,3 +186,74 @@ def test_map_free_mode_reads_no_terrain_and_no_solver_force(workspace):
     # The estimate is not the map, but on this smooth bank it should be close to it.
     error = np.degrees(np.arccos(np.clip(np.sum(np.array(used_normals)*np.array(true_normals), axis=1), -1., 1.)))
     assert np.median(error) < 1.
+
+
+def test_map_free_sampling_rolls_out_on_the_held_estimated_plane(workspace):
+    # The original combined sampler without a map: one full plan (3 sides x 3
+    # phase branches x 256 steps) must never touch a terrain map, and every
+    # roll-out must run on the estimated plane and friction.
+    kind, shape, duration, clockwise = mobility.CASES['bank_circle']
+    plant = workspace.plant(mobility.terrain_for(kind, 7))
+    path = mobility.MobilityPath(shape, duration, clockwise=clockwise)
+    mirror = workspace.mirror()
+    controller = bound_controller(path, ground='native_estimate', policy='sampling')(
+        mirror, workspace.design, OffroadParams(**run_params('native_estimate')), .3)
+    place_on_ground(plant, controller, path.origin, .3)
+    sampler, estimate = controller.inner, controller.ground_estimate
+    contact_off = int(mujoco.mjtDisableBit.mjDSBL_CONTACT)
+    assert isinstance(sampler.prediction, EstimatedPlanePredictionPlant)
+    assert mirror.model.opt.disableflags & contact_off and not sampler.prediction.model.opt.disableflags & contact_off
+    # Only controller calls are guarded; the simulator itself steps on the terrain.
+    for _ in range(10):
+        xy, velocity, acceleration = path(float(plant.data.time))
+        mirror.follow(plant)
+        with no_terrain_map():
+            applied, _ = controller.command(xy, velocity, acceleration)
+        plant.step(applied)
+    mirror.follow(plant)
+    with no_terrain_map():
+        estimate.update()
+        sampler.plan()
+    ground = sampler.prediction.ground
+    np.testing.assert_allclose(ground['normal'], estimate.normal/np.linalg.norm(estimate.normal), atol=1e-15)
+    assert ground['friction'] == estimate.estimate['friction']
+    mocap = sampler.prediction._mocap
+    np.testing.assert_array_equal(sampler.prediction.data.mocap_pos[mocap], ground['point'])  # held, not re-posed
+    plan = sampler.diagnostics[-1]
+    assert plan['selected_side'] in (0, 1, -1) and len(plan['branches']) == 3
+
+
+def test_rest_yaw_damping_owns_the_free_shell_only_after_the_path(workspace):
+    from spherical_wheel.dh_preview.native_heading import RestYawDampingController
+    kind, shape, duration, clockwise = mobility.CASES['flat_circle']
+    plant = workspace.plant(mobility.terrain_for(kind, 7))
+    path = mobility.MobilityPath(shape, duration, clockwise=clockwise)
+    mirror = workspace.mirror()
+    controller = RestYawDampingController(mirror, workspace.design, OffroadParams(mode='hardware'), .3)
+    native = OffroadController(StateMirror(workspace.config, workspace.directory/'native_mirror'), workspace.design,
+                               OffroadParams(mode='hardware'), .3)
+    place_on_ground(plant, controller, path.origin, .3)
+    native.plant.follow(plant)
+    native.reset(.3)
+    plant.data.qvel[5] = .15                                 # residual platform yaw
+    mujoco.mj_forward(plant.model, plant.data)
+    rest = np.zeros(2)
+    mirror.follow(plant)
+    native.plant.follow(plant)
+    before, _ = controller.command(path.origin, rest, rest)   # at rest BEFORE the path: unchanged native
+    np.testing.assert_array_equal(before, native.command(path.origin, rest, rest)[0])
+    controller.command(path.origin, np.array([.1, 0.]), rest)  # the path has run ...
+    controller.command(path.origin, rest, rest)                # ... and stopped
+    assert not controller._resting()                           # a momentary stop is not rest
+    mirror.data.time += controller.rest_hold_s                 # the reference stays slow
+    applied, _ = controller.command(path.origin, rest, rest)
+    shells = controller._damped_shells()
+    assert shells and np.any(controller.last_rest_damping)
+    vertical = float(mirror.data.xmat[controller.carrier_id].reshape(3, 3)[2, 0])
+    for index in shells:
+        # Reaction -t*axis opposes the yaw rate: the damping torque has the sign of yaw*vertical.
+        assert controller.last_rest_damping[index]*vertical*plant.data.qvel[5] > 0
+    plant.data.qvel[6+shells[0]] = 2*controller.free_speed_cap_rad_s   # a fast free shell is handed back
+    mujoco.mj_forward(plant.model, plant.data)
+    mirror.follow(plant)
+    assert shells[0] not in controller._damped_shells()

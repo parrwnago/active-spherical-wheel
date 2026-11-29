@@ -7238,6 +7238,153 @@ did not reproduce in a rerun (worst there: the 6 ms first command).
 
 Raw runs remain local under the ignored `results/dh_preview/`.
 
+## DHP-03 / 2026-11-29 / implemented, run, analyzed; rejected: combined sampler with observer feedback
+
+**Question:** Can the combined *sampling* controller (private MuJoCo roll-outs
+choose the support side) work without a terrain map, if native's observer
+estimate is fed back into every plan?
+
+**Change (opt-in; `policy='sampling'`, `ground='native_estimate'`):**
+
+- Live control uses native's estimate on the `StateMirror`, as in DHP-02.
+- Each plan poses the roll-out floor once on the estimated plane, through the
+  lowest support point, and uses the estimator's friction. Plane and friction
+  are held for the roll-out, because the future terrain is unknown.
+- `policy='sampling'` with `ground='map'` reproduces the archived
+  Combined/sample runs: 3 jobs bit-identical in all 31 arrays, and all 20 seed
+  ensemble summaries identical.
+
+**Outcome on 46 jobs:**
+
+| arm | completed | passed |
+|---|---:|---:|
+| Combined/sample with the map | 42/46 | 32/46 |
+| map-free sampler | 31/46 (15 stops) | 21/46 |
+| native | 46/46 | 35/46 |
+
+**Diagnosis:**
+
+- The estimated friction is wrong in both directions:
+  - false slip detections at rim and cap handovers drive it to 0.05–0.19 when
+    the true value is 0.70;
+  - on slick patches it stays at 0.70 until sliding.
+- Plans take 1.6–4.6 s each.
+
+**Follow-up, faster replanning:** holding each plan 25 ms instead of 100 ms on
+a 20-job subset gives 11 stops in both versions, so the prediction is wrong,
+not slow.
+
+**Setup error:** one launcher combined `&&` and `&`, so the variable assignments
+ran only in the first background job. The other groups never started; it was
+relaunched from a script file.
+
+**Decision:** reject. Evidence:
+[combined-guidance results](docs/iterations/2026-11-29/combined-guidance/results/mujoco_dhp03_sampling.md),
+[faster replanning](docs/iterations/2026-11-29/combined-guidance/results/dhp03_fast_replan.md).
+
+## CG-01 / 2026-11-29 / implemented, run, analyzed; opt-in, default unchanged: combined guidance for native N, plus NRYD
+
+**ID series:** CG marks combined-guidance iterations, in which the combined
+controller only provides native N's reference. NRYD (native rest-yaw damping)
+is its companion brake.
+
+**Question:** The combined lineage tracked better but was less robust in
+control (DHP-01 to DHP-03). Can it improve native N by supplying N's reference
+trajectory, while N's own feedback executes and keeps the wheel up?
+
+**Change (opt-in):**
+
+- `CombinedGuidedController` hands N the combined controller's task guidance
+  while the path moves. It is a stateless function of position, velocity and
+  path, using the same information as N.
+  - **G1:** path velocity plus a bounded position correction (2 rad/s, at most
+    0.06 m/s), and the path acceleration.
+  - **G2:** additionally a critically damped capture acceleration, at most
+    0.6 m/s².
+  - **G2-soft:** G2 at 1 rad/s and at most 0.3 m/s².
+- `RestYawDampingController` (NRYD) acts after the path has run and the
+  reference has stayed below 0.02 m/s for 0.5 s:
+  - it zeroes N's LQR yaw-rate error and the free shell's speed error;
+  - it adds upstream's free-shell damping torque (0.06 N m s/rad, at most
+    0.15 N m);
+  - it hands a free shell faster than 10 rad/s back to N.
+
+**How NRYD was found (all measured):**
+
+- N's residual yaw after the path does not decay: 8 of N's 11 failures are
+  yaw-only `settled` failures.
+- N's gain on the free shell's own speed is about 1e-3, so a speed-reference
+  heading law has no lever in N.
+- An added free-shell torque is cancelled by N's LQR (−0.0101 against
+  +0.0100 N m), the conflict suspected in I-75.
+- Removing only the free row's yaw and speed terms left the yaw at
+  0.12–0.25 rad/s.
+- Versions of NRYD:
+  - *v1* replaced the whole free-shell command. It worked in both simulators
+    (Mars passes 4 → 7/44), but it lost the free shell's roll help (rocking)
+    and a free shell ran away to 23.5 rad/s.
+  - *v2* is the current version. A 3.5 rad/s cap was too low; 10 rad/s is used.
+  - On Mars, v2 damps less than v1: 3/44 passed, and 15 of 18 still-spinning
+    runs had the damping cancelled again in `terrain_aware` mode.
+
+**Outcome, MuJoCo** (46 jobs; replicas 100 per arm, start phase
+0.30 + k·1e-9 rad):
+
+| arm | stops | passed | moving RMS median | paired RMS vs N | replicas passed |
+|---|---:|---:|---:|---|---:|
+| native | 0 | 35/46 | 20.3 mm | n/a | 56 |
+| NRYD | 0 | 44/46 | 20.2 mm | 24/21 | 93 |
+| G1 | 0 | 40/46 | 7.8 mm | 44/2 (p 3e-11) | 74 |
+| **G1 + NRYD** | 0 | 43/46 | 8.0 mm | 44/2 | 94 |
+| G2-soft + NRYD | 0 | 42/46 | 8.1 mm | n/a | 89 |
+| G2 + NRYD | 0 | 15/46 (saturation 23) | n/a | n/a | 39 |
+
+G1 + NRYD has lower RMS than the map-based DHP-01 in 38 of 44 jobs.
+
+**Outcome, Gazebo Mars yard** (11 routes × 4 phases; each job in a fresh
+process):
+
+| arm | completed | passed | RMS median | lower/higher RMS than N |
+|---|---:|---:|---:|---|
+| contact-aware N | 37/44 | 4/44 | 52.3 mm | n/a |
+| G1 + NRYD | 35/44 | 4/44 | 32.1 mm | 30/3 |
+
+- G1 + NRYD falls twice more than N, both on steep ground (crater_rim_climb,
+  steep_descent).
+- `attitude` gate failures rise from 32 to 37.
+- G2 + NRYD fails `saturation` in all 44 runs.
+
+**Setup errors and corrections:**
+
+- **Gazebo run order:** upstream's Mars runner reuses one Gazebo workspace per
+  worker, so results depend on job order (the arms differed at 0.34 s, while
+  fresh workers are bit-identical). `run-nryd-mars.py` runs each job in a fresh
+  process, and the shared-worker run is superseded.
+- **Disk:** one fresh-process run filled the disk with per-job workspaces. The
+  workspaces (not evidence) were deleted, and each job now removes its own.
+- **Superseded results:** the local MuJoCo runs of an earlier NRYD version
+  (44/46, replicas 92/100) were deleted when v2 replaced it; their numbers are
+  recorded here.
+- **Overstatement:** NRYD alone was first described as a major improvement. It
+  is a rest-yaw brake: tracking is unchanged, and the pass gain comes from the
+  `settled` gate.
+
+**What this establishes / what remains uncertain:**
+
+- *Established, in both simulators and with N's information only:* the
+  combined controller's trajectory, executed by N, greatly improves tracking.
+  In MuJoCo this comes without new falls.
+- *Not established:*
+  - the extra Mars falls on steep ground (2 of 44; replicas not yet run);
+  - the higher attitude with guidance;
+  - any sensor or hardware behaviour.
+
+**Decision:** keep G1 + NRYD as the recommended opt-in configuration; the
+default is unchanged. Next: replicas on the steep Mars routes, then bound the
+guided lean on slopes.
+
+**Evidence:** [combined guidance README, GIFs, results and reproduction](docs/iterations/2026-11-29/combined-guidance/README.md).
+
 ## Evidence preservation and reproduction
 
 Compact report/plot/test snapshots live outside ignored `results/`. The dated

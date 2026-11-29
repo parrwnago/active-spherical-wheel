@@ -20,6 +20,8 @@ is never computed.
 A plant that carries a ``ground_estimate`` attribute is in map-free mode:
 ``terrain_normal`` returns the estimate, rim clearances assume the lowest rim
 point is in contact, and the private prediction clone holds no terrain.
+With ``rollouts=True`` (map-free sampling) that clone can be integrated:
+its floor is the estimated plane and friction, held over each roll-out.
 """
 import numpy as np
 
@@ -27,11 +29,15 @@ from ..contact_sensing import measure_records
 
 
 class NativeGroundEstimate:
-    """One estimate per control interval, from the native estimator objects."""
-    def __init__(self, shadow):
+    """One estimate per control interval, from the native estimator objects.
+
+    ``rollouts``: the controller's private clone must support physical
+    roll-outs (map-free sampling); otherwise it is never integrated.
+    """
+    def __init__(self, shadow, rollouts=False):
         if getattr(shadow.plant, 'terrain', None) is not None or shadow.locator is None:
             raise ValueError('Build the shadow in hardware mode on a StateMirror (no terrain, no contacts)')
-        self.shadow = shadow
+        self.shadow, self.rollouts = shadow, bool(rollouts)
         self.normal = np.array([0., 0., 1.])
         self.estimate = self.sensed = None
 

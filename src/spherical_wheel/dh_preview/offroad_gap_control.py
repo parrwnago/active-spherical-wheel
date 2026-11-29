@@ -238,11 +238,72 @@ class MapFreePredictionPlant(FlatPredictionPlant):
         raise RuntimeError('The map-free clone has no ground model')
 
 
+def lowest_support_offset(plant, normal):
+    """Offset from the wheel centre of the lowest geometric support point for ``normal``.
+
+    The same regions as ``geometric_support``: belt cap and sphere touch at
+    -R*n; in the equatorial gap the lower of the two rim points.
+    """
+    data, model = plant.data, plant.model
+    radius = float(plant.config['geometry']['sphere_radius_m'])
+    gap = float(plant.config['geometry']['equatorial_gap_half_m'])
+    joint = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, 'shell_A_joint')
+    axis = data.xaxis[joint]
+    axial = float(axis@normal)
+    cap = np.cos(np.radians(plant.config['geometry']['polar_cap_angle_deg']))
+    if abs(axial) >= cap or abs(radius*axial) >= gap:
+        return -radius*np.asarray(normal, float)
+    points = rim_support_offsets(axis, normal, radius, gap)
+    return points[int(np.argmin(points@normal))]
+
+
+class EstimatedPlanePredictionPlant(FlatPredictionPlant):
+    """Private physics clone for map-free SAMPLING: the ground is the estimated plane, held.
+
+    At every reset (each plan and branch), the floor is posed once from the
+    live ground estimate: the plane through the lowest geometric support point
+    of the live robot, with the estimated normal, and the estimator's
+    friction. Roll-outs keep that plane and friction, because future terrain
+    and friction are unknown. Contacts are re-enabled in this private model
+    (the state mirror disables them); it never reads a terrain map.
+    """
+    def __init__(self, live):
+        super().__init__(live)
+        self.model.opt.disableflags &= ~int(mujoco.mjtDisableBit.mjDSBL_CONTACT)
+        self.ground_estimate = live.ground_estimate
+        self.floor_id = live.floor_id
+        self._mocap = int(self.model.body_mocapid[self.model.geom_bodyid[self.floor_id]])
+        self.terrain = None
+        self.ground = None
+
+    def reset_from(self, live, phase_shift=0.):
+        normal = np.asarray(self.ground_estimate.normal, float)
+        normal = normal/np.linalg.norm(normal)
+        # The ground is a property of the world, not of the phase hypothesis:
+        # pose it from the live (unshifted) robot.
+        point = live.data.qpos[:3]+lowest_support_offset(live, normal)
+        friction = float(self.ground_estimate.estimate['friction'])
+        mujoco.mj_copyData(self.data, self.model, live.data)
+        quat = np.array([1.+normal[2], -normal[1], normal[0], 0.])
+        self.data.mocap_pos[self._mocap] = point
+        self.data.mocap_quat[self._mocap] = quat/np.linalg.norm(quat)
+        self.model.geom_friction[self.floor_id, 0] = friction
+        self.ground = dict(point=point, normal=normal, friction=friction, gap=0.)
+        self.data.qpos[7] += phase_shift
+        # As FlatPredictionPlant.reset_from: no pushes, no solver warm start.
+        self.data.xfrc_applied[:] = 0.
+        self.data.qfrc_applied[:] = 0.
+        self.data.qacc_warmstart[:] = 0.
+        self.model.geom_surfacevel[:] = live.model.geom_surfacevel
+        mujoco.mj_forward(self.model, self.data)
+
+
 def prediction_plant(live):
-    """The private clone: map-backed (``TerrainPredictionPlant``) or map-free."""
-    if getattr(live, 'ground_estimate', None) is not None:
-        return MapFreePredictionPlant(live)
-    return TerrainPredictionPlant(live)
+    """The private clone: map-backed, map-free (no roll-outs) or estimated plane (roll-outs)."""
+    estimate = getattr(live, 'ground_estimate', None)
+    if estimate is None:
+        return TerrainPredictionPlant(live)
+    return EstimatedPlanePredictionPlant(live) if getattr(estimate, 'rollouts', False) else MapFreePredictionPlant(live)
 
 
 def tangent_contact_cost_metrics(model, data):
