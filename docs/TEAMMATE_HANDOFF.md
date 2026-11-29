@@ -1,13 +1,30 @@
 # Teammate handoff — control, evidence and current limits
 
-Updated 2026-11-28. Start here, then read the
+Updated 2026-11-29. Start here, then read the
 [dynamics/controller/observer study guide](iterations/2026-11-26/presentation-preparation/control-and-observer-study-guide.pdf).
 The guide supplies the equations and presentation questions; this page explains
 the latest experiments, what to run and what remains unresolved.
 The [standalone ChatGPT context file](CHATGPT_CONTROL_CONTEXT.md) can be uploaded
 without the repository; it explains the selected pipeline, equations, boundaries,
-experiment history and common presentation questions through I-96 (revision 31).
+experiment history and common presentation questions through I-98 (revision 32).
 I-93 belt sensing remains a proposal, with no sensor implementation or test.
+
+**I-97/I-98: torque-only gap boost has little benefit; sideways actuation is present.**
+[Gap result, combined PDF and video](iterations/2026-11-29/gap-drive-strength/README.md),
+[sideways-command/force audit](iterations/2026-11-29/sideways-command-audit/README.md).
+The fixed 10%-authority pulse shortens the gap stall only10.285→10.205s. Both
+benefit checks fail; nine other paired checks pass. At29s extra shaft torque
++0.118N m is met by native feedback difference−0.125N m, leaving little net
+change. This additive attempt largely fights the unchanged balance target;
+it does not size a new motor or test faster approach speed.
+
+The straight body reference is path-aligned, but the individual shaft/shell
+targets at20.585s contain opposite±0.875m/s compatible lateral contributions.
+Later belt command kinematics and recorded belt forces act toward departure.
+The20.8s last-solve snapshot itself is shell-supported with zero belt force,
+so a frame cannot describe the entire transition. Force integrals are sampled
+simulator diagnostics, not actuator-cause percentages. Keep the native baseline;
+neither issue is claimed solved.
 
 **I-96 completed: reject the simple shell-gain branch restriction.**
 [Full results and videos](iterations/2026-11-28/gain-branch-consistency/README.md).

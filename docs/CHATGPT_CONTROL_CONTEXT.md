@@ -1,6 +1,6 @@
 # Active spherical wheel: standalone context for another ChatGPT
 
-**Revision 31 — 28 November 2026, through I-96.** The selected controller
+**Revision 32 — 29 November 2026, through I-98.** The selected controller
 architecture remains the original native N. The 0.30 m/s belt-cap setup is the
 reference baseline; I-82's 0.60 m/s operating-cap variant is the leading
 experimental capacity setting after passing the current case's comparison.
@@ -9,7 +9,23 @@ This is a study and discussion
 document, not a claim that every retained experiment is part of the operating
 controller. It is intended to remain useful without access to the repository.
 
-The latest experiment, **I-96**, rejects a simple shell-gain branch restriction.
+The latest physical experiment, **I-97**, rejects a fixed conservative torque-only
+gap pulse for insufficient benefit: stall10.285→10.205s, two benefit checks fail,
+nine other paired checks pass. The extra is delivered; native balance feedback
+largely counters it (at29s shaftextra+.118Nm vsnativechange−.125Nm). This does
+not test every stronger/longer pulse, faster approach or a new motor. No new
+controller/default adoption; full133s stopping is not tested by this45sprefix.
+
+The latest saved-data audit, **I-98**, confirms that path-aligned desired body
+velocity does not exclude lateral individual-drive action. At20.585s shaft/
+shellB targets have opposite±.875m/s compatible cross components. Early force
+is on shellB; later belt commands/forces act toward departure. The20.8lastsolve
+itself is shell-supported with zero belt force, illustrating why a snapshot
+cannot represent the whole transition. Simulator force integrals are not
+actuator-cause percentages. Sections41/42 retain evidence, timing and limits.
+Both requested gap/deviation fixes remain unresolved; native remains selected.
+
+The preceding experiment, **I-96**, rejects a simple shell-gain branch restriction.
 On the full133s eight+.9 route, native reproduces all79 originalfields. Changing
 only the declared lookup in[101.8,104.2) worsens eventpathpeak228.549→235.000mm,
 nativeup10.237→10.782° and50msacceleration6.971→8.982m/s², adding a new strict
@@ -3249,3 +3265,75 @@ I96closure: independentreductionagreeson341comparisons; bothcaptures3500substeps
 arefocusedscopes, notfullsuite. Fixed121/201frame event/goalfilmsdecodeallframes
 andmatchrawposes/clocks; terminal133scommandisunheld. PDFstage02onlyimproves
 result-firstreadingorder/spacing, retainingstage01andunchangednumericreports.
+
+
+## 41. I-97: conservative extra torque is delivered but mostly countered
+
+Userauthorizes the command-strength diagnostic after observing the gap. Keep
+nativeLQR/observer/hold/posture/ref/FF andoriginalcaps, useobservabletwo-rimstall
+triggerwith.25sdwell. Addthreejointtorques .1*cap*tanh((rate_ref-rate)/.2rad/s),
+max[.15,.06,.06]Nm, .5rise/1active/.5return, onetrialperreset. Nativetotalpresync
+headroomhaspriority; Eloggedseparatelyfromnative−Ke/support/sync. No extra belt
+input, capchange, passivity/stability orfullcommandslew guarantee.
+
+Two45sGazebo/DARTeight+.9/yaw158 recordings complete9001states, Nall79I91prefix
+exactexceptterminalheldshortening. Stall10.285→10.205s andlocaltimedpeak227.313→
+226.191mm failbenefitlimits5s/159.119mm. Allnineotherpairedchecks pass: tilt8.377°,
+angular.581rad/sunchanged, clipping0, accel2.214→2.143m/s², wholepath95.380→93.117mm,
+45timed6.759→6.806mm. StoplabelgenericINITIAL_REGRESSION meansinsufficientbenefit
+here, notadversesafety. Prefixdoesnottest133sarrival/rotationstop. Keepbaseline.
+
+Extraactuallyapplies399rows28.345–30.335, firststate28.350; peak[.119057,.012782,
+.011691]Nm, noheadroomprojection/slewoverride/trackingopposition. Posthoc29/30s
+sourcedsnapshots showstrongcounteraction: at29shaftextra+.11837 vsnativecommand
+change−.12506Nm, netapplied−.00669. Attitude-feedbackdifferencealone−.12244.
+At30extra+.09637/nativechange−.10479/net−.00841. Translationnegligible. These
+closedlooptermdifferencesarenotindependentforcepercentages. Unchangedposture
+controlcountershelper; nullresultisnotproofmotorcapacityisadequateoreverystronger/
+longerpulsefails. Fasterapproachnot tested. Cooperativebalance/loadtransferis
+stilldifferentfromadditivetorque. Noamplitudesweep/broader/defaultpromotion.
+
+Independent460scalars/31booleans/all11gatesagree,max2.22e−16; two15000substep/
+3000holdcaptures nofailedhold. Focused20feature+6runner+4primary+2independent
+contracts arescoped, notfullsuite/overlappingrepeatedcounts. Full45s2×moviehas
+451decodedframes; mediacodefreezeafterNlaunch butbeforeoutcomereads/Elaunch,
+withfullselectiondeclaredearlier. PDFstage03addsregisteredposthocinterpretation;
+priorstagesretained. No new force/current sensor or body-state estimator.
+
+[I97 full result, PDF, video and sources](iterations/2026-11-29/gap-drive-strength/README.md).
+
+## 42. I-98: individual drive targets and later belt forces are lateral
+
+Read-onlyaudit ofexistingI95N/Rstraight−1,yaw113°,B060,20–24s. No newphysics.
+Each801controlstatesand4000captured1mssolves. Nall79I91exact, locator/rollingrefs
+reconstructexactly; LQRdecompositioncloses1.8e−15. Onlymj_kinematics/comPos/Jac
+used; forward/dynamicsforbidden. Before-arrayregistrationpreservesfixedhold
+windows20.430–20.590clusterand20.590–21.000transfer. Threefocusedcontracts,
+initialfloat-equalitytestfailureandtolcorrectionretained.
+
+Desiredbodycross≈0 butat20.585shaft/shellBkinematicreferencecontributionsare
++.874579/−.874579m/s. Intendedsumzero; requestedrates+26.0559/−91.8959 vsmeasured
++2.1117/−2.5227rad/s. Newclippedtorques+1.5/−.6Nmactafterstate. Actualcrossat
+thatmoment+.023773m/s is towardpath, notnetoutwardinstruction. Poorindividual
+tracking/clipcanbreakcancellation; torquesarenottreatedasvelocities.
+
+AllnonzeroadmittedforcesinearlyclusteronshellB. Latertransferbeltspeedandbelt
+forceoverlap134rows; compatiblebeltrootcrossreaches−.589507m/s towarddeparture.
+Sampledbeltcrossforce×1ms net−.997301Ns vsopposingshell+.735146Ns. Beltincludes
+normal−.364262andtangent−.633039Ns; do notattributealltoactuator.25zeroN/nonzeroFt
+beltrows contribute−.198935Ns andarenotdiscarded. Admitted/rejectedseparate;
+forceonwheelworldsampledafter1mssolve, notexactsolverimpulse/hardwareevidence.
+
+At20.8lastsolvebeltforce0/shellBforcepresent, measuredcross−17.339mm/s; compatible
+joint+3.043andbodyrotation−20.410mm/s explaincurrentmotion. Nearbyhistorystill
+includesloadedoutwardbeltforces. Existing20.685snapshothastruebeltB18.062N,
+newbeltcommand.3082=.2881LQR+.0201rollingFF,0sync/fade; mostLQRcontributionis
+orientation/rate. This isnotautomaticallywrongpreview orwrongactuatorassignment.
+
+Rhasnetoutwardbelttransferintegral−1.701086Ns withshell+1.489384 despite smaller
+departure. Componentsarenotcausalpercentages; forcesreacttobodymotion/slope/slip.
+Clearanswer: motorcommandsdonotavoidallsidewayscomponents, evenwithpath-aligned
+bodyreference. Earlyshaft/shelltargetsandlaterbeltactuationmustbothbeconsidered.
+Priorupstreamreferencecausalresultretained; uniqueactuator/slopeforcecauseunproved.
+
+[I98 signed command/force evidence](iterations/2026-11-29/sideways-command-audit/README.md).

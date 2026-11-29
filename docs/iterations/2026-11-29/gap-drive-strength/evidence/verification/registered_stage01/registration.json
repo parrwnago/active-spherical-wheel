@@ -1,0 +1,131 @@
+{
+  "iteration": "I-97",
+  "utc": "2026-11-29T05:29:46.708274+00:00",
+  "sources": {
+    "results/gap_drive_strength_20261129/verification/verify.py": {
+      "bytes": 15770,
+      "sha256": "a7944e542f8eca7f678b2aac1686fc87a0628978ca291cf26d0b67c69c950fe6"
+    },
+    "results/gap_recovery_and_reference_20261128/verification/verify.py": {
+      "bytes": 20054,
+      "sha256": "5f623811aee2d903e3e97c0c2984d65f984c3e882710a171e45320e77515b9fb"
+    },
+    "results/tangent_heading_routes_20261127/runtime/route.py": {
+      "bytes": 9362,
+      "sha256": "512a3fd7c8a034f85745d6c2f90485a7c5c632dde3578061103e91fe0405b55e"
+    },
+    "results/gap_drive_strength_20261129/evaluation/definitions.json": {
+      "bytes": 2617,
+      "sha256": "96f518a82eb0580f57a69cf735820327d832c623e9191f1063b4eaaab3f16363"
+    },
+    "results/gap_drive_strength_20261129/feature/settings.json": {
+      "bytes": 987,
+      "sha256": "09435eac76e6765f175d7fbc7fd55509931ba805c8578adcc7c6817f480190b1"
+    },
+    "results/gap_drive_strength_20261129/verification/test_contracts.py": {
+      "bytes": 1498,
+      "sha256": "22dddd4e4f281b99277c26d4610ce7f2032e52357679ffb2acdb47701c6a54e2"
+    },
+    "results/gap_drive_strength_20261129/feature/frozen_stage01/receipt.json": {
+      "bytes": 1463,
+      "sha256": "4d28049e63e09ac706cdf7321a8e477c667ad62bc52ffee438abaec4adb9c53f"
+    },
+    "results/gap_recovery_and_reference_20261128/evaluation/definitions.json": {
+      "bytes": 3143,
+      "sha256": "fb0139d5cab5de592886abddcf492d9807c16426fe0907b6d4b7bf55b5e911ae"
+    }
+  },
+  "old_input": {
+    "results/baseline_trajectory_suite_20261128/campaign/runs/eight_p090_N/child/campaign/runs/eight_p090_N/precision.npz": {
+      "bytes": 34361338,
+      "sha256": "e79ec68b6393f0e233e0265a9da46e3f73836c185d068178d5044f104ec6e612"
+    }
+  },
+  "definitions": {
+    "clock": {
+      "control_dt_s": 0.005,
+      "grid_tolerance_s": 1e-08,
+      "physical_stop_s": 45.0
+    },
+    "diagnostic_windows": {
+      "late_followup": [
+        41.0,
+        43.0
+      ]
+    },
+    "gap": {
+      "absolute_tilt_allowance_deg": 2.0,
+      "absolute_tilt_cap_deg": 12.0,
+      "arrival_or_settling_test": false,
+      "candidate": "eight_p090_E",
+      "endpoint_timed_error_allowance_m": 0.01,
+      "followup_window_s": [
+        40.0,
+        45.0
+      ],
+      "high_desired_speed_m_s": 0.01,
+      "local_timed_peak_fraction_of_native": 0.7,
+      "local_window_s": [
+        25.0,
+        40.0
+      ],
+      "low_actual_speed_m_s": 0.001,
+      "maximum_longest_sampled_stall_s": 5.0,
+      "native": "eight_p090_N",
+      "nominal_stop_s": 133.0,
+      "whole_geometric_peak_allowance_m": 0.002,
+      "whole_rms_allowance_m": 0.001,
+      "whole_rms_factor": 1.1
+    },
+    "iteration": "I-97",
+    "metric_rules": {
+      "acceleration": "Wheel-centre 3D velocity difference across exactly10controlintervals/0.05s; both endpoints must lie in each metric window",
+      "attitude": "Used feedback target, raw native target at each candidate's own measured state, and saved native target at the same physical clock are all separate",
+      "completion": "45s is a prefix of original133s eight; cannot establish arrival or settling. Full40\u201345s follow-up includes the previously observed42s jerk.",
+      "geometry": "Original I76 fixed 4097-point analytic-route segment polyline, not data-dependent reanchoring",
+      "legacy_boundary_flag": "N original native checker; E unchanged native feedback inputs plus explicitly declared extra command. Sidecar extra ledger and strict declared guard are required.",
+      "promotion": "The first probe is descriptive. Passing unchanged I95 gap benefit and safety gates may support a separately reviewed/root-authorized broader experiment only; no automatic launch or adoption.",
+      "stall": "Report last-minus-first contiguous sampled span and sampled predicate exposure separately; no claim of exact continuous physical duration",
+      "window": "State extrema/RMS include both endpoints; low-motion exposure and clipped-command durations integrate held rows with final endpoint excluded"
+    },
+    "scope": "Descriptive isolated extra-drive gap probe; I95 gap benefit/safety constants retained unchanged. No automatic adoption or broader launch.",
+    "shared_safety": {
+      "acceleration_absolute_allowance_m_s2": 0.25,
+      "acceleration_factor": 1.1,
+      "clipping_exposure_allowance_s": 0.05,
+      "no_physical_failure": true,
+      "total_angular_absolute_allowance_deg_s": 5.0,
+      "total_angular_factor": 1.1
+    }
+  },
+  "settings": {
+    "iteration": "I-97",
+    "control_dt_s": 0.005,
+    "extra_cap_fraction": 0.1,
+    "tracking_error_scale_rad_s": 0.2,
+    "rise_s": 0.5,
+    "hold_s": 1.0,
+    "return_s": 0.5,
+    "slew_quintic_factor": 1.875,
+    "requested_speed_m_s": 0.01,
+    "stopped_speed_m_s": 0.003,
+    "entry_shell_share": 0.08,
+    "release_shell_share": 0.03,
+    "maximum_belt_share": 0.02,
+    "minimum_load_fraction": 0.1,
+    "minimum_across_fraction": 0.35,
+    "minimum_horizontal_axis_norm": 0.25,
+    "entry_dwell_s": 0.25,
+    "recovered_speed_m_s": 0.015,
+    "recovered_dwell_s": 0.1,
+    "stop_fraction": 0.5,
+    "reverse_fraction": 0.2,
+    "abort_body_tilt_deg": 13.0,
+    "abort_angular_speed_rad_s": 0.8,
+    "native_limit_tolerance": 1e-12,
+    "one_attempt_per_reset": true,
+    "scope": "Fixed conservative causal probe:10% torque authority, not motor sizing or controller adoption. Native posture/observer hold/gains/references remain unchanged. Headroom priority may override slew; no passivity or total-command slew guarantee."
+  },
+  "new_physics_arrays_opened": false,
+  "scope": "Independent direct formulas with streaming feature audit; reuse own prior independent I95 math, no primary scorer imported."
+}

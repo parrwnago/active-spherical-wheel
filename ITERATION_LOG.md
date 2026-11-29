@@ -7800,6 +7800,113 @@ cause established; baselineandI95/I96rejectionsunchanged.
 
 **Evidence:** [I97 proposed diagnostic and sourced clarification](docs/iterations/2026-11-29/gap-drive-strength/README.md).
 
+### I-97 implementation authorized — 2026-11-29 / design approved, prephysics work
+
+Userrequestsproceedwithsmoothboundedextraescape onexistingcaps. Approveinitial
+10%torquebudgets[.15,.06,.06]Nm times tanh(jointrateerror/.20rad/s), .5srise,
+1sactivity,.5sreturn, onestallattempt/reset. SameobservableGstallconditions/.25s
+dwell; nativeposturetarget/gains/observer/estimatorhold/nominalreferences unchanged.
+Extraonlypre-sync threejointtorques; nativecommandheadroompriority, saturation/
+unsafe/release/recovered/reversal return. Slew/boxconflicts explicitlylogged;
+no totalcommandslew/passivity/stabilityclaim. Fixedconservativeprobe, not newcaps,
+notpost-outcometuning. Exactsource/contracts/settingsfreezebeforephysics.
+
+Original I91eight+.9/yaw158,45sprefix133s Gazebo/DART nativeB060,5/1ms; freshN
+all79prefixexceptterminalheld. Capture27.5–42.5s. RetainI95Gbenefit/safetycriteria
+andlater45sfollowup. Broader/fullrouteconditionalonlyafterbenefit/nonregression.
+No newoutcomeclaimed. [I97 settings andscope](docs/iterations/2026-11-29/gap-drive-strength/README.md).
+
+### I-98 — 2026-11-29 / read-only sideways-command audit preparing
+
+**Question:** Userasksifbelt/shellcommandedsideways inI95straightdeparture.
+Do notassureotherwisewithoutreconstruction. Bodyvrefalignedwithpathdoesnot
+excludeindividualdrivecrosscomponents orbalancefeedback. Theirintendedsum,
+actualtracking, saturation andcontactforcesdiffer.
+
+**Design:** ExistingI95straight−1 N/R45s/yaw113B060 plusI91Nparity; fixed20–24s,
+clusterholds[20.430,20.590), transfer[20.590,21.000), snapshots20.8/22.4.
+Reconstructknowngeometry/inferredJacobians; projectrequested/actualdrivemotion
+crosspath, bodyrotation andpreviousheldbelts separately. KeepLQRreference/state
+termsactualunits; torquesarenotkinematicrates. Integrateallretained1mscontact
+lateralimpulsesbyfamily, admitted/rejectedseparate, zeroN/nonzeroFt preserved,
+positive/negative/net toavoidcancellation. No physicalnewtrial orcausal-share
+claim. Registerexactsource/windows/inputs beforearrayreductions, preservecompact
+evidence. [I98 scope](docs/iterations/2026-11-29/sideways-command-audit/README.md).
+
+### I-97 completed — 2026-11-29 / analyzed, insufficient benefit
+
+TwoactualGazebo/DART45s9001state episodes exit0/nophysicalfailure. FreshNall79
+I91prefixexact exceptdeclaredterminalheldshortening. Twoattempts/tworecordings,
+noretry. Frozenprotocol112sources/92inputs SHA
+`16315c9a998b3387c5017d2fa5a6c8e64f20208e08cec56841f4a918ff83957c`;
+campaignseal1322files SHA
+`d74474814011da2c3a1688d40444226bee6d110f3661528cc0c17101c8e40c93`.
+Nativecore/defaults/limitsunchanged; Eonlydeclaredtorquehelper ledger.
+
+**Outcome:** Stall10.285→10.205s, localtimedpeak227.313→226.191mm fail unchanged
+benefitlimits5s/159.119mm. All9otherpairedchecks pass. Wholepathpeak95.380→93.117mm,
+accel2.214→2.143m/s², tilt8.377°andω.581rad/s unchanged; clipping0both,
+45timed6.759→6.806mm. GenericSTOP_FEATURE_INITIAL_REGRESSION here means
+insufficientbenefit, notfailedsafety. Nofull133goal/settlingtest oradoption.
+
+**Actual application:** E399rows28.345–30.335, firststate28.350; trigger28.340,
+timeoutreturn29.840, done30.340. Peakextra[.119057,.012782,.011691]Nm. Noheadroom
+suppression, slewoverride ortrackingopposition. Capsdidnotremovehelper.
+
+**Posthoc mechanism:** Separatelyregistered29/30s snapshots show at29s shaft
+extra+.11837 vsE-native-minus-N−.12506Nm, netapplied−.00669; attitudecomponent
+change−.12244. At30extra+.09637/nativechange−.10479/net−.00841. Translation
+negligible; bothrimsremainloaded. Dependentclosedlooptermdifferences demonstratethe
+counteraction, notforce-causepercentages. Rejectthisfixedconservativepulse,
+notallstronger/longercommands/fasterapproach. Noamplitudesearch/broaderlaunch.
+Coordinatingloadtransferwithbalancetarget remainsdifferentfromaddingtorqueon top.
+
+**Checks:** Independent460scalars/31booleans/all11gatedecisionsagree, max2.22e−16.
+Bothcaptures15000substeps/3000completeholds/0failedholds. Finalscopes20feature,
+6runner,4primary,2independentclosurecontracts; overlappingearlierstagesnotadded,
+notfullsuite. Initialtest-onlydecimal-equalityfixturefailurepreserved/corrected
+beforephysics. Sourcefixedafterfreeze. Movie451decodedframes22.55s/full45at2×,
+4bodies/111geoms, exactposeclocks, terminal45UNHELD, explicit45/133prefix.
+Mediafull-selectiondeclaredbeforephysics; actualsourcefreezeafterNlaunch but
+beforeoutcomereads/Elaunch, accuratelyqualified. SHA
+`8c5a9a84c176dcffa36e8df71c036737963f65d0411ecbed478b86eaa8286915`.
+PDFstages1/2preserved; stage3addsregisteredposthoccounteractionwithoutmetricchange.
+[Result, PDF/video and exactsources](docs/iterations/2026-11-29/gap-drive-strength/README.md).
+
+### I-98 completed — 2026-11-29 / existing-log audit, no new physics
+
+**Evidence:** I95straight−1 N/R original45s/yaw113B060, fixed20–24s each801control
+states/4000existing1mssolves. Nall79I91exact. Inferredlocatorloads/rawrollingrefs
+reproduceexactly; LQRdecompositionmax1.8e−15. Kinematiccalls only; no forward,
+physics/controller/observerrerun. Threefocused sign/forcearithmeticcontracts pass;
+initialstrictfloat-equalityfixture correctedwith1e−14tolbeforearrays, bothstages
+preserved. No case/tuning/adoption counts added.
+
+**Observed:** Desiredbodycross≈0. At20.585 shaft/shellBtargets compatiblecross
++.874579/−.874579m/s, refs+26.0559/−91.8959rad/s vsactual+2.1117/−2.5227.
+Newclippedtorques+1.5/−.6Nm actafterstate. Netdesiredcancellationdoesnotguarantee
+actualcancellation. Actualcross+.023773m/s atthatmomentis towardpath, so do not
+callit aninstantaneousnetoutwardinstruction. Earlyclusterholds20.430–20.590
+nonzeroadmittedforceshellBonly. Latertransfer20.590–21.000beltBhas134nonzero
+forcerowswithnonzeroheldspeed; compatiblebeltrootcrossminimum−.589507m/s toward
+departure. Samplednetbeltcrossforce×dt−.997301Ns (positive+.213223/negative−1.210525),
+shellB+.735146. Beltnormal/tangentialparts−.364262/−.633039Ns; notallmotorforce.
+25zeroN/nonzeroFt admittedbeltrows contribute−.198935Ns and remainretained.
+Rejectedrowsseparate; simulatorrecordsnotvalidatedhardware or exactsolverimpulses.
+
+At20.800lastsolvebeltforcezero, shellBnonzero. Measuredcross−17.339mm/s compares
+joint+3.043/bodyrotation−20.410mm/s compatiblemotion. Oneframecan'trepresentall
+nearbycontactholds. Existing20.685example loadedbeltB18.062N; emittedbelt.3082m/s
+=.2881LQR+.0201rollingFF, with0sync/fade. MostLQRtermcomesfromorientation/rate,
+notproofwrongpreview/misassignment. Rnetbelttransferforceintegral−1.701086Ns
+plusopposingshell+1.489384 despite smallerdeparture—noforcepercentageallocation.
+
+**Decision:** Noassurancethatmotorsavoidsidewaysaction. Individuallateralandbalance
+commandsarepresent; laterbeltforcescanactoutward. Referencespikecausalcontribution
+isretained; belt/terrainsharesnotisolated. Nofinalcauseclaim,no defaultchange.
+Compact21artifacthashes/sourcearchive11membersverified, sevenevidencelinkschecked.
+[Completed signedcommand/forceaudit](docs/iterations/2026-11-29/sideways-command-audit/README.md).
+
 ## Evidence preservation and reproduction
 
 Compact report/plot/test snapshots live outside ignored `results/`. The dated
