@@ -1,6 +1,6 @@
 # Active spherical wheel: standalone context for another ChatGPT
 
-**Revision 27 — 28 November 2026, through I-92.** The selected controller
+**Revision 28 — 28 November 2026, through I-93 proposal; results through I-92.** The selected controller
 architecture remains the original native N. The 0.30 m/s belt-cap setup is the
 reference baseline; I-82's 0.60 m/s operating-cap variant is the leading
 experimental capacity setting after passing the current case's comparison.
@@ -9,7 +9,15 @@ This is a study and discussion
 document, not a claim that every retained experiment is part of the operating
 controller. It is intended to remain useful without access to the repository.
 
-The latest audit, **I-92**, checks four user-observed video moments from sealed
+**I-93 is a proposed addition, not a completed test:** the user suggests
+per-belt force sensing to verify support. It could constrain contact records
+used by feedforward, gain weights and handover while retaining the observer
+and unloaded-drive preparation. No sensor is modeled or implemented; a sensor
+under the shared carrier would not automatically distinguish belt and shell
+loads. It would not fix every I-92 mechanism. See section 37 for the proposed
+ideal-information diagnostic and explicit limits.
+
+The latest completed audit, **I-92**, checks four user-observed video moments from sealed
 I-91 logs without new physics or controller changes. The +0.9 eight really
 pauses on both equatorial rims for28.115–38.400s, with good contact estimation.
 Late-eight+.3/+.9 first lose lean tracking on a shell; at103.9s physical pressure
@@ -2968,3 +2976,48 @@ and the late-eight balance/contact-mode event. This audit starts no further
 controller, estimator or tuning campaign.
 
 [I-92 findings PDF, timelines, sources and reproduction](iterations/2026-11-28/video-event-audit/README.md).
+
+
+## 37. I-93 proposal: measured belt load as support verification
+
+The user proposes force sensing beneath each belt module to prevent departure,
+not merely return afterward. This is a design proposal only: no implementation,
+saved-state replay, simulation, hardware data or measured improvement.
+
+Keep the original LQR, momentum observer, contact feedforward and geometric
+preview. Additional per-belt load information would constrain the shared
+contact records before rolling references, gain scheduling, holding torque and
+handover. It does not change motor actuation to force control. A reliable low
+load should prevent substantial unsupported belt-support allocation, while
+unloaded belt preparation remains allowed. As measured load rises, transfer
+weights and references consistently. Distinct contact-on/off thresholds,
+measurement confidence and a low-latency filter are proposed; no thresholds or
+delay values have been selected. Existing gain interpolation does not guarantee
+smooth commands or stability. A loaded belt does not imply no slip, exclusive
+support, exact contact location or correct command direction.
+
+The sensor must isolate each belt's mechanical load path. A common-carrier
+sensor can also see transmitted shell loads. Module gravity, inertia, drive
+reaction and any preload crossing its mount require compensation. Current
+belts are carrier geometries, not separately instrumented modules. No real
+sensor output can be claimed from existing pressure aggregates alone; rotating
+geometry also makes the suitable sensing axes a design question.
+
+I-92 mode disagreement makes this measurement relevant, but lean tracking
+already deteriorates on a shell before renewed belt contact. Straight −1 has
+unreasonable rolling references with correct contact assignment; its feasibility
+problem remains. The two-rim gap stall also has accurate contact estimates and
+no belt loading. A belt sensor is therefore not an established cure for all
+departures. Earlier mixed/rejected allocation candidates remain in the record.
+
+Proposed next diagnostic: first audit whether adding only ideal belt loads
+changes wrong support routing and problematic command transitions on saved
+states. Label simulator summed belt pressure an oracle upper bound, not a
+modeled real sensor. Do not also give exact points, normals, shell loads or
+future terrain. Replay cannot establish the trajectory after commands change.
+If useful, predeclare a matched live baseline/ideal-routing comparison on the
+same phases/routes, then evaluate a realizable noise/delay model if warranted.
+Keep I-91's motion, balance, arrival and full rotation-settling screens, and
+inspect departure/recovery and command continuity. No such comparison is run.
+
+[I-93 proposal, source locations and primary references](iterations/2026-11-28/belt-load-sensing-proposal/README.md).

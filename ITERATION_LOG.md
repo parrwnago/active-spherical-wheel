@@ -7433,6 +7433,44 @@ comparisons and read-only source/narrative review agree. This is evidence QA,
 not additional controller trials or full-repo test-suite counts. Context revision
 27 and dated presentation notes retain the distinctions and unresolved causes.
 
+## I-93 — proposed belt-load sensing to verify support assignment
+
+**Date / status:** 2026-11-28; proposed only. No implementation, offline replay,
+new simulation, sensor model or hardware evidence.
+
+**Question / hypothesis:** The user proposes a sensor beneath each belt module
+to verify load-bearing contact and prevent departure. Could measured belt load
+improve inferred shell/belt routing and handover while retaining the baseline?
+
+**Change proposed / conditions:** Add per-belt measurement constraints upstream
+of shared contact records used by rolling feedforward, LQR load weighting,
+holding torque and preview. Retain unloaded belt preparation; do not simply
+gate final belt commands off. Distinct on/off thresholds, confidence and smooth
+handover are proposed, with no parameter values selected. The sensor must
+isolate each belt's load path; current belts are merged carrier geometries,
+not separately instrumented modules. Account for weight/inertia/drive reactions;
+measured module reaction is not automatically ground normal load.
+
+**Evidence / limitations:** I-92 identifies real mode disagreement, but initial
+lean loss can precede renewed belt contact. Straight reference singularity has
+correct contact assignment, and the gap pause has accurate two-rim estimates
+with no belt load. Belt sensing is not a demonstrated cure for these separate
+issues. External mounting/contact-classification references support principles,
+not performance or robot-specific thresholds.
+
+**Proposed comparison / decision:** First a saved-state action audit with only
+ideal simulator belt loads added to the current estimator, labelled oracle and
+not a realizable sensor. Replay cannot prove trajectory benefit. If useful,
+register a matched baseline/ideal-routing live comparison, then consider a
+realizable noise/delay model; retain I-91 motion and rotation-settling screens.
+No experiment is run or promoted in this discussion. Baseline remains I-91 B060
+Gazebo/DART native, original gains/design and 0.60 m/s operating belts; inspected
+repository `8249bb5`. Nine completed routes / one full-screen success unchanged.
+
+**Evidence / reproduction:** [I-93 design proposal, source inspection and references](docs/iterations/2026-11-28/belt-load-sensing-proposal/README.md).
+Documentation links/source locations checked; no new experiment reproduction
+command or test count exists. The proposal is distinct from completed I-92.
+
 ## Evidence preservation and reproduction
 
 Compact report/plot/test snapshots live outside ignored `results/`. The dated

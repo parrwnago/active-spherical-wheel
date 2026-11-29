@@ -1,5 +1,15 @@
 # Research presentation notes — 2026-11-28
 
+**I-93 is a proposal, not a new result: verify belt load with added sensing.**
+[Design and evidence boundary](belt-load-sensing-proposal/README.md).
+The user's per-belt sensor idea could constrain support routing and improve
+handover; it must retain unloaded-drive preparation and account for the module
+load path. Current belts are merged into the carrier, so no such sensor is
+already simulated. A perfect-load diagnostic is proposed before any realistic
+sensor model. It does not solve the correctly estimated gap or reference
+singularity by itself. No replay, simulation, tuning or hardware validation;
+I-92 findings and I-91 acceptance results remain the latest completed evidence.
+
 **Latest: I-92 verifies separate mechanisms in the four video observations.**
 [Findings PDF, timelines and exact evidence](video-event-audit/README.md).
 Saved logs show a genuine two-rim pause at eight +0.9,28.115–38.400s, with

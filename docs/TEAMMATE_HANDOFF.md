@@ -6,7 +6,8 @@ The guide supplies the equations and presentation questions; this page explains
 the latest experiments, what to run and what remains unresolved.
 The [standalone ChatGPT context file](CHATGPT_CONTROL_CONTEXT.md) can be uploaded
 without the repository; it explains the selected pipeline, equations, boundaries,
-experiment history and common presentation questions through I-92 (revision 27).
+experiment history and common presentation questions through the I-93 proposal
+(revision 28), with completed evidence through I-92.
 
 ## Current system
 
@@ -75,6 +76,15 @@ actuates the selected research loop. Those modules/experiments are retained as
 research history. There is limited kinematic prediction in the active preview.
 
 ## What the latest experiments show
+
+**I-93 is proposed, not tested: add per-belt load verification.**
+[Design proposal and limits](iterations/2026-11-28/belt-load-sensing-proposal/README.md).
+Keep native control and the observer; use separately measured belt loads to
+constrain consistent support records and handover. Preserve unloaded preparation.
+Current merged carrier geometries are not instrumented belt modules. No sensor
+model, replay, live comparison or benefit is claimed. Correct-contact reference
+spikes and the two-rim stall remain separate. Latest completed evidence is I-92;
+I-91's nine completions / one full-screen success remain unchanged.
 
 **Latest: I-92 checks the four baseline video observations without new physics.**
 [Findings PDF, timelines and exact reports](iterations/2026-11-28/video-event-audit/README.md).
