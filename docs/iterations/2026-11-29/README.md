@@ -13,6 +13,11 @@ can be opened directly from the checkout.
 [Independent selected NPZ checks](gap-belt-followup-verification/README.md)
 and [evidence/link/archive validation](followup_validation.json) accompany
 the new audits. These do not rerun the physical or full repository suites.
+[Handoff clarification](belt-speed-transition-audit/reading_stage02/HANDOFF_EXPLANATION.md):
+5ms is the update interval;120ms geometric preparation already operates earlier.
+The large later step comes from loaded LQR takeover, not shell-radius speed
+conversion. A continuous matching-to-balance transition remains a design
+question; no new controller or physical comparison accompanies this note.
 These are saved-data audits, with zero new physics and no controller/default
 change. Belt B steps0→.56049m/s in5ms at20.925s while carrying18.12N; it later
 steps.57879→0 at21s as support changes to shell B. The dominant term is the

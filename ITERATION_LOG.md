@@ -8468,6 +8468,27 @@ resolve. Three repeated focused belt contracts are not added as disjoint counts.
 No new physics or default promotion. [Validation receipt](docs/iterations/2026-11-29/followup_validation.json),
 [root arithmetic stages and reproduction](docs/iterations/2026-11-29/gap-belt-followup-verification/README.md).
 
+### I-107 handoff clarification — 2026-11-29 / source and saved-report review
+
+User asks why small-radius shell motion leads to0→.560m/s and why preparation
+starts only5ms early. Clarify:5ms is the command-update interval, not preview
+lead time. Existing120ms constant-velocity geometric preview already prepares
+B before first20.606s raw loading; saved preparation is active at20.000,
+20.100 and20.400s. Those repeated previews are not a reliable600ms forecast.
+The20.925 jump is a later support switch, dominated by LQR.546193 versus
+rollingFF.014295m/s; the small-radius relation alone does not set that command.
+
+Source review confirms incoming target cancels predicted belt-point tangent
+velocity along its available axis; outgoing loaded-contact velocity is only
+diagnostic. Geometry/gap eligibility and inferred5%load remove preparation;
+there is no persistent continuity requirement with loaded feedback. The user's
+earlier matching proposal has merit, but preparation is already present and
+loaded takeover also needs attention. A small effective radius reduces one
+shell's linear contribution at fixed angular speed, not every source of motion
+or independent LQR correction. Keep earlier causal/trajectory limitations.
+No new physics, controller change, tuning, tests or acceptance decision.
+[Explanation, source and saved evidence](docs/iterations/2026-11-29/belt-speed-transition-audit/reading_stage02/HANDOFF_EXPLANATION.md).
+
 ## Evidence preservation and reproduction
 
 Compact report/plot/test snapshots live outside ignored `results/`. The dated

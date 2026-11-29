@@ -1,6 +1,6 @@
 # Active spherical wheel: standalone context for another ChatGPT
 
-**Revision 37 — 29 November 2026, through saved-data audits I-106/I-107.** The selected controller
+**Revision 38 — 29 November 2026, through I-106/I-107 and the handoff clarification.** The selected controller
 architecture remains the original native N. The 0.30 m/s belt-cap setup is the
 reference baseline; I-82's 0.60 m/s operating-cap variant is the leading
 experimental capacity setting after passing the current case's comparison.
@@ -3803,5 +3803,18 @@ actual overrides must reach the plant/mirror/observer consistently, and release
 transients must be evaluated separately. A naive rate cap can keep an outdated
 speed through a contact switch and delay necessary balance corrections.
 Neither this counterfactual nor a new smoothing controller was run here.
+
+**Handoff clarification:**5ms is the update interval, not preparation lead
+time. The existing120ms geometric preview already commands an unloaded belt
+earlier; recorded preparation is active at20.000/20.100/20.400s before first
+raw loading20.606s. Repeated local previews are not a600ms prediction. The
+20.925 jump is a later support switch. Its.546193m/s LQR correction is distinct
+from shell-radius speed conversion and the.014295m/s rolling feedforward.
+Current matching cancels predicted incoming point velocity along the belt
+axis; outgoing contact velocity is diagnostic only. Preparation eligibility
+depends on geometry/gap and drops to zero by5%inferred load, leaving loaded
+feedback without a continuity requirement. Earlier coherent matching plus
+continuous balance takeover is a plausible design question, not an implemented
+fix. [Plain explanation and source](iterations/2026-11-29/belt-speed-transition-audit/reading_stage02/HANDOFF_EXPLANATION.md).
 
 [Chronology, plots/PDFs, reports, exact source and reproduction](iterations/2026-11-29/belt-speed-transition-audit/README.md).

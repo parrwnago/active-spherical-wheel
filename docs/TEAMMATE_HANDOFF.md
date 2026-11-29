@@ -7,7 +7,7 @@ the latest experiments, what to run and what remains unresolved.
 The [standalone ChatGPT context file](CHATGPT_CONTROL_CONTEXT.md) can be uploaded
 without the repository; it explains the selected pipeline, equations, boundaries,
 experiment history and common presentation questions through I-106/I-107
-saved-data audits (revision37).
+saved-data audits and handoff clarification (revision38).
 I-93 belt sensing remains a proposal, with no sensor implementation or test.
 
 **Latest saved-data verification: abrupt belt commands and sideways belt action.**
