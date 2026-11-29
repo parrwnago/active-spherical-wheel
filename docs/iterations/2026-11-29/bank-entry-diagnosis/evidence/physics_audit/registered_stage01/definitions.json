@@ -1,0 +1,89 @@
+{
+  "iteration": "I-110 physics audit",
+  "cases": [
+    "flat_N",
+    "ramp_N",
+    "bank_N"
+  ],
+  "known_outcomes": "Exploratory after I109 summaries/acceptance are known; frozen before this audit's numeric payload reads.",
+  "physics_dt_s": 0.001,
+  "control_dt_s": 0.005,
+  "expected_solves": 32500,
+  "expected_holds": 6500,
+  "radius_m": 0.12,
+  "observer_cutoff_rad_s": 100.0,
+  "windows_s": {
+    "whole": [
+      0.0,
+      32.5
+    ],
+    "focus": [
+      5.0,
+      13.0
+    ]
+  },
+  "focus_bins_s": [
+    [
+      5,
+      6
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      8,
+      9
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      10,
+      11
+    ],
+    [
+      11,
+      12
+    ],
+    [
+      12,
+      13
+    ]
+  ],
+  "selection": "Completed solves ending in (lo,hi], exact complete5solve holds at .005 endpoints; no changing-direction projection or time warp.",
+  "force_sets": "Primary all signed exported rows; admitted and native-pressure-admission masks retained separately. Rejected and zero-normal tangential rows not silently dropped.",
+  "whole_COM": "Exact analytic four-body masses/inertial offsets and recorded state kinematics from I86/I81; reject unsupported fixed offsets/orientations/axes rather than use root velocity as COM velocity.",
+  "closure": "Fcontact + totalmass*gravity + recorded disturbance = totalmass*delta_vCOM/dt. Sampled endsolve forces timesdt are not exported exact solver impulses.",
+  "moment": "Primary contact moment is cross(contact_position-pre_solve_root_position, force); post_solve_root sensitivity retained. Hold means compare to observer row hold+1.",
+  "normal_distinctions": [
+    "pressure-weighted recorded facet normals",
+    "pressure-weighted radial support direction",
+    "instantaneous intrinsic physical wrench normal",
+    "intrinsic mean5ms physical wrench normal",
+    "intrinsic filtered physical wrench normal",
+    "intrinsic recorded observer filtered wrench normal",
+    "recorded controller filtered/held normal"
+  ],
+  "filter": "Only an offline100rad/s exact exponential filter of physical interval wrenches, initialized from the actual recorded observer row0; not a replay of controller or normal-estimator state.",
+  "motion": "WorldXYZ root=COM+root-relative-to-COM displacement/velocity identity; signed terms and closure only, no actuator/terrain causal percentages.",
+  "thresholds": {
+    "positive_pressure_N": 1e-09,
+    "normal_valid_norm": 1e-12,
+    "clock_tolerance_s": 1e-08
+  },
+  "output": "Per-case1ms and5ms NPZseries, full/focus/bin numerical summaries and focused PNG/PDF. No acceptance gate/default/physics change. Common onset definitions bound from protocol/scope.json; root/control audit owns onset classification.",
+  "selected_rows": {
+    "baseline_s": 5.0,
+    "fixed_known_bank_peak_clock_s": 8.72,
+    "common_clock_all_maps": true,
+    "onset": "First control row>=5s with absY>=.002m for11consecutive rows (.05s span), withinfocus; descriptive only, alreadyaboveflagseparate.",
+    "negative_vY_peak": "First minimum signed controlvY ininclusive5\u201313s, onlyifnegative.",
+    "values": "Signed root/COM/root-relative worldY displacement andvelocity from5s; exactkinematicidentity, no causalpercentage."
+  }
+}

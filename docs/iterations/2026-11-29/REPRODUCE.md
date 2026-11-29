@@ -1,4 +1,4 @@
-# Reproducing I-99–I-109
+# Reproducing I-99–I-110
 
 Run commands from the repository root. Use a new output directory for every
 repeat. Do not overwrite a sealed run, regenerate its registration or describe
@@ -7,6 +7,58 @@ a current-source repeat as the historical experiment.
 **Recorded simulator:** Gazebo Harmonic(gz-sim8.10.0), DART6.19.5 via
 gz-physics7.5.0 with ODE collision. Older prose calling this backend Classic
 is a label error; the sealed experiments and results are unchanged.
+
+## I-110: saved bank-entry diagnosis, no new physical episode
+
+[Findings and evidence](bank-entry-diagnosis/README.md) reuse only the three
+native I109 recordings. Restore the new audit source tree and its bound
+dependencies at their original repository paths, plus original I109 inputs,
+XML/meshes and environment. The original input archive remains
+`results/I109-simple-terrain-handoff-full-evidence-20261129.tar.gz`;
+the new `results/I110-bank-entry-diagnosis-full-evidence-20261129.tar.gz`
+contains the new audit tree, not duplicate original trajectories/environment.
+The source/curation manifests distinguish these scopes.
+
+Use **physics registration stage02**, control/independent stage01 and final
+findings stage02. Keep the registration-only seal self-lookup error and the
+publication variable-shadowing failure as preserved earlier stages. Merely
+extracting source archives under docs does not restore their import paths.
+
+The following commands reduce existing data into fresh destinations; they
+never step Gazebo or MuJoCo dynamics. Do not rerun `--register` over closed
+registrations or overwrite historical outputs:
+
+```bash
+env -u PYTHONPATH -u LD_LIBRARY_PATH -u LD_PRELOAD \
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  build/tools/bin/micromamba run -p build/gazebo-env python \
+  results/bank_entry_diagnosis_20261129/physics_audit/audit.py \
+  --output results/reproduce_i110_physics
+
+env -u PYTHONPATH -u LD_LIBRARY_PATH -u LD_PRELOAD \
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  build/tools/bin/micromamba run -p build/gazebo-env python \
+  results/bank_entry_diagnosis_20261129/control_audit/audit.py \
+  --output results/reproduce_i110_control
+
+.venv/bin/python results/bank_entry_diagnosis_20261129/verification/verify.py \
+  --output results/reproduce_i110_independent
+```
+
+The independent comparison script intentionally binds the original completed
+producer reports/arrays at their fixed registered paths. Repeating it into a
+new output checks those closed reports; it does not automatically redirect to
+the fresh reduction destinations above:
+
+```bash
+.venv/bin/python results/bank_entry_diagnosis_20261129/verification/compare.py \
+  --output results/reproduce_i110_closed_comparison
+```
+
+Any source/settings/input change requires a new study registration. Contact
+forces use all signed rows for Newton closure; pressure-only selection is a
+separate diagnostic. Frame conventions, held-input timing and endpoint masks
+must remain as registered. No old I109 acceptance gate is changed by I110.
 
 ## I-109: three controlled simple-terrain pairs
 

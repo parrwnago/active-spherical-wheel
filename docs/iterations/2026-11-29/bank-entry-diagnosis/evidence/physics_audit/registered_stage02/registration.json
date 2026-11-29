@@ -1,0 +1,224 @@
+{
+  "definitions": {
+    "cases": [
+      "flat_N",
+      "ramp_N",
+      "bank_N"
+    ],
+    "closure": "Fcontact + totalmass*gravity + recorded disturbance = totalmass*delta_vCOM/dt. Sampled endsolve forces timesdt are not exported exact solver impulses.",
+    "control_dt_s": 0.005,
+    "expected_holds": 6500,
+    "expected_solves": 32500,
+    "filter": "Only an offline100rad/s exact exponential filter of physical interval wrenches, initialized from the actual recorded observer row0; not a replay of controller or normal-estimator state.",
+    "focus_bins_s": [
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        12,
+        13
+      ]
+    ],
+    "force_sets": "Primary all signed exported rows; admitted and native-pressure-admission masks retained separately. Rejected and zero-normal tangential rows not silently dropped.",
+    "iteration": "I-110 physics audit",
+    "known_outcomes": "Exploratory after I109 summaries/acceptance are known; frozen before this audit's numeric payload reads.",
+    "moment": "Primary contact moment is cross(contact_position-pre_solve_root_position, force); post_solve_root sensitivity retained. Hold means compare to observer row hold+1.",
+    "motion": "WorldXYZ root=COM+root-relative-to-COM displacement/velocity identity; signed terms and closure only, no actuator/terrain causal percentages.",
+    "normal_distinctions": [
+      "pressure-weighted recorded facet normals",
+      "pressure-weighted radial support direction",
+      "instantaneous intrinsic physical wrench normal",
+      "intrinsic mean5ms physical wrench normal",
+      "intrinsic filtered physical wrench normal",
+      "intrinsic recorded observer filtered wrench normal",
+      "recorded controller filtered/held normal"
+    ],
+    "observer_cutoff_rad_s": 100.0,
+    "output": "Per-case1ms and5ms NPZseries, full/focus/bin numerical summaries and focused PNG/PDF. No acceptance gate/default/physics change. Common onset definitions bound from protocol/scope.json; root/control audit owns onset classification.",
+    "physics_dt_s": 0.001,
+    "radius_m": 0.12,
+    "selected_rows": {
+      "baseline_s": 5.0,
+      "common_clock_all_maps": true,
+      "fixed_known_bank_peak_clock_s": 8.72,
+      "negative_vY_peak": "First minimum signed controlvY ininclusive5\u201313s, onlyifnegative.",
+      "onset": "First control row>=5s with absY>=.002m for11consecutive rows (.05s span), withinfocus; descriptive only, alreadyaboveflagseparate.",
+      "values": "Signed root/COM/root-relative worldY displacement andvelocity from5s; exactkinematicidentity, no causalpercentage."
+    },
+    "selection": "Completed solves ending in (lo,hi], exact complete5solve holds at .005 endpoints; no changing-direction projection or time warp.",
+    "thresholds": {
+      "clock_tolerance_s": 1e-08,
+      "normal_valid_norm": 1e-12,
+      "positive_pressure_N": 1e-09
+    },
+    "whole_COM": "Exact analytic four-body masses/inertial offsets and recorded state kinematics from I86/I81; reject unsupported fixed offsets/orientations/axes rather than use root velocity as COM velocity.",
+    "windows_s": {
+      "focus": [
+        5.0,
+        13.0
+      ],
+      "whole": [
+        0.0,
+        32.5
+      ]
+    }
+  },
+  "inputs": {
+    "results/bank_entry_diagnosis_20261129/physics_audit/definitions.json": {
+      "bytes": 3262,
+      "sha256": "0abe126544389b6ee290d9b107fcada67da17b4ee6cd6e15672b5195cacdd555"
+    },
+    "results/bank_entry_diagnosis_20261129/physics_audit/schema_inspection_stage01.json": {
+      "bytes": 36152,
+      "sha256": "2128208f75a7e14063b955036f8462ac371f1bdf9337a46e6c25bc9c2feaacc3"
+    },
+    "results/bank_entry_diagnosis_20261129/protocol/scope.json": {
+      "bytes": 4956,
+      "sha256": "979fab003b4376930b9edf28c3642445ea616f7dba28ec855c4c03383e0e2aa3"
+    },
+    "results/simple_terrain_handoff_20261129/campaign/bank_N/capture_receipt.json": {
+      "bytes": 1303,
+      "sha256": "0e291af0eb00f40ecd5c01f22786614202cb194aca3265782b6c7474f0ae6d20"
+    },
+    "results/simple_terrain_handoff_20261129/campaign/bank_N/ground_verification_before_episode.json": {
+      "bytes": 4289,
+      "sha256": "e8e7444c77a516d194ba0219e72dccda51d8c16b135f470481bf53ddd2e9c29f"
+    },
+    "results/simple_terrain_handoff_20261129/campaign/bank_N/outcome.json": {
+      "bytes": 774,
+      "sha256": "a432b4284321c3425e7ffd7adcd442623c4e5925dbfd44ec3e98a1abd2990198"
+    },
+    "results/simple_terrain_handoff_20261129/campaign/bank_N/precision.npz": {
+      "bytes": 6897205,
+      "sha256": "efe5c3458b6ff9566cb816fd56f99a5238834cf23afd220b80aaccfd0c2414ac"
+    },
+    "results/simple_terrain_handoff_20261129/campaign/bank_N/runtime_before_physics.json": {
+      "bytes": 3402,
+      "sha256": "7ec7bd090db229e4283c4f75c65102d0d43cb942bd515b53987bf51ea11f55dc"
+    },
+    "results/simple_terrain_handoff_20261129/campaign/bank_N/substeps.npz": {
+      "bytes": 14309054,
+      "sha256": "882f3f978b1bce1dd57123d6d0c05b558b2f7fe7c2e33f2eb114c356dbefaf28"
+    },
+    "results/simple_terrain_handoff_20261129/campaign/bank_N/workspace/gazebo/mirror/model.xml": {
+      "bytes": 27656,
+      "sha256": "01795549e99d14c16984996af4e86d7949e9e351bd4cf0e1b97a709d55b18b36"
+    },
+    "results/simple_terrain_handoff_20261129/campaign/flat_N/capture_receipt.json": {
+      "bytes": 1303,
+      "sha256": "a781a483829e3a3964c43fb0704322ec34b857a03821bb6d3c692900c2070dd0"
+    },
+    "results/simple_terrain_handoff_20261129/campaign/flat_N/ground_verification_before_episode.json": {
+      "bytes": 4013,
+      "sha256": "bd6a34bf240cb0752ade013877de6bf4b3006893d54416bdcffd947438cf0630"
+    },
+    "results/simple_terrain_handoff_20261129/campaign/flat_N/outcome.json": {
+      "bytes": 774,
+      "sha256": "dd3da2152e8f69f591cf54da8ae564cc0967a00726ce423ebf9b9f3d78d821b4"
+    },
+    "results/simple_terrain_handoff_20261129/campaign/flat_N/precision.npz": {
+      "bytes": 6804636,
+      "sha256": "90c7218ce3545edb0720d3bc62177f39b59b8e908b931f1321ed655bafaf4e19"
+    },
+    "results/simple_terrain_handoff_20261129/campaign/flat_N/runtime_before_physics.json": {
+      "bytes": 3194,
+      "sha256": "c08a16b71d8550dd62b141891879ef4e8b02ab1bad31f1dbc908e53b55c3a120"
+    },
+    "results/simple_terrain_handoff_20261129/campaign/flat_N/substeps.npz": {
+      "bytes": 13317719,
+      "sha256": "3a54995dabfae1ff027acebb15b92cbdf46d632262b8fd6499aa0cada9201a45"
+    },
+    "results/simple_terrain_handoff_20261129/campaign/flat_N/workspace/gazebo/mirror/model.xml": {
+      "bytes": 27656,
+      "sha256": "01795549e99d14c16984996af4e86d7949e9e351bd4cf0e1b97a709d55b18b36"
+    },
+    "results/simple_terrain_handoff_20261129/campaign/outputs_sealed.json": {
+      "bytes": 654442,
+      "sha256": "7d65ee8fd7ab651a257f46238936b4393b89691ac44d100cd688463ef2e2e4c1"
+    },
+    "results/simple_terrain_handoff_20261129/campaign/ramp_N/capture_receipt.json": {
+      "bytes": 1303,
+      "sha256": "3ac26bd71cfc148f13b880150744c9b691fc14614e2754dfccb3df8ab3823bad"
+    },
+    "results/simple_terrain_handoff_20261129/campaign/ramp_N/ground_verification_before_episode.json": {
+      "bytes": 4261,
+      "sha256": "37eade7a67dd3e6f44e75d8e1e66da4ccdd08d10d0edf93c7049558cfe5eb043"
+    },
+    "results/simple_terrain_handoff_20261129/campaign/ramp_N/outcome.json": {
+      "bytes": 774,
+      "sha256": "9fe7660fc304f3b7bb39f4634fb7cd85b8aedf47dad403697506959260449337"
+    },
+    "results/simple_terrain_handoff_20261129/campaign/ramp_N/precision.npz": {
+      "bytes": 6874008,
+      "sha256": "140f315fa59978cba849554d21f275891bd88b6db89e55dc3eb021d383d1f636"
+    },
+    "results/simple_terrain_handoff_20261129/campaign/ramp_N/runtime_before_physics.json": {
+      "bytes": 3390,
+      "sha256": "35b0afab35bd0edff05b6c8e7a7b8ad1966bc2c1ba3a82237afe423ea5da224c"
+    },
+    "results/simple_terrain_handoff_20261129/campaign/ramp_N/substeps.npz": {
+      "bytes": 14787820,
+      "sha256": "44964d5286b3d9dbd6de46ae9e5ed7a75756e1da5d66cc240876f7aca259a4fa"
+    },
+    "results/simple_terrain_handoff_20261129/campaign/ramp_N/workspace/gazebo/mirror/model.xml": {
+      "bytes": 27656,
+      "sha256": "01795549e99d14c16984996af4e86d7949e9e351bd4cf0e1b97a709d55b18b36"
+    },
+    "results/simple_terrain_handoff_20261129/protocol/frozen_stage01/protocol.json": {
+      "bytes": 30441,
+      "sha256": "ea60b111e139c3508d46ebf44e226445f9337330ac3f9b82fb35a73855942239"
+    }
+  },
+  "iteration": "I-110 physics audit",
+  "numeric_payloads_opened": false,
+  "outcomes_known": "Posthoc diagnosis: I109 endpoints/peaks/acceptance already known. This is not blind preregistration. New own numeric audit reductions not yet read. NPZ schema/header/source inspection allowed.",
+  "scope": "Read-only saved-state arithmetic and kinematics; no controller/observer/physics replay. Synthetic contracts precede registered numeric reduction.",
+  "sources": {
+    "results/bank_entry_diagnosis_20261129/physics_audit/audit.py": {
+      "bytes": 20100,
+      "sha256": "d6166a8404367c97563eff835a091c9bde5ff99b5c3cca7fcf25041ad006148b"
+    },
+    "results/bank_entry_diagnosis_20261129/physics_audit/test_audit.py": {
+      "bytes": 1930,
+      "sha256": "6ea9ab35eb631ee3f0885c1ff2d7cbc4872682da0b91c01d72b3f94ddacfa995"
+    },
+    "results/baseline_recovery_trace_20261128/analysis/core.py": {
+      "bytes": 11855,
+      "sha256": "22d31a2275cb6e4cd7bacf8f3902755fa752c734e779a1123f8b433331a34b3a"
+    },
+    "results/slope_response_trace_20261128/analysis/core.py": {
+      "bytes": 9870,
+      "sha256": "d2f063d5edbabe40b50bac94b9407c080d08bd2e1e3e5fc6d9aa23763809387f"
+    },
+    "src/spherical_wheel/contact_sensing.py": {
+      "bytes": 29184,
+      "sha256": "5471ab9054f2a40beb919c6aba5869ec113802c8ee4d96db0d454cd7a7bc1833"
+    }
+  },
+  "utc": "2026-11-29T10:17:26.189434+00:00"
+}

@@ -1,6 +1,6 @@
 # Active spherical wheel: standalone context for another ChatGPT
 
-**Revision 40 — 29 November 2026, through completed I-109.** The selected controller
+**Revision 41 — 29 November 2026, through completed I-110.** The selected controller
 architecture remains the original native N. The 0.30 m/s belt-cap setup is the
 reference baseline; I-82's 0.60 m/s operating-cap variant is the leading
 experimental capacity setting after passing the current case's comparison.
@@ -9,7 +9,28 @@ This is a study and discussion
 document, not a claim that every retained experiment is part of the operating
 controller. It is intended to remain useful without access to the repository.
 
-**Latest I-109: the native baseline passes three simple controlled maps.**
+**Latest I-110: the bank transient includes early commanded belt motion.**
+Saved-data diagnosis of all3native I109 cases, no new physics/controller/sensor.
+At7s loadedbeltA requests+23.359mm/s versusrolling-only−.0277mm/s. Its surface
+direction corresponds to about−23.356mm/s downhill rootY motion under a
+translation-only rolling interpretation; LQRfeedback dominates. InferredAload
+18.247N andpreceding5ms physicalmean18.248N are separately verified. At the
+later8.72s peak bothbelts0/correctshellA, so thatframe cannot exclude the earlier
+loadedbelt action. This is not proof the balancing action was unnecessary or
+the unique cause of29mm. State/precedingforce at7s precede the newlyissuedinput.
+
+The observer matches physical intervalforce closely: bankfocus5–13s RMS
+.000124N; filteredphysical/observerintrinsicnormal difference.00235deg RMS.
+Atpeak desiredlean5.681deg/actual5.880deg, fulluptrackingerror.203deg. From5s,
+wheelcenterYshift−28.883mm = COM−16.188mm +relative−12.695mm; this is an identity,
+not causal percentages. The robot translates and reorients while largely
+following its balance reference. All normal/holding/rolling/load reconstruction
+checks pass; no clipping. Independent analytic/MuJoCo kinematics and selected
+force/frame/command checks agree. Section52 explains the timing and limits.
+Keep LQR/momentumobserver/feedforward and park cameras. Coordinated balance/
+rolling reference consistency is a future hypothesis, not an implemented fix.
+
+**Latest physical I-109: the native baseline passes three simple controlled maps.**
 Six fresh32.5s Gazebo Harmonic/DART recordings compare native N and I108's
 B-only smoother S0 enabled from time0 on flat, uphill ramp and cross-bank.
 All use the same1.2m straight+x reference at.06m/s, shaft−1rad/yaw0/free
@@ -4024,3 +4045,96 @@ routes also change yaw/path/speed history, so this is not a clean terrain-only
 ablation of the Mars failure. Preserve negative I108 and earlier evidence.
 
 [Completed design, three videos, reports and source](iterations/2026-11-29/simple-terrain-handoff/README.md).
+
+
+## 52. I-110: bank entry, early belt feedback and balance reorientation
+
+The user correctly points out that the simple bank reproduces visible
+terrain-transition departure despite passing the application thresholds. They
+ask whether perception/algorithms could prevent it, then remind us that four
+cameras and mapped lean were already tried. Keep I84/I85 and later rate/filter
+regressions visible. The user authorizes the best next action; choose saved-data
+diagnosis before another sensor/controller addition.
+
+Reuse only the three I109 native flat/ramp/bank32.5s recordings at phase−1rad,
+yaw0/free heading, straight+x1.2m/.06m/s, same LQR/observer/FF/120ms preview and
+.6m/s belt caps. No new physical episodes, source/default/gain changes or new
+acceptance gate. Full0–32.5 and focus5–13s fixed before own reductions, with
+old I109 outcomes known: this is posthoc diagnosis, not a blind experiment.
+All inputs and source/dependencies are hash-bound. Primary analytic whole-COM
+kinematics are independently checked against MuJoCo recorded-state kinematics;
+neither integrates dynamics. Both close signed contact+gravity+disturbance
+against whole-COM momentum change. Root velocity alone is not COM velocity.
+
+**Early belt action is verified.** At7s, new beltA speed+.023359m/s has surface
+Y column+.999885, corresponding to rootY−.023356m/s for pure translation/no
+slip. The prior A command is+.024485m/s. The planned rolling-only A reference
+is−.0000277m/s, belt preparation weight0 and belt holdingFF0: LQRfeedback supplies
+almost all the request. Inferred A load18.247N is separate from preceding
+(6.995,7] physical mean A pressure18.248N. The7s state precedes the new input;
+force/velocity projection is not a physical causal share. Body rotation/slip
+also affect actual motion. At8.72s peak, both belts are zero and shellA is
+correctly identified. That peak cannot exclude earlier loaded-belt action.
+
+At7s beltA feedback components include position+.005221, attitude+.007144,
+linear velocity+.047183, angular velocity−.036256 and joint velocity+.000095m/s.
+They are coupled balance/travel feedback, not independent physical forces.
+Their presence does not prove a sign bug or that removing them preserves balance.
+At8.72s shellA holdingFF+.175434N m versus total+.183828N m coexists with
+opposing position/attitude/rate terms; torque must not be treated as belt speed
+or pushed through a velocity Jacobian to assign physical acceleration.
+
+**The force observer performs well here.** Bankfocus intervalforce difference
+RMS.000123671N. Intrinsic normals from equivalently filtered physical versus
+observer wrenches differ.002350deg RMS. The controller normal differs from the
+5ms pressure-weighted facet normal by.591661deg RMS/max2.741447deg; those are
+different observables, not a direct computation-delay measure. Normal recurrence,
+static holding output, rolling references and inferred loads reconstruct exactly
+from the saved state/filter seed. Full command and state-block ledgers pass;
+no total input clipping. Properly matched force/normal comparisons do not
+support blaming this excursion on a large momentum-force estimation error.
+
+Bank descriptive50ms-dwell0.5deg cross-angle entries: facet6.735s, observer
+intrinsic6.780, controller/desiredlean6.795, actuallean6.835. Lateral speed
+10mm/s entry6.790, departure2mm6.820/5mm7.080/10mm7.360. These are threshold
+offsets, not measured impact or computation latency. The first bank excursion
+and a later10.1–10.8s shell/rim oscillation are separate. Flat/ramp also show
+intrinsic-equivalent normal changes on rims while physical facets differ.
+
+**Both translation and reorientation are visible.** At8.72s desired cross lean
+5.681deg, actual5.880deg, fullup error.203deg; focusup tracking RMS.3049deg.
+The target is intentionally different from terrain normal: desiredlean is
+approximately−lean_factor*normalXY plus requested acceleration/gravity. Their
+9–15deg angular separation is not an estimation or tracking error.
+Relative to5s: rootYshift−28.8825mm = COM−16.1876mm +root-relative−12.6948mm.
+Absolute path departure is28.9128mm. This is an exact signed kinematic identity,
+not percentages of error caused by motor/terrain. At the later negative-vY
+peak10.65s, root−43.414mm/s = COM−8.075 +relative−35.339mm/s, showing why wheel
+center acceleration alone mischaracterizes whole-robot force response.
+
+Bank5ms all/admitted force closure RMS.000161572N,max.002505819N. Dropping
+zero-normal tangential rows via the native pressure mask raises RMS.12750N.
+Pressure classification and complete force accounting serve different roles.
+Sixty selected cross-method quantity comparisons pass (20permap, not60tests).
+Four primary-physics, six control and four independent arithmetic/frame contracts
+have separate scopes; no full repo suite claim. Endpoint-inclusive state and
+completed-hold normal summaries differ slightly; same-mask comparisons agree.
+
+Keep native LQR, momentumobserver and FF/preview, cameras parked. The evidence
+supports investigating coupled balance and travel response rather than changing
+the observer family. One specific future hypothesis: desired lean changes while
+body angular-rate references remain zero and rolling allocation assumes zero
+reference body rotation. A future coordinated posture/rate/rolling reference
+trial could address that mismatch. It is not implemented or established as the
+cause of all29mm; I87/I88's rate-only regressions remain relevant. The need for
+balance motion and safe actuator limits cannot be bypassed by suppressing the
+loaded belt without a separately declared physical test.
+
+Preserve physicsstage01 registration seal-self-lookup setup error and corrected
+stage02, plus publicationstage01 variable-shadowing error and correctedstage02.
+No failed stage runs new physics. Four-page PDF and aligned plot are checked
+through source PNGs/PDF structure; no rasterized-PDF visual check is claimed.
+Original I109 data/bundles remain unchanged, with new audit evidence separately
+archived and original dense inputs bound to their existing archive.
+
+[Findings PDF, timeline, source and reproduction](iterations/2026-11-29/bank-entry-diagnosis/README.md).

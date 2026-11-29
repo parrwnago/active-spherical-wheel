@@ -4,7 +4,25 @@
 inputs are tracked, which dense archives are local, and how to repeat numeric
 checks or launch a new comparison without overwriting prior evidence.
 
-**Latest I-109: controlled flat/ramp/bank tests favor keeping native.**
+**Latest I-110: bank departure includes early loaded-belt control action.**
+[Four-page PDF, aligned timeline and evidence](bank-entry-diagnosis/README.md).
+The same three native I109 recordings are diagnosed without new physics or a
+controller change. At7s loadedbeltA requests+23.359mm/s, almost entirely LQR
+feedback rather than the−.0277mm/s rolling feedforward. Its surface direction
+is compatible with downhill translation. At8.72s both belts are zero; that
+peak snapshot cannot exclude the earlier action.
+
+Force estimation is accurate in this episode: intervalforce disagreement
+.000124N RMS. The body largely follows the lean reference; at the peak target
+5.681deg/actual5.880deg. Wheel-center shift from5s−28.883mm decomposes into
+wholeCOM−16.188mm andrelative−12.695mm. This identity is not a causal partition.
+The useful next question is how balance and travel commands interact through
+the transition. Keep native/observer and park cameras; no fix is claimed.
+Independent COM/force/timing/frame checks agree, with failed analysis setup
+stages preserved. Present observation, mechanism hypotheses and untested fixes
+separately. The original I109 acceptance results below remain unchanged.
+
+**Latest physical I-109: controlled flat/ramp/bank tests favor keeping native.**
 [Completed six-case comparison and three videos](simple-terrain-handoff/README.md).
 At the user's request, replace the rough Mars map with a flat control, a6deg
 longitudinal ramp ending on a raised flat plateau, and a0→6→0deg cross-bank.

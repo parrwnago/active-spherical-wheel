@@ -6,11 +6,24 @@ The guide supplies the equations and presentation questions; this page explains
 the latest experiments, what to run and what remains unresolved.
 The [standalone ChatGPT context file](CHATGPT_CONTROL_CONTEXT.md) can be uploaded
 without the repository; it explains the selected pipeline, equations, boundaries,
-experiment history and common presentation questions through completed I-109
-(revision40).
+experiment history and common presentation questions through completed I-110
+(revision41).
 I-93 belt sensing remains a proposal, with no sensor implementation or test.
 
-**Latest I-109: native baseline succeeds on flat, ramp and cross-bank fixtures.**
+**Latest I-110: the bank's early lateral control action is verified.**
+[Findings PDF, aligned plot and source](iterations/2026-11-29/bank-entry-diagnosis/README.md).
+This uses the three existing native I109 recordings; no new physical test or
+controller change. At7s loadedbeltA is commanded23.359mm/s along a direction
+compatible with downhill translation, mainly by LQRfeedback; its rolling
+feedforward is only−.0277mm/s. Zero belt commands at the later8.72s peak do
+not exclude this earlier action. The observer's force estimate is close to
+the recorded intervalforce, and the body closely tracks its desired lean.
+Wheel-center shift from5s is−28.883mm = COM−16.188mm +relative−12.695mm.
+This separates whole-robot translation from posture-related motion, not their
+causal shares. Keep native and cameras parked. A coupled balance/rolling
+reference change needs a separate experiment; earlier rate-only failures remain.
+
+**Latest physical I-109: native baseline succeeds on flat, ramp and cross-bank fixtures.**
 [Three videos, controlled geometry and all six results](iterations/2026-11-29/simple-terrain-handoff/README.md).
 Native N versus the B-only smoother S0 runs the same1.2m straight line from
 flat ground through a6deg ramp/bank and onto flat ground, then holds10s.

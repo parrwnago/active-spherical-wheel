@@ -8787,6 +8787,107 @@ for ballbot, ICRA2015](https://publications.ri.cmu.edu/operation-of-the-ballbot-
 These motivate directions; neither validates this active hemisphere/belt robot.
 No new source implementation, simulation, parameter sweep or baseline change.
 
+### I-110 approved diagnostic — 2026-11-29 / cameras remain parked
+
+The user asks us to choose and proceed after clarifying that four-view mapping
+and extra mapped lean were already tried. Proceed first with saved-data bank
+entry diagnosis, preserving native control and the closed I109 data. No new
+physical trajectory or perception/controller candidate is included in this step.
+Three native I109 maps (flat/ramp/bank), full0–32.5s and fixed focus5–13s,
+posthoc with old peaks/results known. Bind scope and12dense/summary/outcome
+inputs before own numeric reductions; inspect only schema/source beforehand.
+
+Separate signed whole-COM Newton closure, root-relative balance motion,
+recorded-facet/pressure normal, equivalent intrinsic normal, interval/filtered
+observer wrench and controller-filtered normal. Align desired/actual lean and
+actual held commands from before departure. Descriptive2/5/10mm lateral and
+10mm/s velocity crossings require50ms dwell after5s; not acceptance gates or
+identified disturbance latency. Compare all three fixtures with the same clock.
+Each audit freezes exact source/dependency/input hashes before reductions.
+Independent kinematic/frame/force checks and a concise plot/PDF will support
+interpretation. No force-cause percentages, no assumption that all discrepancy
+is computation lag, no source/default/gain/cap change or renewed camera work.
+Local evidence root: `results/bank_entry_diagnosis_20261129/`.
+
+### I-110 completed — 2026-11-29 / early belt action and balance motion verified
+
+Saved-data only: three reused I109 native flat/ramp/bank recordings, same fixed
+full0–32.5s/focus5–13s; zero new physical episodes, cameras or controller changes.
+Physics freezes5sources/26inputs atstage02, control68sources/335inputs atstage01;
+all producer bindings unchanged. Four physics, six control and four independent
+focused arithmetic/frame/kinematic contracts pass, not a full repo suite.
+Independent MuJoCo recorded-state COM versus analytic kinematics and20selected
+quantity comparisons percase (60total, not60tests) pass, with force differences
+about2.6e−14N and angle differences about1.05e−7deg. No dynamics integration.
+
+**Main finding:** during earlybankdeparture, loadedbeltA DOESreceive a sideways
+command. At7s newA+.023359m/s versusrolling-only−.0000277m/s, beltpreviewweight0,
+holdingFFonA0. Inferredload18.247N andpreceding(6.995,7]physicalmean18.248N
+separate. SurfaceYcolumn+.999885 gives puretranslation-compatible rootY
+−.023356m/s, i.e.downhill; actualbodyrotation/slip also matter. PreviousA
+input+.024485m/s. LQRfeedback dominates. At8.72peak bothbelts0/correctshellA;
+thatframecannotexonerateearlierloadedA. Thisverifies a controlrequest, notits
+unique force/departure share or that the balance action was unnecessary.
+
+Bank8.72 absoluteY−28.913mm. From5s signed shift−28.8825 = COM−16.1876 +
+root-relative−12.6948mm. WholeCOMtranslation is real; posturechange contributes
+to wheel-center motion too. This is a kinematic identity, not causal percentages.
+Atpeak desiredcrosslean5.681deg/actual5.880deg/fullbodytargeterror.203deg.
+FocusbodytargetRMS.3049deg; targetup-versusgroundnormal intentionallydifferent.
+Normalfilter seededrecurrence, inferredloads, rollingrefs andholdingFFreconstruct
+exactly; totalclip0. ObserverintervalforceerrorRMS.000123671N; filteredphysical/
+observerintrinsicnormalRMS.002350deg. Controllernormal-vs5mspressureRMS.591661deg
+is a different comparison. Data do not support a large momentum-force error.
+
+Descriptive50ms-dwell.5degcross entries: facet6.735→observer6.780→usednormal/
+desiredlean6.795→actuallean6.835s. |vY|10mm/s6.790, |Y|2mm6.820/5mm7.080/
+10mm7.360s. These are threshold offsets, not identified wall-clock computation
+delay/impact latency. Earlybanktransition andlater10.1–10.8shell/rimoscillation
+remain separate events. Flat/ramp also showequivalent-versusfacetnormalchanges.
+
+Bank5ms all/admitted Newtonclosure RMS.000161572N,max.002505819N. Discarding
+zero-normal tangential rows throughnativepressuremaskraisesRMS.12750N; force
+closure mustretain signedforceevenwithoutpositivepressure. Fullandfocus numeric
+reports retained. Control[5,13]normalRMS.5944595 vscompletedhold(5,13].5946458
+lastpressure comparison differs onlyoneendpoint; independentmaskedseriesagree.
+
+Decision: keepnative LQR/observer/feedforward, camerasparked. Investigate coupled
+balance/travel references ratherthanreplaceobserver. Movingdesiredlean with
+zeroangularrate/zero-reference-bodyrotation rolling is a specificnext hypothesis;
+I87/I88 rate-only regressions remain relevant. Coordinating posture/rate/rolling
+references is notimplemented orproven bythisaudit. No causal intervention/fix
+or generalrough-terrain conclusion is claimed.
+[Findings, timeline and evidence](docs/iterations/2026-11-29/bank-entry-diagnosis/README.md).
+
+### I-110 setup and publication closure — 2026-11-29
+
+Physicsstage01registration mistakenly tries to findthe seal in its ownmember
+list; preserve its source/definitions/failure. Exclude selflookup and separately
+checkcommonscope sealhash; stage02freeze precedes allnumericpayloadreads.
+Publicationstage01 has scalar/local variable-name shadowing before figures;
+preservefailedsource/registration, correctnamesonly inreadingstage02. Producer
+source/metrics unchanged. FourpagePDF/onepagealignedplot structurallyvalid;
+fivePNGfiguresdecode. Rootreviewsall4sourcepages plusflat/bankphysicsplots;
+sourcefigureQA is notPDF rasterQA. FinalPDFSHA
+`439950c065557f30fb68a3b6df8655f88819242999f5ba25bc2c72a524f1f2fb`.
+Newaudit archive and exactsources preserve these stages; originalI109denseinputs
+stay in their separatelybound archive. No old studies or bundles overwritten.
+
+### I-110 evidence archive closure — 2026-11-29
+
+Compact161files/4,899,769bytes; exactaudit/dependencysource185verifiedmembers/
+694,304bytes SHA`f9615a7c4bd538769606c5c6679837b4557190fde5c3d8b325db514a72bf2ae5`.
+Newauditfullarchive172verifiedmembers/103,380,144bytes SHA
+`235a99bcab01b271ac2304039fa355eba574b7cef6231f2b95962861f276396c`.
+It preserves newderivedseries/source/reports, not duplicateoriginalI109inputs;
+those remain bound to the unchanged319,046,702byteI109fullarchive SHA
+`cbe672a85a124d4cfc00bd1b00e7790af5b17e9d7c3f6cb0a1c3d90524cebfd6`.
+All newauditfiles andoriginal12commonscopeinputbindings unchanged atcuration.
+Onehistorical-current sourcehash mismatch is expected for failedpublication
+stage01; its exactsource.py remains preserved, currentstage02 never substituted.
+Currentcontext41/teammatehandoff/datedpresentationandreproduction notes updated.
+No controller/default, oldstudyartifact orpreviousbundle changes.
+
 ## Evidence preservation and reproduction
 
 Compact report/plot/test snapshots live outside ignored `results/`. The dated

@@ -1,0 +1,73 @@
+{
+  "checks": [
+    "control and completed-hold timing",
+    "MJC versus analytic COM positions and world velocities",
+    "all/admitted/native signed mean forces",
+    "5ms Newton closure, explicit opposite residual signs",
+    "pressure vectors and normalized-angle arccos versus atan2",
+    "actual/desired body-up and used normal vectors",
+    "root versus COM velocity relation"
+  ],
+  "files": {
+    "results/bank_entry_diagnosis_20261129/control_audit/completed_stage01/report.json": {
+      "bytes": 234933,
+      "sha256": "53c9333a90381f2fbbe520e9f0581a61c6d03e54ee90114125aaa1f53dbce9c6"
+    },
+    "results/bank_entry_diagnosis_20261129/control_audit/completed_stage01/series.npz": {
+      "bytes": 15252579,
+      "sha256": "ec353cdc0869baca2e0cf45623bf6f7056748d18291c953e96c218b2af2915b1"
+    },
+    "results/bank_entry_diagnosis_20261129/physics_audit/completed_stage01/artifact_manifest.json": {
+      "bytes": 1899,
+      "sha256": "5bf329afc05cbc7a05da8cbf5fa9c5443a9c0bce25afa3f69d223b6cef51ae50"
+    },
+    "results/bank_entry_diagnosis_20261129/physics_audit/completed_stage01/bank_N/hold_signals.npz": {
+      "bytes": 6330836,
+      "sha256": "a54923a323747f3628c49fc76cd18009dec0294c8bac127ef674f5b183bcc66f"
+    },
+    "results/bank_entry_diagnosis_20261129/physics_audit/completed_stage01/flat_N/hold_signals.npz": {
+      "bytes": 6118859,
+      "sha256": "6a36b588e8eda8a9514f35f6addcf52fd21bb28264af0e390038936735370abf"
+    },
+    "results/bank_entry_diagnosis_20261129/physics_audit/completed_stage01/ramp_N/hold_signals.npz": {
+      "bytes": 6334940,
+      "sha256": "7f0da609cac12281c811f2c39e6ad7011cc507c7a82a23152886f3772890d54e"
+    },
+    "results/bank_entry_diagnosis_20261129/physics_audit/completed_stage01/report.json": {
+      "bytes": 286273,
+      "sha256": "2d242e0beda1a97fc691e9e64b6e8221b28cffd7be6c7f935ceca930ad0ae1ec"
+    },
+    "results/bank_entry_diagnosis_20261129/protocol/scope.json": {
+      "bytes": 4956,
+      "sha256": "979fab003b4376930b9edf28c3642445ea616f7dba28ec855c4c03383e0e2aa3"
+    },
+    "results/bank_entry_diagnosis_20261129/verification/compare.py": {
+      "bytes": 5862,
+      "sha256": "afbe279297b9a06a3b83e5d336c8c33210a84e83e5555ba93accfdabee40760e"
+    },
+    "results/bank_entry_diagnosis_20261129/verification/completed_stage01/artifact_manifest.json": {
+      "bytes": 397,
+      "sha256": "ad4fa1aa9f0c2bd7a6100e47378b412ca6d76700f751f56530d41ed9889588a9"
+    },
+    "results/bank_entry_diagnosis_20261129/verification/completed_stage01/report.json": {
+      "bytes": 16261,
+      "sha256": "c5e38f57fc2a819c1e131c0f1fb975cd40993438fa9b6849f47108491e04e826"
+    },
+    "results/bank_entry_diagnosis_20261129/verification/completed_stage01/series.npz": {
+      "bytes": 7417370,
+      "sha256": "e6d48e6813c110c18ed18bcef9c2c0fa9571b28cc97712045fa0f02aeb4b0fab"
+    },
+    "results/bank_entry_diagnosis_20261129/verification/definitions.json": {
+      "bytes": 1786,
+      "sha256": "14fed1de251efeb1d712f4bbcfb1c89a6db6b98e2bbcdb834353356c1c0961ec"
+    }
+  },
+  "scope": "Selected independently computed saved-data checks; no dynamics, no new performance gates. Sources and closed reports/arrays bound before numeric comparison.",
+  "tolerances": {
+    "COM_velocity_abs_m_s": 2e-10,
+    "angle_abs_deg": 3e-06,
+    "command_abs": 1e-11,
+    "force_abs_N": 2e-08,
+    "state_abs": 1e-12
+  }
+}

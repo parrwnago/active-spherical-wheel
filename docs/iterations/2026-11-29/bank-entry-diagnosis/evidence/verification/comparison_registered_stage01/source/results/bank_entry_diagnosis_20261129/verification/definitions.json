@@ -1,0 +1,44 @@
+{
+  "iteration": "I-110 independent selected checks",
+  "cases": [
+    "flat_N",
+    "ramp_N",
+    "bank_N"
+  ],
+  "windows_s": {
+    "whole": [
+      0.0,
+      32.5
+    ],
+    "focus": [
+      5.0,
+      13.0
+    ]
+  },
+  "physics_dt_s": 0.001,
+  "control_dt_s": 0.005,
+  "expected_substeps": 32500,
+  "expected_holds": 6500,
+  "expected_precision_rows": 6501,
+  "pressure_epsilon_N": 1e-09,
+  "normal_zero_epsilon": 1e-12,
+  "method": "MuJoCo-onlyreadstatekinematics/subtreeCOM, no physics/contactqueries/controller/observerupdates. Firstinitialbeforestateplusall5mscompletedendstates.",
+  "force_scope": "ALLsignedexportedcontactrowsforNewtonclosure, admittedandnativefilteredalternativesseparate. Retainzero-normalnonzero-tangentforces. Samples*dtarequadrature, notexactsolverimpulses.",
+  "residual_sign": "COMmomentumrateMINUS(contact+gravity+recordeddisturbance)",
+  "angle": "Independentnormalizeddot/arccosdegrees; invalidpressurezero->NaN. Angleagreementabstol3e-6deg handlesarccosconditioningnearzero, notanestimatoraccuracythreshold.",
+  "comparison_tolerances": {
+    "state_abs": 1e-12,
+    "COM_velocity_abs_m_s": 2e-10,
+    "force_abs_N": 2e-08,
+    "angle_abs_deg": 3e-06,
+    "command_abs": 1e-11
+  },
+  "timing": "Completedhold(lo,hi] endpointcriterion: holdstart>=lo andholdend<=hi. Pressure5msmeannormal andlastsolve normal explicitlyseparate; comparecontrollercurrentstateh+1 afterprecedingactualholdh.",
+  "output": "Whole/focusRMS,max,meanandcoordinatearrays forselectedindependentcomparison; no new acceptance gate/causalpercentage.",
+  "tests": [
+    "90degworldangular_to_bodyframe_andangleunits",
+    "internalhinge_root_vs_wholeCOM_velocity",
+    "zeroFn_tangent_pressure_andheldforcequadrature",
+    "recordedclipidentity_vsregroupedledgerroundoff"
+  ]
+}

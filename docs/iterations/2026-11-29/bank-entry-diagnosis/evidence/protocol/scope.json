@@ -1,0 +1,110 @@
+{
+  "iteration": "I-110",
+  "status": "approved saved-data diagnostic; no new physics",
+  "utc": "2026-11-29T10:11:27.419172+00:00",
+  "outcomes_known": "Posthoc diagnosis: I109 endpoints/peaks/acceptance already known. This is not blind preregistration. New own numeric audit reductions not yet read. NPZ schema/header/source inspection allowed.",
+  "cases": [
+    "flat_N",
+    "ramp_N",
+    "bank_N"
+  ],
+  "windows_s": {
+    "whole": [
+      0.0,
+      32.5
+    ],
+    "focus": [
+      5.0,
+      13.0
+    ]
+  },
+  "time_convention": "State at control t precedes command held[t,t+.005); 5actual1ms solves, next control state at t+.005. Final newcommand unheld. Preserve last-solve/whole-hold/filtered-observer differences.",
+  "onset_descriptive": {
+    "after_s": 5.0,
+    "cross_thresholds_m": [
+      0.002,
+      0.005,
+      0.01
+    ],
+    "velocity_threshold_m_s": 0.01,
+    "dwell_s": 0.05,
+    "qualification": "First sustained crossings, no acceptance gate/identified impact latency. All three maps, no detrending/timewarping."
+  },
+  "signals_distinct": [
+    "recorded physical facet/pressure normal",
+    "equivalent intrinsic wrench normal",
+    "observer filtered wrench intrinsic normal",
+    "controller normal after20ms or200ms rim filter/hold",
+    "actual body-up",
+    "native desired-up"
+  ],
+  "questions": [
+    "Does observer reproduce contact interval wrench at the proper timing?",
+    "Is a normal discrepancy due to momentum estimation, geometric equivalent-contact assumptions, or subsequent filtering?",
+    "When do lean/command/cross-velocity changes appear?",
+    "How much root motion is whole-COM motion versus relative balance reorientation (kinematic identity)?",
+    "Are loaded belts active during onset/peak, and are any total inputs clipped?"
+  ],
+  "causal_limits": [
+    "No unique actuator/terrain causal percentage from forces or algebra.",
+    "No new sensor, current/future truth controller, physical rollout, controller change or success threshold in this diagnostic.",
+    "The mesh facet normal and equivalent single-contact normal need not coincide, particularly on rims.",
+    "Correct support label at peak does not establish all preceding estimates correct.",
+    "Flat/ramp are matched I109 fixtures, not old Mars parity."
+  ],
+  "old_campaign_seal": {
+    "bytes": 654442,
+    "sha256": "7d65ee8fd7ab651a257f46238936b4393b89691ac44d100cd688463ef2e2e4c1"
+  },
+  "bound_inputs": {
+    "results/simple_terrain_handoff_20261129/campaign/flat_N/precision.npz": {
+      "bytes": 6804636,
+      "sha256": "90c7218ce3545edb0720d3bc62177f39b59b8e908b931f1321ed655bafaf4e19"
+    },
+    "results/simple_terrain_handoff_20261129/campaign/flat_N/substeps.npz": {
+      "bytes": 13317719,
+      "sha256": "3a54995dabfae1ff027acebb15b92cbdf46d632262b8fd6499aa0cada9201a45"
+    },
+    "results/simple_terrain_handoff_20261129/campaign/flat_N/summary.json": {
+      "bytes": 7116,
+      "sha256": "313efc88712c6d0141eefb494d76fa4af419fb5da4a6758a11322f53e895771d"
+    },
+    "results/simple_terrain_handoff_20261129/campaign/flat_N/outcome.json": {
+      "bytes": 774,
+      "sha256": "dd3da2152e8f69f591cf54da8ae564cc0967a00726ce423ebf9b9f3d78d821b4"
+    },
+    "results/simple_terrain_handoff_20261129/campaign/ramp_N/precision.npz": {
+      "bytes": 6874008,
+      "sha256": "140f315fa59978cba849554d21f275891bd88b6db89e55dc3eb021d383d1f636"
+    },
+    "results/simple_terrain_handoff_20261129/campaign/ramp_N/substeps.npz": {
+      "bytes": 14787820,
+      "sha256": "44964d5286b3d9dbd6de46ae9e5ed7a75756e1da5d66cc240876f7aca259a4fa"
+    },
+    "results/simple_terrain_handoff_20261129/campaign/ramp_N/summary.json": {
+      "bytes": 7395,
+      "sha256": "7249def19d1f819f6668b70a7956d2fbcbd3f6f5e99c5816b949c1aaf6040adb"
+    },
+    "results/simple_terrain_handoff_20261129/campaign/ramp_N/outcome.json": {
+      "bytes": 774,
+      "sha256": "9fe7660fc304f3b7bb39f4634fb7cd85b8aedf47dad403697506959260449337"
+    },
+    "results/simple_terrain_handoff_20261129/campaign/bank_N/precision.npz": {
+      "bytes": 6897205,
+      "sha256": "efe5c3458b6ff9566cb816fd56f99a5238834cf23afd220b80aaccfd0c2414ac"
+    },
+    "results/simple_terrain_handoff_20261129/campaign/bank_N/substeps.npz": {
+      "bytes": 14309054,
+      "sha256": "882f3f978b1bce1dd57123d6d0c05b558b2f7fe7c2e33f2eb114c356dbefaf28"
+    },
+    "results/simple_terrain_handoff_20261129/campaign/bank_N/summary.json": {
+      "bytes": 7454,
+      "sha256": "ec56ff471a14e5673142898421b10dd60cd9dda070f0948f74e3653b037f61f5"
+    },
+    "results/simple_terrain_handoff_20261129/campaign/bank_N/outcome.json": {
+      "bytes": 774,
+      "sha256": "a432b4284321c3425e7ffd7adcd442623c4e5925dbfd44ec3e98a1abd2990198"
+    }
+  },
+  "agent_source_rule": "Each audit freezes its own exact source/dependency/settings/input hashes before array reduction; failed/stage sources retained. Source registration itself is not evidence of a completed analysis."
+}
