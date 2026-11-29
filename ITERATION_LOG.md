@@ -9080,6 +9080,56 @@ both videos; dense raw/environment remain separate. Its member/hash receipt
 and final evidence/link validation are stored beside the study README. No
 default/core/gain change or new simulation accompanies documentation closure.
 
+### I-112 proposed — 2026-11-29 / validate dynamics before another preview method
+
+**Question:** after rejected I111, can we reduce bank departure while retaining
+native LQR, momentum observer and contact feedforward? This is advice/proposed
+work only: no implementation, new array reduction, physical run, accepted
+parameters, numerical gates or default change.
+
+I111's correct frame/Jacobian/reference arithmetic is kinematic consistency,
+not proof of a dynamically realizable balance maneuver. A smoother lean
+transition can still accompany a larger lateral excursion. Whether filter
+lag, the chosen reference, physical balance dynamics or their interaction
+dominates is unresolved; C combines shaping and coordination, so do not
+attribute its regression to coordination alone. Ideal geometry alone does
+not establish that the chosen use of preview is helpful.
+
+**Proposed next step:** a bank-specific adequacy check of lateral translation,
+lean and drive-response prediction before choosing a model-based improvement.
+Use closed native flat/bank recordings first, testing both 5 ms and the intended
+planning horizon with the actual fine held-command sequence. Score wheel-center
+and whole-COM velocities, body angular response and contact transitions, not
+only tiny short-step pose errors. Fix complete entry windows and compare with
+constant velocity/rate; preserve errors rather than selecting good anchors.
+Declare any ideal known-bank geometry input explicitly. A fit to one nominal trajectory
+does not validate response to altered commands; any later small-input probes
+need their own declared conditions, limits and held-out validation. I90's
+estimated-plane predictor failed its rough-Mars dynamic-increment screen,
+so neither trust that model automatically nor treat that old failure as a
+completed test of this simpler bank. No gain redesign/optimizer should follow
+an inadequate response model.
+
+Only if that model is adequate, consider an offline short bank-transition
+plan for lean, wheel-center motion, velocity/acceleration and drive inputs
+together, with actual total-command limits and rate/change costs. The existing
+5 ms LQR would track the plan; this is a proposed reference-generation layer,
+not adoption of the earlier unsuccessful online MPC. A hard constraint in the
+planner would still require checking the feedback-corrected total input.
+Retain full-route cross peak/RMS, balance, goal arrival and full rotation
+settling, including preparation motion and later recovery. One nominal
+optimization is not evidence of robustness across phases/maps. Camera work
+remains deferred; no new broad sweep is authorized by this advice.
+
+Related primary reference checked2026-11-29: Nagarajan and Hollis,
+[Shape space planner for shape-accelerated balancing mobile robots (2013)](https://publications.ri.cmu.edu/shape-space-planner-for-shape-accelerated-balancing-mobile-robots).
+It uses dynamic constraints to plan posture trajectories that produce position
+motion, with ballbot experiments. Its different mechanism/terrain does not
+validate our hybrid shell/belt model or guarantee improvement here. No code
+was reused. Evidence for this proposal is the unchanged I90/I110/I111 record.
+The completed I111 bundles/receipts remain historical snapshots at007d0f6;
+this later proposal does not revise their outputs or acceptance criteria.
+
 ## Evidence preservation and reproduction
 
 Compact report/plot/test snapshots live outside ignored `results/`. The dated

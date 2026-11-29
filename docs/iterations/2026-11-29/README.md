@@ -21,6 +21,15 @@ was simulated. N reproduces all 50 original bank arrays exactly; independent
 policy/map/frame checks pass and 3,327 metric comparisons agree. Preserve
 failed setup stages and the unsuccessful candidates. No defaults changed.
 
+**I-112 proposed only:** before another preview heuristic, check whether a
+small lateral lean/translation model predicts this bank's motion and response
+to changed commands. I90's earlier rough-terrain model screen failed; its
+result should not be ignored or relabeled as a completed simple-bank test.
+If an adequate model is established, an offline balance-and-travel plan could
+provide references to the existing LQR. No controller change, new reduction,
+simulation or promising-result claim accompanies this proposal. Full-route
+tracking, balance and goal/rotation settling would remain required.
+
 **Prior I-110: bank departure includes early loaded-belt control action.**
 [Four-page PDF, aligned timeline and evidence](bank-entry-diagnosis/README.md).
 The same three native I109 recordings are diagnosed without new physics or a
