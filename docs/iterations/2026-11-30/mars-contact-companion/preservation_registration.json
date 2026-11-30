@@ -1,0 +1,1472 @@
+{
+  "executed_source": {
+    "bytes": 18355,
+    "path": "results/mars_contact_companion_delivery_20261130/deliver.py",
+    "sha256": "6e245525d52dfc072d78336996c61d9b84b72f9df0d3fe663748e1f0850b45cb"
+  },
+  "iteration": "I-115",
+  "protected_older_files": {
+    "docs/iterations/2026-11-29/mars-long-demonstration/exact_sources.tar.gz": {
+      "bytes": 1187844,
+      "sha256": "31473a95bea106ee0d8df7bd7dae5175cca4a0a132992cc8b256364a03422075"
+    },
+    "results/I114-Mars-long-demonstration-full-evidence-20261129.tar.gz": {
+      "bytes": 869962496,
+      "sha256": "85fbbd78cda4f340e62bbfce4d18f09f1e54936e14f82e4ac00550888019cd62"
+    },
+    "results/I114-Mars-long-demonstration-presentation-20261129.zip": {
+      "bytes": 107566460,
+      "sha256": "d971147e652b141eed0a55740592131fa6bfda9c4f6afba00a0bacaeaea44154"
+    }
+  },
+  "reused_inputs": {
+    "results/mars_contact_companion_20261130/audit/derive.py": {
+      "bytes": 19777,
+      "sha256": "de53994845b0d98c60f8109ca3c412250174cac7ed4227fa4f0906ba53ea01fd"
+    },
+    "results/mars_contact_companion_20261130/audit/derived_stage01/field_schema.json": {
+      "bytes": 4097,
+      "sha256": "9b6acdd2807ce81fde64f855ce94b2bf0b150f6d19a5d0509b4059819e7c7b27"
+    },
+    "results/mars_contact_companion_20261130/audit/derived_stage01/points.npz": {
+      "bytes": 6184943,
+      "sha256": "7b56c31953379189de5fe54563feb978026b89478086fb81e8ce424145f8732a"
+    },
+    "results/mars_contact_companion_20261130/audit/derived_stage01/registered_before_arrays.json": {
+      "bytes": 26264,
+      "sha256": "44e2a1493609bbf3f8cfb6ba5f69aab48c9ae3d580f678275059be363f788a49"
+    },
+    "results/mars_contact_companion_20261130/audit/derived_stage01/report.json": {
+      "bytes": 21997,
+      "sha256": "502e8326015828a2bb3c60db9ed738d2cfd61fa22a0c5fe68e48308f7110f1cd"
+    },
+    "results/mars_contact_companion_20261130/media/common.py": {
+      "bytes": 1615,
+      "sha256": "a80f5eb8298741808d9c8daf07103bf40576c41630f205457939ad94117ff5e4"
+    },
+    "results/mars_contact_companion_20261130/media/config.json": {
+      "bytes": 2720,
+      "sha256": "4558e7e7a5eabbe22631de8ccfac148307427e83fe3dbf0f9f621f36baf7d56c"
+    },
+    "results/mars_contact_companion_20261130/media/render.py": {
+      "bytes": 12645,
+      "sha256": "7ca1c2a2497eef84e235e9190fbab06617bebb4b8f22b33dd3d73e1ab14f82bf"
+    },
+    "results/mars_contact_companion_20261130/media/underbody.py": {
+      "bytes": 7224,
+      "sha256": "2f2cbc74101f453244ba9fdaa089bb8d45d7b402947c49a6044e81745d6a8c1d"
+    },
+    "results/mars_contact_companion_20261130/protocol/design_scope_stage01.json": {
+      "bytes": 3576,
+      "sha256": "8fb369d4fd36643ba9233f96f2017c083ab1ae9b2a21672d484b98ad101e8bbf"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/precision.npz": {
+      "bytes": 236269008,
+      "sha256": "7685f28f8330dac7f0fe5db379420ce9fcf2c70a565dd689e7390808a920ef0a"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/rollout.npz": {
+      "bytes": 104157145,
+      "sha256": "19d466ac5ac986d1ae60b9eb6f30f6d0bbe80fb3293a0f3d918a8c472dde0b1f"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/belt_A.obj": {
+      "bytes": 44372,
+      "sha256": "fa6a9c77154b82a2ac28954c6a5bc1c9a9fe8128a73a29f89c8df3eb4971c805"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/belt_B.obj": {
+      "bytes": 44949,
+      "sha256": "a9ea4f9a879025b8fe7b247ea32759986c67ea15afb0a10edc16661742bde74c"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/native_carrier.obj": {
+      "bytes": 8107926,
+      "sha256": "9fc5f1bb7d2d4c5e72dda3f75d5b8120a45cac08bb954c182a5e3b0d5e47020b"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/native_shell_negative.obj": {
+      "bytes": 404523,
+      "sha256": "e4e9a23b331652ad39cab47c6bab95e8afcf8274f52988d3a75383d73b541a9d"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/native_shell_positive.obj": {
+      "bytes": 399031,
+      "sha256": "a17e9a5ee71a9e8ff9d507bca23fbc4fd9c3b5030859bf511a3d44c7089da673"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_000.obj": {
+      "bytes": 6367,
+      "sha256": "73773776e9359b015ae69ebe8c8e3be2023fa8f9621d15fbb4bcd258a1d968e5"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_001.obj": {
+      "bytes": 7067,
+      "sha256": "7ab1dd57cfdeffb9b720e3b0dec7eed58abfb14c34646c49d17ea3dcffc456be"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_002.obj": {
+      "bytes": 7051,
+      "sha256": "a86698068568086028851bb33e3e64417d511f48634848bb56093b521559f15d"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_003.obj": {
+      "bytes": 7063,
+      "sha256": "d1931552ca334cae425a7f7a3530132e16a55e22f35e3f8cf0a0d68f39ee3317"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_004.obj": {
+      "bytes": 7077,
+      "sha256": "9ac7b078573b639b696d3a4c22b44ff3bc31f25ab7957cf006c8d98a7408796a"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_005.obj": {
+      "bytes": 7062,
+      "sha256": "92095274a6d5997585725d6dc3e94d96bf492b224e1bb504028962e57be17140"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_006.obj": {
+      "bytes": 7062,
+      "sha256": "b9e83465f30623ee16af15771a7f2068b14ed79723d3245d6983ad76e1c59a30"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_007.obj": {
+      "bytes": 7077,
+      "sha256": "95c482a77fff659bc3409592b73f9297475a6e99f37cd24eb5f11d43f7c37b6c"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_008.obj": {
+      "bytes": 7063,
+      "sha256": "ba4d89ea95b06adda5a641704d8dc3ca3dfb2b6c3aa4983938e990beca6b0c21"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_009.obj": {
+      "bytes": 7051,
+      "sha256": "21e8c5c578ad96e64f4cb0feca0b6200dab1d91ddb33d3b8f984eac79344365a"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_010.obj": {
+      "bytes": 7067,
+      "sha256": "ff9227e3d52de318ae0b9efe17a31adf84465e2d0ac33a0bfd1c9154bdb9ba10"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_011.obj": {
+      "bytes": 7158,
+      "sha256": "1e5f61d8da213ce856553c7108e7b2b1b90ed3355c3b2faf1538ff3e3ab53eaf"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_012.obj": {
+      "bytes": 7208,
+      "sha256": "cea3870c7d46594bb33887d55f7c18c8b6011b8e0d0344315f6162309e62204b"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_013.obj": {
+      "bytes": 7167,
+      "sha256": "4081635ada92563642c8b74409e8549cf2fde48718a18ea6e17a59f8cd7ea1e8"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_014.obj": {
+      "bytes": 7151,
+      "sha256": "b4fb76ea08f33d2300553c4ef15bec45fb62661363e8281b58eddf905a76221b"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_015.obj": {
+      "bytes": 7163,
+      "sha256": "8775982906c29ed34c18bd7a556b2cf7fc24c303caa3de8393a7f98b1beacd89"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_016.obj": {
+      "bytes": 7177,
+      "sha256": "dde5fa70ba1cead6247d401cb8ea2fe48132daa4a69e8b6ac054e87dc1c4f15f"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_017.obj": {
+      "bytes": 7162,
+      "sha256": "ca25a11739767adc2b5a18f8d9c198f87af01081ed4529884295557740caea8d"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_018.obj": {
+      "bytes": 7162,
+      "sha256": "6aa74b68a0a7b913bf4020dd42348e084563d0cf830ef32103adc3d9543d92cc"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_019.obj": {
+      "bytes": 7177,
+      "sha256": "4806cbb005dad1ccd1f0ba4be6c2cb90534954da146a8bdf69a495ecdbe35785"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_020.obj": {
+      "bytes": 7163,
+      "sha256": "9d70fb80e570fd4d5983b8c65c0a5f6c768a4d52ebcf2666a04eeb0f92e3fe9e"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_021.obj": {
+      "bytes": 7151,
+      "sha256": "1538240ca9567edc912e6ce3ba0c9ea9554a5369ef04ffabd5a2be59a0d2529f"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_022.obj": {
+      "bytes": 7167,
+      "sha256": "d92ca9a9cd8bc25c8f96be19c983d136cf39cf80e421afe59715a7497c5716a1"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_023.obj": {
+      "bytes": 7261,
+      "sha256": "c54c30f5892769d47ef6c35923ddcbb59375867b89ce0923f2e6bbcafe23872b"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_024.obj": {
+      "bytes": 7311,
+      "sha256": "7d34a3486ca887f6be521cee68dff8740e10adde5b4dbacf0da40e260f3e35c8"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_025.obj": {
+      "bytes": 7267,
+      "sha256": "b5dd455bccf65e4884ccc1a1811db5f2ccb44c6f411ae81b818241c5093a1d0d"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_026.obj": {
+      "bytes": 7251,
+      "sha256": "7f03419a5abd079d400b9666cfba0d5660faaa60476c483cc29c6c27f7556b21"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_027.obj": {
+      "bytes": 7263,
+      "sha256": "21e998a2b01054d55c88f7c25c0798de9da8f5f96636b115d827267813fb76e5"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_028.obj": {
+      "bytes": 7277,
+      "sha256": "a781d2ae67b2e2eafaa5f9b11ba99e96b8f6d8d984ed0c7433e4478f3d2ab89a"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_029.obj": {
+      "bytes": 7262,
+      "sha256": "140ebcf7bbc094df287f6a67ef25fd53837f9f46e150f69b8df04c274c04242f"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_030.obj": {
+      "bytes": 7262,
+      "sha256": "d68384a252b2c9bea78d7c9b57176a62ea931b35dde5a0f537e437062c984816"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_031.obj": {
+      "bytes": 7277,
+      "sha256": "4ec39c2f3a13a50f6efb4e182b0c0fa3f07963243f3b15f7ca5746c749957e4e"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_032.obj": {
+      "bytes": 7263,
+      "sha256": "feaee5a40d8cabe7221f21da87586d21cb1ea480f740cff3f15e2545d92b5329"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_033.obj": {
+      "bytes": 7251,
+      "sha256": "8dfef4711bf665edd339c05929e70e2914d91bee35fecbb565feb6e666521203"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_034.obj": {
+      "bytes": 7267,
+      "sha256": "90b0efc465bfe0110b4d6eb7cc6b3c21a44edf349649bcaa80741db9640f45f4"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_035.obj": {
+      "bytes": 7362,
+      "sha256": "b6fdde1863b855a309c3b47289f12b3bdbc02c947d494eac95f3954b3c60251b"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_036.obj": {
+      "bytes": 7312,
+      "sha256": "774ab6a2cc7a5dbd6325cd228c71c53538753ccbffe0d93fea6348cdf9f62203"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_037.obj": {
+      "bytes": 7167,
+      "sha256": "3d9e0d444a4cf2add3a4c7f1b6025aa9c682bebe32fb6a584b0ca47be355bcca"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_038.obj": {
+      "bytes": 7151,
+      "sha256": "b9bc4cb94cb0577342f6311de27b2d4bdd320a00da951bbc03d5c2f856056447"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_039.obj": {
+      "bytes": 7163,
+      "sha256": "a782cfebf112ad0327261701d2b64dc71841c6598bf3aced9754782428bf4d22"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_040.obj": {
+      "bytes": 7177,
+      "sha256": "8f7021012bdef82d1a950171c6d1761465ba10b89a1ba888193051d6645f1927"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_041.obj": {
+      "bytes": 7162,
+      "sha256": "5ebb16ab520264d211146a3a5621ae76d8cfeebeb8b1ccb1374f7fd88ce884a0"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_042.obj": {
+      "bytes": 7162,
+      "sha256": "8cfa3abcdda21827a4db9ef891d1c091a0d9695e0d7d5a3f6a7c8926ee323975"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_043.obj": {
+      "bytes": 7177,
+      "sha256": "793fc5b7b5235b26b33b15231218871d5c75013136a9b8d308323a7d9289dce5"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_044.obj": {
+      "bytes": 7163,
+      "sha256": "a0e391e0d66a8ffde9007d1ee6b16a100dd7a85fc230516e3f9af4d8b236367f"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_045.obj": {
+      "bytes": 7151,
+      "sha256": "8d443ea0c8048c31bcc851bbce0168e66506a72a2abdbef62a6fa5804b270389"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_046.obj": {
+      "bytes": 7167,
+      "sha256": "46664c3f1602673e0ce67ca564343ab95f0f176ef37fc2bd74f8c18e2ad1baf0"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_A_sector_047.obj": {
+      "bytes": 7260,
+      "sha256": "242e606105e414bef7d0398ea86213d201f003382ed763742dc95cf5170115a5"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_000.obj": {
+      "bytes": 6467,
+      "sha256": "b37a1f65029e84881d5d0015aeab7d561c79d82d5cbbc3e756a52f8be406ccf1"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_001.obj": {
+      "bytes": 7167,
+      "sha256": "a19fc64add4c3d9d6c9ab433649522729005e13cfc007868ae024e6c795bd8b8"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_002.obj": {
+      "bytes": 7151,
+      "sha256": "4c2be795365f8639b817259a94adb4a7fb71775c79b88dc982b456c431945653"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_003.obj": {
+      "bytes": 7163,
+      "sha256": "b0c254bc8a867e06270fcb9acdcc6e72dd6bfd105535d6c98f881cad02e6ca8a"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_004.obj": {
+      "bytes": 7177,
+      "sha256": "e437f75ec63730234b85c73d8289a8622da6d92be2a49cf51e9be3bd7d6d3dec"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_005.obj": {
+      "bytes": 7162,
+      "sha256": "0a2c50c2b602001f880f3a1a84bfb1a152e86f07e57bb32f2e0d8f97612df8a0"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_006.obj": {
+      "bytes": 7162,
+      "sha256": "86b18b3fd8157dffd0abdeb90ef4da3e021da09a5f3a04a699df3e91df74918f"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_007.obj": {
+      "bytes": 7177,
+      "sha256": "ece52c0d4536395d3919e3bf805a1e900a9aa2d2a7007a83926ff5493ea209bf"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_008.obj": {
+      "bytes": 7163,
+      "sha256": "26b86e607ff17dc1a8aa1d38c9bf926479ca33c7ef27c5708a639efcc9bbc898"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_009.obj": {
+      "bytes": 7151,
+      "sha256": "c4514f5d6014bd2b92727d8c26aa7abde57c7fd41329d1bdddf17e26bba986ca"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_010.obj": {
+      "bytes": 7167,
+      "sha256": "0f245a31b155467bdbdc9f26d697b0b7bdbc39b7e2398c37af37464fab3683c4"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_011.obj": {
+      "bytes": 7258,
+      "sha256": "726e29656c4a22296699fd621296f39810977ad4bc62c0de3e43d8eb84533379"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_012.obj": {
+      "bytes": 7308,
+      "sha256": "0c23dbd635e24e4087c6b444fa72485034ec5bf7e0a8bdf685539783672f61da"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_013.obj": {
+      "bytes": 7267,
+      "sha256": "27eeef3cea322cdabc5dad1d2992fe74809d0ce7c361d84257642edbe146cdee"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_014.obj": {
+      "bytes": 7251,
+      "sha256": "7882ceef8209631af22d0edf2491d452ad2367af61fa3fbed3da864b6a453497"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_015.obj": {
+      "bytes": 7263,
+      "sha256": "430326f4e7064f7ee23b79c53cdccad2a773352be859bc55f55f71c2337d4584"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_016.obj": {
+      "bytes": 7277,
+      "sha256": "68428dd959798a7b16990a127cfd3d308d3e6dad688cf65d1050abc9d601397a"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_017.obj": {
+      "bytes": 7262,
+      "sha256": "4dd96d23d9d0580cb41485a57f3359e8eeeb13790b04c3c3b754ca143dd5b7df"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_018.obj": {
+      "bytes": 7262,
+      "sha256": "0cdbb753e660b4f547387974f6035a481345d85f1bc943909875add6dc1685d8"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_019.obj": {
+      "bytes": 7277,
+      "sha256": "d983844c0433c176c53ec674162292d1d2b1368199c2c9bd49d755342ce5c4f8"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_020.obj": {
+      "bytes": 7263,
+      "sha256": "1cb19cdcd359cfbe342bf6970eda576455a66d885e9fa97f4549e160434ace4a"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_021.obj": {
+      "bytes": 7251,
+      "sha256": "e24067daf757caa9892a126f0cec9dc04b18438f67b3a22985643974d7a87f06"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_022.obj": {
+      "bytes": 7267,
+      "sha256": "34400b180d7650198d612b6db4e0e4f780d6004fc628083c1e348cec4d2e6313"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_023.obj": {
+      "bytes": 7361,
+      "sha256": "fdd5a7bb898277fb214d700bb753710b4cdf4198832ed6301aae98677df217ed"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_024.obj": {
+      "bytes": 7411,
+      "sha256": "a96af4d1691ee24419fe80c73c2e546cb5938f3e5e0a1922b22d048c10b08d5d"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_025.obj": {
+      "bytes": 7367,
+      "sha256": "444cb79e4c31cd2372b9270a4c75fd5e7fb0a3af4561b6508d2aa619613cc8fe"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_026.obj": {
+      "bytes": 7351,
+      "sha256": "374cec124a09adb380fc09564263e767a2e236ede8ba340f6a8fb618f3c12d43"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_027.obj": {
+      "bytes": 7363,
+      "sha256": "6a8fa64c46de6c57aa06b0a5b48a8c3162ee48be50c9d6eba4c5b1f82f7668bb"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_028.obj": {
+      "bytes": 7377,
+      "sha256": "152d0e5b40931d88cf188a9959c6abe3cb7f462d8971277b574706a1b8c2c67d"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_029.obj": {
+      "bytes": 7362,
+      "sha256": "b1dabe2ca5661c0f379d222574f577afdd608d91faf79e74da7e02a7e162b785"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_030.obj": {
+      "bytes": 7362,
+      "sha256": "37c83f5bff4fb87ad8f9cb2d5df72a0eb9406730413e1518a913d826da489a32"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_031.obj": {
+      "bytes": 7377,
+      "sha256": "a5d54814e8ddd2a05d1289833d216cc6bdc4d9e594302dec2698e0849963ebee"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_032.obj": {
+      "bytes": 7363,
+      "sha256": "69d528c1afa14cb23e5476b43558bbb7da4b4272e59122dd97cf0dfd1adcebe8"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_033.obj": {
+      "bytes": 7351,
+      "sha256": "202c47c7c2b3589fe1d5c4684ef3c4e3860a71af7703ff83487703988ff75f99"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_034.obj": {
+      "bytes": 7367,
+      "sha256": "0f48c7ffd09da73194496ae6ffe11571f540dc7d031cc0bbea735eb444ec378d"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_035.obj": {
+      "bytes": 7462,
+      "sha256": "4d7e11d93b857a9ebcb2e0d6d343326775a3845a780da6452db22889576b7254"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_036.obj": {
+      "bytes": 7412,
+      "sha256": "cfdc6559b02933e476a331ffa15d44b625dc0587e067ef52d173be7886a72e44"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_037.obj": {
+      "bytes": 7267,
+      "sha256": "c44818a9a570cc8101e2bf53f691cd70dbb4523f2ee17423861383105c3db090"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_038.obj": {
+      "bytes": 7251,
+      "sha256": "63c9c6e155c9d7592abdbf02b75c923fb3c6f114c69dde041e2b81418a3a02e1"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_039.obj": {
+      "bytes": 7263,
+      "sha256": "443308ca79e6dc5eb64491d70422503808012468b944b804a3025222af0bf6fa"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_040.obj": {
+      "bytes": 7277,
+      "sha256": "0cc67b77f63c1d01662b3df44b0e0be4ce2de37989b14de02dee21fdeb58d84c"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_041.obj": {
+      "bytes": 7262,
+      "sha256": "cc8faf4a08628b56a4e8574328c526f58f16da2ff8f7b621655a0c797e2403bb"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_042.obj": {
+      "bytes": 7262,
+      "sha256": "c9943137eb477bdf0db46238e08d720ba9d40f76a7fe4a82e9423c1c3a9df77e"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_043.obj": {
+      "bytes": 7277,
+      "sha256": "4cb5c16fd06f5bc20a6619c592924ac1ca29c718696a409e5f3c637281902c64"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_044.obj": {
+      "bytes": 7263,
+      "sha256": "31e8c0a3e335e15b239be7919bf47b65d7e6441ebc8b9b89fd588e5b54e68050"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_045.obj": {
+      "bytes": 7251,
+      "sha256": "867d1ba5c21a93926baf45ea6d76431d9b0d5e875000eb6423d314dbd029cb9a"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_046.obj": {
+      "bytes": 7267,
+      "sha256": "ef1cdf9f8ad2d4d5d1f9d339aa564991d9684c93a022ca5a80fa419e1935d2f8"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/meshes/shell_B_sector_047.obj": {
+      "bytes": 7360,
+      "sha256": "4fc1792fd2bb03a774f9e9ece8b676b994a331891282b672bdd1175534518dbb"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/mirror/model.xml": {
+      "bytes": 27656,
+      "sha256": "01795549e99d14c16984996af4e86d7949e9e351bd4cf0e1b97a709d55b18b36"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/belt_A.obj": {
+      "bytes": 44372,
+      "sha256": "fa6a9c77154b82a2ac28954c6a5bc1c9a9fe8128a73a29f89c8df3eb4971c805"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/belt_B.obj": {
+      "bytes": 44949,
+      "sha256": "a9ea4f9a879025b8fe7b247ea32759986c67ea15afb0a10edc16661742bde74c"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/native_carrier.obj": {
+      "bytes": 8107926,
+      "sha256": "9fc5f1bb7d2d4c5e72dda3f75d5b8120a45cac08bb954c182a5e3b0d5e47020b"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/native_shell_negative.obj": {
+      "bytes": 404523,
+      "sha256": "e4e9a23b331652ad39cab47c6bab95e8afcf8274f52988d3a75383d73b541a9d"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/native_shell_positive.obj": {
+      "bytes": 399031,
+      "sha256": "a17e9a5ee71a9e8ff9d507bca23fbc4fd9c3b5030859bf511a3d44c7089da673"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_000.obj": {
+      "bytes": 6367,
+      "sha256": "73773776e9359b015ae69ebe8c8e3be2023fa8f9621d15fbb4bcd258a1d968e5"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_001.obj": {
+      "bytes": 7067,
+      "sha256": "7ab1dd57cfdeffb9b720e3b0dec7eed58abfb14c34646c49d17ea3dcffc456be"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_002.obj": {
+      "bytes": 7051,
+      "sha256": "a86698068568086028851bb33e3e64417d511f48634848bb56093b521559f15d"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_003.obj": {
+      "bytes": 7063,
+      "sha256": "d1931552ca334cae425a7f7a3530132e16a55e22f35e3f8cf0a0d68f39ee3317"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_004.obj": {
+      "bytes": 7077,
+      "sha256": "9ac7b078573b639b696d3a4c22b44ff3bc31f25ab7957cf006c8d98a7408796a"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_005.obj": {
+      "bytes": 7062,
+      "sha256": "92095274a6d5997585725d6dc3e94d96bf492b224e1bb504028962e57be17140"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_006.obj": {
+      "bytes": 7062,
+      "sha256": "b9e83465f30623ee16af15771a7f2068b14ed79723d3245d6983ad76e1c59a30"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_007.obj": {
+      "bytes": 7077,
+      "sha256": "95c482a77fff659bc3409592b73f9297475a6e99f37cd24eb5f11d43f7c37b6c"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_008.obj": {
+      "bytes": 7063,
+      "sha256": "ba4d89ea95b06adda5a641704d8dc3ca3dfb2b6c3aa4983938e990beca6b0c21"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_009.obj": {
+      "bytes": 7051,
+      "sha256": "21e8c5c578ad96e64f4cb0feca0b6200dab1d91ddb33d3b8f984eac79344365a"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_010.obj": {
+      "bytes": 7067,
+      "sha256": "ff9227e3d52de318ae0b9efe17a31adf84465e2d0ac33a0bfd1c9154bdb9ba10"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_011.obj": {
+      "bytes": 7158,
+      "sha256": "1e5f61d8da213ce856553c7108e7b2b1b90ed3355c3b2faf1538ff3e3ab53eaf"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_012.obj": {
+      "bytes": 7208,
+      "sha256": "cea3870c7d46594bb33887d55f7c18c8b6011b8e0d0344315f6162309e62204b"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_013.obj": {
+      "bytes": 7167,
+      "sha256": "4081635ada92563642c8b74409e8549cf2fde48718a18ea6e17a59f8cd7ea1e8"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_014.obj": {
+      "bytes": 7151,
+      "sha256": "b4fb76ea08f33d2300553c4ef15bec45fb62661363e8281b58eddf905a76221b"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_015.obj": {
+      "bytes": 7163,
+      "sha256": "8775982906c29ed34c18bd7a556b2cf7fc24c303caa3de8393a7f98b1beacd89"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_016.obj": {
+      "bytes": 7177,
+      "sha256": "dde5fa70ba1cead6247d401cb8ea2fe48132daa4a69e8b6ac054e87dc1c4f15f"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_017.obj": {
+      "bytes": 7162,
+      "sha256": "ca25a11739767adc2b5a18f8d9c198f87af01081ed4529884295557740caea8d"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_018.obj": {
+      "bytes": 7162,
+      "sha256": "6aa74b68a0a7b913bf4020dd42348e084563d0cf830ef32103adc3d9543d92cc"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_019.obj": {
+      "bytes": 7177,
+      "sha256": "4806cbb005dad1ccd1f0ba4be6c2cb90534954da146a8bdf69a495ecdbe35785"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_020.obj": {
+      "bytes": 7163,
+      "sha256": "9d70fb80e570fd4d5983b8c65c0a5f6c768a4d52ebcf2666a04eeb0f92e3fe9e"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_021.obj": {
+      "bytes": 7151,
+      "sha256": "1538240ca9567edc912e6ce3ba0c9ea9554a5369ef04ffabd5a2be59a0d2529f"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_022.obj": {
+      "bytes": 7167,
+      "sha256": "d92ca9a9cd8bc25c8f96be19c983d136cf39cf80e421afe59715a7497c5716a1"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_023.obj": {
+      "bytes": 7261,
+      "sha256": "c54c30f5892769d47ef6c35923ddcbb59375867b89ce0923f2e6bbcafe23872b"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_024.obj": {
+      "bytes": 7311,
+      "sha256": "7d34a3486ca887f6be521cee68dff8740e10adde5b4dbacf0da40e260f3e35c8"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_025.obj": {
+      "bytes": 7267,
+      "sha256": "b5dd455bccf65e4884ccc1a1811db5f2ccb44c6f411ae81b818241c5093a1d0d"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_026.obj": {
+      "bytes": 7251,
+      "sha256": "7f03419a5abd079d400b9666cfba0d5660faaa60476c483cc29c6c27f7556b21"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_027.obj": {
+      "bytes": 7263,
+      "sha256": "21e998a2b01054d55c88f7c25c0798de9da8f5f96636b115d827267813fb76e5"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_028.obj": {
+      "bytes": 7277,
+      "sha256": "a781d2ae67b2e2eafaa5f9b11ba99e96b8f6d8d984ed0c7433e4478f3d2ab89a"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_029.obj": {
+      "bytes": 7262,
+      "sha256": "140ebcf7bbc094df287f6a67ef25fd53837f9f46e150f69b8df04c274c04242f"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_030.obj": {
+      "bytes": 7262,
+      "sha256": "d68384a252b2c9bea78d7c9b57176a62ea931b35dde5a0f537e437062c984816"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_031.obj": {
+      "bytes": 7277,
+      "sha256": "4ec39c2f3a13a50f6efb4e182b0c0fa3f07963243f3b15f7ca5746c749957e4e"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_032.obj": {
+      "bytes": 7263,
+      "sha256": "feaee5a40d8cabe7221f21da87586d21cb1ea480f740cff3f15e2545d92b5329"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_033.obj": {
+      "bytes": 7251,
+      "sha256": "8dfef4711bf665edd339c05929e70e2914d91bee35fecbb565feb6e666521203"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_034.obj": {
+      "bytes": 7267,
+      "sha256": "90b0efc465bfe0110b4d6eb7cc6b3c21a44edf349649bcaa80741db9640f45f4"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_035.obj": {
+      "bytes": 7362,
+      "sha256": "b6fdde1863b855a309c3b47289f12b3bdbc02c947d494eac95f3954b3c60251b"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_036.obj": {
+      "bytes": 7312,
+      "sha256": "774ab6a2cc7a5dbd6325cd228c71c53538753ccbffe0d93fea6348cdf9f62203"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_037.obj": {
+      "bytes": 7167,
+      "sha256": "3d9e0d444a4cf2add3a4c7f1b6025aa9c682bebe32fb6a584b0ca47be355bcca"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_038.obj": {
+      "bytes": 7151,
+      "sha256": "b9bc4cb94cb0577342f6311de27b2d4bdd320a00da951bbc03d5c2f856056447"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_039.obj": {
+      "bytes": 7163,
+      "sha256": "a782cfebf112ad0327261701d2b64dc71841c6598bf3aced9754782428bf4d22"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_040.obj": {
+      "bytes": 7177,
+      "sha256": "8f7021012bdef82d1a950171c6d1761465ba10b89a1ba888193051d6645f1927"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_041.obj": {
+      "bytes": 7162,
+      "sha256": "5ebb16ab520264d211146a3a5621ae76d8cfeebeb8b1ccb1374f7fd88ce884a0"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_042.obj": {
+      "bytes": 7162,
+      "sha256": "8cfa3abcdda21827a4db9ef891d1c091a0d9695e0d7d5a3f6a7c8926ee323975"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_043.obj": {
+      "bytes": 7177,
+      "sha256": "793fc5b7b5235b26b33b15231218871d5c75013136a9b8d308323a7d9289dce5"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_044.obj": {
+      "bytes": 7163,
+      "sha256": "a0e391e0d66a8ffde9007d1ee6b16a100dd7a85fc230516e3f9af4d8b236367f"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_045.obj": {
+      "bytes": 7151,
+      "sha256": "8d443ea0c8048c31bcc851bbce0168e66506a72a2abdbef62a6fa5804b270389"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_046.obj": {
+      "bytes": 7167,
+      "sha256": "46664c3f1602673e0ce67ca564343ab95f0f176ef37fc2bd74f8c18e2ad1baf0"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_A_sector_047.obj": {
+      "bytes": 7260,
+      "sha256": "242e606105e414bef7d0398ea86213d201f003382ed763742dc95cf5170115a5"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_000.obj": {
+      "bytes": 6467,
+      "sha256": "b37a1f65029e84881d5d0015aeab7d561c79d82d5cbbc3e756a52f8be406ccf1"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_001.obj": {
+      "bytes": 7167,
+      "sha256": "a19fc64add4c3d9d6c9ab433649522729005e13cfc007868ae024e6c795bd8b8"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_002.obj": {
+      "bytes": 7151,
+      "sha256": "4c2be795365f8639b817259a94adb4a7fb71775c79b88dc982b456c431945653"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_003.obj": {
+      "bytes": 7163,
+      "sha256": "b0c254bc8a867e06270fcb9acdcc6e72dd6bfd105535d6c98f881cad02e6ca8a"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_004.obj": {
+      "bytes": 7177,
+      "sha256": "e437f75ec63730234b85c73d8289a8622da6d92be2a49cf51e9be3bd7d6d3dec"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_005.obj": {
+      "bytes": 7162,
+      "sha256": "0a2c50c2b602001f880f3a1a84bfb1a152e86f07e57bb32f2e0d8f97612df8a0"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_006.obj": {
+      "bytes": 7162,
+      "sha256": "86b18b3fd8157dffd0abdeb90ef4da3e021da09a5f3a04a699df3e91df74918f"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_007.obj": {
+      "bytes": 7177,
+      "sha256": "ece52c0d4536395d3919e3bf805a1e900a9aa2d2a7007a83926ff5493ea209bf"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_008.obj": {
+      "bytes": 7163,
+      "sha256": "26b86e607ff17dc1a8aa1d38c9bf926479ca33c7ef27c5708a639efcc9bbc898"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_009.obj": {
+      "bytes": 7151,
+      "sha256": "c4514f5d6014bd2b92727d8c26aa7abde57c7fd41329d1bdddf17e26bba986ca"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_010.obj": {
+      "bytes": 7167,
+      "sha256": "0f245a31b155467bdbdc9f26d697b0b7bdbc39b7e2398c37af37464fab3683c4"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_011.obj": {
+      "bytes": 7258,
+      "sha256": "726e29656c4a22296699fd621296f39810977ad4bc62c0de3e43d8eb84533379"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_012.obj": {
+      "bytes": 7308,
+      "sha256": "0c23dbd635e24e4087c6b444fa72485034ec5bf7e0a8bdf685539783672f61da"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_013.obj": {
+      "bytes": 7267,
+      "sha256": "27eeef3cea322cdabc5dad1d2992fe74809d0ce7c361d84257642edbe146cdee"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_014.obj": {
+      "bytes": 7251,
+      "sha256": "7882ceef8209631af22d0edf2491d452ad2367af61fa3fbed3da864b6a453497"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_015.obj": {
+      "bytes": 7263,
+      "sha256": "430326f4e7064f7ee23b79c53cdccad2a773352be859bc55f55f71c2337d4584"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_016.obj": {
+      "bytes": 7277,
+      "sha256": "68428dd959798a7b16990a127cfd3d308d3e6dad688cf65d1050abc9d601397a"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_017.obj": {
+      "bytes": 7262,
+      "sha256": "4dd96d23d9d0580cb41485a57f3359e8eeeb13790b04c3c3b754ca143dd5b7df"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_018.obj": {
+      "bytes": 7262,
+      "sha256": "0cdbb753e660b4f547387974f6035a481345d85f1bc943909875add6dc1685d8"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_019.obj": {
+      "bytes": 7277,
+      "sha256": "d983844c0433c176c53ec674162292d1d2b1368199c2c9bd49d755342ce5c4f8"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_020.obj": {
+      "bytes": 7263,
+      "sha256": "1cb19cdcd359cfbe342bf6970eda576455a66d885e9fa97f4549e160434ace4a"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_021.obj": {
+      "bytes": 7251,
+      "sha256": "e24067daf757caa9892a126f0cec9dc04b18438f67b3a22985643974d7a87f06"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_022.obj": {
+      "bytes": 7267,
+      "sha256": "34400b180d7650198d612b6db4e0e4f780d6004fc628083c1e348cec4d2e6313"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_023.obj": {
+      "bytes": 7361,
+      "sha256": "fdd5a7bb898277fb214d700bb753710b4cdf4198832ed6301aae98677df217ed"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_024.obj": {
+      "bytes": 7411,
+      "sha256": "a96af4d1691ee24419fe80c73c2e546cb5938f3e5e0a1922b22d048c10b08d5d"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_025.obj": {
+      "bytes": 7367,
+      "sha256": "444cb79e4c31cd2372b9270a4c75fd5e7fb0a3af4561b6508d2aa619613cc8fe"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_026.obj": {
+      "bytes": 7351,
+      "sha256": "374cec124a09adb380fc09564263e767a2e236ede8ba340f6a8fb618f3c12d43"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_027.obj": {
+      "bytes": 7363,
+      "sha256": "6a8fa64c46de6c57aa06b0a5b48a8c3162ee48be50c9d6eba4c5b1f82f7668bb"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_028.obj": {
+      "bytes": 7377,
+      "sha256": "152d0e5b40931d88cf188a9959c6abe3cb7f462d8971277b574706a1b8c2c67d"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_029.obj": {
+      "bytes": 7362,
+      "sha256": "b1dabe2ca5661c0f379d222574f577afdd608d91faf79e74da7e02a7e162b785"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_030.obj": {
+      "bytes": 7362,
+      "sha256": "37c83f5bff4fb87ad8f9cb2d5df72a0eb9406730413e1518a913d826da489a32"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_031.obj": {
+      "bytes": 7377,
+      "sha256": "a5d54814e8ddd2a05d1289833d216cc6bdc4d9e594302dec2698e0849963ebee"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_032.obj": {
+      "bytes": 7363,
+      "sha256": "69d528c1afa14cb23e5476b43558bbb7da4b4272e59122dd97cf0dfd1adcebe8"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_033.obj": {
+      "bytes": 7351,
+      "sha256": "202c47c7c2b3589fe1d5c4684ef3c4e3860a71af7703ff83487703988ff75f99"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_034.obj": {
+      "bytes": 7367,
+      "sha256": "0f48c7ffd09da73194496ae6ffe11571f540dc7d031cc0bbea735eb444ec378d"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_035.obj": {
+      "bytes": 7462,
+      "sha256": "4d7e11d93b857a9ebcb2e0d6d343326775a3845a780da6452db22889576b7254"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_036.obj": {
+      "bytes": 7412,
+      "sha256": "cfdc6559b02933e476a331ffa15d44b625dc0587e067ef52d173be7886a72e44"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_037.obj": {
+      "bytes": 7267,
+      "sha256": "c44818a9a570cc8101e2bf53f691cd70dbb4523f2ee17423861383105c3db090"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_038.obj": {
+      "bytes": 7251,
+      "sha256": "63c9c6e155c9d7592abdbf02b75c923fb3c6f114c69dde041e2b81418a3a02e1"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_039.obj": {
+      "bytes": 7263,
+      "sha256": "443308ca79e6dc5eb64491d70422503808012468b944b804a3025222af0bf6fa"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_040.obj": {
+      "bytes": 7277,
+      "sha256": "0cc67b77f63c1d01662b3df44b0e0be4ce2de37989b14de02dee21fdeb58d84c"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_041.obj": {
+      "bytes": 7262,
+      "sha256": "cc8faf4a08628b56a4e8574328c526f58f16da2ff8f7b621655a0c797e2403bb"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_042.obj": {
+      "bytes": 7262,
+      "sha256": "c9943137eb477bdf0db46238e08d720ba9d40f76a7fe4a82e9423c1c3a9df77e"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_043.obj": {
+      "bytes": 7277,
+      "sha256": "4cb5c16fd06f5bc20a6619c592924ac1ca29c718696a409e5f3c637281902c64"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_044.obj": {
+      "bytes": 7263,
+      "sha256": "31e8c0a3e335e15b239be7919bf47b65d7e6441ebc8b9b89fd588e5b54e68050"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_045.obj": {
+      "bytes": 7251,
+      "sha256": "867d1ba5c21a93926baf45ea6d76431d9b0d5e875000eb6423d314dbd029cb9a"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_046.obj": {
+      "bytes": 7267,
+      "sha256": "ef1cdf9f8ad2d4d5d1f9d339aa564991d9684c93a022ca5a80fa419e1935d2f8"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/meshes/shell_B_sector_047.obj": {
+      "bytes": 7360,
+      "sha256": "4fc1792fd2bb03a774f9e9ece8b676b994a331891282b672bdd1175534518dbb"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/model_config.json": {
+      "bytes": 2715,
+      "sha256": "9e1e141da88e39da2e9f1b18cf379638d8592975f59c00f8f7f8b434c7024daf"
+    },
+    "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/mirror/model_offroad.xml": {
+      "bytes": 28165,
+      "sha256": "4ba07f67ed86ce963e2a067ede6a1143b5a65b25bd31b2c77473cf5dac1f9faa"
+    },
+    "results/mars_long_demonstration_20261129/protocol/frozen_stage01/protocol.json": {
+      "bytes": 102660,
+      "sha256": "a9f19c3bc3ab4577d26ef6c51c3ce7f8ba280f4e45ddf126184d809d6b3cc729"
+    },
+    "results/mars_long_demonstration_20261129/publication/diagnostic_posthoc_stage01/display_schedule.json": {
+      "bytes": 92969,
+      "sha256": "5fd8ccbc591ff77fb10f50f0df9f7f4da07025e0c5f3c1715bd6936cba4aed9e"
+    },
+    "results/mars_long_demonstration_20261129/publication/diagnostic_posthoc_stage01/mars_long_diagnostic_1x.mp4": {
+      "bytes": 6291528,
+      "sha256": "38fce288fa25cbc26ee9139de68acb47f5abad3789813a93f34aeda8abeff33f"
+    },
+    "results/mars_long_demonstration_20261129/publication/full_stage01/display_schedule.json": {
+      "bytes": 827298,
+      "sha256": "528d8acb76acfe4c5f007aae1d140830646ba454da2f70db09a4d3daa0bdb8e1"
+    },
+    "results/mars_long_demonstration_20261129/publication/full_stage01/mars_long_full_2x.mp4": {
+      "bytes": 87157519,
+      "sha256": "25efe317dc687475d34b6216c9ea2caace93299946e95d1f5c65c41d71fd67e2"
+    },
+    "src/spherical_wheel/contact_kinematics.py": {
+      "bytes": 3681,
+      "sha256": "678eff4f9792e86dd3b9dece83edaaf2517b8416df3b736352cb0a0142b98351"
+    },
+    "src/spherical_wheel/contact_sensing.py": {
+      "bytes": 29184,
+      "sha256": "5471ab9054f2a40beb919c6aba5869ec113802c8ee4d96db0d454cd7a7bc1833"
+    },
+    "src/spherical_wheel/gazebo/plant.py": {
+      "bytes": 12699,
+      "sha256": "d82e2445d2d37363861967b9537ae86557b7a5b3d4d513f0f863c014d4172c4d"
+    },
+    "src/spherical_wheel/mirror.py": {
+      "bytes": 3043,
+      "sha256": "8e6325a9c44f79516c32c2af079718c3355f447d0d2751c44a684b6b8cf7b038"
+    },
+    "src/spherical_wheel/offroad_control.py": {
+      "bytes": 55288,
+      "sha256": "bb4edbbf7b085bb99a5f9c12fba917bd8dffc02b07b98f9107eccee07f9ad766"
+    },
+    "src/spherical_wheel/offroad_experiments.py": {
+      "bytes": 26428,
+      "sha256": "d7be0bc07b477b8e8c5171bdf3f3f53d4e8fd915e1b98e06ce932600f9ac951b"
+    },
+    "src/spherical_wheel/synchronization.py": {
+      "bytes": 16037,
+      "sha256": "95568934e6c4788773315685d3919df19791332cce7db50b550ca14b8cf90a6c"
+    }
+  },
+  "scope": "Pure posthoc display of the saved I114 run. No new physics, controller changes, old archive edits or physical protocol refreeze. Registration preserves this later read/copy, not physical preregistration.",
+  "selected_new_evidence": {
+    "results/mars_contact_companion_20261130/audit/FIELD_MAP.md": {
+      "bytes": 6147,
+      "sha256": "df50ca9e3f31f44ab62dfdfea8fde3b5c664e6dd80e77977a6b01f325ce8b2f3"
+    },
+    "results/mars_contact_companion_20261130/audit/derive.py": {
+      "bytes": 19777,
+      "sha256": "de53994845b0d98c60f8109ca3c412250174cac7ed4227fa4f0906ba53ea01fd"
+    },
+    "results/mars_contact_companion_20261130/audit/derived_stage01/artifact_manifest.json": {
+      "bytes": 527,
+      "sha256": "f4f3f513d524fcb709de24022d0e23b1147018baa6bcfef21e49320f551909ef"
+    },
+    "results/mars_contact_companion_20261130/audit/derived_stage01/field_schema.json": {
+      "bytes": 4097,
+      "sha256": "9b6acdd2807ce81fde64f855ce94b2bf0b150f6d19a5d0509b4059819e7c7b27"
+    },
+    "results/mars_contact_companion_20261130/audit/derived_stage01/registered_before_arrays.json": {
+      "bytes": 26264,
+      "sha256": "44e2a1493609bbf3f8cfb6ba5f69aab48c9ae3d580f678275059be363f788a49"
+    },
+    "results/mars_contact_companion_20261130/audit/derived_stage01/report.json": {
+      "bytes": 21997,
+      "sha256": "502e8326015828a2bb3c60db9ed738d2cfd61fa22a0c5fe68e48308f7110f1cd"
+    },
+    "results/mars_contact_companion_20261130/audit/executed_source_stage01/derive.py": {
+      "bytes": 19777,
+      "sha256": "de53994845b0d98c60f8109ca3c412250174cac7ed4227fa4f0906ba53ea01fd"
+    },
+    "results/mars_contact_companion_20261130/audit/executed_source_stage01/receipt.json": {
+      "bytes": 413,
+      "sha256": "5bf81ef237bb875424801f2cfe24a3b2fee150039fa167fa445e50cf273936c4"
+    },
+    "results/mars_contact_companion_20261130/media/common.py": {
+      "bytes": 1615,
+      "sha256": "a80f5eb8298741808d9c8daf07103bf40576c41630f205457939ad94117ff5e4"
+    },
+    "results/mars_contact_companion_20261130/media/config.json": {
+      "bytes": 2720,
+      "sha256": "4558e7e7a5eabbe22631de8ccfac148307427e83fe3dbf0f9f621f36baf7d56c"
+    },
+    "results/mars_contact_companion_20261130/media/finalize.py": {
+      "bytes": 3141,
+      "sha256": "c51e767607df8cf190ab5c668bf1fd27550cfe6ae7d810a36ab70388b2092a83"
+    },
+    "results/mars_contact_companion_20261130/media/finalize_registered_stage01/registration.json": {
+      "bytes": 2467,
+      "sha256": "2c4f52c5944b73dd40ace830f27b4fe03e98c150e3dd5480da6c183589e37507"
+    },
+    "results/mars_contact_companion_20261130/media/finalize_registered_stage01/source/results/mars_contact_companion_20261130/media/common.py": {
+      "bytes": 1615,
+      "sha256": "a80f5eb8298741808d9c8daf07103bf40576c41630f205457939ad94117ff5e4"
+    },
+    "results/mars_contact_companion_20261130/media/finalize_registered_stage01/source/results/mars_contact_companion_20261130/media/finalize.py": {
+      "bytes": 3141,
+      "sha256": "c51e767607df8cf190ab5c668bf1fd27550cfe6ae7d810a36ab70388b2092a83"
+    },
+    "results/mars_contact_companion_20261130/media/full_encoded_review_registered_stage01/registration.json": {
+      "bytes": 1367,
+      "sha256": "b38f7e60074c165f9c0388d1b2510c6341c346e70e2ee914aea595be89d36b05"
+    },
+    "results/mars_contact_companion_20261130/media/full_encoded_review_registered_stage01/source/results/mars_contact_companion_20261130/media/common.py": {
+      "bytes": 1615,
+      "sha256": "a80f5eb8298741808d9c8daf07103bf40576c41630f205457939ad94117ff5e4"
+    },
+    "results/mars_contact_companion_20261130/media/full_encoded_review_registered_stage01/source/results/mars_contact_companion_20261130/media/preview_encoded.py": {
+      "bytes": 1584,
+      "sha256": "99d16bc81db48001dbb3ace63d8b8c0249ada1a8fbcef581ed7bf469e00aca89"
+    },
+    "results/mars_contact_companion_20261130/media/geometry_contracts.py": {
+      "bytes": 4368,
+      "sha256": "148e8f532aee0060a919042d9779a0b05f6da958dec62e1a2402e30e89ba0b1b"
+    },
+    "results/mars_contact_companion_20261130/media/geometry_contracts_stage01/report.json": {
+      "bytes": 1142,
+      "sha256": "68a02cad80b6fee910e8f22695cd5655125d3882fa320e736d30ade96e6f5326"
+    },
+    "results/mars_contact_companion_20261130/media/geometry_contracts_stage02/report.json": {
+      "bytes": 1250,
+      "sha256": "3fa5b20c4ddd145301e68aeb16ec527c2ccdfc97605186ecb69f57a2e46f73e5"
+    },
+    "results/mars_contact_companion_20261130/media/geometry_registered_stage01/registration.json": {
+      "bytes": 26677,
+      "sha256": "3917f4d9b395171fdf052656c534baa27f8da0fbe05ae212f6cd297f9b631cb4"
+    },
+    "results/mars_contact_companion_20261130/media/geometry_registered_stage01/source/results/mars_contact_companion_20261130/media/common.py": {
+      "bytes": 1615,
+      "sha256": "a80f5eb8298741808d9c8daf07103bf40576c41630f205457939ad94117ff5e4"
+    },
+    "results/mars_contact_companion_20261130/media/geometry_registered_stage01/source/results/mars_contact_companion_20261130/media/config.json": {
+      "bytes": 2571,
+      "sha256": "3fae4472a06c096b286c1bef19b800e68981863a7b8d048e34dcdc70a3c572fa"
+    },
+    "results/mars_contact_companion_20261130/media/geometry_registered_stage01/source/results/mars_contact_companion_20261130/media/geometry_contracts.py": {
+      "bytes": 4171,
+      "sha256": "c6c551bf7f36f92f74b8a689569bf9896d6c7029431ee3cc89169b99bc8ec509"
+    },
+    "results/mars_contact_companion_20261130/media/geometry_registered_stage01/source/results/mars_contact_companion_20261130/media/underbody.py": {
+      "bytes": 6740,
+      "sha256": "58c8e3ccf9610fd47de5866bd60614e91a28167ade6d2f7ea058884e9949131c"
+    },
+    "results/mars_contact_companion_20261130/media/geometry_registered_stage02/registration.json": {
+      "bytes": 26677,
+      "sha256": "6d7147f0dafdba7f11869554c197c500bd0618dd283bc7f029d22ac6d3ae3fa3"
+    },
+    "results/mars_contact_companion_20261130/media/geometry_registered_stage02/source/results/mars_contact_companion_20261130/media/common.py": {
+      "bytes": 1615,
+      "sha256": "a80f5eb8298741808d9c8daf07103bf40576c41630f205457939ad94117ff5e4"
+    },
+    "results/mars_contact_companion_20261130/media/geometry_registered_stage02/source/results/mars_contact_companion_20261130/media/config.json": {
+      "bytes": 2571,
+      "sha256": "3fae4472a06c096b286c1bef19b800e68981863a7b8d048e34dcdc70a3c572fa"
+    },
+    "results/mars_contact_companion_20261130/media/geometry_registered_stage02/source/results/mars_contact_companion_20261130/media/geometry_contracts.py": {
+      "bytes": 4368,
+      "sha256": "148e8f532aee0060a919042d9779a0b05f6da958dec62e1a2402e30e89ba0b1b"
+    },
+    "results/mars_contact_companion_20261130/media/geometry_registered_stage02/source/results/mars_contact_companion_20261130/media/underbody.py": {
+      "bytes": 6612,
+      "sha256": "73964f6cfde98550679833ba55fe31394dcfa9fc797d89e4a1049a39d1b59304"
+    },
+    "results/mars_contact_companion_20261130/media/normal_encoded_review_registered_stage01/registration.json": {
+      "bytes": 1410,
+      "sha256": "6c7b9ece7a032bfdd05dcb57e7aab4ecd8d0224561d4850bca941a1aaf39c07b"
+    },
+    "results/mars_contact_companion_20261130/media/normal_encoded_review_registered_stage01/source/results/mars_contact_companion_20261130/media/common.py": {
+      "bytes": 1615,
+      "sha256": "a80f5eb8298741808d9c8daf07103bf40576c41630f205457939ad94117ff5e4"
+    },
+    "results/mars_contact_companion_20261130/media/normal_encoded_review_registered_stage01/source/results/mars_contact_companion_20261130/media/preview_encoded.py": {
+      "bytes": 1584,
+      "sha256": "99d16bc81db48001dbb3ace63d8b8c0249ada1a8fbcef581ed7bf469e00aca89"
+    },
+    "results/mars_contact_companion_20261130/media/preview_encoded.py": {
+      "bytes": 1584,
+      "sha256": "99d16bc81db48001dbb3ace63d8b8c0249ada1a8fbcef581ed7bf469e00aca89"
+    },
+    "results/mars_contact_companion_20261130/media/qa.py": {
+      "bytes": 5524,
+      "sha256": "d62c2dafd6a344d73669a9e3da85751d125a4749f9bd6bb53ee905c7a9b038d9"
+    },
+    "results/mars_contact_companion_20261130/media/qa_registered_stage01/registration.json": {
+      "bytes": 3950,
+      "sha256": "fc33fdc4c9fdb95c893cb8e1bb5b28c4be1bea78f2ca2f9b422ee6aa0cc7b648"
+    },
+    "results/mars_contact_companion_20261130/media/qa_registered_stage01/source/results/mars_contact_companion_20261130/media/common.py": {
+      "bytes": 1615,
+      "sha256": "a80f5eb8298741808d9c8daf07103bf40576c41630f205457939ad94117ff5e4"
+    },
+    "results/mars_contact_companion_20261130/media/qa_registered_stage01/source/results/mars_contact_companion_20261130/media/qa.py": {
+      "bytes": 5524,
+      "sha256": "d62c2dafd6a344d73669a9e3da85751d125a4749f9bd6bb53ee905c7a9b038d9"
+    },
+    "results/mars_contact_companion_20261130/media/registered_stage01/registration.json": {
+      "bytes": 29067,
+      "sha256": "bf7965a4c28702e13192398064681b8d302f05bde38c4eb1c92e53fc3809ade0"
+    },
+    "results/mars_contact_companion_20261130/media/registered_stage01/source/results/mars_contact_companion_20261130/media/common.py": {
+      "bytes": 1615,
+      "sha256": "a80f5eb8298741808d9c8daf07103bf40576c41630f205457939ad94117ff5e4"
+    },
+    "results/mars_contact_companion_20261130/media/registered_stage01/source/results/mars_contact_companion_20261130/media/config.json": {
+      "bytes": 2570,
+      "sha256": "29f7692b31de492cfa33f49291fc70beef0feb0381f6064ce95a4589be6c84cc"
+    },
+    "results/mars_contact_companion_20261130/media/registered_stage01/source/results/mars_contact_companion_20261130/media/render.py": {
+      "bytes": 11850,
+      "sha256": "e19fa441acd62e41d88b1a6b5ccd200f54766c267c7a31a50c7570a5d79d618e"
+    },
+    "results/mars_contact_companion_20261130/media/registered_stage01/source/results/mars_contact_companion_20261130/media/underbody.py": {
+      "bytes": 6612,
+      "sha256": "73964f6cfde98550679833ba55fe31394dcfa9fc797d89e4a1049a39d1b59304"
+    },
+    "results/mars_contact_companion_20261130/media/registered_stage02/registration.json": {
+      "bytes": 29067,
+      "sha256": "5dff06f236e6cdaa3116fe76d537f72483450325c28d55e8427ec94c6c64e1d9"
+    },
+    "results/mars_contact_companion_20261130/media/registered_stage02/source/results/mars_contact_companion_20261130/media/common.py": {
+      "bytes": 1615,
+      "sha256": "a80f5eb8298741808d9c8daf07103bf40576c41630f205457939ad94117ff5e4"
+    },
+    "results/mars_contact_companion_20261130/media/registered_stage02/source/results/mars_contact_companion_20261130/media/config.json": {
+      "bytes": 2570,
+      "sha256": "29f7692b31de492cfa33f49291fc70beef0feb0381f6064ce95a4589be6c84cc"
+    },
+    "results/mars_contact_companion_20261130/media/registered_stage02/source/results/mars_contact_companion_20261130/media/render.py": {
+      "bytes": 12082,
+      "sha256": "ad302f47b4cccc6adc307d82e04db439d295e5f6fe7067d202198482df98537f"
+    },
+    "results/mars_contact_companion_20261130/media/registered_stage02/source/results/mars_contact_companion_20261130/media/underbody.py": {
+      "bytes": 6608,
+      "sha256": "aa678b2ef2d53cbbe9d5785e14e73494bfd7d0b7c024a55c84980cae6355e589"
+    },
+    "results/mars_contact_companion_20261130/media/registered_stage03/registration.json": {
+      "bytes": 29067,
+      "sha256": "74663fbea4f9a9fd23ce6e56e036bc01c5215661b8ba71da4045b4da8f724323"
+    },
+    "results/mars_contact_companion_20261130/media/registered_stage03/source/results/mars_contact_companion_20261130/media/common.py": {
+      "bytes": 1615,
+      "sha256": "a80f5eb8298741808d9c8daf07103bf40576c41630f205457939ad94117ff5e4"
+    },
+    "results/mars_contact_companion_20261130/media/registered_stage03/source/results/mars_contact_companion_20261130/media/config.json": {
+      "bytes": 2720,
+      "sha256": "4558e7e7a5eabbe22631de8ccfac148307427e83fe3dbf0f9f621f36baf7d56c"
+    },
+    "results/mars_contact_companion_20261130/media/registered_stage03/source/results/mars_contact_companion_20261130/media/render.py": {
+      "bytes": 12523,
+      "sha256": "385df9ea8f80eacb23ff2d1307c407346b194b2b40173224601a9a3883bde74a"
+    },
+    "results/mars_contact_companion_20261130/media/registered_stage03/source/results/mars_contact_companion_20261130/media/underbody.py": {
+      "bytes": 7224,
+      "sha256": "2f2cbc74101f453244ba9fdaa089bb8d45d7b402947c49a6044e81745d6a8c1d"
+    },
+    "results/mars_contact_companion_20261130/media/registered_stage04/registration.json": {
+      "bytes": 29067,
+      "sha256": "2fe38d7ce2780501a6d87f9a43447f5d29553b2bf8ffdd2d476660c6baf5ace1"
+    },
+    "results/mars_contact_companion_20261130/media/registered_stage04/source/results/mars_contact_companion_20261130/media/common.py": {
+      "bytes": 1615,
+      "sha256": "a80f5eb8298741808d9c8daf07103bf40576c41630f205457939ad94117ff5e4"
+    },
+    "results/mars_contact_companion_20261130/media/registered_stage04/source/results/mars_contact_companion_20261130/media/config.json": {
+      "bytes": 2720,
+      "sha256": "4558e7e7a5eabbe22631de8ccfac148307427e83fe3dbf0f9f621f36baf7d56c"
+    },
+    "results/mars_contact_companion_20261130/media/registered_stage04/source/results/mars_contact_companion_20261130/media/render.py": {
+      "bytes": 12645,
+      "sha256": "7ca1c2a2497eef84e235e9190fbab06617bebb4b8f22b33dd3d73e1ab14f82bf"
+    },
+    "results/mars_contact_companion_20261130/media/registered_stage04/source/results/mars_contact_companion_20261130/media/underbody.py": {
+      "bytes": 7224,
+      "sha256": "2f2cbc74101f453244ba9fdaa089bb8d45d7b402947c49a6044e81745d6a8c1d"
+    },
+    "results/mars_contact_companion_20261130/media/render.py": {
+      "bytes": 12645,
+      "sha256": "7ca1c2a2497eef84e235e9190fbab06617bebb4b8f22b33dd3d73e1ab14f82bf"
+    },
+    "results/mars_contact_companion_20261130/media/run_job.py": {
+      "bytes": 2075,
+      "sha256": "e2789875ae427ba58a8d4a79a5bb155e156c3396fe14daea2cce7532adfd8fe7"
+    },
+    "results/mars_contact_companion_20261130/media/run_qa.py": {
+      "bytes": 1194,
+      "sha256": "19801102207563035decb9d37e99f5dcbe6f8207bcc50ed2bc2716a1f8032921"
+    },
+    "results/mars_contact_companion_20261130/media/underbody.py": {
+      "bytes": 7224,
+      "sha256": "2f2cbc74101f453244ba9fdaa089bb8d45d7b402947c49a6044e81745d6a8c1d"
+    },
+    "results/mars_contact_companion_20261130/protocol/check_i114_invariance.py": {
+      "bytes": 2336,
+      "sha256": "1f6709fda2ec886d9e3c6c1f6df104e27665750ba72ff5783808995183656790"
+    },
+    "results/mars_contact_companion_20261130/protocol/design_scope_stage01.json": {
+      "bytes": 3576,
+      "sha256": "8fb369d4fd36643ba9233f96f2017c083ab1ae9b2a21672d484b98ad101e8bbf"
+    },
+    "results/mars_contact_companion_20261130/protocol/old_I114_invariance_stage01.json": {
+      "bytes": 1443,
+      "sha256": "fa5460f0e06b49fc50c93c9363f363a9f0f3ec13e72e5ae6177a833c24017467"
+    },
+    "results/mars_contact_companion_20261130/protocol/render_selection_qualification_stage01.json": {
+      "bytes": 1746,
+      "sha256": "d63ded49b22194d4762a21d9414ab0ec66e003d09890bdb9a772734dc0c700d3"
+    },
+    "results/mars_contact_companion_20261130/protocol/root_curation_go_stage01.json": {
+      "bytes": 2465,
+      "sha256": "7a269593e1e72bd8dc6809166f802568fbc03244f0219737f387e03c17c4bd8a"
+    },
+    "results/mars_contact_companion_20261130/protocol/root_media_go_stage01.json": {
+      "bytes": 4724,
+      "sha256": "fda038fbdda6108578e4fc4e546f87d060d0a71a936f423441c2574ec153c3ac"
+    },
+    "results/mars_contact_companion_20261130/publication/final_manifest.json": {
+      "bytes": 50747,
+      "sha256": "53f7665b1b4688185576c7b2c8e0fca312df0f9fdb64d272a147ccbb21cca860"
+    },
+    "results/mars_contact_companion_20261130/publication/full_encoded_review_stage01/encoded_00000.png": {
+      "bytes": 1049913,
+      "sha256": "27c5cfef8933c031208851f2a12d6cd120067ed563ca82908ebc062df6af7130"
+    },
+    "results/mars_contact_companion_20261130/publication/full_encoded_review_stage01/encoded_00031.png": {
+      "bytes": 1201267,
+      "sha256": "25f3362e03bc19b0c4362477f8bd6d3f98e62cdd069ab834ccca1498bf87288f"
+    },
+    "results/mars_contact_companion_20261130/publication/full_encoded_review_stage01/encoded_03038.png": {
+      "bytes": 1292719,
+      "sha256": "164abd69156245373e0cf28fbc9e3e4b6f834abbb4bc02a833a0f3484f63a047"
+    },
+    "results/mars_contact_companion_20261130/publication/full_encoded_review_stage01/encoded_05263.png": {
+      "bytes": 1052285,
+      "sha256": "f0558fdacd36e6fde9b0dfef8934eb76057ba84e42fd1f91163a4507e6e7d085"
+    },
+    "results/mars_contact_companion_20261130/publication/full_encoded_review_stage01/encoded_05313.png": {
+      "bytes": 468351,
+      "sha256": "dfef805026159d2f4ee063c0169e167ef247e7cca539bf95c26240444733faef"
+    },
+    "results/mars_contact_companion_20261130/publication/full_encoded_review_stage01/report.json": {
+      "bytes": 2323,
+      "sha256": "a578b4d1fae0e198e4439133cc4d23a5dcd8d40ca70707aae6967b02726907f1"
+    },
+    "results/mars_contact_companion_20261130/publication/full_stage01/metadata.json": {
+      "bytes": 1415,
+      "sha256": "30b25ae2ebd91cd569c660f1449cb6ea814e22527f6278ae3f8881ecbe77b909"
+    },
+    "results/mars_contact_companion_20261130/publication/full_stage01/progress.json": {
+      "bytes": 121,
+      "sha256": "1929bab6f420910617de3c93356079d87ecd48af7cb39d4ba9782ce67ac8d7ee"
+    },
+    "results/mars_contact_companion_20261130/publication/full_stage01/start.json": {
+      "bytes": 504,
+      "sha256": "bc2fd04403a5157c1ca51ea2e9772d520ac834f068f26e478f52b33a8a0e4603"
+    },
+    "results/mars_contact_companion_20261130/publication/normal_diagnostic_stage01/metadata.json": {
+      "bytes": 1475,
+      "sha256": "681c5553db5367ad347c75f78864d2960033bf12f9f25ad57757044fc43a3b27"
+    },
+    "results/mars_contact_companion_20261130/publication/normal_diagnostic_stage01/progress.json": {
+      "bytes": 119,
+      "sha256": "73aacd519c4ce3bebdc3d4b484404e6cede4617a51bc9ee411c67cf326dbe024"
+    },
+    "results/mars_contact_companion_20261130/publication/normal_diagnostic_stage01/start.json": {
+      "bytes": 517,
+      "sha256": "bdc9f726a7162528b43e02f6cff40e5b425f43081499d9955f1cc30118be8940"
+    },
+    "results/mars_contact_companion_20261130/publication/normal_encoded_review_stage01/encoded_00154.png": {
+      "bytes": 1225204,
+      "sha256": "8bbd624f58a6276530bbde61e2c4ab74363f1dcc0158014efcd9c8dea9b76974"
+    },
+    "results/mars_contact_companion_20261130/publication/normal_encoded_review_stage01/encoded_00356.png": {
+      "bytes": 1135665,
+      "sha256": "38d3ba054cd7b23c53655fb5ee09d1b901616769ea2edc3aa2c25b2c833d4ec2"
+    },
+    "results/mars_contact_companion_20261130/publication/normal_encoded_review_stage01/report.json": {
+      "bytes": 1775,
+      "sha256": "668ea6b046aa51e96fc387edf83fae7eb6f6edccddaad5c09cfa47c205d3e696"
+    },
+    "results/mars_contact_companion_20261130/publication/processes/full/observed_exit.json": {
+      "bytes": 142,
+      "sha256": "ebb3604107538f205079cbda2c517f82025ed30717496cf3d19bd582cbe637e4"
+    },
+    "results/mars_contact_companion_20261130/publication/processes/full/registered_before_launch.json": {
+      "bytes": 2208,
+      "sha256": "79ffc8daea539bc4194f3113655da2ee9b3291d9e02c9902e7b6718a0b5f1636"
+    },
+    "results/mars_contact_companion_20261130/publication/processes/full/start.json": {
+      "bytes": 86,
+      "sha256": "fe69119f0cb8f020ab6e6f69a7380778106603a27504cc00c8a100f2f86f30a9"
+    },
+    "results/mars_contact_companion_20261130/publication/processes/full/stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "results/mars_contact_companion_20261130/publication/processes/full/stdout.log": {
+      "bytes": 968,
+      "sha256": "c6ac9373655ce77590d3c77339d216ec36304f963670f4e6cc6b9d3b8a4e8c2f"
+    },
+    "results/mars_contact_companion_20261130/publication/processes/full_setup_failed_stage01/observed_setup_exit.json": {
+      "bytes": 360,
+      "sha256": "29352518956bc8313b2074839359bb44cddf536fd51c132bcfa71e3a3170a100"
+    },
+    "results/mars_contact_companion_20261130/publication/processes/full_setup_failed_stage01/run_job_source.py": {
+      "bytes": 2075,
+      "sha256": "e2789875ae427ba58a8d4a79a5bb155e156c3396fe14daea2cce7532adfd8fe7"
+    },
+    "results/mars_contact_companion_20261130/publication/processes/normal_diagnostic/observed_exit.json": {
+      "bytes": 155,
+      "sha256": "ecf38738bdca3f910cebe6ca6cd351b69c6e5fb5982d2b7b01e6d07f5fa67fff"
+    },
+    "results/mars_contact_companion_20261130/publication/processes/normal_diagnostic/registered_before_launch.json": {
+      "bytes": 2234,
+      "sha256": "9b0f9a124de964da75c83e8a79aa4eb1353eac94f9a16c6d059db3045d519410"
+    },
+    "results/mars_contact_companion_20261130/publication/processes/normal_diagnostic/start.json": {
+      "bytes": 99,
+      "sha256": "6d6f3552c9ba8fc76853ee76f18c2e7ac79aa78edd70305d5411b2bdd785e9c9"
+    },
+    "results/mars_contact_companion_20261130/publication/processes/normal_diagnostic/stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "results/mars_contact_companion_20261130/publication/processes/normal_diagnostic/stdout.log": {
+      "bytes": 368,
+      "sha256": "c8c01f85d2c9a0e9e6d2f9febb141f6878cec24f350074eaf178bc072b437334"
+    },
+    "results/mars_contact_companion_20261130/publication/processes/normal_diagnostic_setup_failed_stage01/observed_setup_exit.json": {
+      "bytes": 360,
+      "sha256": "d0a2a0df23598c598fce0732efb8ed69ff2be69e7d1b0ba4e345c782c6ca55cc"
+    },
+    "results/mars_contact_companion_20261130/publication/processes/normal_diagnostic_setup_failed_stage01/run_job_source.py": {
+      "bytes": 2075,
+      "sha256": "e2789875ae427ba58a8d4a79a5bb155e156c3396fe14daea2cce7532adfd8fe7"
+    },
+    "results/mars_contact_companion_20261130/publication/processes/qa/observed_exit.json": {
+      "bytes": 121,
+      "sha256": "bf9ec821fec5a3162cea1fdd83ad1b41b36bbcf1b833d6e139dd161169f6189a"
+    },
+    "results/mars_contact_companion_20261130/publication/processes/qa/registered_before_launch.json": {
+      "bytes": 1011,
+      "sha256": "475f691207d266e56f1a637e915c2423ea1790907ccd69ca6b36b8a9ae279f22"
+    },
+    "results/mars_contact_companion_20261130/publication/processes/qa/stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "results/mars_contact_companion_20261130/publication/processes/qa/stdout.log": {
+      "bytes": 164,
+      "sha256": "5a28efe6981d65182ebe420117f09e74d3a5b4639b59bd4cf7f088b23e8c7050"
+    },
+    "results/mars_contact_companion_20261130/publication/qa_stage01/artifact_manifest.json": {
+      "bytes": 2949,
+      "sha256": "e06a271a2bacb384db9ca7127efe63e7033de6400bd98d4268e1bde5ce01f328"
+    },
+    "results/mars_contact_companion_20261130/publication/qa_stage01/report.json": {
+      "bytes": 9885,
+      "sha256": "458b84fbe3f25f646d9bfd56105f0b4083b60a624a3d936ead1770cf54976262"
+    },
+    "results/mars_contact_companion_20261130/publication/root_encoded_review_stage01/report.json": {
+      "bytes": 4175,
+      "sha256": "30c1168f903c8ab65357ca277264fd1a8db05d27b5ac3da3c11afad2e0dea2ae"
+    },
+    "results/mars_contact_companion_20261130/publication/smoke_stage01/contact_companion_smoke.png": {
+      "bytes": 1052438,
+      "sha256": "ab2be6a611f2da40d4d9ff990ebe094312edaae934a0578e046b8146e1568520"
+    },
+    "results/mars_contact_companion_20261130/publication/smoke_stage01/report.json": {
+      "bytes": 323,
+      "sha256": "31077dae6e458d8c93a3d5f1e35d8996a323f4dcde95d8ae26f73041bcfebd2b"
+    },
+    "results/mars_contact_companion_20261130/publication/smoke_stage02/report.json": {
+      "bytes": 323,
+      "sha256": "3c80fc9821bee5ed1be5870690143c40409fc0bb470b41b7016e651982e08fcd"
+    },
+    "results/mars_contact_companion_20261130/publication/smoke_stage03/report.json": {
+      "bytes": 323,
+      "sha256": "b2dd255234d612ceceb78681ca2b386827ab75ea810fc5b6bc9bf3539ecf3d43"
+    },
+    "results/mars_contact_companion_20261130/publication/smoke_stage04/report.json": {
+      "bytes": 323,
+      "sha256": "94d73ea37cf2e38965234ea5950d0f99204faef69d0b0f7b9dcf5cca41d65f50"
+    },
+    "results/mars_contact_companion_20261130/publication/smoke_stage04_active/report.json": {
+      "bytes": 316,
+      "sha256": "8799613a4e50e86fc47c8fcae10f32792841a49d8feee8f2609f43066dc36177"
+    },
+    "results/mars_contact_companion_20261130/verification/report.json": {
+      "bytes": 8682,
+      "sha256": "d4c145c8e7db3224b6f60a16eb818a8ca8b451b8eb43bf9414e3ff6e9678f7f3"
+    },
+    "results/mars_contact_companion_20261130/verification/review.py": {
+      "bytes": 8358,
+      "sha256": "22c62a1b51712fb8ecb0416edfb40f79bce3c1bc678511d91d89ff8eda78b34f"
+    },
+    "results/mars_contact_companion_20261130/verification/setup_failed_stage01/error.json": {
+      "bytes": 324,
+      "sha256": "4e534d16743f687f9d6f85db97eec25a01b2eacbe572c3d153a1c71f17225702"
+    },
+    "results/mars_contact_companion_20261130/verification/setup_failed_stage01/review.py": {
+      "bytes": 8436,
+      "sha256": "43c84f0c20f10226ae67a87d705094aa75b4651c8a217026641f818384076868"
+    },
+    "results/mars_contact_companion_delivery_20261130/PREPARED.md": {
+      "bytes": 4700,
+      "sha256": "d144bf996cba87781d27a0425e25321c5ab584e8d9a40ae8a22b762db264bc7a"
+    },
+    "results/mars_contact_companion_delivery_20261130/deliver.py": {
+      "bytes": 18355,
+      "sha256": "6e245525d52dfc072d78336996c61d9b84b72f9df0d3fe663748e1f0850b45cb"
+    },
+    "results/mars_contact_companion_delivery_20261130/prepared_stage01/deliver.py": {
+      "bytes": 14514,
+      "sha256": "8bb529374d0c8025b433db0fafba02c9c7a6a7d4af2f6434007284dcd988dd71"
+    },
+    "results/mars_contact_companion_delivery_20261130/prepared_stage01/receipt.json": {
+      "bytes": 804,
+      "sha256": "b6e5999ea305951ef34be67b64ce97689fd08728894b353c152daf96f20fbeb8"
+    },
+    "results/mars_contact_companion_delivery_20261130/prepared_stage02/receipt.json": {
+      "bytes": 1294,
+      "sha256": "aeb7f27ff138892707cd48a456ddf4cb7533a416197e7db286f0f2798c1acaa3"
+    },
+    "results/mars_contact_companion_delivery_20261130/prepared_stage02/source.diff": {
+      "bytes": 6276,
+      "sha256": "5344a106206e6e1189583a1a2acd898b7713ee7ae9881d85bbe9c86f412fc98f"
+    },
+    "results/mars_contact_companion_delivery_20261130/prepared_stage02/source_after/deliver.py": {
+      "bytes": 16373,
+      "sha256": "3c9f6662f83efd65a13ca03e2303a2bec031f2dcdf555ed24fb418e1a25a357a"
+    },
+    "results/mars_contact_companion_delivery_20261130/prepared_stage02/source_before/deliver.py": {
+      "bytes": 14514,
+      "sha256": "8bb529374d0c8025b433db0fafba02c9c7a6a7d4af2f6434007284dcd988dd71"
+    },
+    "results/mars_contact_companion_delivery_20261130/prepared_stage03/read_only_binding_review.json": {
+      "bytes": 1341,
+      "sha256": "f7691790305947c63f84cc6cd62632aeffea39b021d5e602deca1f064c08f84a"
+    },
+    "results/mars_contact_companion_delivery_20261130/prepared_stage03/receipt.json": {
+      "bytes": 931,
+      "sha256": "259384794499e588578743fd18d671745b11f3565c6587c983cea4d4c42b5641"
+    },
+    "results/mars_contact_companion_delivery_20261130/prepared_stage03/source.diff": {
+      "bytes": 2613,
+      "sha256": "b375043550fa59ced92a58d00326899defaa56e338120360764d3fe535c7a52b"
+    },
+    "results/mars_contact_companion_delivery_20261130/prepared_stage03/source_after/deliver.py": {
+      "bytes": 17454,
+      "sha256": "3869c083e7b75c3bcbaf6b89b81f969a1884c24e487a9aa6a82b5f0bf5c3a421"
+    },
+    "results/mars_contact_companion_delivery_20261130/prepared_stage03/source_before/deliver.py": {
+      "bytes": 16373,
+      "sha256": "3c9f6662f83efd65a13ca03e2303a2bec031f2dcdf555ed24fb418e1a25a357a"
+    },
+    "results/mars_contact_companion_delivery_20261130/prepared_stage04/receipt.json": {
+      "bytes": 1090,
+      "sha256": "d8226ae0e5c1f164e8aef539a41b6691f2820f390ddaab15eef46a1f7a583795"
+    },
+    "results/mars_contact_companion_delivery_20261130/prepared_stage04/source.diff": {
+      "bytes": 2895,
+      "sha256": "f5efde98921c7b5c179fd5d3623c2398527f461e8fd1dd6335a8965043e05cf5"
+    },
+    "results/mars_contact_companion_delivery_20261130/prepared_stage04/source_after/deliver.py": {
+      "bytes": 18355,
+      "sha256": "6e245525d52dfc072d78336996c61d9b84b72f9df0d3fe663748e1f0850b45cb"
+    },
+    "results/mars_contact_companion_delivery_20261130/prepared_stage04/source_before/deliver.py": {
+      "bytes": 17454,
+      "sha256": "3869c083e7b75c3bcbaf6b89b81f969a1884c24e487a9aa6a82b5f0bf5c3a421"
+    }
+  },
+  "utc": "2026-11-30T11:02:38.147915+00:00"
+}

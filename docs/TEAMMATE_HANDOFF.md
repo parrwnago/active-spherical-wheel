@@ -1,14 +1,32 @@
 # Teammate handoff — control, evidence and current limits
 
-Updated 2026-11-29. Start here, then read the
+Updated 2026-11-30. Start here, then read the
 [dynamics/controller/observer study guide](iterations/2026-11-26/presentation-preparation/control-and-observer-study-guide.pdf).
 The guide supplies the equations and presentation questions; this page explains
 the latest experiments, what to run and what remains unresolved.
 The [standalone ChatGPT context file](CHATGPT_CONTROL_CONTEXT.md) can be uploaded
 without the repository; it explains the selected pipeline, equations, boundaries,
 experiment history and common presentation questions through completed I-113
-and completed I-114 with its poster media (revision45).
+and completed I-115 contact-view media (revision46).
 I-93 belt sensing remains a proposal, with no sensor implementation or test.
+
+**Latest visual aid I-115: compare contact position and drive/load assignment.**
+[Underside companion, legend and field/frame audit](iterations/2026-11-30/mars-contact-companion/README.md).
+The saved I-114 movie retains its left scene while the map becomes a body-fixed
+underside diagram. Green circles are simulator load centroids; magenta crosses
+are the saved observer equivalent point. Gold shows reconstructed native
+geometric support candidates mapped through the future patch frame into the
+current patch pose. Solid gold means predicted exposed; dashed gold means
+positive drive preparation near an edge, still NOT exposed. PREP is a command
+blend, not contact probability. Native lookahead is at most120ms and uses
+constant velocity plus the estimated local plane.
+
+At607.6s the equivalent points differ1.47mm, but truth supports beltA14.48N
+while the observer assigns shellA17.31N. This illustrates why a close point
+does not establish correct actuation assignment. It does not prove the later
+burst's cause. The audit validates reconstruction/frame arithmetic, not future
+contact accuracy. Full and normal companion videos add no simulation or control
+change; I-114's7/12 result remains intact.
 
 **Latest I-114: the broad tour completes and settles, with tracking transients.**
 [Route, results, poster media and source boundaries](iterations/2026-11-29/mars-long-demonstration/README.md).

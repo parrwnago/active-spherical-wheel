@@ -1,0 +1,44 @@
+--- results/mars_contact_companion_delivery_20261130/prepared_stage03/source_before/deliver.py
++++ results/mars_contact_companion_delivery_20261130/deliver.py
+@@ -57,9 +57,19 @@
+ 
+ 
+ def resolve(name, owner, expected):
+-    candidates = {path.resolve() for path in [ROOT / name, BASE / name, Path(owner).parent / name]}
++    if isinstance(expected, dict) and 'path' in expected:
++        declared = Path(expected['path'])
++        declared = (declared if declared.is_absolute() else ROOT / declared).resolve()
++        if not declared.is_relative_to(ROOT):
++            raise ValueError('Declared binding path is outside ROOT: ' + str(expected['path']))
++        candidates = {declared}
++    else:
++        candidates = {path.resolve() for path in [ROOT / name, BASE / name, Path(owner).parent / name]}
++    expected_digest = expected if isinstance(expected, str) else expected['sha256']
++    expected_bytes = None if isinstance(expected, str) else expected['bytes']
+     result = [path for path in candidates if path.is_relative_to(ROOT) and path.is_file()
+-              and (bind(path)['sha256'] == expected if isinstance(expected, str) else bind(path) == expected)]
++              and bind(path)['sha256'] == expected_digest
++              and (expected_bytes is None or path.stat().st_size == expected_bytes)]
+     if len(result) != 1:
+         raise ValueError('No unique unchanged declared file: ' + name)
+     return result[0]
+@@ -84,9 +94,16 @@
+         value = load(path)
+         for key in ['sources', 'inputs', 'source_sha256', 'input_sha256', 'source_inputs', 'inputs_and_source', 'reused_inputs']:
+             table = value.get(key, {})
+-            if not isinstance(table, dict):
+-                continue
+-            for name, expected in table.items():
++            if isinstance(table, dict):
++                entries = table.items()
++            elif isinstance(table, list):
++                if any(not isinstance(item, dict) or not isinstance(item.get('path'), str)
++                       or 'bytes' not in item or 'sha256' not in item for item in table):
++                    raise ValueError('Malformed declared binding list in ' + str(path) + ': ' + key)
++                entries = [(item['path'], item) for item in table]
++            else:
++                raise ValueError('Expected binding dictionary/list in ' + str(path) + ': ' + key)
++            for name, expected in entries:
+                 if not isinstance(expected, str) and not (isinstance(expected, dict) and 'sha256' in expected):
+                     continue
+                 source = resolve(name, path, expected)

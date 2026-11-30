@@ -1,0 +1,77 @@
+--- results/mars_contact_companion_delivery_20261130/prepared_stage02/source_before/deliver.py
++++ results/mars_contact_companion_delivery_20261130/deliver.py
+@@ -82,7 +82,7 @@
+     result = {}
+     for path in registrations:
+         value = load(path)
+-        for key in ['sources', 'inputs', 'source_sha256', 'input_sha256', 'source_inputs', 'reused_inputs']:
++        for key in ['sources', 'inputs', 'source_sha256', 'input_sha256', 'source_inputs', 'inputs_and_source', 'reused_inputs']:
+             table = value.get(key, {})
+             if not isinstance(table, dict):
+                 continue
+@@ -113,7 +113,8 @@
+     evidence = {path.resolve() for path in files(BASE) if path.suffix.lower() in TEXT}
+     evidence.update(path for path in resolved.values() if path.suffix.lower() in STILLS | {'.pdf'})
+     evidence.update(path.resolve() for path in [args.manifest, args.field_audit, args.qa, args.root_go, *registrations, *args.evidence])
+-    sources = {path.resolve() for path in files(BASE) + files(HERE) if path.suffix.lower() in {'.py', '.xml', '.yaml'}}
++    sources = {path.resolve() for path in files(BASE) + files(HERE)
++               if path.suffix.lower() in {'.py', '.xml', '.yaml'} or path.name == 'config.json'}
+     sources.update(path.resolve() for path in args.source)
+     selected = {rel(path): bind(path) for path in evidence | sources}
+     out = args.docs.resolve()
+@@ -185,6 +186,22 @@
+     for name in preservation['video_files']:
+         path = ROOT / name
+         chosen['videos/' + path.name] = path
++    for source in args.extra_payload:
++        path = source.resolve()
++        if not path.is_file() or not path.is_relative_to(BASE):
++            raise ValueError('Explicit derived ZIP-only payload must be inside new I115 BASE')
++        target = 'data/' + path.name
++        if target in chosen:
++            raise ValueError('Duplicate ZIP-only payload filename: ' + target)
++        chosen[target] = path
++    for source in args.extra_note:
++        path = source.resolve()
++        if not path.is_file() or not path.is_relative_to(ROOT):
++            raise ValueError('Extra note must be an existing repository file')
++        target = 'notes/' + rel(path)
++        if target in chosen:
++            raise ValueError('Duplicate extra note filename: ' + target)
++        chosen[target] = path
+     before = {name: bind(path) for name, path in chosen.items()}
+     out.mkdir(parents=True, exist_ok=False)
+     save(out / 'delivery_registration.json', dict(iteration='I-115', utc=datetime.now(timezone.utc).isoformat(),
+@@ -200,9 +217,11 @@
+ 
+ See videos/ and review/README.md. This adds an underside contact display to the saved I114 Mars run; no new physics or controller change occurred.
+ 
+-The field/frame audit distinguishes logged simulator truth, observer-equivalent information and reconstructed overlays. The native geometric-preview overlay is an offline mapped candidate, not a logged future contact or a terrain/dynamics forecast: native virtual-support patch-local coordinates are mapped back onto the current patch pose. Saved preparation weights are not probabilities. Read the audit and derived semantic JSON before interpreting a marker as physical contact.
++The field/frame audit distinguishes logged simulator truth, observer-equivalent information and reconstructed overlays. The native geometric-preview overlay is an offline mapped candidate, not a logged future contact or a terrain/dynamics forecast: native virtual supports at the selected horizon (at most120ms) are mapped through the future-to-current PATCH POSE. Solid gold marks geometrically exposed mapped candidates. Dashed gold marks a positive recorded preparation weight whose mapped candidate is not geometrically exposed; these are different conditions and neither is a future-contact probability. Read the audit, derived semantic JSON and render-selection qualification before interpreting a marker as physical contact.
+ 
+ review/ contains compact audits, selected stills, exact new source/checksums and provenance; videos/ contains every final companion product. The original I114 raw arrays/models/videos and physical source archive remain at the paths and hashes in review/preservation_registration.json. This is a posthoc visualization package, not a new physical experiment or a complete simulation environment.
++
++When supplied, data/ contains explicitly selected already-derived display payloads so the overlay samples can be inspected without loading the old large precision NPZ. These files are ZIP-only, outside Git compact evidence. Rebuilding the complete display still requires the separately identified original models/videos. notes/ contains optional current iteration and dated notes.
+ ''')
+     payload = {str(path.relative_to(out)): bind(path) for path in files(out)}
+     save(out / 'MANIFEST.json', dict(files=payload, scope='Manifest excludes itself and subsequently written SHA256SUMS.'))
+@@ -224,7 +243,9 @@
+     for key in ['selected_new_evidence', 'reused_inputs', 'protected_older_files']:
+         check(registration[key])
+     value = dict(iteration='I-115', zip=dict(path=rel(archive), **bind(archive)), members=len(all_files),
+-         all_member_hashes_verified=True, selected_and_reused_bytes_unchanged=True, no_new_physics=True)
++         all_member_hashes_verified=True, selected_and_reused_bytes_unchanged=True, no_new_physics=True,
++         zip_only_derived_payloads={str(path.relative_to(out)): bind(path) for path in files(out / 'data')},
++         extra_notes={str(path.relative_to(out)): bind(path) for path in files(out / 'notes')})
+     save(receipt, value)
+     print(json.dumps(value, indent=2))
+ 
+@@ -246,6 +267,8 @@
+     zip_parser = subparsers.add_parser('zip')
+     zip_parser.add_argument('--root-go', type=Path, required=True)
+     zip_parser.add_argument('--docs', type=Path, default=DOCS)
++    zip_parser.add_argument('--extra-payload', type=Path, action='append', default=[])
++    zip_parser.add_argument('--extra-note', type=Path, action='append', default=[])
+     zip_parser.add_argument('--output', type=Path, default=ROOT / 'results/I115-Mars-contact-companion-presentation-20261130')
+     args = parser.parse_args()
+     compact(args) if args.mode == 'compact' else bundle(args)

@@ -1,0 +1,24 @@
+{
+  "decision": "Show solid hollow gold diamonds for finite predicted-exposed candidates. Also show dashed hollow gold diamonds for finite positive-preparation candidates that are not predicted exposed, explicitly labeled near edge / NOT exposed. Inactive unexposed supports may stay hidden.",
+  "example": {
+    "patch": "belt_A",
+    "physical_time_s": 6.2,
+    "predicted_margin_m_approx": -0.0048267,
+    "saved_prep_weight_approx": 0.644793
+  },
+  "input": {
+    "bytes": 6184943,
+    "path": "results/mars_contact_companion_20261130/audit/derived_stage01/points.npz",
+    "sha256": "7b56c31953379189de5fe54563feb978026b89478086fb81e8ce424145f8732a"
+  },
+  "iteration": "I-115",
+  "limitation": "These counts describe sampled display rows/pairs, not distinct physical events, all5ms control states, estimator accuracy or contact probabilities. Render highlights any positive saved weight;1e-12 was the reading cutoff for these counts.",
+  "observed_positive_weight_pairs": 1098,
+  "observed_positive_weight_unexposed_pairs": 914,
+  "observed_rows_with_positive_weight_unexposed": 914,
+  "prior_smokes_preserved": true,
+  "reading_expression": "mask=(preview_saved_prep_weight > 1e-12) & ~preview_exposed; count mask.sum() and mask.any(axis=1).sum() across5714 derived unique rows.",
+  "reason": "Exposed-only markers would hide much of the actual native near-edge preparation. Mapped virtual points may lie outside their own patch exposure band, so say current patch POSE rather than current patch geometry.",
+  "scope": "Later display-selection reading of the closed derived payload, before full movie encoding. No change to derived/native preview, observer, physics, metric or I114 outcome.",
+  "utc": "2026-11-30T10:45:57.846442+00:00"
+}

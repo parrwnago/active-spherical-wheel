@@ -28,6 +28,12 @@ passes; harsh transients leave7/12 application checks passing. The full poster
 video lasts8min51s at2×, with five normal-speed clips and a route/results PDF.
 Rejected planning stages remain in the iteration record.
 
+[Underside contact-view companion](docs/iterations/2026-11-30/mars-contact-companion/README.md)
+replaces the tour's map panel with synchronized simulator contact centres,
+observer estimates and reconstructed geometric-preview candidates. It adds
+load/patch labels and a normal-speed diagnostic clip to explain the recorded
+behavior; the original controller and motion remain unchanged.
+
 For a self-contained explanation to upload into another ChatGPT conversation,
 use [the dynamics/controller/observer context brief](docs/CHATGPT_CONTROL_CONTEXT.md).
 

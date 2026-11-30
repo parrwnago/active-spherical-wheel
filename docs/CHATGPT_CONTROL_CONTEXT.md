@@ -1,6 +1,6 @@
 # Active spherical wheel: standalone context for another ChatGPT
 
-**Revision 45 — 29 November 2026, through completed I-114 and its poster media.** The selected controller
+**Revision 46 — 30 November 2026, through completed I-115 contact-view media.** The selected controller
 architecture remains the original native N. The 0.30 m/s belt-cap setup is the
 reference baseline; I-82's 0.60 m/s operating-cap variant is the leading
 experimental capacity setting after passing the current case's comparison.
@@ -8,6 +8,23 @@ Original configuration, LQR gain design and repository defaults remain unchanged
 This is a study and discussion
 document, not a claim that every retained experiment is part of the operating
 controller. It is intended to remain useful without access to the repository.
+
+**Latest visualization I-115: an underside view of the saved Mars run.**
+The map panel becomes a body-fixed robot underside diagram with saved actual
+simulator load centroids, the saved observer equivalent point and reconstructed
+native geometric-preview candidates. This adds no physics or controller change.
+Gold solid outlines mean predicted-exposed supports; dashed gold means active
+near-edge preparation that is still not exposed. PREP is a command blend, not
+contact probability. Each patch chooses its own future time within120ms; the
+native algorithm uses constant current velocity and the estimated local plane.
+Future candidates are mapped through patch-local coordinates onto the current
+patch pose for display, not presented as future loaded-contact truth.
+
+At607.6s actual beltA load14.48N and inferred shellA load17.31N coexist with
+only1.47mm equivalent-point separation. This is a recorded example of point
+location versus drive assignment, not causal proof for the later burst.
+Reconstruction/frame checks pass; those checks do not measure estimator or
+forecast accuracy. Section57 explains the field meanings, clock and mapping.
 
 **Latest I-114: the broad Mars tour completes and settles, with harsh transients.**
 The user rejects the initially prepared12m route as too local. The final fixed
@@ -4585,3 +4602,88 @@ with overlapping excerpts, not7319 independent states or six experiments.
 The final three-page PDF and full recorded motion retain the failed peak checks.
 
 [Route, results, poster media and reproduction](iterations/2026-11-29/mars-long-demonstration/README.md).
+
+
+## 57. I-115: underside contact-view companion, with no control change
+
+This is a post-record visualization of the single I-114 59.17 m Mars tour.
+The original 3D scene is reused as decoded compositor input, while its map
+panel is replaced by an enlarged underside diagram. The final H264 output is
+re-encoded, so pixel identity is asserted before encoding, not for the lossy
+MP4. The original I-114 movie, data, source and 7/12 application result remain.
+
+The underside view removes the current rigid platform pose for display and
+retains all three recorded internal joint angles. Screen right is platform
++X; screen down is +Y; the camera looks upward along +Z. Simulator and observer
+points use the same saved current root transform. Green circles show actual
+normal-load-weighted drive-patch centroids, with a larger ring for their
+combined mean. Magenta crosses show the saved inferred equivalent mean. A
+centroid can lie inside the sphere; x-ray glyphs keep it visible without moving
+it onto the surface. Patch labels and actual/observer loads distinguish
+geometric location from shell/belt actuation assignment.
+
+The record contains four family means, not the complete collision-point cloud
+or pressure distribution. Display a finite family mean only above0.05N summed
+family load. Saved individual-contact counts use a separate0.05N threshold;
+they are not a mask for the pressure-weighted means. The original run has no
+positive fork/non-drive load and no empty inferred-record rows.
+
+The native synchronizer did not save future points or chosen target times.
+They are reconstructed offline from recorded current state/rates, inferred
+loads and estimated plane, using the unchanged native algorithm. Each of four
+virtual spherical supports takes its first future exposed sample, or its best
+margin if no sample is exposed, within120ms. Adaptive sample density resolves
+fast carrier/joint motion. A primary-command zero placeholder is sufficient
+for reconstructing geometry/weights; it is not a replay of actuator commands.
+No future state/contact truth or terrain map supplies those candidate points.
+
+Solid hollow gold diamonds identify predicted-exposed supports. A thicker
+outline highlights positive SAVED preparation blend. Native preparation can
+also begin before exposure, so dashed gold shows a positive preparation weight
+near an edge while still NOT exposed. A root reading found914 such sampled
+row/patch pairs among1098 positive-preparation pairs at a1e-12 reading cutoff;
+these are display samples, not independent physical events or all5ms states.
+The full table lists patch, actual/inferred normal load, blend, chosen time and
+EXP/EDGE state. Blend weight is neither contact probability nor future load.
+
+A future virtual point is first expressed in its future patch material frame,
+then moved to that patch's CURRENT pose:
+
+```text
+p_mapped_W = c_patch_now
+             + R_patch_now @ R_patch_future.T
+               @ (p_future_W - c_patch_future)
+p_body = R_root_now.T @ (p_mapped_W - c_root_now)
+```
+
+For actual/observer points, only the second current-root transform is needed.
+A dashed unexposed virtual support may lie outside its patch's exposed band;
+therefore the label says current patch POSE. Gold does not depict a future
+world contact that has already occurred. Directly measuring gold-to-green
+separation on the current diagram is not a contact-forecast accuracy test.
+
+At control state time t, truth is the last1ms Gazebo solver contact record,
+logged at t rather than averaged over5ms. The observer uses the prior applied
+5ms input and state increment, followed by wrench filtering and current-pose
+support location. The preview uses the saved filtered estimated normal; its
+held-plane history was checked across all210520 control rows. These histories
+are not a measured wall-clock computation delay. The terminal new command was
+logged but unheld and is labeled on the final-state/outcome display.
+
+Audit coverage is5714 unique rows, the union of full-movie and normal-clip
+schedules. Native chosen times match a direct margin selector exactly; saved
+preparation weights agree within1.78e-15. Future/current patch pullback,
+radius and signed-band arithmetic stay within4.4e-15m, with no exposed-band
+violations. Reconstructing the stateless locator from the saved wrench matches
+LOGGED inferred points/loads exactly. These are provenance/reconstruction
+checks, not evidence of zero estimator error or accurate future contact.
+
+The607.6s frame illustrates the distinction: actual beltA14.48N versus inferred
+shellA17.31N, despite only1.47mm separation between equivalent means. It shows
+an assignment mismatch; I-115 does not isolate its contribution to the later
+motion burst. All original motion/transients remain in the full companion.
+The600–630s normal-speed clip is explicitly selected after outcomes.
+
+[Companion videos, legend and evidence](iterations/2026-11-30/mars-contact-companion/README.md).
+
+The I-115 full companion closes at5314frames/531.4s and its1×diagnostic at601frames/30.05s. All5915encodedframes decode; actual encoded near-edge/correction/terminal/outcome views pass review. These counts describe two overlapping visual products of one old run, not new physical experiments. New source/config/audit/stills are preserved separately, with a portable video+derived-data bundle and the I-114 raw evidence identified by path/hash.

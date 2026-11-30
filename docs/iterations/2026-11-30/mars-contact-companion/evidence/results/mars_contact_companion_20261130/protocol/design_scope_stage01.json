@@ -1,0 +1,66 @@
+{
+  "date": "2026-11-30",
+  "display_requirements": [
+    "Terrain hidden only in the underside inset.",
+    "Distinct marker shapes/colors with readable legend and patch identity/load context.",
+    "Explicit marker coordinate frame and clock semantics; no silent projection of future points onto the current robot.",
+    "No dynamics integration, change to recorded robot motion or invented missing contacts.",
+    "One-frame smoke and independent field/frame audit before full encoding; actual encoded-frame review and full decode afterward."
+  ],
+  "inputs": {
+    "results/mars_long_demonstration_20261129/protocol/frozen_stage01/protocol.json": {
+      "bytes": 102660,
+      "sha256": "a9f19c3bc3ab4577d26ef6c51c3ce7f8ba280f4e45ddf126184d809d6b3cc729"
+    },
+    "results/mars_long_demonstration_20261129/publication/final_manifest.json": {
+      "bytes": 14369,
+      "sha256": "ed3180c731562c4679a9b9ac3a89e0d3ca2a88e22ceaf7e8cda12777804997fe"
+    },
+    "results/mars_long_demonstration_20261129/publication/full_stage01/display_schedule.json": {
+      "bytes": 827298,
+      "sha256": "528d8acb76acfe4c5f007aae1d140830646ba454da2f70db09a4d3daa0bdb8e1"
+    },
+    "results/mars_long_demonstration_20261129/publication/full_stage01/metadata.json": {
+      "bytes": 6818,
+      "sha256": "ece2ec3a4cbec2fb0647cfcfa732d334ffd0b9f60fd162fb93f142c9bed64160"
+    }
+  },
+  "iteration": "I-115",
+  "marker_semantics": {
+    "observer": "Saved equivalent inferred contact point and available patch/load estimates, with missing/unloaded states explicit.",
+    "preview": "Existing constant-velocity local-estimated-plane spherical-patch lookahead, at most120ms. If point positions were not logged, reconstruct from the exact native algorithm and logged state/normal, label reconstructed; no future Gazebo data or known terrain used.",
+    "truth": "Saved Gazebo last-solve load-weighted patch mean points and their nonnegative normal loads, not an unrecorded instantaneous point cloud."
+  },
+  "no_controller_or_estimator_change": true,
+  "no_new_physics": true,
+  "old_study_and_archives_immutable": true,
+  "products": [
+    {
+      "duration_s": 531.4,
+      "endcard_frames": 50,
+      "fps": 10,
+      "id": "full",
+      "policy": "Keep the original recorded 3D demonstration pixels in the left scene; replace right map with a close underside view, remove map from outcome card, update explanatory text.",
+      "source_motion_frames": 5264,
+      "source_video": "results/mars_long_demonstration_20261129/publication/full_stage01/mars_long_full_2x.mp4",
+      "speed": 2
+    },
+    {
+      "fps": 20,
+      "id": "normal_diagnostic",
+      "physical_window_s": [
+        600,
+        630
+      ],
+      "policy": "Additional normal-speed contact view of the previously identified I114 correction window; explicitly posthoc, not a new experiment or causal test.",
+      "speed": 1
+    }
+  ],
+  "question": "Can the long I114 Mars demonstration replace its map panel with a synchronized underside view comparing simulator contact truth, the observer estimate and the existing geometric contact preview?",
+  "scope_limit": "Media and saved-data reconstruction only. I114 scientific results remain7/12; visualization does not establish a new cause, prediction accuracy or hardware validity.",
+  "source_campaign": "I-114/mars_long_N",
+  "status": "authorized_post_record_visualization",
+  "timezone": "America/New_York",
+  "user_request": "A companion visual aid for the poster demonstration; keep the original movie intact.",
+  "utc": "2026-11-30T10:36:20.905525+00:00"
+}

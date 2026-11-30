@@ -1,0 +1,22 @@
+{
+  "iteration": "I-115",
+  "dimensions": [2160,1080],
+  "left_scene_rectangle_xyxy": [0,90,1560,900],
+  "right_scene_rectangle_xyxy": [1560,130,2160,630],
+  "camera": {"azimuth_deg":90.0,"elevation_deg":90.0,"distance_m":0.55,"orthographic":true,"lookat_root_m":[0,0,0]},
+  "display_frame": "Current fork/root body frame: saved root rigid transform removed, saved internal joint angles retained. Looking upward along root +Z; screen right +X and screen down +Y.",
+  "preview_semantics": "Reconstructed native four-patch CV/local-estimated-plane geometric preview, selected per-patch time 0..120ms. Future point is pulled back through its patch material frame into the current patch pose. Gold diamonds mark predicted exposed candidates; saved preparation weights are drive preparation, not probability or future load.",
+  "truth_semantics": "Saved Gazebo last-solve normal-load-weighted equivalent and patch mean positions. Patch means are not individual pressure peaks or complete point clouds.",
+  "observer_semantics": "Saved inferred equivalent contact and support loads, not simulator contact truth.",
+  "marker_policy": "Green hollow circle equivalent truth + smaller loaded-patch circles; magenta cross observer equivalent; gold outlined diamond reconstructed exposed preview. Markers drawn as explicit X-ray overlays, so hidden-surface contacts remain visible. No unloaded or nonfinite means drawn.",
+  "load_threshold_N": 0.001,
+  "products": {
+    "full": {"source":"results/mars_long_demonstration_20261129/publication/full_stage01/mars_long_full_2x.mp4","schedule":"results/mars_long_demonstration_20261129/publication/full_stage01/display_schedule.json","fps":10,"speed":2,"frames":5314,"motion_frames":5264,"output":"mars_contact_full_2x.mp4"},
+    "normal_diagnostic": {"source":"results/mars_long_demonstration_20261129/publication/diagnostic_posthoc_stage01/mars_long_diagnostic_1x.mp4","schedule":"results/mars_long_demonstration_20261129/publication/diagnostic_posthoc_stage01/display_schedule.json","fps":20,"speed":1,"frames":601,"motion_frames":601,"output":"mars_contact_diagnostic_1x.mp4","posthoc_physical_window_s":[600,630]}
+  },
+  "source_scene_policy": "Reuse exact decoded pixels of each original encoded I114 left 1560x810 scene as compositor input. New H264 encoding can change pixels. No original scene geometry or pose rerendering. Headers/footers/right-panel/outcome card recomposed, old map removed everywhere.",
+  "no_physics": true,
+  "no_control_change": true,
+  "initial_smoke_time_s":607.6,
+  "original_main_endcard_frames":50
+}

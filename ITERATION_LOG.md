@@ -9990,6 +9990,172 @@ qa_stage01 and root_review_stage01; late source/read registrations under
 `results/mars_long_demonstration_reading_20261129/`; tracked study index
 [I-114 route, results and media](docs/iterations/2026-11-29/mars-long-demonstration/README.md).
 
+### I-115 — 2026-11-30 / contact-view companion authorized, proposed
+
+Question: can an underside panel beside the I-114 Mars demonstration make the
+actual simulated contact, observer estimate and existing contact preview easy
+to compare? The user requests replacing the map with this close view as a
+poster-session aid. This is post-record visualization, with zero new physics
+and no controller, estimator, gains or operating-limit changes.
+
+Reuse the closed I-114 native LQR/momentum-observer/contact-feedforward episode:
+59.1655m, shaft−1rad, initialyaw60.2551deg/freeheading,0.6m/s live belts with
+original0.3m/s design templates and torque limits. Its Gazebo Harmonic/DART
+recording and7/12 application result remain unchanged. Preserve all earlier
+movies, archives and scientific claims.
+
+Proposed products are the full2×531.4s companion and a1×600–630s contact clip
+of the already identified correction window, explicitly selected after outcomes.
+Keep the original left3D scene pixels, replace the right map with a close
+underside view and update the legend/outcome card. Audit saved field frames,
+timing and validity first. Actual markers must represent saved last-solve
+loaded-patch means; observer markers are inferred equivalent points. The native
+preview is at most120ms constant-velocity geometry on the estimated local plane,
+not a dynamic or terrain-aware forecast. Reconstructed positions, missing data,
+multi-patch means and future-pose coordinates must be labeled honestly.
+
+Implementation, smoke review, exact transforms, encoding and media QA remain
+pending. Bind new source/config and reused inputs before computation, preserve
+any setup correction, and retain compact audit/stills/source under the new dated
+study. Evidence: `results/mars_contact_companion_20261130/protocol/design_scope_stage01.json`.
+
+### I-115 field/frame audit — 2026-11-30 / reconstructed preview, zero physics
+
+The saved-data audit closes for5,714 unique display rows: the union of the full
+movie and normal diagnostic schedules. It scans all210,520 saved control rows
+for plane-history validity. Inferred records are nonempty throughout, so the
+native estimated plane updates every row; saved fork contact load is zero.
+Truth glyphs use saved pressure-weighted drive-patch means with a documented
+0.05N family-sum display cutoff; individual collision points are not available.
+
+The preview positions were not logged. Offline native kinematics reconstructs
+each of four virtual spherical supports at its own first-exposed or best-margin
+time within120ms. Its adaptive sample-time selector agrees exactly with direct
+band geometry; preparation weights match saved values within1.78e−15. Saved
+observer-wrench reconstruction matches LOGGED inferred loads/points exactly;
+this is reconstruction parity, not zero error relative to simulator truth.
+Future-to-current patch mapping roundtrip error is≤3.56e−15m, radius/band
+checks pass, and exposed candidates stay in the same patch band. No future
+truth, terrain map, observer update or dynamics step enters reconstruction.
+
+Geometry-only display stage01 passes six focused checks. Its source/report are
+preserved before a later camera-averaging and visual-group correction. Final
+stage02 passes seven checks (the earlier six overlap), including native raster
+projection within0.08pixel and hiding the original diagnostic collision geoms.
+No outcome arrays enter those geometry checks. Outcome smoke01 then identifies
+low-contrast underside text; smoke02 corrects text contrast and uses the actual
+terminal state in its endcard layout. Both earlier layouts remain preserved.
+
+A root reading finds914 sampled row/patch pairs with preparation>1e−12 but
+predicted_exposed=false, out of1,098 positive-preparation pairs. These are
+sampled display pairs, not independent events or all5ms states. Thus an
+exposed-only gold marker would hide much native near-edge preparation. Before
+full encoding, revise the display: solid gold for exposed candidates, dashed
+gold for active near-edge candidates explicitly NOT exposed. Use current patch
+POSE wording because such virtual points can lie outside the exposed patch.
+Keep the audited payload/native algorithm unchanged. Also align table headers
+with their value columns. Revised smoke/full encoding remain pending.
+
+Evidence: `results/mars_contact_companion_20261130/audit/derived_stage01/`,
+`media/geometry_contracts_stage01/`, `media/geometry_contracts_stage02/`,
+`publication/smoke_stage01/`, `publication/smoke_stage02/` and
+`protocol/render_selection_qualification_stage01.json`.
+
+### I-115 final layout approved — 2026-11-30 / encoding, no new experiment
+
+Root directly reviews smoke04 at607.6s, an active near-edge frame at6.2s, its
+600px panel crop and the actual terminal-state outcome card. Headers, table
+anchors, axis orientation, contrast, solid/dashed markers and map removal pass.
+The left recorded3D region is pixel-identical as compositor INPUT; the final
+H264 re-encode is lossy and is not claimed bitwise identical to the old movie.
+Tiny patch labels may overlap at coincident glyphs; the table supplies identity,
+load, time and exposure state without moving the actual marker centres.
+
+At6.2s, beltA preparation0.64/120ms is shown as dashed/EDGE while shellA has an
+exposed30ms candidate. At607.6s, truth supports beltA14.48N and the observer
+assigns shellA17.31N despite only1.47mm equivalent-point separation. This is a
+single recorded example of point accuracy versus drive assignment, not proof
+of the cause of the later motion burst. Preview candidates are reconstructed,
+mapped virtual supports, not logged or guaranteed future loaded contacts.
+
+Preserve smoke/source01–04: text contrast, near-edge visibility, table anchors
+and current-patch-POSE wording were revised before production. RootGO
+`protocol/root_media_go_stage01.json` authorizes only the full5314frame2× and
+601frame1×600–630s products. Initial worker CLI invocations exit1 during setup,
+before either renderer starts, because a provenance helper requires absolute
+paths. Preserve both setup receipts/source; correct only the invocation paths
+under the same GO. Frozen renderer04, audit payload and I-114 are unchanged.
+Full encoding/decode/encoded-frame review and final preservation remain pending.
+
+### I-115 normal clip reviewed — 2026-11-30 / full companion closing
+
+The normal600–630s companion closes with observed worker exit0 and601frames
+(30.05s at20fps). Root directly reviews encoded607.6s and617.8s frames:
+truth/observer/preview marks, load table, map removal and explicit posthoc
+label remain legible. At617.8s the recorded departure remains405.3mm while
+the current shellB assignment agrees and point-centre separation is0.10mm;
+this is another observation, not causal isolation or a new recovery trial.
+
+Independent renderer04 review verifies all5314 full/601normal frame mappings,
+saved preparation weights,0.05N masks and current-root transforms at selected
+states (≤2.20e−15m). It confirms encoded607.6s table values, the6.2s dashed
+EDGE state and terminal-unheld caption. The helper's first list-versus-dict
+metadata assumption fails during prevalidation, before payload reads; preserve
+the failed source/error and corrected later review. No renderer/audit/old
+source or scientific result changes. Full encode/all-frame decode and final
+media/old-input preservation are still pending here.
+
+Evidence: `publication/normal_diagnostic_stage01/`,
+`publication/normal_encoded_review_stage01/` and `verification/report.json`
+under `results/mars_contact_companion_20261130/`.
+
+### I-115 videos closed — 2026-11-30 / display QA and preservation
+
+Both production workers and the final media QA exit0. The full movie has
+5314frames/531.4s at10fps (5264recorded poses plus50outcome-card frames); the
+normal clip has601frames/30.05s at20fps. All5915encoded frames decode. Frame
+counts describe two overlapping views of one old episode; the derived union
+contains5714unique source rows, not additional physics or accuracy tests.
+Every motion-frame compositor asserts exact reuse of the original decoded
+left scene. Selected lossy-output ROI MAE is1.279–1.604intensity levels; final
+encoded pixel identity is not claimed. Root reviews actual encoded full6.2s,
+terminal and endcard plus normal607.6/617.8s, with no reencode requested.
+
+Final manifest closes with both MP4s, audit/preview qualifications, source/setup
+history, representative encoded stills and root review. Root checks the entire
+previous I-114 preservation inventory:3450BASEfiles,95externalinputs,30older
+preservation files and53later reading files remain byte-exact with the same
+old BASE file set. Its full raw/presentation/source archives also match their
+old hashes. New current teaching notes evolve separately; sealed old evidence
+does not change.
+
+New preservation helper compatibility is qualified against the actual final
+bindings before copying: accept repository-relative path/bytes/SHA metadata
+and both list/dict registrations without changing original reports. Preserve
+earlier prepared helper versions. RootGO authorizes compact new audit/config/
+source/stills preservation; dense derived points stay local/in the fresh
+presentation ZIP. Packaging and repository push remain pending here.
+
+Evidence: `publication/final_manifest.json`, `publication/qa_stage01/`,
+`publication/root_encoded_review_stage01/report.json`,
+`protocol/old_I114_invariance_stage01.json` and
+`protocol/root_curation_go_stage01.json` under the I-115 study.
+
+### I-115 compact evidence preserved — 2026-11-30 / media-only delivery
+
+The prepared helper verifies actual path/bytes/SHA descriptors and list/dict
+registrations before copying:143 final manifest bindings and229 merged reused
+bindings, including both old source MP4s. Compact preservation closes with132
+files/9,229,968bytes and eight selected stills (seven actual encoded frames and
+one initial layout). The33duplicate/unselected PNGs remain original/local;
+all layout/source/setup reports remain. New-source/configuration archive has57
+verified members,94,799bytes, SHA256
+`f64205a8f9b7493576ac249d58d791937c3da50e290168a7c0edaa21b1095cac`.
+All selected and reused bytes remain unchanged; three older I-114 archives are
+protected. These are archive inventories, not new tests or physical episodes.
+The6.18MB derived payload stays outside Git and is included only in the fresh
+portable video bundle. Final notes, ZIP/member verification and push follow.
+
 ## Evidence preservation and reproduction
 
 Compact report/plot/test snapshots live outside ignored `results/`. The dated

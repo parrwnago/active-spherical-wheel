@@ -1,0 +1,36 @@
+--- results/mars_contact_companion_delivery_20261130/prepared_stage04/source_before/deliver.py
++++ results/mars_contact_companion_delivery_20261130/deliver.py
+@@ -128,7 +128,13 @@
+         raise ValueError('Exact reused I114 data/model/video input bindings are required')
+     protected = {rel(path): bind(path) for path in args.protect}
+     evidence = {path.resolve() for path in files(BASE) if path.suffix.lower() in TEXT}
+-    evidence.update(path for path in resolved.values() if path.suffix.lower() in STILLS | {'.pdf'})
++    evidence.update(path.resolve() for path in files(HERE) if path.suffix.lower() in TEXT)
++    manifest_stills = {path for path in resolved.values() if path.suffix.lower() in STILLS}
++    chosen_stills = {path.resolve() for path in args.still} if args.still else manifest_stills
++    if not chosen_stills.issubset(manifest_stills):
++        raise ValueError('Selected encoded still must be bound by the final manifest')
++    evidence.update(chosen_stills)
++    evidence.update(path for path in resolved.values() if path.suffix.lower() == '.pdf')
+     evidence.update(path.resolve() for path in [args.manifest, args.field_audit, args.qa, args.root_go, *registrations, *args.evidence])
+     sources = {path.resolve() for path in files(BASE) + files(HERE)
+                if path.suffix.lower() in {'.py', '.xml', '.yaml'} or path.name == 'config.json'}
+@@ -173,6 +179,9 @@
+          publication_manifest=dict(path=rel(args.manifest), **bind(args.manifest)),
+          field_audit=dict(path=rel(args.field_audit), **bind(args.field_audit)), qa=dict(path=rel(args.qa), **bind(args.qa)),
+          video_files={rel(path): bind(path) for path in movies}, reused_input_count=len(reused), protected_older_file_count=len(protected),
++         selected_image_files={rel(path): bind(path) for path in evidence if path.suffix.lower() in STILLS},
++         omitted_duplicate_or_unselected_manifest_stills=len(manifest_stills - evidence),
++         all_manifest_members_verified_before_still_selection=True,
+          all_selected_bytes_unchanged=True, no_new_physics=True, no_physical_protocol_refreeze=True)
+     save(out / 'preservation_receipt.json', value)
+     print(json.dumps(value, indent=2))
+@@ -279,6 +288,8 @@
+     compact_parser.add_argument('--reuse-input', type=Path, action='append', default=[])
+     compact_parser.add_argument('--protect', type=Path, action='append', default=[])
+     compact_parser.add_argument('--evidence', type=Path, action='append', default=[])
++    compact_parser.add_argument('--still', type=Path, action='append', default=[],
++                                help='Repeat to preserve only this reviewed subset of final-manifest stills')
+     compact_parser.add_argument('--source', type=Path, action='append', default=[])
+     compact_parser.add_argument('--docs', type=Path, default=DOCS)
+     zip_parser = subparsers.add_parser('zip')
