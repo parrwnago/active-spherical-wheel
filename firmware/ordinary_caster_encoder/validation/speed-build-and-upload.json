@@ -1,0 +1,85 @@
+{
+  "date_local": "2026-10-21",
+  "timezone": "America/New_York",
+  "firmware_version": "1.1.1",
+  "target": "esp32:esp32:XIAO_ESP32C6:CDCOnBoot=cdc",
+  "arduino_esp32_core": "3.3.2",
+  "arduino_cli": "1.2.0",
+  "esp_idf": "v5.5.1-255-g07e9bf4970",
+  "esptool": "5.1.0",
+  "port": "COM3",
+  "build": "PASS",
+  "upload": "PASS; written flash hashes verified",
+  "speed_estimator": "Reciprocal valid quadrature edge period, with overdue-edge age decay and adaptive stop timeout",
+  "stop_timeout_us": 3000000,
+  "stop_min_us": 200000,
+  "stop_periods": 3,
+  "direction_sign": -1,
+  "counts_per_rev": 128,
+  "report_interval_us": 20000,
+  "telemetry_schema": 2,
+  "telemetry_fields": 15,
+  "files_sha256": {
+    "ordinary_caster_encoder.ino": "eb42a21f4763a91a42b58a856efb040de36c05d0d14157bdd401de26460af8ca",
+    "encoder_math.h": "523061fb65a99f0c4fccf42059e4a9b2c00ece8854ac660a8ad0c3cf58206294"
+  },
+  "binary_sha256": "585881348af29b14071a9a82ac0be23a98053d3417291579b8613f48b35b1e89",
+  "tests": {
+    "native_ubsan": "PASS: Gray transitions, slow cadence, timeout, restart, reversal, invalid transitions, zero, and 64-bit position extension",
+    "capture_parser": "PASS: 9 unittest cases, including all seven historical summaries unchanged"
+  },
+  "hardware_motion_test": {
+    "result": "PASS: owner completed slow forward/pause/reverse/pause sequence; fractional signed speed, stop timeout, and raw count/window audit checks passed. No known-speed accuracy reference.",
+    "evidence": "speed-motion-111.log; speed-motion-111.json; speed-comparison-111.png",
+    "samples": 4533,
+    "report_hz": 49.991175432403814,
+    "fine_nonzero_rpm_range": [
+      -4.538984,
+      4.974108
+    ],
+    "distinct_refined_values": 412,
+    "raw_max_abs_rpm": 23.4375,
+    "invalid_transitions": 0,
+    "new_report_drops": 0,
+    "final_100_reports": "PASS: refined RPM=0, rpm_window=0, speed_valid=0",
+    "stationary_holds": [
+      {
+        "count": 0,
+        "duration_s": 26.596,
+        "first_zero_age_us": 0,
+        "last_rpm": 0.0,
+        "last_speed_valid": 0
+      },
+      {
+        "count": 90,
+        "duration_s": 14.7,
+        "first_zero_age_us": 1080400,
+        "last_rpm": 0.0,
+        "last_speed_valid": 0
+      },
+      {
+        "count": 4,
+        "duration_s": 10.24,
+        "first_zero_age_us": 978835,
+        "last_rpm": 0.0,
+        "last_speed_valid": 0
+      }
+    ]
+  },
+  "limitations": [
+    "No external known-speed accuracy reference; Hall geometry/spacing and ISR latency limit accuracy.",
+    "No new motion is observed between encoder edges; age decay is an estimate.",
+    "Continuous period estimate requires edge gaps below the 3-second maximum (speed above 0.15625 RPM at 128 CPR).",
+    "Angle resolution remains 2.8125 degrees per count."
+  ],
+  "previous_firmware_backup_windows_path": "C:\\Users\\Parra\\AppData\\Local\\Temp\\hamr-ordinary-caster-encoder\\backups\\1.0.1",
+  "program_storage_bytes": 257180,
+  "static_ram_bytes": 13516,
+  "runtime_identity": "PASS: 1.1.1 schema2, ready1, direction_sign=-1, configured timeouts received on COM3",
+  "hardware_idle_test": {
+    "result": "PASS: no motion, no invalid transitions or additional report drops",
+    "evidence": "speed-idle-111.log; speed-idle-111.json",
+    "samples": 251,
+    "report_hz": 49.95004995004995
+  }
+}

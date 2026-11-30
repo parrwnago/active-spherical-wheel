@@ -1,0 +1,50 @@
+{
+  "date_local": "2026-10-21",
+  "timezone": "America/New_York",
+  "firmware_version": "1.0.1",
+  "direction_sign": -1,
+  "direction_convention": "Owner's forward motion from the first full-turn test is positive.",
+  "target": "esp32:esp32:XIAO_ESP32C6:CDCOnBoot=cdc",
+  "arduino_esp32_core": "3.3.2",
+  "arduino_cli": "1.2.0",
+  "esp_idf": "v5.5.1-255-g07e9bf4970",
+  "esptool": "5.1.0",
+  "build": "PASS",
+  "upload": "PASS; all written flash hashes verified",
+  "program_storage_bytes": 255974,
+  "static_ram_bytes": 13492,
+  "port": "COM3",
+  "files_sha256": {
+    "ordinary_caster_encoder.ino": "c41ada3694b7e03a576ac63446555dc16a6dbae11c67e6955042741e79524c9f",
+    "encoder_math.h": "cb3ec50a899f6d664fbc3650797ccfceb42a243db532971b4a841abf3eb8096e"
+  },
+  "binary_sha256": "7f988a57fbfcadd53244271591fd21e04062e3365529b7bae4434e05c334912d",
+  "native_math_tests": "PASS on unchanged encoder_math.h; both direction-sign values tested under UBSan.",
+  "earlier_hardware_tests": "See build-and-upload.json and wired-forward/reverse logs for firmware 1.0.0 before direction-sign calibration.",
+  "hardware_conditions": "Both Hall sensors and magnetic wheel connected per owner. Firmware restarted with wiring in place.",
+  "partial_turn_validation": {
+    "owner_report": "Quarter-turn pause and half-turn completed",
+    "quarter_count": 31,
+    "half_count": 65,
+    "expected_counts": [
+      32,
+      64
+    ],
+    "tolerance_note": "Each manual alignment differs by one count (2.8125 degrees) from design expectation; precision calibration not performed.",
+    "invalid_transitions": 0,
+    "no_additional_report_drops": true,
+    "evidence": "wired-partial-01.log; wired-partial-01.json; wired-partial-01-holds.json"
+  },
+  "runtime_identity": "PASS: firmware=1.0.1, direction_sign=-1, ready=1, snapshot_deferrals=0 received over USB after wired restart.",
+  "wired_zero_validation": {
+    "result": "PASS: stationary relative count 65 to 0 with zero angle/RPM after z; no new invalid transitions or report drops.",
+    "evidence": "wired-zero-final.log; wired-zero-final.json"
+  },
+  "unperformed_validation": [
+    "Externally measured constant-speed accuracy",
+    "Repeated precision-aligned turns and long-run reliability",
+    "Independent verification of all 64 alternating magnetic poles",
+    "Oscilloscope/logic-analyzer verification of electrical quadrature phase",
+    "Explicit boot trials at different magnetic pole positions"
+  ]
+}
