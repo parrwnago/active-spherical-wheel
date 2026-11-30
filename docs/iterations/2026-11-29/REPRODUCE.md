@@ -1,4 +1,4 @@
-# Reproducing I-99–I-112
+# Reproducing I-99–I-113
 
 Run commands from the repository root. Use a new output directory for every
 repeat. Do not overwrite a sealed run, regenerate its registration or describe
@@ -7,6 +7,74 @@ a current-source repeat as the historical experiment.
 **Recorded simulator:** Gazebo Harmonic(gz-sim8.10.0), DART6.19.5 via
 gz-physics7.5.0 with ODE collision. Older prose calling this backend Classic
 is a label error; the sealed experiments and results are unchanged.
+
+## I-113: nine native demonstrations on flat, bank and Mars
+
+[Fixed design, videos, trajectory plots and result](baseline-demonstration-suite/README.md).
+The retained native LQR/observer/feedforward/120ms geometric preparation is
+unchanged. Straight/S/eight share local shapes/time across terrains, one−1rad
+shaft phase, free heading and0.6m/s live belt caps with0.3m/s design templates.
+Mars uses its declared113deg frame/site and actual DEM, not a rotated/resampled
+physical map. Do not compare this campaign to older rough-Mars trials as if
+route, yaw, timing and starting phase were identical.
+
+Study scripts are result-owned. Restore the exact source archive at original
+repository-relative paths and full local archive
+`results/I113-baseline-demonstrations-full-evidence-20261129.tar.gz`, including
+bound external inputs, before running reductions. The compact evidence or
+presentation ZIP alone cannot restore dense rollouts, generated models or the
+canonical environment. Never regenerate a historical registration or overwrite
+existing outputs. A fresh numerical reduction is not new physical evidence.
+
+Check frozen source/input/native setup without new physics:
+
+```bash
+env -u PYTHONPATH -u LD_LIBRARY_PATH -u LD_PRELOAD \
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  build/tools/bin/micromamba run -p build/gazebo-env python \
+  results/baseline_demonstration_suite_20261129/runner/run_case.py \
+  --protocol results/baseline_demonstration_suite_20261129/protocol/frozen_stage01/protocol.json \
+  --job flat_straight_N --preflight-only
+```
+
+Repeat one group's official primary metrics into a fresh output:
+
+```bash
+env -u PYTHONPATH -u LD_LIBRARY_PATH -u LD_PRELOAD \
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  build/tools/bin/micromamba run -p build/gazebo-env python \
+  results/baseline_demonstration_suite_20261129/evaluation/evaluate.py \
+  --campaign results/baseline_demonstration_suite_20261129/campaign \
+  --route s --output results/reproduce_i113_s_primary
+```
+
+Official curved metrics recompute exact current-reference tangents/timed errors
+and nearest4097-sample polyline distance from raw pose. The original native
+summary's initial-axis along/cross fields are preserved provenance, not official
+S/eight tracking. Nearest distance does not certify figure-eight branch order.
+
+Qualified independent reduction uses the separately registered later metadata
+wrapper, preserving the original straight-stage INVALID_EVIDENCE report:
+
+```bash
+env -u PYTHONPATH -u LD_LIBRARY_PATH -u LD_PRELOAD \
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  build/tools/bin/micromamba run -p build/gazebo-env python \
+  results/baseline_demonstration_suite_20261129/analysis/template_cap_binding.py \
+  --campaign results/baseline_demonstration_suite_20261129/campaign \
+  --route s --output results/reproduce_i113_s_independent
+```
+
+That wrapper distinguishes original0.3m/s generated template configurations
+from0.6m/s live physical/mirror bounds; it changes no metric or criterion.
+Its registration occurs after straight outcomes, before its corrected reads.
+Original/corrected straight metrics and all78 arrays are exactly equal. Final
+qualified historical groups are straight_stage02, s_stage01 and eight_stage01.
+
+An interrupted editor can reattach to the durable existing batch using the
+command in the study README. That command resumes valid closed jobs, does not
+overwrite/retry an invalid attempt and should not be used to claim a new repeat.
+Use a separately registered campaign/output for additional physical studies.
 
 ## I-112: conditional model validation, zero new Gazebo episodes
 

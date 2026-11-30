@@ -9284,6 +9284,290 @@ compact evidence/source, current context43, notes and study guide; its external
 receipt and validation remain beside the study README. No model/controller/
 observer/gain/default changes accompany closure.
 
+### I-113 authorized — 2026-11-29 / baseline demonstration trajectories
+
+User requests more trajectories/videos on the simple bank, flat ground and
+Mars terrain after deciding to retain native. Plan nine fresh serial Gazebo
+Harmonic/DART episodes: straight, S and figure-eight on each map, with native
+LQR/momentum observer/inferred-contact FF/120ms geometric preparation, original
+gains, .6m/s operating belt caps and one fixed −1rad shaft start. No controller,
+observer, heading, camera or predictive-model candidate; no robustness claim
+across initial phases. Every case includes a10s goal hold and original full
+rotation settling requirement. Preserve every unsuccessful case and setup fix.
+
+Reuse I10910mm flat/bank physical meshes and exact straight1.2m/.06m/s reference.
+A fresh flatstraight lead must reproduce all50 I109flat_N precision arrays
+before eight more cases. New smooth S/eight local paths fit the same bank
+footprint; timing fixed from reference geometry before outcomes. Mars uses
+actual unmodified MarsYard DEM+rocks/lava, with the same local references at
+the existing fixed site/frame after static map checks. Frame placement is
+explicit; this is not a terrain-only causal experiment or old-Mars parity claim.
+
+Initial scope `results/baseline_demonstration_suite_20261129/protocol/design_scope_stage01.json`
+precedes static fixture/source review. Final timings/map coverage and accepted
+protocol remain pending; no physical result yet. Freeze source/inputs and
+I10912absolute application criteria, verify actual environment, then root GO.
+No outcome tuning or automatic physical retry. Record completion separately
+from path/balance/goal/full-angular settling. Fixed all-case full videos and
+trajectory/metric PDF will retain entire goal holds and all failures. Dense
+videos/rollouts remain local/shareable; exact source/compact evidence tracked.
+
+### I-113 design approved — 2026-11-29 / nine fixed demonstration cases
+
+Before new static map reductions/physics, approve straight originalI10932.5s;
+S[1.2u,.12sin2πu] moving45s/total56s; eight[.6(1−cos2πu),.12sin4πu]
+moving128s/total139s. S/eight use analytic quintic progress with zero endpoint
+velocity/acceleration. All start1s and holdgoal10s; conservative reference-speed
+bounds≈.06m/s. SameLOCAL reference geometry/clock on all maps, flat/bankR0/
+origin0/yaw0, MarsR113/site[−2.4,10]/yaw113 on nativeDEM+originalfeatures.
+No controller/gain/observer/predictor change or measured-state reanchor.
+
+Run serially route-grouped: flatstraight(all50paritylead), bankstraight,
+Marsstraight, threeS, threeeight. Lead usesoriginal1mstrace; other8record5ms
+state/command/contacttruth with1msphysics. All-success expected136,509control
+rows/136,500holds/682,500physicssteps; completion is separate from acceptance.
+Keep original12application criteria and fixed final2s fullangularnorm gate.
+Timed/spatial/phase-local errors are distinct, with figure8crossing limitation.
+Preserveall physicalfailures andnoretry/tuning; setup/integrityerrors stop before
+any separately recorded correction/resume. No new physical result yet.
+
+Media fixed before outcomes: three full3terrain routevideos2x andthree fixed
+goal10s clips1x,20fps/sharedphysicalclock/actualphysicalmesh tops/alloutcomes.
+No invented post-terminal movement ifa case stops early. Final scope stage02
+and [study README](docs/iterations/2026-11-29/baseline-demonstration-suite/README.md)
+retain the earlier proposal stage01. Staticcoverage/roughness/clearance, source,
+contracts, canonicalpreflight androotGO remain required before physics.
+
+### I-113 static fixture review — 2026-11-29 / unchanged routes retained
+
+Seven focused fixture contracts pass, including accumulated5ms clock endpoint
+clipping for the new analytic curves. Static source/asset bindings precede
+route/DEM reductions; zero physics and no new case outcomes. All9 sampled
+corridor coverage/spec roundtrip/start feature-clearance review flags pass;
+native Mars rock/lava XY clearance lower bound is at least1m (sampled/capped,
+not a continuous collision certificate). Exact native DEM mesh is generated
+and bound; no terrain resampling/threshold tuning/site search.
+
+Mars straight historical moderate screen:11.288deg corridor slope/48.1mmrelief;
+S11.288deg/73.1mm, both pass. Mars eight12.385deg/67.8mm fails only the old
+12deg slope screen. Root retains that exact failure and approves the unchanged
+case as rough-stress/outside moderate slope screen, not a relaxed pass. Bank
+corridor full slopes straight8.96/S15.02/eight13.92deg reflect offcenter
+longitudinal window gradients; nominal6deg transverse grade is not a global
+slope bound. No single-contact guarantee is inferred. Root map review stage01
+binds these decisions before physics; source/contracts/canonical preflight and
+rootGO remain pending. Expected682,5001ms steps mean controlled recordings,
+excluding separately documented ground/setup solves.
+
+Legacy native summary along/cross uses the INITIAL fixed axis and remains
+provenance only for new curves. Official scoring recomputes timed XY, nearest
+spatial distance and current-reference tangent/normal errors from raw states
+and the frozen analytic route. No global controller/summary code is modified.
+
+### I-113 prephysics closure — 2026-11-29 / fixed serial campaign released
+
+Fixture7, runner13, primary4 and independent8 focused contracts pass in
+separate scopes; repeated frozen-source executions overlap and are not added
+or called a full repository suite. Independent reference/phase/tangent/frame
+arithmetic matches all9 fixtures at4,097 uniform-time samples, max2.22e−14.
+Static3terrain display smoke is reviewed: old pose transformed for display,
+explicitly not new simulation results; actual mesh tops/declared frames match.
+Driver uses atomic exclusive receipt publication, PID/start-time identity,
+single-coordinator lock, actual exit/cleanup checks and no physical retries.
+Closed valid jobs can resume without overwrite or duplicate simulators.
+
+Whole protocol151sources/84inputs SHA
+`34746a395c7fb2b44bae3cfc0cf05a87ba2030cbcef383bc2a4ca283ca7309ad`.
+All four consumer registrations are included; a prefreeze registration-only
+wildcard amendment adds the PDF registration, preserving the earlier helper
+in the13contract source snapshot. No tested controller/batch policy changes.
+Nine SERIAL canonical preflight-only calls exit0/empty stderr, before physics.
+Root rechecks every source/input binding and releases one durable batch,
+monitorPID457356, with actual coordinator exits outside the sealed campaign.
+First flatstraight must reproduce all50 I109 arrays before the other8.
+
+No controller/observer/gain/default/limit changes. Source counts are file
+bindings, not coverage/test counts; held-state rows and data/truth
+boundaries remain original50 fields. Expected controlled steps exclude
+separate ground-check/setup solves. Scientific failures remain scored/visible;
+setup/integrity errors stop before any separately preserved correction.
+Status nine-case execution started, no new performance result asserted here.
+
+### I-113 lead completed — 2026-11-29
+
+Fresh flat_straight_N reaches32.5s/6,501rows with observed process exit0,
+no physical failure and valid cleanup/source/input ledgers. All50 original
+I109flat_N arrays match byte for byte, including the terminal unheld row.
+The serial coordinator therefore advances to bankstraight andMarsstraight,
+then the six curved cases as frozen. This establishes baseline reproduction,
+not a completed nine-case suite or new controller improvement. Full scoring
+and media remain pending; no source/settings are changed from lead outcomes.
+
+### I-113 closed straight/S groups — 2026-11-29 / six of nine cases
+
+Three straight32.5s and threeS56s recordings reach their full physical horizons,
+all observed exits0/no physical failures/valid cleanup. Flat/bank pass all12
+fixed application checks for both routes. Marsstraight fails moving spatial
+RMS/peak and both final settling checks; MarsS fails both final settling checks.
+Completion is not acceptance. No controller/source/gate/physical retries.
+
+Straight timed peaks flat/bank/Mars43.540/28.939/175.437mm; spatial peaks
+13.052/28.913/173.561mm. S timed peaks111.291/111.291/91.247mm versus spatial
+peaks13.592/21.144/70.357mm: timed lag is not the same as sideways departure.
+Final2s S goal maxima flat/bank/Mars.315/.304/20.502mm; fullangularspeed
+.391/.133/6.535deg/s. Keep fixed.05rad/s (2.865deg/s) rotation criterion and
+all10s goalholds visible. Slow free-heading rotation under that threshold is
+not a zero-spin or commanded-heading claim. Eight runs remain in progress.
+
+Primary and qualified independent reductions agree separately for each3case
+group:719scalar/78series pergroup, maxscalar≤1.78e−15/maxseries≤5.31e−15.
+These are metric comparisons, not physical episodes or repository tests.
+Evidence `evaluation/{straight,s}_stage01`, `verification/straight_stage02`,
+`verification/s_stage01`, `verification/comparison_{straight,s}_stage01` under
+`results/baseline_demonstration_suite_20261129`; fixed straight full/goal clips
+closed and decoded. Final9case aggregate/media/preservation remain pending.
+
+### I-113 independent metadata correction — 2026-11-29 / analysis setup error
+
+Preserve original `verification/straight_stage01` INVALID_EVIDENCE report:
+independent verification incorrectly required generated Gazebo/mirror JSON
+templates to contain.6m/s belt caps. Existing operating-cap policy intentionally
+keeps ALL3 design/template JSONs at.3m/s and their original fingerprint, while
+changing live physical/mirror bounds to.6m/s. Original physical input ledgers,
+gain identities and metrics were valid; this was an analysis metadata error.
+
+After straight outcomes, separately register later metadata-only wrapper
+`analysis/template_cap_binding_registered_stage01`, SHA
+`ec6f7746494a0d46c35eb077f1d73290ddd828ec4af239b03971092a65a8b81b`.
+Three focused contracts pass, including rejection of wrong template/live caps.
+Corrected `verification/straight_stage02` checks all3 templates.3/fingerprint
+and live.6 bounds separately; all3 case-integrity checks now pass. Exact proof
+`analysis/template_cap_metrics_same_stage01/report.json` SHA
+`00c38b7f9ad840378b61528d498384751b82729278f026886799a0b47b44e4a2`
+shows every performance/window/coverage field unchanged and all78 signal arrays
+byte-exact. Only declared metadata validity changes. All151 frozen sources and
+84 inputs remain unchanged; no physics rerun or threshold/metric change.
+Reuse this same registered wrapper for S/eight, qualify its later registration,
+and retain both stages/source rather than replacing the failed first report.
+
+### I-113 physical campaign closed — 2026-11-29 / all nine retained
+
+All9 predeclared episodes reach their full32.5/56/139s horizons with no physical
+failure, no retry/intervention and observed coordinator/allchild exits0. Later
+`runner/closure_audit_stage01/report.json` passes: every50field schema, held
+clock/input/bounds/native ledger and cleanup valid; leadall50 I109 arrays exact.
+Totals136,509recorded5ms rows,136,500actual held5ms commands and682,500controlled
+1ms steps. Full1ms force telemetry is retained only for the lead; other8 step
+counts are supported by5ms ledgers and frozen5×1ms stepping, not fullsubstep
+force recordings. Ground-check/setup solves remain separate.
+
+All151 frozen sources/84inputs and5,470 bound/sealed files remain unchanged.
+Campaignseal binds5,466files SHA
+`a03212d881113c1da261f2249d569189e7b0a0fda143126e3f1f186b8288a432`.
+CanonicalPython3.12.16/NumPy1.26.4/MuJoCo3.16.0; pkg-config confirms
+gz-sim8.10.0/gz-physics7.5.0/DART6.19.5, ODEcollision. MuJoCo remains controller
+mirror/display, not plantphysics. The lateraudit source/inputs are bound before
+its own reads, after physical outcomes; not a prephysics registration or extra
+experiment/testcount. Nine-case performance/media aggregation remains pending.
+
+### I-113 analyzed — 2026-11-29 / five full passes, four limitations retained
+
+All9 primary/qualified-independent reports close. Bank straight/S/eight and
+flatstraight/S pass all12 fixed checks (5/9). Flat eight fails only final2s
+goal-position portion:38.184mm offset, essentially stationary, fullangular
+maximum.052deg/s; no cause isolated. Marsstraight fails moving geometric
+RMS54.479mm/peak173.561mm and both settling checks. MarsS fails both settling
+checks (finalgoal20.502mm/fullangular6.535deg/s). Marseight fails only full
+rotation:4.292deg/s despite finalgoal.440mm/XYspeed.239mm/s. These are final2s
+maxima; fullangularnorm is not worldZ yaw. No threshold is relaxed.
+
+Eight moving spatial RMS flat/bank/Mars5.638/8.285/18.206mm and timed peaks
+78.742/78.742/79.398mm. S timed lag vsnearest-path departure remains distinct.
+All9 integrity checks pass and exact leadall50 matches. Lossless independent
+merge checks all234series byte-exact to its three qualified group reports.
+Finalcomparison agrees2,051 selected scalars/234series, maxscalar2.22e−15/
+maxseries5.55e−14. Group719scalar/78series comparisons overlap this final
+aggregate; do not add them as independent tests or new episodes.
+
+Evidence: `evaluation/completed_stage01`, `verification/completed_stage01`,
+`verification/comparison_stage01`, preserving all three route-group stages and
+the earlier invalid-metadata stage. Decision retain unchanged native baseline,
+use successful bank footage and honest Mars/flat-eight limitations for the
+presentation. This is broader demonstration, not a new controller improvement,
+terrain-only causal comparison or fix for old gap/phase failures. One−1rad
+start and declared mapframes limit generalization. Six fixedvideos/PDF are
+being finalized; compact/source/fullraw preservation and finalQA remain next.
+
+### I-113 media reviewed — 2026-11-29 / six clips and four-page findings
+
+All six fixed videos close with actualexit0 and all2,881 encoded frames decoded:
+three full3terrain route comparisons2× (326/561/1,391frames) and three complete
+physical10s goalclips1× (201each),2160×1080/20fps. No case/hold is removed.
+Recorded Gazebo poses use actual physical mesh tops; native Mars preserves
+sourcevertices/faces and worldfeature poses, not resampled dynamics. Camera
+framing includes all actual/reference paths at the same physical clock.
+
+Preserve preregistered PDFfindings_stage01. Later registered qualification
+stage02 discloses the independent template/live-cap metadata correction.
+Actual PDFium raster review finds page2's1×3plot legends obscure tinytraces;
+later display-only stage03 uses3×1larger equal-unit plots/outsidelegends.
+Allnine traces, fourpages and metrics remain; stages01/02/source are retained.
+FinalPDF SHA`e684a1b74fae419d2c67722a012740d4e14823a7e249342deea22623def793ec`.
+Actual rasterpages1/3/4 are pixel-exact to the reviewed stage02 PDF; finalpage2
+is directly reviewed. IsolatedPDFium159/pypdfium2.5.15.2 is an external reading
+tool, not an install/change to the plant/controller environments.
+
+Rootreview `publication/root_review_stage01/report.json` binds six viewed encoded
+frames, all6 producer decode manifests and all4 actual PDF rasters. A full-image
+tool viewer briefly makes HUD text look clipped; direct source/encoded crops
+are clear, so no video defect/re-encoding is inferred. This is later visualQA,
+not new physical evidence or extra tests. Finaloutputs/source/failedstages are
+now ready for compact/raw preservation; no controller/default adoption.
+
+### I-113 preservation setup correction — 2026-11-29 / no new physics
+
+First curator attempt stops during prevalidation before compact inventory or
+archive output creation. Finalpublication manifest correctly uses repository-
+relative `results/baseline_demonstration_suite_20261129/...` keys; prepared
+curator accepted only study/publication-relative keys. This is a preservation
+resolver error, not an invalid physical/media/scoring result. Preserve failed
+source/error receipt and make a later outside-BASE curator copy accepting
+repository-relative paths while retaining the original BASE/ROOT explicitly.
+The delivery resolver gets the same correction. Original151 frozen sources,
+84inputs, study files and finalmanifest remain unchanged; no simulation,
+reduction or publication rerun. Archive correction/source/error history must
+be explicitly included in compact/source/raw preservation, since its new files
+are outside the immutable study BASE. Finalpreservation remains pending here.
+
+### I-113 preserved — 2026-11-29 / final evidence and delivery preparation
+
+Corrected outside-BASE curator exits0. Compact563files/19,302,543bytes plus
+exactsourcearchive251members/690,225bytes, SHA
+`d65fcceda36b8e395853381336a1397a5715de13920e703aa05b08eb97290d4e`.
+Original151sourcebindings appear once; identical nestedcopies hashmap to them,
+with laterregistered metadata/aggregation/publication source accurately labeled
+post-outcome. Failedcurator source/error/diff and correctedoutsideBASEsource
+are explicitly included despite their location outside the study.
+
+Full localrawarchive `results/I113-baseline-demonstrations-full-evidence-20261129.tar.gz`
+has8,400regularmembers/697,213,475bytes, SHA
+`4c2acd129b7904fa8472e30ddbe4cbddf9b1a67e76ece448c26fb67176d174fe`.
+Every source/raw member size/hash verifies. Entire original BASEfileinventory/
+bytes and externalinputs remain unchanged. Receipt SHA
+`2652974a3bc8d842d8eecbd7ec913742b662de872ce2134119f3ebe6cb813c85`.
+Preserve oldINVALID/qualifiedproof, PDF01/02/03 androotreview; no newphysics.
+Successfulpreservationcommand uses canonicalenv with
+`results/baseline_demonstration_curation_20261129/curate_stage02.py`.
+
+Presentationdelivery path
+`results/I113-baseline-demonstrations-presentation-20261129.zip`: allsixvideos,
+finalPDF03, currentlearning/handoff/iterationnotes, compactreports/exactsource
+and internalmemberhashes, with separatefullrawarchive path/hash. Delivery is
+packaging of closed evidence, not an extra experiment. Its finalbytes/member
+verification receipt stays beside the named localbundle; videos/raw are not
+silently claimed tracked. All5passing and4limited cases remain visible, native
+defaults unchanged. Finaldatedpresentation/contextrevision44 reflect this story.
+
 ## Evidence preservation and reproduction
 
 Compact report/plot/test snapshots live outside ignored `results/`. The dated

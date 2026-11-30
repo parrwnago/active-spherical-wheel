@@ -1,0 +1,81 @@
+{
+  "iteration": "I-113",
+  "status": "authorized initial design; pending static fixture review and final source freeze",
+  "question": "Provide more honest baseline trajectory demonstrations on flat, simple transverse bank and actual Mars yard terrain without controller tuning.",
+  "requested_by_user": "More trajectories and videos for demonstration on simple bank, flat ground and Mars terrain.",
+  "planned_campaign": "3 local route shapes x3 terrains =9 fresh serial Gazebo episodes, one fixed robot starting configuration; no phase robustness claim.",
+  "routes": [
+    "straight",
+    "s",
+    "eight"
+  ],
+  "terrains": [
+    "flat",
+    "bank",
+    "mars"
+  ],
+  "controller": "Retained native N: original LQR, momentum observer, inferred-contact feedforward and120ms local geometric incoming-drive preparation; no dynamic predictor/camera/heading helper/planner.",
+  "parameters": {
+    "mode": "hardware",
+    "rolling_allocation": "least_squares",
+    "track_contact_point": false
+  },
+  "design_bounds": [
+    1.5,
+    0.6,
+    0.6,
+    0.3,
+    0.3
+  ],
+  "operating_bounds": [
+    1.5,
+    0.6,
+    0.6,
+    0.6,
+    0.6
+  ],
+  "bounds_units": [
+    "Nm",
+    "Nm",
+    "Nm",
+    "m/s",
+    "m/s"
+  ],
+  "gain_cache": "generated/offroad/flat/control_schedule.npz",
+  "gain_cache_sha256": "45ab9990aa3961d1202533acf51d5d8a9294eefe5a4c7e6cfde6aa0b3ac462c1",
+  "state_measurement": "Exact simulated body/encoder state, current native observer; solved contacts/terrain only setup and evaluation. No actual hardware evidence.",
+  "initial_phase_rad": -1.0,
+  "frames": "Flat/bank plannedlocalorigin0/R0/bodyyaw0; Mars sameLOCALshape/clock atfixednativeDEMsite[-2.4,10],R113/bodyyaw113, subjectstaticpreflight. This is frameplacement, not a claim of identical worldpose or terrain-only causal ablation.",
+  "simple_geometry": "Reuse unchanged I10910mm flat/bankcollisionmesh. Straight exactI1091.2m/.06m/s initialhold1/move21.5/finalhold10 total32.5. AdditionalS/eight boundedlocalx0..1.2,y\u00b1.12, smooth endpoints; finaldurations fixed by static reference speed/acceleration before outcomes.",
+  "Mars_geometry": "Unmodified MarsYard2021 nativeDEM triangle mesh+originalrocks/lava backend, not resampledbankmesh. Staticcoverage/roughness/featureclearance recorded before physics. Site/route never changed to hide performancefailure.",
+  "execution": "Serial only. Flatstraightleadmustreproduce all50 I109flat_Nprecisionarrays byteexact before remaining8. Each10sgoalhold. Fixsource/inputs/rulesbeforefreshoutcomes; no autotuning or automatic physical retry. Preservefalls/incompletecases/setupfailureandlatercorrection separately. Durable observed-exit and resumeclosedcases withoutoverwrite.",
+  "recording": "5ms state/input/reference/observer/contacttruth precision throughout, physics1ms. Full1msforce tracing onlyifexistingrunner needs it; no newforce-causality claim.",
+  "absolute_thresholds": {
+    "complete_no_physical_failure": true,
+    "moving_geometric_RMS_m": 0.05,
+    "moving_geometric_peak_m": 0.15,
+    "moving_timed_RMS_m": 0.075,
+    "full_timed_peak_m": 0.25,
+    "native_up_peak_deg": 10.0,
+    "native_up_RMS_deg": 3.0,
+    "absolute_tilt_peak_deg": 25.0,
+    "planar_speed_peak_m_s": 0.5,
+    "acceleration_50ms_3D_peak_m_s2": 8.0,
+    "final2s_goal_max_m": 0.02,
+    "final2s_XY_speed_max_m_s": 0.02,
+    "final2s_native_up_max_deg": 2.0,
+    "final2s_absolute_tilt_max_deg": 15.0,
+    "final2s_fullplatform_angularspeed_max_rad_s": 0.05
+  },
+  "criteria_scope": "Inherit I10912absolute application checks with route-specific clocks/endpoints. No paired improvement claim, no relaxation after outcomes. Completion and acceptance separate. For figure8 globalnearestspace metric cannot alone certify branchorder; timedtracking retained separately.",
+  "media": "Fixed fullrun3terrainpanels perroute atsharedphysicalclock2x, entirefinal10sgoalhold shown; all9outcomesvisible. Can additionally create9individualviewsorpredeclarednormal-speedgoalclips. RenderrecordedGazebo/DARTposes onactualphysicalmeshes; MuJoCo displayonly, no synthesized motion. Deterministiccamerausesallrecordedpaths/knownframe transforms, nofavorablecasecropping.",
+  "deliverables": [
+    "threefullcomparisonvideos",
+    "trajectoryplotsandall9performance/settlingtable",
+    "findingsPDF",
+    "exactsourceandcompactevidencewithfailedstages",
+    "localrawandshareablereading/video bundle",
+    "iteration/presentation/teammate/contextupdates"
+  ],
+  "defaults_unchanged": true
+}

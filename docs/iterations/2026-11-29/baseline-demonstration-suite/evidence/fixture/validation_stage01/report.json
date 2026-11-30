@@ -1,0 +1,1961 @@
+{
+  "all_coverage": true,
+  "all_spec_roundtrip_exact": true,
+  "all_start_clearance_review_flags": true,
+  "cases": {
+    "bank_eight": {
+      "corridor_facet_slope_max_deg": 13.922023992333285,
+      "corridor_relief_m": 0.04655828587032948,
+      "coverage": true,
+      "features": {},
+      "global_reference_bounds": {
+        "global_acceleration_bound_m_s2": 0.007939820677584558,
+        "global_speed_bound_m_s": 0.05947732334694393,
+        "maximum_second_norm": 30.334225514154806,
+        "maximum_tangent_norm": 4.060318607151372,
+        "minimum_tangent_norm": 1.5079644737231006,
+        "proof": "Analytic component norm bounds and quintic max du=1.875/T, max absddu=10/sqrt(3)/T\u00b2. Eight tangent norm minimum follows increasing quadratic in sin\u00b2(2piu)."
+      },
+      "limitations": [
+        "Sampled route/circumference corridor, not continuous terrain or collision safety certificate.",
+        "Native Mars features included inphysicalworld but analytic height/normal queries cover DEM only.",
+        "Known map used only as offline fixture, no online map/camera/controller inputs."
+      ],
+      "reference_acceleration_sampled_max_m_s2": 0.0053925571269662865,
+      "reference_speed_sampled_max_m_s": 0.051361322106095425,
+      "roughness_screens_descriptive": {},
+      "route": {
+        "duration_s": 128.0,
+        "frame": {
+          "heading_policy": "free; geometric frame is not a live heading target",
+          "initial_yaw_deg": 0.0,
+          "origin_m": [
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            [
+              1.0,
+              -0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "rotation_deg": 0.0,
+          "shaft_phase_rad": -1.0,
+          "terrain_id": "bank"
+        },
+        "geometry": "[.6(1-cos(2piu)),.12sin(4piu)]",
+        "goal_hold_s": 10.0,
+        "heading_policy": "free; route tangent is evaluation geometry only",
+        "kind": "i113_eight",
+        "origin": [
+          0.0,
+          0.0
+        ],
+        "origin_policy": "Declared fixture frame only; never measured-state reanchor",
+        "planned_stop_s": 129.0,
+        "progress": "u=10r^3-15r^4+6r^5, r=(t-1)/T; exact endpoint holds",
+        "rotation": [
+          [
+            1.0,
+            -0.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "route_id": "eight",
+        "start_s": 1.0,
+        "terrain_id": "bank",
+        "total_duration_s": 139.0
+      },
+      "route_height_range_m": [
+        -0.007143928438988219,
+        0.00714392843898822
+      ],
+      "sampled_length_m": 2.7215835525041676,
+      "site": {
+        "heading_policy": "free; geometric frame is not a live heading target",
+        "initial_yaw_deg": 0.0,
+        "origin_m": [
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          [
+            1.0,
+            -0.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "rotation_deg": 0.0,
+        "shaft_phase_rad": -1.0,
+        "terrain_id": "bank"
+      },
+      "spec_roundtrip_exact": true,
+      "start_feature_clearance_lower_bound_m": 1.0,
+      "start_feature_clearance_review_passed": true,
+      "world_options": {
+        "ground": "mesh",
+        "heightmap_cell_m": 0.01,
+        "plant_options": {
+          "ground_check_points": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              -0.1
+            ],
+            [
+              0.0,
+              0.1
+            ],
+            [
+              0.25,
+              0.0
+            ],
+            [
+              0.25,
+              -0.1
+            ],
+            [
+              0.25,
+              0.1
+            ],
+            [
+              0.35,
+              0.0
+            ],
+            [
+              0.35,
+              -0.1
+            ],
+            [
+              0.35,
+              0.1
+            ],
+            [
+              0.45,
+              0.0
+            ],
+            [
+              0.45,
+              -0.1
+            ],
+            [
+              0.45,
+              0.1
+            ],
+            [
+              0.6,
+              0.0
+            ],
+            [
+              0.6,
+              -0.1
+            ],
+            [
+              0.6,
+              0.1
+            ],
+            [
+              0.75,
+              0.0
+            ],
+            [
+              0.75,
+              -0.1
+            ],
+            [
+              0.75,
+              0.1
+            ],
+            [
+              0.85,
+              0.0
+            ],
+            [
+              0.85,
+              -0.1
+            ],
+            [
+              0.85,
+              0.1
+            ],
+            [
+              0.95,
+              0.0
+            ],
+            [
+              0.95,
+              -0.1
+            ],
+            [
+              0.95,
+              0.1
+            ],
+            [
+              1.2,
+              0.0
+            ],
+            [
+              1.2,
+              -0.1
+            ],
+            [
+              1.2,
+              0.1
+            ]
+          ],
+          "visual_bounds": [
+            -0.3,
+            1.5,
+            -0.4,
+            0.4
+          ]
+        }
+      }
+    },
+    "bank_s": {
+      "corridor_facet_slope_max_deg": 15.019255323503243,
+      "corridor_relief_m": 0.05231345288079971,
+      "coverage": true,
+      "features": {},
+      "global_reference_bounds": {
+        "global_acceleration_bound_m_s2": 0.012265300454979478,
+        "global_speed_bound_m_s": 0.05905049060006984,
+        "maximum_second_norm": 4.737410112522891,
+        "maximum_tangent_norm": 1.4172117744016761,
+        "minimum_tangent_norm": 1.2,
+        "proof": "Analytic component norm bounds and quintic max du=1.875/T, max absddu=10/sqrt(3)/T\u00b2. Eight tangent norm minimum follows increasing quadratic in sin\u00b2(2piu)."
+      },
+      "limitations": [
+        "Sampled route/circumference corridor, not continuous terrain or collision safety certificate.",
+        "Native Mars features included inphysicalworld but analytic height/normal queries cover DEM only.",
+        "Known map used only as offline fixture, no online map/camera/controller inputs."
+      ],
+      "reference_acceleration_sampled_max_m_s2": 0.007038181419359366,
+      "reference_speed_sampled_max_m_s": 0.05905049060006983,
+      "roughness_screens_descriptive": {},
+      "route": {
+        "duration_s": 45.0,
+        "frame": {
+          "heading_policy": "free; geometric frame is not a live heading target",
+          "initial_yaw_deg": 0.0,
+          "origin_m": [
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            [
+              1.0,
+              -0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "rotation_deg": 0.0,
+          "shaft_phase_rad": -1.0,
+          "terrain_id": "bank"
+        },
+        "geometry": "[1.2u,.12sin(2piu)]",
+        "goal_hold_s": 10.0,
+        "heading_policy": "free; route tangent is evaluation geometry only",
+        "kind": "i113_s",
+        "origin": [
+          0.0,
+          0.0
+        ],
+        "origin_policy": "Declared fixture frame only; never measured-state reanchor",
+        "planned_stop_s": 46.0,
+        "progress": "u=10r^3-15r^4+6r^5, r=(t-1)/T; exact endpoint holds",
+        "rotation": [
+          [
+            1.0,
+            -0.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "route_id": "s",
+        "start_s": 1.0,
+        "terrain_id": "bank",
+        "total_duration_s": 56.0
+      },
+      "route_height_range_m": [
+        -0.009975932609276289,
+        0.009975932609276301
+      ],
+      "sampled_length_m": 1.3108599311181843,
+      "site": {
+        "heading_policy": "free; geometric frame is not a live heading target",
+        "initial_yaw_deg": 0.0,
+        "origin_m": [
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          [
+            1.0,
+            -0.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "rotation_deg": 0.0,
+        "shaft_phase_rad": -1.0,
+        "terrain_id": "bank"
+      },
+      "spec_roundtrip_exact": true,
+      "start_feature_clearance_lower_bound_m": 1.0,
+      "start_feature_clearance_review_passed": true,
+      "world_options": {
+        "ground": "mesh",
+        "heightmap_cell_m": 0.01,
+        "plant_options": {
+          "ground_check_points": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              -0.1
+            ],
+            [
+              0.0,
+              0.1
+            ],
+            [
+              0.25,
+              0.0
+            ],
+            [
+              0.25,
+              -0.1
+            ],
+            [
+              0.25,
+              0.1
+            ],
+            [
+              0.35,
+              0.0
+            ],
+            [
+              0.35,
+              -0.1
+            ],
+            [
+              0.35,
+              0.1
+            ],
+            [
+              0.45,
+              0.0
+            ],
+            [
+              0.45,
+              -0.1
+            ],
+            [
+              0.45,
+              0.1
+            ],
+            [
+              0.6,
+              0.0
+            ],
+            [
+              0.6,
+              -0.1
+            ],
+            [
+              0.6,
+              0.1
+            ],
+            [
+              0.75,
+              0.0
+            ],
+            [
+              0.75,
+              -0.1
+            ],
+            [
+              0.75,
+              0.1
+            ],
+            [
+              0.85,
+              0.0
+            ],
+            [
+              0.85,
+              -0.1
+            ],
+            [
+              0.85,
+              0.1
+            ],
+            [
+              0.95,
+              0.0
+            ],
+            [
+              0.95,
+              -0.1
+            ],
+            [
+              0.95,
+              0.1
+            ],
+            [
+              1.2,
+              0.0
+            ],
+            [
+              1.2,
+              -0.1
+            ],
+            [
+              1.2,
+              0.1
+            ]
+          ],
+          "visual_bounds": [
+            -0.3,
+            1.5,
+            -0.4,
+            0.4
+          ]
+        }
+      }
+    },
+    "bank_straight": {
+      "corridor_facet_slope_max_deg": 8.961566040574402,
+      "corridor_relief_m": 0.031469050819847535,
+      "coverage": true,
+      "features": {},
+      "limitations": [
+        "Sampled route/circumference corridor, not continuous terrain or collision safety certificate.",
+        "Native Mars features included inphysicalworld but analytic height/normal queries cover DEM only.",
+        "Known map used only as offline fixture, no online map/camera/controller inputs."
+      ],
+      "reference_acceleration_sampled_max_m_s2": 0.05999933333333334,
+      "reference_speed_sampled_max_m_s": 0.06,
+      "roughness_screens_descriptive": {},
+      "route": {
+        "cruise_speed_m_s": 0.06,
+        "distance_m": 1.2,
+        "duration_s": 21.5,
+        "heading_deg": 0.0,
+        "origin": [
+          0.0,
+          0.0
+        ],
+        "profile": "cruise",
+        "ramp_s": 1.5,
+        "start_s": 1.0
+      },
+      "route_height_range_m": [
+        0.0,
+        0.0
+      ],
+      "sampled_length_m": 1.2,
+      "site": {
+        "heading_policy": "free; geometric frame is not a live heading target",
+        "initial_yaw_deg": 0.0,
+        "origin_m": [
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          [
+            1.0,
+            -0.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "rotation_deg": 0.0,
+        "shaft_phase_rad": -1.0,
+        "terrain_id": "bank"
+      },
+      "spec_roundtrip_exact": true,
+      "start_feature_clearance_lower_bound_m": 1.0,
+      "start_feature_clearance_review_passed": true,
+      "world_options": {
+        "ground": "mesh",
+        "heightmap_cell_m": 0.01,
+        "plant_options": {
+          "ground_check_points": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              -0.1
+            ],
+            [
+              0.0,
+              0.1
+            ],
+            [
+              0.25,
+              0.0
+            ],
+            [
+              0.25,
+              -0.1
+            ],
+            [
+              0.25,
+              0.1
+            ],
+            [
+              0.35,
+              0.0
+            ],
+            [
+              0.35,
+              -0.1
+            ],
+            [
+              0.35,
+              0.1
+            ],
+            [
+              0.45,
+              0.0
+            ],
+            [
+              0.45,
+              -0.1
+            ],
+            [
+              0.45,
+              0.1
+            ],
+            [
+              0.6,
+              0.0
+            ],
+            [
+              0.6,
+              -0.1
+            ],
+            [
+              0.6,
+              0.1
+            ],
+            [
+              0.75,
+              0.0
+            ],
+            [
+              0.75,
+              -0.1
+            ],
+            [
+              0.75,
+              0.1
+            ],
+            [
+              0.85,
+              0.0
+            ],
+            [
+              0.85,
+              -0.1
+            ],
+            [
+              0.85,
+              0.1
+            ],
+            [
+              0.95,
+              0.0
+            ],
+            [
+              0.95,
+              -0.1
+            ],
+            [
+              0.95,
+              0.1
+            ],
+            [
+              1.2,
+              0.0
+            ],
+            [
+              1.2,
+              -0.1
+            ],
+            [
+              1.2,
+              0.1
+            ]
+          ],
+          "visual_bounds": [
+            -0.3,
+            1.5,
+            -0.4,
+            0.4
+          ]
+        }
+      }
+    },
+    "flat_eight": {
+      "corridor_facet_slope_max_deg": 0.0,
+      "corridor_relief_m": 0.0,
+      "coverage": true,
+      "features": {},
+      "global_reference_bounds": {
+        "global_acceleration_bound_m_s2": 0.007939820677584558,
+        "global_speed_bound_m_s": 0.05947732334694393,
+        "maximum_second_norm": 30.334225514154806,
+        "maximum_tangent_norm": 4.060318607151372,
+        "minimum_tangent_norm": 1.5079644737231006,
+        "proof": "Analytic component norm bounds and quintic max du=1.875/T, max absddu=10/sqrt(3)/T\u00b2. Eight tangent norm minimum follows increasing quadratic in sin\u00b2(2piu)."
+      },
+      "limitations": [
+        "Sampled route/circumference corridor, not continuous terrain or collision safety certificate.",
+        "Native Mars features included inphysicalworld but analytic height/normal queries cover DEM only.",
+        "Known map used only as offline fixture, no online map/camera/controller inputs."
+      ],
+      "reference_acceleration_sampled_max_m_s2": 0.0053925571269662865,
+      "reference_speed_sampled_max_m_s": 0.051361322106095425,
+      "roughness_screens_descriptive": {},
+      "route": {
+        "duration_s": 128.0,
+        "frame": {
+          "heading_policy": "free; geometric frame is not a live heading target",
+          "initial_yaw_deg": 0.0,
+          "origin_m": [
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            [
+              1.0,
+              -0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "rotation_deg": 0.0,
+          "shaft_phase_rad": -1.0,
+          "terrain_id": "flat"
+        },
+        "geometry": "[.6(1-cos(2piu)),.12sin(4piu)]",
+        "goal_hold_s": 10.0,
+        "heading_policy": "free; route tangent is evaluation geometry only",
+        "kind": "i113_eight",
+        "origin": [
+          0.0,
+          0.0
+        ],
+        "origin_policy": "Declared fixture frame only; never measured-state reanchor",
+        "planned_stop_s": 129.0,
+        "progress": "u=10r^3-15r^4+6r^5, r=(t-1)/T; exact endpoint holds",
+        "rotation": [
+          [
+            1.0,
+            -0.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "route_id": "eight",
+        "start_s": 1.0,
+        "terrain_id": "flat",
+        "total_duration_s": 139.0
+      },
+      "route_height_range_m": [
+        0.0,
+        0.0
+      ],
+      "sampled_length_m": 2.7215835525041676,
+      "site": {
+        "heading_policy": "free; geometric frame is not a live heading target",
+        "initial_yaw_deg": 0.0,
+        "origin_m": [
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          [
+            1.0,
+            -0.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "rotation_deg": 0.0,
+        "shaft_phase_rad": -1.0,
+        "terrain_id": "flat"
+      },
+      "spec_roundtrip_exact": true,
+      "start_feature_clearance_lower_bound_m": 1.0,
+      "start_feature_clearance_review_passed": true,
+      "world_options": {
+        "ground": "mesh",
+        "heightmap_cell_m": 0.01,
+        "plant_options": {
+          "ground_check_points": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              -0.1
+            ],
+            [
+              0.0,
+              0.1
+            ],
+            [
+              0.25,
+              0.0
+            ],
+            [
+              0.25,
+              -0.1
+            ],
+            [
+              0.25,
+              0.1
+            ],
+            [
+              0.35,
+              0.0
+            ],
+            [
+              0.35,
+              -0.1
+            ],
+            [
+              0.35,
+              0.1
+            ],
+            [
+              0.45,
+              0.0
+            ],
+            [
+              0.45,
+              -0.1
+            ],
+            [
+              0.45,
+              0.1
+            ],
+            [
+              0.6,
+              0.0
+            ],
+            [
+              0.6,
+              -0.1
+            ],
+            [
+              0.6,
+              0.1
+            ],
+            [
+              0.75,
+              0.0
+            ],
+            [
+              0.75,
+              -0.1
+            ],
+            [
+              0.75,
+              0.1
+            ],
+            [
+              0.85,
+              0.0
+            ],
+            [
+              0.85,
+              -0.1
+            ],
+            [
+              0.85,
+              0.1
+            ],
+            [
+              0.95,
+              0.0
+            ],
+            [
+              0.95,
+              -0.1
+            ],
+            [
+              0.95,
+              0.1
+            ],
+            [
+              1.2,
+              0.0
+            ],
+            [
+              1.2,
+              -0.1
+            ],
+            [
+              1.2,
+              0.1
+            ]
+          ],
+          "visual_bounds": [
+            -0.3,
+            1.5,
+            -0.4,
+            0.4
+          ]
+        }
+      }
+    },
+    "flat_s": {
+      "corridor_facet_slope_max_deg": 0.0,
+      "corridor_relief_m": 0.0,
+      "coverage": true,
+      "features": {},
+      "global_reference_bounds": {
+        "global_acceleration_bound_m_s2": 0.012265300454979478,
+        "global_speed_bound_m_s": 0.05905049060006984,
+        "maximum_second_norm": 4.737410112522891,
+        "maximum_tangent_norm": 1.4172117744016761,
+        "minimum_tangent_norm": 1.2,
+        "proof": "Analytic component norm bounds and quintic max du=1.875/T, max absddu=10/sqrt(3)/T\u00b2. Eight tangent norm minimum follows increasing quadratic in sin\u00b2(2piu)."
+      },
+      "limitations": [
+        "Sampled route/circumference corridor, not continuous terrain or collision safety certificate.",
+        "Native Mars features included inphysicalworld but analytic height/normal queries cover DEM only.",
+        "Known map used only as offline fixture, no online map/camera/controller inputs."
+      ],
+      "reference_acceleration_sampled_max_m_s2": 0.007038181419359366,
+      "reference_speed_sampled_max_m_s": 0.05905049060006983,
+      "roughness_screens_descriptive": {},
+      "route": {
+        "duration_s": 45.0,
+        "frame": {
+          "heading_policy": "free; geometric frame is not a live heading target",
+          "initial_yaw_deg": 0.0,
+          "origin_m": [
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            [
+              1.0,
+              -0.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "rotation_deg": 0.0,
+          "shaft_phase_rad": -1.0,
+          "terrain_id": "flat"
+        },
+        "geometry": "[1.2u,.12sin(2piu)]",
+        "goal_hold_s": 10.0,
+        "heading_policy": "free; route tangent is evaluation geometry only",
+        "kind": "i113_s",
+        "origin": [
+          0.0,
+          0.0
+        ],
+        "origin_policy": "Declared fixture frame only; never measured-state reanchor",
+        "planned_stop_s": 46.0,
+        "progress": "u=10r^3-15r^4+6r^5, r=(t-1)/T; exact endpoint holds",
+        "rotation": [
+          [
+            1.0,
+            -0.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "route_id": "s",
+        "start_s": 1.0,
+        "terrain_id": "flat",
+        "total_duration_s": 56.0
+      },
+      "route_height_range_m": [
+        0.0,
+        0.0
+      ],
+      "sampled_length_m": 1.3108599311181843,
+      "site": {
+        "heading_policy": "free; geometric frame is not a live heading target",
+        "initial_yaw_deg": 0.0,
+        "origin_m": [
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          [
+            1.0,
+            -0.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "rotation_deg": 0.0,
+        "shaft_phase_rad": -1.0,
+        "terrain_id": "flat"
+      },
+      "spec_roundtrip_exact": true,
+      "start_feature_clearance_lower_bound_m": 1.0,
+      "start_feature_clearance_review_passed": true,
+      "world_options": {
+        "ground": "mesh",
+        "heightmap_cell_m": 0.01,
+        "plant_options": {
+          "ground_check_points": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              -0.1
+            ],
+            [
+              0.0,
+              0.1
+            ],
+            [
+              0.25,
+              0.0
+            ],
+            [
+              0.25,
+              -0.1
+            ],
+            [
+              0.25,
+              0.1
+            ],
+            [
+              0.35,
+              0.0
+            ],
+            [
+              0.35,
+              -0.1
+            ],
+            [
+              0.35,
+              0.1
+            ],
+            [
+              0.45,
+              0.0
+            ],
+            [
+              0.45,
+              -0.1
+            ],
+            [
+              0.45,
+              0.1
+            ],
+            [
+              0.6,
+              0.0
+            ],
+            [
+              0.6,
+              -0.1
+            ],
+            [
+              0.6,
+              0.1
+            ],
+            [
+              0.75,
+              0.0
+            ],
+            [
+              0.75,
+              -0.1
+            ],
+            [
+              0.75,
+              0.1
+            ],
+            [
+              0.85,
+              0.0
+            ],
+            [
+              0.85,
+              -0.1
+            ],
+            [
+              0.85,
+              0.1
+            ],
+            [
+              0.95,
+              0.0
+            ],
+            [
+              0.95,
+              -0.1
+            ],
+            [
+              0.95,
+              0.1
+            ],
+            [
+              1.2,
+              0.0
+            ],
+            [
+              1.2,
+              -0.1
+            ],
+            [
+              1.2,
+              0.1
+            ]
+          ],
+          "visual_bounds": [
+            -0.3,
+            1.5,
+            -0.4,
+            0.4
+          ]
+        }
+      }
+    },
+    "flat_straight": {
+      "corridor_facet_slope_max_deg": 0.0,
+      "corridor_relief_m": 0.0,
+      "coverage": true,
+      "features": {},
+      "limitations": [
+        "Sampled route/circumference corridor, not continuous terrain or collision safety certificate.",
+        "Native Mars features included inphysicalworld but analytic height/normal queries cover DEM only.",
+        "Known map used only as offline fixture, no online map/camera/controller inputs."
+      ],
+      "reference_acceleration_sampled_max_m_s2": 0.05999933333333334,
+      "reference_speed_sampled_max_m_s": 0.06,
+      "roughness_screens_descriptive": {},
+      "route": {
+        "cruise_speed_m_s": 0.06,
+        "distance_m": 1.2,
+        "duration_s": 21.5,
+        "heading_deg": 0.0,
+        "origin": [
+          0.0,
+          0.0
+        ],
+        "profile": "cruise",
+        "ramp_s": 1.5,
+        "start_s": 1.0
+      },
+      "route_height_range_m": [
+        0.0,
+        0.0
+      ],
+      "sampled_length_m": 1.2,
+      "site": {
+        "heading_policy": "free; geometric frame is not a live heading target",
+        "initial_yaw_deg": 0.0,
+        "origin_m": [
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          [
+            1.0,
+            -0.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "rotation_deg": 0.0,
+        "shaft_phase_rad": -1.0,
+        "terrain_id": "flat"
+      },
+      "spec_roundtrip_exact": true,
+      "start_feature_clearance_lower_bound_m": 1.0,
+      "start_feature_clearance_review_passed": true,
+      "world_options": {
+        "ground": "mesh",
+        "heightmap_cell_m": 0.01,
+        "plant_options": {
+          "ground_check_points": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              -0.1
+            ],
+            [
+              0.0,
+              0.1
+            ],
+            [
+              0.25,
+              0.0
+            ],
+            [
+              0.25,
+              -0.1
+            ],
+            [
+              0.25,
+              0.1
+            ],
+            [
+              0.35,
+              0.0
+            ],
+            [
+              0.35,
+              -0.1
+            ],
+            [
+              0.35,
+              0.1
+            ],
+            [
+              0.45,
+              0.0
+            ],
+            [
+              0.45,
+              -0.1
+            ],
+            [
+              0.45,
+              0.1
+            ],
+            [
+              0.6,
+              0.0
+            ],
+            [
+              0.6,
+              -0.1
+            ],
+            [
+              0.6,
+              0.1
+            ],
+            [
+              0.75,
+              0.0
+            ],
+            [
+              0.75,
+              -0.1
+            ],
+            [
+              0.75,
+              0.1
+            ],
+            [
+              0.85,
+              0.0
+            ],
+            [
+              0.85,
+              -0.1
+            ],
+            [
+              0.85,
+              0.1
+            ],
+            [
+              0.95,
+              0.0
+            ],
+            [
+              0.95,
+              -0.1
+            ],
+            [
+              0.95,
+              0.1
+            ],
+            [
+              1.2,
+              0.0
+            ],
+            [
+              1.2,
+              -0.1
+            ],
+            [
+              1.2,
+              0.1
+            ]
+          ],
+          "visual_bounds": [
+            -0.3,
+            1.5,
+            -0.4,
+            0.4
+          ]
+        }
+      }
+    },
+    "mars_eight": {
+      "corridor_facet_slope_max_deg": 12.385402887927771,
+      "corridor_relief_m": 0.06781080534569739,
+      "coverage": true,
+      "features": {
+        "lava": {
+          "capped_at_m": 1.0,
+          "nearby_triangles": 0,
+          "sampled_route_XY_clearance_lower_bound_m": 1.0,
+          "start_XY_clearance_lower_bound_m": 1.0,
+          "total_triangles": 13836
+        },
+        "rocks_big": {
+          "capped_at_m": 1.0,
+          "nearby_triangles": 0,
+          "sampled_route_XY_clearance_lower_bound_m": 1.0,
+          "start_XY_clearance_lower_bound_m": 1.0,
+          "total_triangles": 6510
+        },
+        "rocks_medium": {
+          "capped_at_m": 1.0,
+          "nearby_triangles": 0,
+          "sampled_route_XY_clearance_lower_bound_m": 1.0,
+          "start_XY_clearance_lower_bound_m": 1.0,
+          "total_triangles": 70318
+        }
+      },
+      "global_reference_bounds": {
+        "global_acceleration_bound_m_s2": 0.007939820677584558,
+        "global_speed_bound_m_s": 0.05947732334694393,
+        "maximum_second_norm": 30.334225514154806,
+        "maximum_tangent_norm": 4.060318607151372,
+        "minimum_tangent_norm": 1.5079644737231006,
+        "proof": "Analytic component norm bounds and quintic max du=1.875/T, max absddu=10/sqrt(3)/T\u00b2. Eight tangent norm minimum follows increasing quadratic in sin\u00b2(2piu)."
+      },
+      "limitations": [
+        "Sampled route/circumference corridor, not continuous terrain or collision safety certificate.",
+        "Native Mars features included inphysicalworld but analytic height/normal queries cover DEM only.",
+        "Known map used only as offline fixture, no online map/camera/controller inputs."
+      ],
+      "reference_acceleration_sampled_max_m_s2": 0.0053925571269662865,
+      "reference_speed_sampled_max_m_s": 0.051361322106095425,
+      "roughness_screens_descriptive": {
+        "feature_clearance": true,
+        "relief": true,
+        "slope": false
+      },
+      "route": {
+        "duration_s": 128.0,
+        "frame": {
+          "heading_policy": "free; geometric frame is not a live heading target",
+          "initial_yaw_deg": 113.0,
+          "origin_m": [
+            -2.4,
+            10.0
+          ],
+          "rotation": [
+            [
+              -0.39073112848927377,
+              -0.9205048534524403
+            ],
+            [
+              0.9205048534524403,
+              -0.39073112848927377
+            ]
+          ],
+          "rotation_deg": 113.0,
+          "shaft_phase_rad": -1.0,
+          "terrain_id": "mars"
+        },
+        "geometry": "[.6(1-cos(2piu)),.12sin(4piu)]",
+        "goal_hold_s": 10.0,
+        "heading_policy": "free; route tangent is evaluation geometry only",
+        "kind": "i113_eight",
+        "origin": [
+          -2.4,
+          10.0
+        ],
+        "origin_policy": "Declared fixture frame only; never measured-state reanchor",
+        "planned_stop_s": 129.0,
+        "progress": "u=10r^3-15r^4+6r^5, r=(t-1)/T; exact endpoint holds",
+        "rotation": [
+          [
+            -0.39073112848927377,
+            -0.9205048534524403
+          ],
+          [
+            0.9205048534524403,
+            -0.39073112848927377
+          ]
+        ],
+        "route_id": "eight",
+        "start_s": 1.0,
+        "terrain_id": "mars",
+        "total_duration_s": 139.0
+      },
+      "route_height_range_m": [
+        1.1812746654902682,
+        1.2111365949685506
+      ],
+      "sampled_length_m": 2.7215835525041676,
+      "site": {
+        "heading_policy": "free; geometric frame is not a live heading target",
+        "initial_yaw_deg": 113.0,
+        "origin_m": [
+          -2.4,
+          10.0
+        ],
+        "rotation": [
+          [
+            -0.39073112848927377,
+            -0.9205048534524403
+          ],
+          [
+            0.9205048534524403,
+            -0.39073112848927377
+          ]
+        ],
+        "rotation_deg": 113.0,
+        "shaft_phase_rad": -1.0,
+        "terrain_id": "mars"
+      },
+      "spec_roundtrip_exact": true,
+      "start_feature_clearance_lower_bound_m": 1.0,
+      "start_feature_clearance_review_passed": true,
+      "world_options": {
+        "ground": "marsyard2021_dem",
+        "heightmap_cell_m": 0.01,
+        "plant_options": {
+          "ground_check_points": [
+            [
+              -2.4,
+              10.0
+            ],
+            [
+              -2.307949514654756,
+              10.039073112848927
+            ],
+            [
+              -2.492050485345244,
+              9.960926887151073
+            ],
+            [
+              -2.497682782122318,
+              10.23012621336311
+            ],
+            [
+              -2.4056322967770742,
+              10.269199326212037
+            ],
+            [
+              -2.5897332674675626,
+              10.191053100514182
+            ],
+            [
+              -2.536755894971246,
+              10.322176698708354
+            ],
+            [
+              -2.444705409626002,
+              10.36124981155728
+            ],
+            [
+              -2.62880638031649,
+              10.283103585859427
+            ],
+            [
+              -2.575829007820173,
+              10.414227184053598
+            ],
+            [
+              -2.483778522474929,
+              10.453300296902526
+            ],
+            [
+              -2.667879493165417,
+              10.37515407120467
+            ],
+            [
+              -2.634438677093564,
+              10.552302912071465
+            ],
+            [
+              -2.54238819174832,
+              10.591376024920391
+            ],
+            [
+              -2.726489162438808,
+              10.513229799222536
+            ],
+            [
+              -2.6930483463669552,
+              10.69037864008933
+            ],
+            [
+              -2.6009978610217113,
+              10.729451752938257
+            ],
+            [
+              -2.785098831712199,
+              10.651305527240403
+            ],
+            [
+              -2.7321214592158825,
+              10.782429125434573
+            ],
+            [
+              -2.6400709738706385,
+              10.821502238283502
+            ],
+            [
+              -2.824171944561127,
+              10.743356012585647
+            ],
+            [
+              -2.77119457206481,
+              10.874479610779819
+            ],
+            [
+              -2.6791440867195657,
+              10.913552723628746
+            ],
+            [
+              -2.863245057410054,
+              10.83540649793089
+            ],
+            [
+              -2.8688773541871284,
+              11.104605824142928
+            ],
+            [
+              -2.7768268688418845,
+              11.143678936991856
+            ],
+            [
+              -2.9609278395323724,
+              11.065532711294
+            ]
+          ],
+          "visual_bounds": [
+            -3.354298634114887,
+            -1.9145787200722417,
+            9.567556092568559,
+            11.53704973157437
+          ]
+        }
+      }
+    },
+    "mars_s": {
+      "corridor_facet_slope_max_deg": 11.288089859185273,
+      "corridor_relief_m": 0.07306311507276964,
+      "coverage": true,
+      "features": {
+        "lava": {
+          "capped_at_m": 1.0,
+          "nearby_triangles": 0,
+          "sampled_route_XY_clearance_lower_bound_m": 1.0,
+          "start_XY_clearance_lower_bound_m": 1.0,
+          "total_triangles": 13836
+        },
+        "rocks_big": {
+          "capped_at_m": 1.0,
+          "nearby_triangles": 0,
+          "sampled_route_XY_clearance_lower_bound_m": 1.0,
+          "start_XY_clearance_lower_bound_m": 1.0,
+          "total_triangles": 6510
+        },
+        "rocks_medium": {
+          "capped_at_m": 1.0,
+          "nearby_triangles": 0,
+          "sampled_route_XY_clearance_lower_bound_m": 1.0,
+          "start_XY_clearance_lower_bound_m": 1.0,
+          "total_triangles": 70318
+        }
+      },
+      "global_reference_bounds": {
+        "global_acceleration_bound_m_s2": 0.012265300454979478,
+        "global_speed_bound_m_s": 0.05905049060006984,
+        "maximum_second_norm": 4.737410112522891,
+        "maximum_tangent_norm": 1.4172117744016761,
+        "minimum_tangent_norm": 1.2,
+        "proof": "Analytic component norm bounds and quintic max du=1.875/T, max absddu=10/sqrt(3)/T\u00b2. Eight tangent norm minimum follows increasing quadratic in sin\u00b2(2piu)."
+      },
+      "limitations": [
+        "Sampled route/circumference corridor, not continuous terrain or collision safety certificate.",
+        "Native Mars features included inphysicalworld but analytic height/normal queries cover DEM only.",
+        "Known map used only as offline fixture, no online map/camera/controller inputs."
+      ],
+      "reference_acceleration_sampled_max_m_s2": 0.007038181419359366,
+      "reference_speed_sampled_max_m_s": 0.059050490600069824,
+      "roughness_screens_descriptive": {
+        "feature_clearance": true,
+        "relief": true,
+        "slope": true
+      },
+      "route": {
+        "duration_s": 45.0,
+        "frame": {
+          "heading_policy": "free; geometric frame is not a live heading target",
+          "initial_yaw_deg": 113.0,
+          "origin_m": [
+            -2.4,
+            10.0
+          ],
+          "rotation": [
+            [
+              -0.39073112848927377,
+              -0.9205048534524403
+            ],
+            [
+              0.9205048534524403,
+              -0.39073112848927377
+            ]
+          ],
+          "rotation_deg": 113.0,
+          "shaft_phase_rad": -1.0,
+          "terrain_id": "mars"
+        },
+        "geometry": "[1.2u,.12sin(2piu)]",
+        "goal_hold_s": 10.0,
+        "heading_policy": "free; route tangent is evaluation geometry only",
+        "kind": "i113_s",
+        "origin": [
+          -2.4,
+          10.0
+        ],
+        "origin_policy": "Declared fixture frame only; never measured-state reanchor",
+        "planned_stop_s": 46.0,
+        "progress": "u=10r^3-15r^4+6r^5, r=(t-1)/T; exact endpoint holds",
+        "rotation": [
+          [
+            -0.39073112848927377,
+            -0.9205048534524403
+          ],
+          [
+            0.9205048534524403,
+            -0.39073112848927377
+          ]
+        ],
+        "route_id": "s",
+        "start_s": 1.0,
+        "terrain_id": "mars",
+        "total_duration_s": 56.0
+      },
+      "route_height_range_m": [
+        1.179910115004096,
+        1.2141942604934968
+      ],
+      "sampled_length_m": 1.3108599311181839,
+      "site": {
+        "heading_policy": "free; geometric frame is not a live heading target",
+        "initial_yaw_deg": 113.0,
+        "origin_m": [
+          -2.4,
+          10.0
+        ],
+        "rotation": [
+          [
+            -0.39073112848927377,
+            -0.9205048534524403
+          ],
+          [
+            0.9205048534524403,
+            -0.39073112848927377
+          ]
+        ],
+        "rotation_deg": 113.0,
+        "shaft_phase_rad": -1.0,
+        "terrain_id": "mars"
+      },
+      "spec_roundtrip_exact": true,
+      "start_feature_clearance_lower_bound_m": 1.0,
+      "start_feature_clearance_review_passed": true,
+      "world_options": {
+        "ground": "marsyard2021_dem",
+        "heightmap_cell_m": 0.01,
+        "plant_options": {
+          "ground_check_points": [
+            [
+              -2.4,
+              10.0
+            ],
+            [
+              -2.307949514654756,
+              10.039073112848927
+            ],
+            [
+              -2.492050485345244,
+              9.960926887151073
+            ],
+            [
+              -2.497682782122318,
+              10.23012621336311
+            ],
+            [
+              -2.4056322967770742,
+              10.269199326212037
+            ],
+            [
+              -2.5897332674675626,
+              10.191053100514182
+            ],
+            [
+              -2.536755894971246,
+              10.322176698708354
+            ],
+            [
+              -2.444705409626002,
+              10.36124981155728
+            ],
+            [
+              -2.62880638031649,
+              10.283103585859427
+            ],
+            [
+              -2.575829007820173,
+              10.414227184053598
+            ],
+            [
+              -2.483778522474929,
+              10.453300296902526
+            ],
+            [
+              -2.667879493165417,
+              10.37515407120467
+            ],
+            [
+              -2.634438677093564,
+              10.552302912071465
+            ],
+            [
+              -2.54238819174832,
+              10.591376024920391
+            ],
+            [
+              -2.726489162438808,
+              10.513229799222536
+            ],
+            [
+              -2.6930483463669552,
+              10.69037864008933
+            ],
+            [
+              -2.6009978610217113,
+              10.729451752938257
+            ],
+            [
+              -2.785098831712199,
+              10.651305527240403
+            ],
+            [
+              -2.7321214592158825,
+              10.782429125434573
+            ],
+            [
+              -2.6400709738706385,
+              10.821502238283502
+            ],
+            [
+              -2.824171944561127,
+              10.743356012585647
+            ],
+            [
+              -2.77119457206481,
+              10.874479610779819
+            ],
+            [
+              -2.6791440867195657,
+              10.913552723628746
+            ],
+            [
+              -2.863245057410054,
+              10.83540649793089
+            ],
+            [
+              -2.8688773541871284,
+              11.104605824142928
+            ],
+            [
+              -2.7768268688418845,
+              11.143678936991856
+            ],
+            [
+              -2.9609278395323724,
+              11.065532711294
+            ]
+          ],
+          "visual_bounds": [
+            -3.354298634114887,
+            -1.9145787200722417,
+            9.567556092568559,
+            11.53704973157437
+          ]
+        }
+      }
+    },
+    "mars_straight": {
+      "corridor_facet_slope_max_deg": 11.288089859185273,
+      "corridor_relief_m": 0.04807277884806749,
+      "coverage": true,
+      "features": {
+        "lava": {
+          "capped_at_m": 1.0,
+          "nearby_triangles": 0,
+          "sampled_route_XY_clearance_lower_bound_m": 1.0,
+          "start_XY_clearance_lower_bound_m": 1.0,
+          "total_triangles": 13836
+        },
+        "rocks_big": {
+          "capped_at_m": 1.0,
+          "nearby_triangles": 0,
+          "sampled_route_XY_clearance_lower_bound_m": 1.0,
+          "start_XY_clearance_lower_bound_m": 1.0,
+          "total_triangles": 6510
+        },
+        "rocks_medium": {
+          "capped_at_m": 1.0,
+          "nearby_triangles": 0,
+          "sampled_route_XY_clearance_lower_bound_m": 1.0,
+          "start_XY_clearance_lower_bound_m": 1.0,
+          "total_triangles": 70318
+        }
+      },
+      "limitations": [
+        "Sampled route/circumference corridor, not continuous terrain or collision safety certificate.",
+        "Native Mars features included inphysicalworld but analytic height/normal queries cover DEM only.",
+        "Known map used only as offline fixture, no online map/camera/controller inputs."
+      ],
+      "reference_acceleration_sampled_max_m_s2": 0.05999933333333334,
+      "reference_speed_sampled_max_m_s": 0.05999999999999999,
+      "roughness_screens_descriptive": {
+        "feature_clearance": true,
+        "relief": true,
+        "slope": true
+      },
+      "route": {
+        "cruise_speed_m_s": 0.06,
+        "distance_m": 1.2,
+        "duration_s": 21.5,
+        "heading_deg": 113.0,
+        "origin": [
+          -2.4,
+          10.0
+        ],
+        "profile": "cruise",
+        "ramp_s": 1.5,
+        "start_s": 1.0
+      },
+      "route_height_range_m": [
+        1.1800418491570357,
+        1.2046268809337222
+      ],
+      "sampled_length_m": 1.199999999999999,
+      "site": {
+        "heading_policy": "free; geometric frame is not a live heading target",
+        "initial_yaw_deg": 113.0,
+        "origin_m": [
+          -2.4,
+          10.0
+        ],
+        "rotation": [
+          [
+            -0.39073112848927377,
+            -0.9205048534524403
+          ],
+          [
+            0.9205048534524403,
+            -0.39073112848927377
+          ]
+        ],
+        "rotation_deg": 113.0,
+        "shaft_phase_rad": -1.0,
+        "terrain_id": "mars"
+      },
+      "spec_roundtrip_exact": true,
+      "start_feature_clearance_lower_bound_m": 1.0,
+      "start_feature_clearance_review_passed": true,
+      "world_options": {
+        "ground": "marsyard2021_dem",
+        "heightmap_cell_m": 0.01,
+        "plant_options": {
+          "ground_check_points": [
+            [
+              -2.4,
+              10.0
+            ],
+            [
+              -2.307949514654756,
+              10.039073112848927
+            ],
+            [
+              -2.492050485345244,
+              9.960926887151073
+            ],
+            [
+              -2.497682782122318,
+              10.23012621336311
+            ],
+            [
+              -2.4056322967770742,
+              10.269199326212037
+            ],
+            [
+              -2.5897332674675626,
+              10.191053100514182
+            ],
+            [
+              -2.536755894971246,
+              10.322176698708354
+            ],
+            [
+              -2.444705409626002,
+              10.36124981155728
+            ],
+            [
+              -2.62880638031649,
+              10.283103585859427
+            ],
+            [
+              -2.575829007820173,
+              10.414227184053598
+            ],
+            [
+              -2.483778522474929,
+              10.453300296902526
+            ],
+            [
+              -2.667879493165417,
+              10.37515407120467
+            ],
+            [
+              -2.634438677093564,
+              10.552302912071465
+            ],
+            [
+              -2.54238819174832,
+              10.591376024920391
+            ],
+            [
+              -2.726489162438808,
+              10.513229799222536
+            ],
+            [
+              -2.6930483463669552,
+              10.69037864008933
+            ],
+            [
+              -2.6009978610217113,
+              10.729451752938257
+            ],
+            [
+              -2.785098831712199,
+              10.651305527240403
+            ],
+            [
+              -2.7321214592158825,
+              10.782429125434573
+            ],
+            [
+              -2.6400709738706385,
+              10.821502238283502
+            ],
+            [
+              -2.824171944561127,
+              10.743356012585647
+            ],
+            [
+              -2.77119457206481,
+              10.874479610779819
+            ],
+            [
+              -2.6791440867195657,
+              10.913552723628746
+            ],
+            [
+              -2.863245057410054,
+              10.83540649793089
+            ],
+            [
+              -2.8688773541871284,
+              11.104605824142928
+            ],
+            [
+              -2.7768268688418845,
+              11.143678936991856
+            ],
+            [
+              -2.9609278395323724,
+              11.065532711294
+            ]
+          ],
+          "visual_bounds": [
+            -3.354298634114887,
+            -1.9145787200722417,
+            9.567556092568559,
+            11.53704973157437
+          ]
+        }
+      }
+    }
+  },
+  "iteration": "I-113",
+  "mesh_expectations": {
+    "bytes": 6958,
+    "sha256": "e6390346e02cf7b3716898227319340abd01460d625b1561917b198e5cdab86d"
+  },
+  "no_case_outcomes_read": true,
+  "no_physics": true,
+  "no_site_search": true,
+  "roughness_screen_policy": "Historical roughness screens are descriptive; retain failures, no performance-driven site changes. Source/asset binding before geometric reductions. Coverage and start feature clearance require root review before physics.",
+  "source_assets_unchanged": true
+}

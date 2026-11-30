@@ -1,0 +1,116 @@
+{
+  "iteration": "I-113",
+  "new_case_arrays_opened": false,
+  "plan": {
+    "camera": "Worldup, onefixedcamera perterrain/route. Same localpathorientation/scale fromknownmaprotation; fitunionofallthreecase actual/referenceLOCALextent. Camera azimuth=90deg+knownframe rotation, no body stabilization orprogressrealignment.",
+    "caption": "Originalnative controller/observer/feedforward/120msprep; exact physicaltime; mapframe/yaw; timed/spatial/phase-localerrors distinguished; actual/inferredsupport; raw/appliedbeltcommands; bodytilt/referenceup/fullangularnorm; terminalunheld; caseacceptance separate from completion.",
+    "iteration": "I-113",
+    "maps": [
+      "flat",
+      "bank",
+      "mars"
+    ],
+    "mesh": "Render recorded physicaltopmesh vertices/faces or exact retained crop, with nativeMars lava/rock assets; no DEMresampling. Simple belowgroundskirts are displayonly.",
+    "no_new_policy": true,
+    "panels": "Flat, simplebank, Mars; sharedphysicalclock withinroute. Show allrunsincludingearlyend/fall; blankunavailablepanels, neverfreezeorinventcontinuedmotion.",
+    "products": {
+      "full": {
+        "fps": 20,
+        "physical_step_s": 0.1,
+        "speed": 2.0,
+        "window": "0..routeend"
+      },
+      "goal": {
+        "fps": 20,
+        "physical_step_s": 0.05,
+        "speed": 1.0,
+        "window": "fixedlast10s:plannedstop..routeend"
+      }
+    },
+    "routes": [
+      "straight",
+      "s",
+      "eight"
+    ],
+    "selected_full_phases": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "selected_goal_elapsed_s": [
+      0.0,
+      2.0,
+      5.0,
+      8.0,
+      10.0
+    ],
+    "selection": "Allfullplannedwindows and10sgoalholds, fixedclocks beforeoutcomes; no outcomechosen video cuts. Selectedstill samples byknownrouteclock, notperformancepeaks.",
+    "status": "FINAL rootapproved beforefreshphysics",
+    "stress_labels": {
+      "bank": "6degcrossbank, notglobalslope; curvedcorridors can reach15deg",
+      "mars_eight": "ROUGH-STRESS outsidehistoricalmoderatescreen (12.385>12deg corridor slope)"
+    },
+    "video_count": 6
+  },
+  "scope": "Exact physicaltopvertices/faces, originalnativeMarsfeaturetriangles; fixedworldup/framealigned camera; recordedposes only. Censoredpanelsblank.",
+  "sources": {
+    "results/baseline_demonstration_suite_20261129/evaluation/definitions.json": {
+      "bytes": 4486,
+      "sha256": "cc8b3e9648a4095dac243b66925621daf7e024e3e1051b22d4a639bf802155a5"
+    },
+    "results/baseline_demonstration_suite_20261129/fixture/frozen_stage01/receipt.json": {
+      "bytes": 953,
+      "sha256": "ab7aa474785bafcd15aecfb041c18928c82da35d39121af186decc0d03dbd9cd"
+    },
+    "results/baseline_demonstration_suite_20261129/fixture/mesh_expectations.json": {
+      "bytes": 6958,
+      "sha256": "e6390346e02cf7b3716898227319340abd01460d625b1561917b198e5cdab86d"
+    },
+    "results/baseline_demonstration_suite_20261129/fixture/settings.json": {
+      "bytes": 1870,
+      "sha256": "ae5def06666d4e2aff885c5443534ed6f39b40606e44d77847c3b7ccbaeaaf95"
+    },
+    "results/baseline_demonstration_suite_20261129/fixture/terrain_route.py": {
+      "bytes": 9129,
+      "sha256": "d8e1b08768b327eb0e4be187ffca7c8beaadd8b382ac9eaf98dd11e014359444"
+    },
+    "results/baseline_demonstration_suite_20261129/publication/plan.json": {
+      "bytes": 1942,
+      "sha256": "9defa60bc74d78da8e5c5e93627656a7d84beb080666ef44c09732be8fbc387c"
+    },
+    "results/baseline_demonstration_suite_20261129/publication/render.py": {
+      "bytes": 17768,
+      "sha256": "f41dff4311364a94f1d09cb15955b0bb01f94d315f1baa3ba7cb19238bf74ef3"
+    },
+    "results/baseline_trajectory_suite_20261128/publication/render.py": {
+      "bytes": 18580,
+      "sha256": "aafecc8d161b88dc0bb473033883fce398174a7eef1c0e9b2f1e2a1a8df82dc9"
+    },
+    "results/path_progress_governor_20261128/publication/render.py": {
+      "bytes": 21564,
+      "sha256": "182e5efd52573437bdba36f3ec72d30617c18d6e9d5fdd706f2ab1f9840179e3"
+    },
+    "results/simple_terrain_handoff_20261129/fixture/terrain_route.py": {
+      "bytes": 6688,
+      "sha256": "22c64e52c2ce805530875558ed052301352d8c4a31625deb365bb37fe074c85d"
+    },
+    "results/simple_terrain_handoff_20261129/publication/render.py": {
+      "bytes": 16904,
+      "sha256": "42d458af32515d7eef18022cfd971b046122b6dee1800c6e1db66f56b2885e55"
+    },
+    "src/spherical_wheel/gazebo/mars.py": {
+      "bytes": 46539,
+      "sha256": "0890c9ff2dda2e5b1d398c4154f74548f2219c805d09836656597cde326d2f63"
+    },
+    "src/spherical_wheel/offroad.py": {
+      "bytes": 11708,
+      "sha256": "bb87ec5d188cc51acdc2591b8629dc94785b2c3aaff2e402947f911b993f5070"
+    },
+    "src/spherical_wheel/offroad_view.py": {
+      "bytes": 8133,
+      "sha256": "631370d0c5ee29417cb2e8531ced3139464f4ffa6bd8d6d33d12a4ae3b3c479f"
+    }
+  }
+}

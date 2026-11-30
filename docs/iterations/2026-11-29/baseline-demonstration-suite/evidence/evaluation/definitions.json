@@ -1,0 +1,135 @@
+{
+  "iteration": "I-113",
+  "maps": [
+    "flat",
+    "bank",
+    "mars"
+  ],
+  "routes": [
+    "straight",
+    "s",
+    "eight"
+  ],
+  "variants": [
+    "N"
+  ],
+  "case_ids": [
+    "flat_straight_N",
+    "bank_straight_N",
+    "mars_straight_N",
+    "flat_s_N",
+    "bank_s_N",
+    "mars_s_N",
+    "flat_eight_N",
+    "bank_eight_N",
+    "mars_eight_N"
+  ],
+  "start_s": 1.0,
+  "moving_duration_s": {
+    "straight": 21.5,
+    "s": 45.0,
+    "eight": 128.0
+  },
+  "end_s": {
+    "straight": 32.5,
+    "s": 56.0,
+    "eight": 139.0
+  },
+  "goal_hold_s": 10.0,
+  "final_span_s": 2.0,
+  "control_dt_s": 0.005,
+  "physics_dt_s": 0.001,
+  "practical_screen": {
+    "moving_geometric_rms_m": 0.05,
+    "moving_geometric_peak_m": 0.15,
+    "moving_timed_rms_m": 0.075,
+    "full_timed_peak_m": 0.25,
+    "native_up_peak_deg": 10.0,
+    "native_up_rms_deg": 3.0,
+    "absolute_tilt_peak_deg": 25.0,
+    "planar_speed_peak_m_s": 0.5,
+    "acceleration_50ms_3d_peak_m_s2": 8.0
+  },
+  "settling": {
+    "goal_distance_m": 0.02,
+    "xy_speed_m_s": 0.02,
+    "native_up_error_deg": 2.0,
+    "absolute_tilt_deg": 15.0,
+    "total_angular_speed_rad_s": 0.05,
+    "historic_world_z_speed_rad_s": 0.05,
+    "required_final_span_s": 2.0,
+    "hold_dwell_s": 2.0
+  },
+  "geometry_samples": 4097,
+  "numeric_tolerance": 1e-12,
+  "shaft_phase_rad": -1.0,
+  "map_frames": {
+    "flat": {
+      "origin": [
+        0.0,
+        0.0
+      ],
+      "rotation_deg": 0.0,
+      "initial_yaw_deg": 0.0
+    },
+    "bank": {
+      "origin": [
+        0.0,
+        0.0
+      ],
+      "rotation_deg": 0.0,
+      "initial_yaw_deg": 0.0
+    },
+    "mars": {
+      "origin": [
+        -2.4,
+        10.0
+      ],
+      "rotation_deg": 113.0,
+      "initial_yaw_deg": 113.0
+    }
+  },
+  "controller": "Original native LQR + momentumobserver + inferredcontactfeedforward +120ms currentgeometry preparation; no headinghelper/camera/privatepredictor/candidate.",
+  "actuation": {
+    "operating": [
+      1.5,
+      0.6,
+      0.6,
+      0.6,
+      0.6
+    ],
+    "units": [
+      "Nm",
+      "Nm",
+      "Nm",
+      "m/s",
+      "m/s"
+    ],
+    "design": [
+      1.5,
+      0.6,
+      0.6,
+      0.3,
+      0.3
+    ],
+    "scope": "Simulation operating assumptions, not hardware evidence."
+  },
+  "tracking": {
+    "timed": "WorldXY minus known nominalXY at the same physical clock, primary timing view.",
+    "spatial": "Nearest point distance to finite sampled fullroute polyline; crossingfigure8 can choose anotherbranch, so small spatialdistance does not establish correct phase or timed tracking.",
+    "phase_local": "Positionminus SAMECLOCK reference projected on exact known nominal unit tangent/leftnormal. Signedcross andalong are phase-local projections, not nearestbranch distance or fulltimederror.",
+    "phase": "Retain known geometricprogress plus referenceXY/velocity/acceleration. Tangentdefined fromgeometry even atstart/goal holds; no nearestphase inference."
+  },
+  "window_policy": "Whole0..end; moving1..plannedstop exclusive; goalplannedstop..end; fixedfinalend\u22122..end. Censored finalwindow cannot pass; terminalnewcommand unheld.",
+  "comparison": "Nine native demonstrations, not a controllerimprovement or terrain-only causal ablation. Marsuses declared translated/rotated site/yaw; sameLOCAL route shapes/time acrossmaps. Report every failure and regression.",
+  "physical_terrain": "Flat/bank exactI10910mm physicalmesh; nativeMars DEM+lava/rock assets inoriginalworldframe, no resampling ofcollisiontop. Mapasset/sourceparity and staticroughnessscreens separate from performance.",
+  "parity": "Leadflat_straight_N must reproduce all50closedI109flat_N precisionarrays. No other historical/Mars parity claim.",
+  "capture": "All9 export5ms exact50state/control/contacttruth; unchanged1ms physics. Onlylead hasadditional1ms trace; no percase forcecausality or1ms capture claim.",
+  "no_automatic_adoption": true,
+  "status": "FINAL rootapproved beforefreshphysics",
+  "static_scenario_qualification": {
+    "mars_eight_N": "ROUGH-STRESS: corridor facet slope12.385deg exceeds historical12deg moderate screen; root retained before outcomes. Application thresholds unchanged.",
+    "bank": "6deg is nominal crossbank, not global slope. S/eight full corridors reach15.02/13.92deg from longitudinal entry/exit twist. No single-contact guarantee.",
+    "other_mars": "Straight andS pass historical moderate static screen; no terrain-only causal comparison becauseworldsite/yaw differ."
+  }
+}

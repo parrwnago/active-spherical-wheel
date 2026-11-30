@@ -6,11 +6,35 @@ The guide supplies the equations and presentation questions; this page explains
 the latest experiments, what to run and what remains unresolved.
 The [standalone ChatGPT context file](CHATGPT_CONTROL_CONTEXT.md) can be uploaded
 without the repository; it explains the selected pipeline, equations, boundaries,
-experiment history and common presentation questions through completed I-112
-(revision43).
+experiment history and common presentation questions through completed I-113
+(revision44).
 I-93 belt sensing remains a proposal, with no sensor implementation or test.
 
-**Latest I-112: validate the planning model before relying on optimization.**
+**Latest I-113: nine more demonstrations with the unchanged native baseline.**
+[Three routes, six videos, trajectory/results PDF and exact evidence](iterations/2026-11-29/baseline-demonstration-suite/README.md).
+Straight, S and figure-eight paths run on flat ground, the simple bank and the
+actual Mars DEM. All nine complete without falls or retries. Five pass all12
+fixed path/balance/goal/full-rotation checks: all3 bank cases and flat straight/S.
+Flat eight becomes nearly stationary38.18mm from goal. Mars straight fails
+spatial tracking/settling, MarsS fails settling, and Mars eight reaches its goal
+closely but continues rotating (final2s full-angular maximum4.292deg/s).
+
+Use the bank footage to show the working baseline and a Mars goal clip to
+explain its limits. All cases/goal holds remain visible; route videos are2×,
+fixed10s goal clips1×. Passing a2.865deg/s rotation tolerance is not exactly
+zero spin. The111mm S timed peak on flat/bank is mainly timing lag, while
+spatial peaks are13.59/21.14mm; distinguish those in the presentation.
+
+No controller, observer, gain, cap or preview change. One−1rad starting phase;
+flat/bankyaw0, Mars declaredsite/yaw113deg, sameLOCAL shapes/time. No camera or
+new dynamics predictor is added. The flat-straight lead reproduces all50 I109
+arrays exactly. An independent generated-template-cap assumption was corrected
+in a separately registered later metadata wrapper; all performance metrics are
+unchanged, original INVALID report preserved, no physics rerun. Compact/source
+evidence is tracked; full videos/dense data remain in identified local bundles.
+These demonstrations do not fix earlier rough-Mars gap/phase failures.
+
+**Prior I-112: validate the planning model before relying on optimization.**
 [Four-page findings, reports and exact method](iterations/2026-11-29/bank-model-validation/README.md).
 The separate current-plane MuJoCo predictor fails prospective accuracy checks
 on both existing native flat and bank recordings at 5 ms and 0.5 s. All

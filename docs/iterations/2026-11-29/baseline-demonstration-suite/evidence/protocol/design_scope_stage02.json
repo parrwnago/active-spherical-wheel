@@ -1,0 +1,131 @@
+{
+  "iteration": "I-113",
+  "status": "final design approved before static map reductions and fresh physical outcomes",
+  "question": "Provide more honest baseline trajectory demonstrations on flat, simple transverse bank and actual Mars yard terrain without controller tuning.",
+  "requested_by_user": "More trajectories and videos for demonstration on simple bank, flat ground and Mars terrain.",
+  "planned_campaign": "3 local route shapes x3 terrains =9 fresh serial Gazebo episodes, one fixed robot starting configuration; no phase robustness claim.",
+  "routes": [
+    "straight",
+    "s",
+    "eight"
+  ],
+  "terrains": [
+    "flat",
+    "bank",
+    "mars"
+  ],
+  "controller": "Retained native N: original LQR, momentum observer, inferred-contact feedforward and120ms local geometric incoming-drive preparation; no dynamic predictor/camera/heading helper/planner.",
+  "parameters": {
+    "mode": "hardware",
+    "rolling_allocation": "least_squares",
+    "track_contact_point": false
+  },
+  "design_bounds": [
+    1.5,
+    0.6,
+    0.6,
+    0.3,
+    0.3
+  ],
+  "operating_bounds": [
+    1.5,
+    0.6,
+    0.6,
+    0.6,
+    0.6
+  ],
+  "bounds_units": [
+    "Nm",
+    "Nm",
+    "Nm",
+    "m/s",
+    "m/s"
+  ],
+  "gain_cache": "generated/offroad/flat/control_schedule.npz",
+  "gain_cache_sha256": "45ab9990aa3961d1202533acf51d5d8a9294eefe5a4c7e6cfde6aa0b3ac462c1",
+  "state_measurement": "Exact simulated body/encoder state, current native observer; solved contacts/terrain only setup and evaluation. No actual hardware evidence.",
+  "initial_phase_rad": -1.0,
+  "frames": "Flat/bank plannedlocalorigin0/R0/bodyyaw0; Mars sameLOCALshape/clock atfixednativeDEMsite[-2.4,10],R113/bodyyaw113. No measured-state reference reanchor. This is frameplacement, not identicalworldpose or terrain-only causalablation.",
+  "simple_geometry": "Reuse unchanged I10910mm flat/bankcollisionmesh. Straight exactI1091.2m/.06m/s initialhold1/move21.5/finalhold10 total32.5. AdditionalS/eight boundedlocalx0..1.2,y\u00b1.12, smooth endpoints; finaldurations fixed by static reference speed/acceleration before outcomes.",
+  "Mars_geometry": "Unmodified MarsYard2021 nativeDEM triangle mesh+originalrocks/lava backend, not resampledbankmesh. Staticcoverage/roughness/featureclearance recorded before physics. Site/route never changed to hide performancefailure.",
+  "execution": "Serial only. Flatstraightleadmustreproduce all50 I109flat_Nprecisionarrays byteexact before remaining8. Each10sgoalhold. Fixsource/inputs/rulesbeforefreshoutcomes; no autotuning or automatic physical retry. Preservefalls/incompletecases/setupfailureandlatercorrection separately. Durable observed-exit and resumeclosedcases withoutoverwrite.",
+  "recording": "Leadflatstraight retains originalI109full1mstrace for parity; other8keep5msprecisionstate/input/reference/observer/solvercontacttruth only, with actual1ms physics. No force-causality claim from sparse contact logging.",
+  "absolute_thresholds": {
+    "complete_no_physical_failure": true,
+    "moving_geometric_RMS_m": 0.05,
+    "moving_geometric_peak_m": 0.15,
+    "moving_timed_RMS_m": 0.075,
+    "full_timed_peak_m": 0.25,
+    "native_up_peak_deg": 10.0,
+    "native_up_RMS_deg": 3.0,
+    "absolute_tilt_peak_deg": 25.0,
+    "planar_speed_peak_m_s": 0.5,
+    "acceleration_50ms_3D_peak_m_s2": 8.0,
+    "final2s_goal_max_m": 0.02,
+    "final2s_XY_speed_max_m_s": 0.02,
+    "final2s_native_up_max_deg": 2.0,
+    "final2s_absolute_tilt_max_deg": 15.0,
+    "final2s_fullplatform_angularspeed_max_rad_s": 0.05
+  },
+  "criteria_scope": "Inherit I10912absolute application checks with route-specific clocks/endpoints. No paired improvement claim, no relaxation after outcomes. Completion and acceptance separate. For figure8 globalnearestspace metric cannot alone certify branchorder; timedtracking retained separately.",
+  "media": {
+    "full": "Three fixed fullroute3terrainpanels2x videos,20fps,physicalclockstep.1s includingterminal sample and all10sgoalhold",
+    "goal": "Three fixedgoal10s3terrainpanels1x videos,20fps,physicalclockstep.05s fromplannedstoptoend inclusive",
+    "camera": "Commonlocalreference-basedcameraorientation perroute usingknownstaticmapframe, visibilityfitfromALLtarget+recordedtrajectories, preserveactualphysicaltopvertices/faces, no outcome-basedcasecut",
+    "terminal": "Scientificfalls/incompleterecordingsshownexplicitly; no inventedpostterminalmotion/settling",
+    "scope": "RenderedrecordedGazebo/DARTposes only; MuJoCodisplay, no dynamics. No terrain-improvementcausalclaim."
+  },
+  "deliverables": [
+    "threefullcomparisonvideos",
+    "trajectoryplotsandall9performance/settlingtable",
+    "findingsPDF",
+    "exactsourceandcompactevidencewithfailedstages",
+    "localrawandshareablereading/video bundle",
+    "iteration/presentation/teammate/contextupdates"
+  ],
+  "defaults_unchanged": true,
+  "supersedes": "design_scope_stage01 initial proposal; history retained",
+  "route_specs": {
+    "straight": {
+      "geometry": "[1.2*u,0], originalI109cruiseReferencePath",
+      "start_s": 1.0,
+      "moving_duration_s": 21.5,
+      "goal_hold_s": 10.0,
+      "end_s": 32.5,
+      "expected_rows": 6501
+    },
+    "s": {
+      "geometry": "[1.2*u,.12*sin(2*pi*u)]",
+      "progress": "quintic((t-1)/45)",
+      "start_s": 1.0,
+      "moving_duration_s": 45.0,
+      "goal_hold_s": 10.0,
+      "end_s": 56.0,
+      "expected_rows": 11201
+    },
+    "eight": {
+      "geometry": "[.6*(1-cos(2*pi*u)),.12*sin(4*pi*u)]",
+      "progress": "quintic((t-1)/128)",
+      "start_s": 1.0,
+      "moving_duration_s": 128.0,
+      "goal_hold_s": 10.0,
+      "end_s": 139.0,
+      "expected_rows": 27801
+    }
+  },
+  "execution_order": [
+    "flat_straight_N",
+    "bank_straight_N",
+    "mars_straight_N",
+    "flat_s_N",
+    "bank_s_N",
+    "mars_s_N",
+    "flat_eight_N",
+    "bank_eight_N",
+    "mars_eight_N"
+  ],
+  "expected_total_control_rows": 136509,
+  "expected_total_completed_holds": 136500,
+  "expected_total_1ms_steps": 682500,
+  "no_outcome_tuning": true
+}

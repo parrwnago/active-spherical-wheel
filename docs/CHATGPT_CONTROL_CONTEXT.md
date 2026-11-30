@@ -1,6 +1,6 @@
 # Active spherical wheel: standalone context for another ChatGPT
 
-**Revision 43 — 29 November 2026, through completed I-112.** The selected controller
+**Revision 44 — 29 November 2026, through completed I-113.** The selected controller
 architecture remains the original native N. The 0.30 m/s belt-cap setup is the
 reference baseline; I-82's 0.60 m/s operating-cap variant is the leading
 experimental capacity setting after passing the current case's comparison.
@@ -9,7 +9,24 @@ This is a study and discussion
 document, not a claim that every retained experiment is part of the operating
 controller. It is intended to remain useful without access to the repository.
 
-**Latest I-112: the separate planning predictor fails on flat and bank logs.**
+**Latest I-113: nine new native demonstrations, five full acceptance passes.**
+Straight, S and figure-eight paths run on flat ground, the simple bank and the
+actual Mars DEM. All nine finish without a fall or retry; the flat-straight lead
+reproduces all50 I109 arrays exactly. Bank passes all12 checks on all3 routes.
+Flat straight/S pass, but flat eight stops38.18mm from goal. Mars straight fails
+spatial tracking and settling; MarsS fails settling; Mars eight reaches within
+0.44mm over the final2s but keeps rotating at up to4.292deg/s. Do not equate
+arrival with settled motion. No controller, observer, gain or preview changes.
+
+Three full3terrain route videos at2×, three complete10s goal clips at1× and
+a four-page plots/results PDF retain every outcome. Same local shapes/clock,
+one shaft phase−1rad; Mars uses a different declared worldsite/yaw113deg, flat/
+bankyaw0. This is demonstration evidence, not a terrain-only causal comparison
+or a general off-road/gap fix. Section55 explains metrics, scope and the
+preserved independent-template-metadata correction. Keep native and present
+both working cases and limitations.
+
+**Prior I-112: the separate planning predictor fails on flat and bank logs.**
 Reusing the closed I109 native recordings, the unchanged current-estimated-plane
 MuJoCo predictor replays exact recorded 5 ms inputs at every start from 5–19 s.
 There are 2,801 short 5 ms and 281 long 0.5 s forecasts per map, with no future
@@ -4344,3 +4361,97 @@ no ideal-map forward model was tested. Altered-input response and stability
 would remain unvalidated even after a successful nominal replay.
 
 [Fixed design, four-page findings, closed reports and reproduction](iterations/2026-11-29/bank-model-validation/README.md).
+
+## 55. I-113: native baseline demonstrations on flat, bank and Mars terrain
+
+The user requests more presentation footage and trajectories, retaining the
+best native baseline. This is a new demonstration campaign, with no controller,
+observer, gain, contact-prediction or heading-policy changes. Use native LQR,
+momentum observer, inferred-contact feedforward and the existing 120 ms
+current-local-plane geometric incoming-drive preparation. That preview is not
+the separate dynamics predictor rejected in I112. No camera, elevation-map
+planner, MPC, particle filter, learned contact estimator or hardware is added.
+
+Nine serial Gazebo Harmonic/DART episodes combine straight, S and figure-eight
+paths with flat ground, I109's transverse bank and the actual MarsYard2021 DEM.
+All use shaft phase −1 rad, original gain-design/template belt limits 0.3 m/s
+and selected live operating limits 0.6 m/s. Flat/bank use local origin [0,0]
+and yaw/route rotation 0 deg; Mars uses fixed site [−2.4,10] and yaw/rotation
+113 deg. Heading remains free. Same local shapes and clock do not make the
+world initial state identical; this is not a terrain-only causal experiment
+or a multi-phase robustness claim. Recorded state is simulated, not hardware.
+
+Straight preserves I109's 1.2 m reference at 0.06 m/s, with total32.5s. S uses
+[1.2u, 0.12 sin(2πu)] over45s, total56s. Eight uses
+[0.6(1−cos(2πu)), 0.12 sin(4πu)] over128s, total139s. S/eight use analytic
+quintic progress u=10r³−15r⁴+6r⁵, r=(t−1)/duration, clipped at endpoints.
+Every case includes initial1s and final10s holds. Endpoint velocity and
+acceleration are zero. Shapes/timings/source/scoring/media layout were fixed
+before new outcomes; no reference is reanchored to measured robot motion.
+
+Flat/bank retain original10mm collision meshes. Nominal6deg bank is transverse
+grade; off-center entry/exit produces additional longitudinal slope. Sampled
+full corridor slopes are8.96/15.02/13.92deg for straight/S/eight. Native Mars
+DEM resolution remains approximately94mm; it is not resampled to10mm. Mars
+eight's sampled corridor12.385deg fails the historical12deg moderate slope
+screen and is retained unchanged as rough-stress. Straight/S pass that older
+static screen. These sampled terrain screens are not continuous collision or
+single-contact guarantees. The physical world includes original rock/lava
+assets, but selected corridors clear them; do not claim rock climbing.
+
+Official error uses raw Gazebo pose and the analytic reference. Same-clock
+XY distance measures timed tracking; nearest distance to the4097-sample route
+polyline measures geometric tracking. Signed along/cross projections use the
+current known reference tangent, not the initial fixed direction. The original
+native summary's initial-axis along/cross values remain provenance, not the
+official curved-route metrics. A figure-eight crossing may let nearest distance
+select the other branch; phase and timed errors remain necessary.
+
+Keep all12 original I109 application criteria, including moving spatial
+RMS≤50mm/peak≤150mm, timed RMS≤75mm/full peak≤250mm and existing attitude,
+speed and acceleration screens. Final2s must have goal distance≤20mm,
+XY speed≤20mm/s, target-up error≤2deg, absolute tilt≤15deg and full-platform
+angular-speed norm≤0.05rad/s (2.865deg/s). World-Z yaw rate alone is insufficient.
+Passing this rotation tolerance is not exactly zero rotation or heading hold.
+Full physical completion and acceptance are separate.
+
+All nine episodes complete their full horizons without a physical failure or
+retry. The fresh flat-straight lead reproduces all50 I109 arrays byte for byte.
+There are136,509 rows/136,500 held5ms commands/682,500 controlled1ms steps;
+setup solves are separate. All151 source/84input bindings remain unchanged.
+Full1ms force telemetry exists only for the lead; other8 stepping is supported
+by verified5ms ledgers and frozen5×1ms stepping, not a full force trace.
+
+| Route | Flat | Bank | Mars |
+|---|---|---|---|
+| Straight | All12 pass | All12 pass | Spatial RMS/peak and both settling checks fail |
+| S | All12 pass | All12 pass | Both settling checks fail |
+| Eight | Goal-position check fails | All12 pass | Full-rotation check fails |
+
+Five of nine pass every criterion. Flat eight becomes nearly stationary38.18mm
+from goal; this campaign does not isolate why, and flat ground supplies no
+terrain-change explanation. Mars eight's final2s goal maximum is0.440mm but
+full angular speed reaches4.292deg/s. Mars straight reaches13.63mm goal distance
+yet XYspeed39.76mm/s and fullangular18.90deg/s. The111.29mm S timed peak on
+flat/bank is mainly timing lag, with spatial peaks13.59/21.14mm; do not describe
+it as111mm sideways departure. Earlier rough-Mars phase/gap failures remain
+unresolved; these different trajectories are not evidence those were fixed.
+
+The independent verifier's original straight stage incorrectly expected0.6m/s
+caps in generated design/mirror templates. Preserve its INVALID_EVIDENCE report.
+The existing capacity policy keeps all3 templates at0.3m/s/original fingerprint
+and changes live physical/mirror bounds to0.6m/s. A separately registered,
+post-straight metadata-only wrapper corrects that check; all performance/window
+fields and78 arrays are exactly unchanged. All151 prephysics source bindings
+and84 inputs remain unchanged. No physical rerun, metric or threshold change
+follows that analysis setup correction; the same wrapper serves later groups.
+
+Media uses recorded Gazebo poses, actual physical top meshes and the original
+terrain frames; MuJoCo supplies display only. Full videos show three terrains
+at a common physical clock at2×; fixed10s goal clips run at1×. All cases and
+goal windows remain visible. Compact reports/source and the dated iteration
+record are tracked; videos/dense rollouts are local or in a named shareable
+bundle. Codex/AI assisted orchestration, analysis, rendering and writing; the
+presentation should disclose assistance and explain the actual equations.
+
+[Fixed campaign, videos, plots and evidence](iterations/2026-11-29/baseline-demonstration-suite/README.md).

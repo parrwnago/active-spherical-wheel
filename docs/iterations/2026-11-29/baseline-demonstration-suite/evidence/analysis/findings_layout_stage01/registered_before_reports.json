@@ -1,0 +1,42 @@
+{
+  "after": "'No controller or performance thresholds changed after outcomes; actual failures remain visible.',\n   'Independent validation corrected .3m/s design-template caps versus .6m/s live limits; all metric series stayed unchanged.'",
+  "before": "'No source/controller/default tuning from outcomes. Early endings remain failures with censored final windows and unavailable video panels.'",
+  "frozen_source": {
+    "bytes": 8826,
+    "sha256": "ba06398a29ade619fc08cb0061461d979132cfec5cafc8a1b6b7c602916009ad"
+  },
+  "inputs": {
+    "results/baseline_demonstration_suite_20261129/evaluation/completed_stage01/report.json": {
+      "bytes": 174376,
+      "sha256": "4b9202d5ccb073e23349f540f43d5b964acf4ba7436f017fae580c05506cb501"
+    },
+    "results/baseline_demonstration_suite_20261129/evaluation/completed_stage01/signals.npz": {
+      "bytes": 27695185,
+      "sha256": "9f85b965cfd2bd6f04b00a2a9df9d75a161c333bae733aeee350ef8ef35476b7"
+    },
+    "results/baseline_demonstration_suite_20261129/verification/comparison_stage01/report.json": {
+      "bytes": 313805,
+      "sha256": "1e4bb887d6cc259b38efc60fecaca0a792b69c7e799f1e736ebc068a48ecc1ef"
+    }
+  },
+  "layout_replacements": [
+    [
+      "f,axs=plt.subplots(1,3,figsize=(11.69,8.27));colors=",
+      "f,axs=plt.subplots(3,1,figsize=(11.69,8.27));colors="
+    ],
+    [
+      "ax.grid(alpha=.2);ax.legend(fontsize=8)",
+      "ax.grid(alpha=.2);ax.legend(fontsize=8,loc='upper left',bbox_to_anchor=(1.01,1.0),borderaxespad=0.)"
+    ],
+    [
+      "f.tight_layout(rect=(.02,.18,.99,.94))",
+      "f.tight_layout(rect=(.02,.13,.95,.93))"
+    ]
+  ],
+  "runtime_source_sha256": "d0dfda5dec9495d4cb3c4b00f22b20787766328233eefc283c28eb3d7dc6d5e4",
+  "scope": "Later publication-only text qualification plus page 2 three-vertical-plot layout with equal XY units and legends outside traces. All nine traces, data, sampling, labels, four pages, clocks, gates and original source files unchanged. Preserves original and stage 02 artifacts.",
+  "wrapper_source": {
+    "bytes": 3052,
+    "sha256": "7693297bd0872db33273368ad27bbd9bdc71d4b0237c45a4b225823969505b36"
+  }
+}

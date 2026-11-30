@@ -16,6 +16,11 @@ without changing those historical snapshots. See the
 [current reproduction guide](docs/iterations/2026-11-29/REPRODUCE.md) for required
 raw inputs, environment and exact source stages.
 
+[Latest baseline demonstrations](docs/iterations/2026-11-29/baseline-demonstration-suite/README.md)
+add straight, S and figure-eight paths on flat ground, a simple bank and native
+Mars terrain: nine completed Gazebo/DART runs, five full acceptance passes,
+six videos and a trajectory/results PDF, with unchanged native control.
+
 For a self-contained explanation to upload into another ChatGPT conversation,
 use [the dynamics/controller/observer context brief](docs/CHATGPT_CONTROL_CONTEXT.md).
 

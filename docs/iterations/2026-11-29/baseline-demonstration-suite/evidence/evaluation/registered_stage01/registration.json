@@ -1,0 +1,188 @@
+{
+  "definitions": {
+    "actuation": {
+      "design": [
+        1.5,
+        0.6,
+        0.6,
+        0.3,
+        0.3
+      ],
+      "operating": [
+        1.5,
+        0.6,
+        0.6,
+        0.6,
+        0.6
+      ],
+      "scope": "Simulation operating assumptions, not hardware evidence.",
+      "units": [
+        "Nm",
+        "Nm",
+        "Nm",
+        "m/s",
+        "m/s"
+      ]
+    },
+    "capture": "All9 export5ms exact50state/control/contacttruth; unchanged1ms physics. Onlylead hasadditional1ms trace; no percase forcecausality or1ms capture claim.",
+    "case_ids": [
+      "flat_straight_N",
+      "bank_straight_N",
+      "mars_straight_N",
+      "flat_s_N",
+      "bank_s_N",
+      "mars_s_N",
+      "flat_eight_N",
+      "bank_eight_N",
+      "mars_eight_N"
+    ],
+    "comparison": "Nine native demonstrations, not a controllerimprovement or terrain-only causal ablation. Marsuses declared translated/rotated site/yaw; sameLOCAL route shapes/time acrossmaps. Report every failure and regression.",
+    "control_dt_s": 0.005,
+    "controller": "Original native LQR + momentumobserver + inferredcontactfeedforward +120ms currentgeometry preparation; no headinghelper/camera/privatepredictor/candidate.",
+    "end_s": {
+      "eight": 139.0,
+      "s": 56.0,
+      "straight": 32.5
+    },
+    "final_span_s": 2.0,
+    "geometry_samples": 4097,
+    "goal_hold_s": 10.0,
+    "iteration": "I-113",
+    "map_frames": {
+      "bank": {
+        "initial_yaw_deg": 0.0,
+        "origin": [
+          0.0,
+          0.0
+        ],
+        "rotation_deg": 0.0
+      },
+      "flat": {
+        "initial_yaw_deg": 0.0,
+        "origin": [
+          0.0,
+          0.0
+        ],
+        "rotation_deg": 0.0
+      },
+      "mars": {
+        "initial_yaw_deg": 113.0,
+        "origin": [
+          -2.4,
+          10.0
+        ],
+        "rotation_deg": 113.0
+      }
+    },
+    "maps": [
+      "flat",
+      "bank",
+      "mars"
+    ],
+    "moving_duration_s": {
+      "eight": 128.0,
+      "s": 45.0,
+      "straight": 21.5
+    },
+    "no_automatic_adoption": true,
+    "numeric_tolerance": 1e-12,
+    "parity": "Leadflat_straight_N must reproduce all50closedI109flat_N precisionarrays. No other historical/Mars parity claim.",
+    "physical_terrain": "Flat/bank exactI10910mm physicalmesh; nativeMars DEM+lava/rock assets inoriginalworldframe, no resampling ofcollisiontop. Mapasset/sourceparity and staticroughnessscreens separate from performance.",
+    "physics_dt_s": 0.001,
+    "practical_screen": {
+      "absolute_tilt_peak_deg": 25.0,
+      "acceleration_50ms_3d_peak_m_s2": 8.0,
+      "full_timed_peak_m": 0.25,
+      "moving_geometric_peak_m": 0.15,
+      "moving_geometric_rms_m": 0.05,
+      "moving_timed_rms_m": 0.075,
+      "native_up_peak_deg": 10.0,
+      "native_up_rms_deg": 3.0,
+      "planar_speed_peak_m_s": 0.5
+    },
+    "routes": [
+      "straight",
+      "s",
+      "eight"
+    ],
+    "settling": {
+      "absolute_tilt_deg": 15.0,
+      "goal_distance_m": 0.02,
+      "historic_world_z_speed_rad_s": 0.05,
+      "hold_dwell_s": 2.0,
+      "native_up_error_deg": 2.0,
+      "required_final_span_s": 2.0,
+      "total_angular_speed_rad_s": 0.05,
+      "xy_speed_m_s": 0.02
+    },
+    "shaft_phase_rad": -1.0,
+    "start_s": 1.0,
+    "static_scenario_qualification": {
+      "bank": "6deg is nominal crossbank, not global slope. S/eight full corridors reach15.02/13.92deg from longitudinal entry/exit twist. No single-contact guarantee.",
+      "mars_eight_N": "ROUGH-STRESS: corridor facet slope12.385deg exceeds historical12deg moderate screen; root retained before outcomes. Application thresholds unchanged.",
+      "other_mars": "Straight andS pass historical moderate static screen; no terrain-only causal comparison becauseworldsite/yaw differ."
+    },
+    "status": "FINAL rootapproved beforefreshphysics",
+    "tracking": {
+      "phase": "Retain known geometricprogress plus referenceXY/velocity/acceleration. Tangentdefined fromgeometry even atstart/goal holds; no nearestphase inference.",
+      "phase_local": "Positionminus SAMECLOCK reference projected on exact known nominal unit tangent/leftnormal. Signedcross andalong are phase-local projections, not nearestbranch distance or fulltimederror.",
+      "spatial": "Nearest point distance to finite sampled fullroute polyline; crossingfigure8 can choose anotherbranch, so small spatialdistance does not establish correct phase or timed tracking.",
+      "timed": "WorldXY minus known nominalXY at the same physical clock, primary timing view."
+    },
+    "variants": [
+      "N"
+    ],
+    "window_policy": "Whole0..end; moving1..plannedstop exclusive; goalplannedstop..end; fixedfinalend\u22122..end. Censored finalwindow cannot pass; terminalnewcommand unheld."
+  },
+  "iteration": "I-113",
+  "new_case_arrays_opened": false,
+  "prior_input": {
+    "results/simple_terrain_handoff_20261129/campaign/flat_N/precision.npz": {
+      "bytes": 6804636,
+      "sha256": "90c7218ce3545edb0720d3bc62177f39b59b8e908b931f1321ed655bafaf4e19"
+    }
+  },
+  "scope": "Original12I109applicationcriteria with declaredrouteclocks; routegeneric tracking fromrawpose/analyticreference only. Old summary fixedinitialaxis projections are provenance, never officialcurve errors.",
+  "sources": {
+    "results/baseline_demonstration_suite_20261129/evaluation/definitions.json": {
+      "bytes": 4486,
+      "sha256": "cc8b3e9648a4095dac243b66925621daf7e024e3e1051b22d4a639bf802155a5"
+    },
+    "results/baseline_demonstration_suite_20261129/evaluation/evaluate.py": {
+      "bytes": 13031,
+      "sha256": "928682196da15f972d1f5c109408ed63981f5c302d9d6e018bce437c87558c20"
+    },
+    "results/baseline_demonstration_suite_20261129/evaluation/test_contracts.py": {
+      "bytes": 1955,
+      "sha256": "2ec5a6a4da4ff22413e1f0d8fc1b98893275057ad28795a5fd5bf8b8cb17a4af"
+    },
+    "results/baseline_demonstration_suite_20261129/fixture/settings.json": {
+      "bytes": 1870,
+      "sha256": "ae5def06666d4e2aff885c5443534ed6f39b40606e44d77847c3b7ccbaeaaf95"
+    },
+    "results/baseline_demonstration_suite_20261129/fixture/terrain_route.py": {
+      "bytes": 9129,
+      "sha256": "d8e1b08768b327eb0e4be187ffca7c8beaadd8b382ac9eaf98dd11e014359444"
+    },
+    "results/baseline_demonstration_suite_20261129/protocol/design_scope_stage01.json": {
+      "bytes": 4493,
+      "sha256": "ce92ccdfc4fecb2ccd996fb8ac812746af08a5719077dc05a2b400de67a98016"
+    },
+    "results/baseline_trajectory_suite_20261128/evaluation/core.py": {
+      "bytes": 12582,
+      "sha256": "a3da29816ffc0cd93c1e13536ec105ef96345ac782d9b2b1e7007b6fb1dbb0a8"
+    },
+    "results/belt_handoff_continuity_20261129/evaluation/evaluate.py": {
+      "bytes": 12651,
+      "sha256": "6799c90112d16b29b0f8d8c02f20b7410239cb093aa384033620f2ff69ce7737"
+    },
+    "results/simple_terrain_handoff_20261129/evaluation/evaluate.py": {
+      "bytes": 15423,
+      "sha256": "e589aaa7b41236a2008071fe1b40a083b713c0e0133483d4853713091a72777a"
+    },
+    "results/tangent_heading_routes_20261127/evaluation/metrics.py": {
+      "bytes": 24463,
+      "sha256": "ca4b71dc840c53f0bd59e38f60643500a3d1fb0bdab50d5ee062832cf130b4c1"
+    }
+  }
+}

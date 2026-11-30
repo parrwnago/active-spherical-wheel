@@ -4,7 +4,31 @@
 inputs are tracked, which dense archives are local, and how to repeat numeric
 checks or launch a new comparison without overwriting prior evidence.
 
-**Latest I-112: the proposed planning model fails its accuracy screen.**
+**Latest I-113: nine native demonstrations, with five full acceptance passes.**
+[Straight/S/eight videos on flat, bank and Mars, plots and PDF](baseline-demonstration-suite/README.md).
+All nine planned Gazebo/DART episodes complete without falls or retries. The
+bank passes all12 criteria on all3 paths; flat straight/S pass. Flat eight stops
+38.18mm from goal. Mars straight fails spatial tracking and settling, MarsS
+fails settling, and Mars eight reaches its goal closely but keeps rotating
+(final2s fullangular maximum4.292deg/s). Arrival, physical completion and settled
+motion are separate. This is baseline demonstration, not a new control method.
+
+For a5minute talk, show a bank trajectory as the working example and a normal-
+speed Mars goal clip as the limitation. The PDF has all9 traces and criteria;
+the videos retain every case and the complete10s holds. Route videos are2×,
+goal clips1×. Timed lag differs from lateral departure: flat/bankS timed peak
+111mm versus spatial peaks13.59/21.14mm. Fullrotation uses a2.865deg/s tolerance,
+not exactly zero spin. Keep the native LQR/observer/feedforward/120ms geometric
+preparation; no camera or new prediction model is added.
+
+Scope: one−1rad shaft start, flat/bankyaw0, Mars declaredsite/yaw113deg, same
+local paths/time. All50 I109flatstraight arrays reproduce exactly. The later
+independent template-cap metadata correction changes no performance metric or
+physics; retain original invalid stage and exact-equivalence proof. Earlier
+rough-Mars multi-phase/gap failures remain unresolved. Disclose AI assistance
+and cite simulator/Mars terrain/tools in the presentation.
+
+**Prior I-112: the proposed planning model fails its accuracy screen.**
 [Completed model audit, PDF and reports](bank-model-validation/README.md).
 Use the two existing I109 native flat/bank recordings, no new Gazebo episode.
 Every fixed start is retained: 2,801 short 5 ms and 281 long 0.5 s forecasts

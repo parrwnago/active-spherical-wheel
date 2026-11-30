@@ -1,0 +1,250 @@
+{
+  "sensing": {
+    "observer_force_error_median_N": 0.001269287526066613,
+    "observer_force_error_p95_N": 1.330737555226947,
+    "observer_moment_error_median_Nm": 0.0006286536506262719,
+    "observer_moment_error_p95_Nm": 0.10284755426021298
+  },
+  "terrain": "marsyard2021",
+  "controller": "hardware",
+  "parameters": {
+    "mode": "hardware",
+    "synchronize": true,
+    "normal_source": "intrinsic",
+    "observer_cutoff_rad_s": 100.0,
+    "support_min_load_fraction": 0.05,
+    "normal_time_constant_s": 0.02,
+    "rim_aware": true,
+    "rim_time_constant_s": 0.2,
+    "rim_hold_speed_m_s": 0.02,
+    "gap_margin_m": 0.002,
+    "lean_gain": 1.0,
+    "support_feedforward": 1.0,
+    "schedule_on_ground_normal": false,
+    "shaft_error": "rolling",
+    "rolling_allocation": "least_squares",
+    "rolling_damping_m_s": 0.01,
+    "rolling_speed_limits": [
+      20.0,
+      20.0,
+      20.0,
+      0.3,
+      0.3
+    ],
+    "rolling_acceleration_limits": [
+      100.0,
+      100.0,
+      100.0,
+      3.0,
+      3.0
+    ],
+    "rolling_effort_m_s": 0.001,
+    "rolling_change_m_s": 0.001,
+    "rolling_adaptive_effort": false,
+    "rolling_weak_effort_m_s": 0.005,
+    "rolling_authority_m_s": 0.02,
+    "rolling_reference_catchup_gain_s_inv": 1.0,
+    "rolling_reference_catchup_speed_m_s": 0.06,
+    "rolling_reference_position_limit_m": 0.05,
+    "rolling_reference_balance_guard": false,
+    "rolling_reference_lean_scale_deg": 3.0,
+    "rolling_reference_rate_horizon_s": 0.1,
+    "track_contact_point": false,
+    "slip_threshold_m_s": 0.02,
+    "friction_recovery_s": 1.5,
+    "heading_gain": 0.0,
+    "heading_damping": 0.06,
+    "heading_torque_limit_Nm": 0.15,
+    "heading_min_lever": 0.12,
+    "unload_fraction": 0.3,
+    "airborne_damping_Nms": 0.01,
+    "max_lean_deg": 28.0,
+    "lqr_weights": "flat",
+    "heading_reference": "none",
+    "heading_actuation": "shells",
+    "heading_roll_budget_Nm": 0.0,
+    "fall_line_slope_deg": [
+      6.0,
+      12.0
+    ],
+    "heading_normal_time_constant_s": 0.5,
+    "heading_error_limit_rad": 0.5,
+    "fall_line_hysteresis_deg": 20.0
+  },
+  "engine_version": "Gazebo Harmonic (gz-sim 8.10.0)",
+  "contact_mode": "analytic_clipped_floor",
+  "ground_model": "Gazebo collision with the marsyard2021_dem (grid 0.0942 m); contacts solved by DART. The MuJoCo mirror only evaluates kinematics.",
+  "path": {
+    "kind": "i113_eight",
+    "route_id": "eight",
+    "terrain_id": "mars",
+    "origin": [
+      -2.4,
+      10.0
+    ],
+    "rotation": [
+      [
+        -0.39073112848927377,
+        -0.9205048534524403
+      ],
+      [
+        0.9205048534524403,
+        -0.39073112848927377
+      ]
+    ],
+    "frame": {
+      "terrain_id": "mars",
+      "origin_m": [
+        -2.4,
+        10.0
+      ],
+      "rotation_deg": 113.0,
+      "rotation": [
+        [
+          -0.39073112848927377,
+          -0.9205048534524403
+        ],
+        [
+          0.9205048534524403,
+          -0.39073112848927377
+        ]
+      ],
+      "initial_yaw_deg": 113.0,
+      "shaft_phase_rad": -1.0,
+      "heading_policy": "free; geometric frame is not a live heading target"
+    },
+    "start_s": 1.0,
+    "duration_s": 128.0,
+    "planned_stop_s": 129.0,
+    "goal_hold_s": 10.0,
+    "total_duration_s": 139.0,
+    "geometry": "[.6(1-cos(2piu)),.12sin(4piu)]",
+    "progress": "u=10r^3-15r^4+6r^5, r=(t-1)/T; exact endpoint holds",
+    "origin_policy": "Declared fixture frame only; never measured-state reanchor",
+    "heading_policy": "free; route tangent is evaluation geometry only"
+  },
+  "completed": true,
+  "failure": null,
+  "completed_duration_s": 138.99999999994608,
+  "requested_duration_s": 139.0,
+  "distance_along_path_m": 0.00027239519530036224,
+  "final_cross_track_m": 0.0003459920895802234,
+  "tracking": {
+    "rms_error_m": 0.024895953251631058,
+    "max_error_m": 0.07939769603130004,
+    "final_error_m": 0.0004403517553897245,
+    "rms_error_while_moving_m": 0.025115764363155237
+  },
+  "attitude": {
+    "max_tilt_deg": 11.71988294741727,
+    "max_error_from_reference_deg": 4.695721095056342,
+    "rms_error_from_reference_deg": 0.5074736764515207,
+    "final_error_from_reference_deg": 0.00209793571582463,
+    "heading_change_deg": 627.7810527957006
+  },
+  "ground": {
+    "max_slope_under_wheel_deg": 10.667808102803676,
+    "height_range_m": [
+      1.1816040799082148,
+      1.2198224325935239
+    ],
+    "friction_range": [
+      0.7,
+      0.7
+    ]
+  },
+  "contact": {
+    "normal_load_fraction_min": 0.0,
+    "normal_load_fraction_max": 3.0203000907076847,
+    "normal_load_fraction_std": 0.06070589316445524,
+    "unloaded_time_s": 0.095,
+    "utilization_mean": 0.1670816709701137,
+    "utilization_p95": 0.2605172052702989,
+    "utilization_max": 13.630504274577953,
+    "time_above_90pct_cone_s": 0.64,
+    "max_slip_speed_m_s": 0.2582551109114159,
+    "slip_distance_m": 0.04468007355974761,
+    "sliding_time_s": 0.435,
+    "friction_loss_J": 0.5069335740983218,
+    "estimated_friction_min": 0.1266960958007432,
+    "normal_estimate_error_rms_deg": 1.9642803258430674,
+    "normal_estimate_error_max_deg": 7.751937445730745,
+    "normal_estimate_error_median_deg": 0.0007739037797115009,
+    "normal_estimate_error_p95_deg": 5.16659293940599,
+    "support_time_share": {
+      "shell_A": 0.4071341156144266,
+      "shell_B": 0.38964077460226043,
+      "belt_A": 0.14584983082571448,
+      "belt_B": 0.05737527895759845
+    },
+    "support_handovers": 278,
+    "fork_ground_contact": false
+  },
+  "actuation": {
+    "max_input_fraction": [
+      1.0,
+      1.0,
+      1.0,
+      0.6121430690412736,
+      0.17292697817546496
+    ],
+    "saturated_time_fraction": 7.194244604316547e-05,
+    "rms_torque_Nm": [
+      0.19021471586397923,
+      0.06967199466342368,
+      0.08175115940067859
+    ],
+    "max_joint_speed_rad_s": [
+      2.375940348662087,
+      10.51607467024469,
+      7.804626599056209
+    ],
+    "joint_work_J": 9.434689652448954,
+    "unloaded_fade_time_s": 0.0
+  },
+  "settled_at_end": true,
+  "engine": {
+    "simulator": "Gazebo Harmonic (gz-sim 8.10.0)",
+    "physics": "DART 6.19.5 via gz-physics 7.5.0",
+    "collision_detector": "ode",
+    "step_s": 0.001,
+    "ground": "marsyard2021_dem",
+    "world_info": {
+      "ground": "marsyard2021",
+      "collision_detector": "ode",
+      "dem_mesh": "/home/parrwnago/active-spherical-wheel/results/baseline_demonstration_suite_20261129/campaign/mars_eight_N/workspace/gazebo/world/marsyard2021_dem.obj",
+      "source": "/home/parrwnago/active-spherical-wheel/assets/gazebo/third_party/leo_simulator-ros2/leo_gz_worlds/models/marsyard2021_terrain",
+      "cell_m": 0.09418837675350701,
+      "features": [
+        "lava",
+        "rocks_big",
+        "rocks_medium"
+      ]
+    }
+  },
+  "wall_time_s": 215.2389099597931,
+  "bridge_counters": {
+    "admitted": 169924,
+    "rejected": 471312,
+    "unmatched": 0
+  },
+  "baseline_demonstration": {
+    "iteration": "I-113",
+    "job": {
+      "job_id": "mars_eight_N",
+      "terrain_id": "mars",
+      "route_id": "eight",
+      "variant": "N",
+      "physical_stop_s": 139.0,
+      "expected_rows": 27801,
+      "phase_rad": -1.0,
+      "yaw_deg": 113.0,
+      "capture_substeps": false
+    },
+    "native_output_policy_unchanged": true,
+    "source_boundary": "Exact simulated body/encoder state, original momentum observer/inferred contacts and native120ms local geometric preparation; physical terrain/contact truth onlysetup/evaluation.",
+    "no_default_change": true,
+    "no_old_Mars_parity_claim": true,
+    "legacy_progress_fields_scope": "Legacy along/cross summary projects onto initial path.direction; curved-route official tracking mustuse recordedqpos and analyticalroute."
+  }
+}

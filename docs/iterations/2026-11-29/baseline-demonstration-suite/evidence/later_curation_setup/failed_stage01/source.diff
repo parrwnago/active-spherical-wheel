@@ -1,0 +1,61 @@
+--- preserved_BASE_curate.py
++++ outside_BASE_curate_stage02.py
+@@ -2,7 +2,7 @@
+ from pathlib import Path
+ from datetime import datetime,timezone
+ import argparse,hashlib,json,shutil,tarfile
+-BASE=Path(__file__).resolve().parent;ROOT=BASE.parents[1]
++ROOT=Path(__file__).resolve().parents[2];BASE=ROOT/'results/baseline_demonstration_suite_20261129'
+ 
+ def bind(p):
+  p=Path(p);h=hashlib.sha256()
+@@ -81,7 +81,7 @@
+  if not members or not any(Path(name).suffix.lower()=='.pdf' for name in members):raise ValueError('Final publication manifest must bind the findings PDF')
+  if sum(Path(name).suffix.lower()=='.mp4' for name in members)<6:raise ValueError('All six full/goalroute comparison videos must be bound')
+  for name,expected in members.items():
+-  candidates={path.resolve() for path in [BASE/name,closures['publication'].parent/name]};matches=[path for path in candidates if path.is_relative_to(BASE) and path.is_file() and bind(path)==expected]
++  candidates={path.resolve() for path in [ROOT/name,BASE/name,closures['publication'].parent/name]};matches=[path for path in candidates if path.is_relative_to(BASE) and path.is_file() and bind(path)==expected]
+   if len(matches)!=1:raise ValueError('Publication manifest member changed: '+name)
+  seal=reports['campaign_seal'];campaign=closures['campaign_seal'].parent
+  if set(seal['jobs'])!=wanted or not seal['all_predeclared_cases_retained'] or not seal['no_retries']:raise ValueError('Allnine closed no-retry campaign cases required')
+@@ -98,8 +98,8 @@
+  if out.is_relative_to(BASE) or raw.is_relative_to(BASE):raise ValueError('Curation outputs must be outside experiment BASE')
+  targets=[out/'evidence',out/'manifest.json',out/'source_manifest.json',out/'curation_registration.json',out/'curation_receipt.json',out/'exact_sources.tar.gz',raw]
+  if any(path.exists() for path in targets):raise FileExistsError('Prior curation immutable; use distinct stage/destination')
+- original=regular_files(BASE);inventory={str(path.relative_to(ROOT)):bind(path) for path in original};external={name:value for name,value in inputs.items() if not (ROOT/name).resolve().is_relative_to(BASE)};raw_inventory={**inventory,**external}
+- out.mkdir(parents=True,exist_ok=True);save(out/'curation_registration.json',dict(iteration='I-113',utc=datetime.now(timezone.utc).isoformat(),curator=bind(Path(__file__)),executed_protocol=dict(path=str(protocol.relative_to(ROOT)),**bind(protocol)),closures={name:dict(path=str(path.relative_to(ROOT)),**bind(path)) for name,path in closures.items()},raw_existing_files=inventory,external_registered_inputs=external,
++ original=regular_files(BASE);inventory={str(path.relative_to(ROOT)):bind(path) for path in original};external={name:value for name,value in inputs.items() if not (ROOT/name).resolve().is_relative_to(BASE)};setup_files=[*regular_files(Path(__file__).resolve().parent/'failed_stage01'),Path(__file__).resolve()];setup_inventory={str(path.relative_to(ROOT)):bind(path) for path in setup_files};raw_inventory={**inventory,**external,**setup_inventory}
++ out.mkdir(parents=True,exist_ok=True);save(out/'curation_registration.json',dict(iteration='I-113',utc=datetime.now(timezone.utc).isoformat(),curator=bind(Path(__file__)),executed_protocol=dict(path=str(protocol.relative_to(ROOT)),**bind(protocol)),closures={name:dict(path=str(path.relative_to(ROOT)),**bind(path)) for name,path in closures.items()},raw_existing_files=inventory,external_registered_inputs=external,supplemental_curation_setup_history=setup_inventory,
+   scope='Closed data/source/media preservation only. Physical completion and all12 application gates remain separate. Earlyfalls/setup failures retained. No controller/default adoption, new episode, alteration of prior archives, or modification of root README/global docs.'))
+  evidence=out/'evidence';evidence.mkdir();selected=[];allowed={'.json','.png','.pdf','.md','.py','.txt','.log','.diff','.sh','.yaml'};always=set(closures.values())|{protocol}
+  for source in original:
+@@ -109,6 +109,10 @@
+   if source.suffix=='.py' and (len(rel.parts)>2 or rel.parts[0]=='curation_development'):continue
+   target=evidence/rel;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(source,target)
+   if bind(target)!=inventory[str(source.relative_to(ROOT))]:raise AssertionError('Compact evidence differs')
++  selected.append(target)
++ for source in setup_files:
++  rel=source.relative_to(Path(__file__).resolve().parent);target=evidence/'later_curation_setup'/rel;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(source,target)
++  if bind(target)!=setup_inventory[str(source.relative_to(ROOT))]:raise AssertionError('Curation setup evidence copy differs')
+   selected.append(target)
+  archive=out/'exact_sources.tar.gz';source_inventory={};duplicates={};later_receipts,later_hashes,later_metadata=later_registration_scope()
+  with tarfile.open(archive,'x:gz',compresslevel=6) as tar:
+@@ -133,6 +137,9 @@
+    earlier=any(part.startswith(('registered_stage','contracts_stage','frozen_stage','preflight_stage','curation_development')) for part in rel.parts)
+    prefix='later_registered_post_outcome_source/' if value['sha256'] in later_hashes else ('earlier_tested_or_failed_source/' if earlier else 'later_source_outside_physics_protocol/')
+    member=prefix+name;tar.add(source,arcname=member,recursive=False);source_inventory[member]=value;byhash[value['sha256']]=member
++  for source in setup_files:
++   if source==Path(__file__).resolve():continue
++   member='later_curation_setup/'+str(source.relative_to(Path(__file__).resolve().parent));tar.add(source,arcname=member,recursive=False);source_inventory[member]=bind(source)
+   tar.add(Path(__file__),arcname='later_curation_source/curate.py',recursive=False);source_inventory['later_curation_source/curate.py']=bind(Path(__file__))
+  source_count=verify_tar(archive,source_inventory);save(out/'source_manifest.json',dict(files=source_inventory,duplicate_code_snapshots_omitted_from_source_archive=duplicates,later_consumer_registrations=later_receipts,qualification='Whole frozen executed151source snapshot includes original INVALID metadata assessor unchanged. Later separatelyregistered post-straight metadata wrapper/equivalence audit, lossless aggregates and publication explanation/layout-only runtime sources are labeled outsidephysicalprotocol; their registrations precede ownconsumerreads, notphysicaloutcomes. Straight proof: all12checks/windows and78signalarrays unchanged by template0.30/live0.60 correction; samefixedmetadatawrapper usedremaininggroups, no metricfunction/gate edits. OriginalINVALID and allqualified reading/report stages remain compact/fullraw evidence. Byte-identical sourcecopies hashmapped; differing earlier/failed source retained. Dense/video stages and exactpaths inrawarchive. Notcomplete environmentinstallation.'))
+  raw.parent.mkdir(parents=True,exist_ok=True)
+@@ -144,7 +151,7 @@
+  raw_count=verify_tar(raw,raw_inventory);unchanged=({str(path.relative_to(ROOT)) for path in regular_files(BASE)}==set(inventory) and all(bind(ROOT/name)==value for name,value in raw_inventory.items()))
+  if not unchanged:raise AssertionError('Original BASE fileinventory/bytes or external frozeninputs changed during curation')
+  compact={str(path.relative_to(out)):bind(path) for path in selected};save(out/'manifest.json',dict(files=compact,local_raw_archive=dict(path=str(raw.relative_to(ROOT)),**bind(raw))))
+- receipt=dict(iteration='I-113',compact_files=len(compact),compact_bytes=sum(v['bytes'] for v in compact.values()),executed_protocol_sha256=bind(protocol)['sha256'],exact_source_archive=dict(path='exact_sources.tar.gz',**bind(archive),regular_members=source_count,all_member_hashes_verified=True),full_local_archive=dict(path=str(raw.relative_to(ROOT)),**bind(raw),regular_members=raw_count,all_member_hashes_verified=True),external_registered_input_files=len(external),external_registered_input_bytes=sum(v['bytes'] for v in external.values()),raw_existing_files_unchanged=unchanged,root_readme_untouched=True,
++ receipt=dict(iteration='I-113',compact_files=len(compact),compact_bytes=sum(v['bytes'] for v in compact.values()),executed_protocol_sha256=bind(protocol)['sha256'],exact_source_archive=dict(path='exact_sources.tar.gz',**bind(archive),regular_members=source_count,all_member_hashes_verified=True),full_local_archive=dict(path=str(raw.relative_to(ROOT)),**bind(raw),regular_members=raw_count,all_member_hashes_verified=True),supplemental_curation_setup_files=len(setup_inventory),external_registered_input_files=len(external),external_registered_input_bytes=sum(v['bytes'] for v in external.values()),raw_existing_files_unchanged=unchanged,root_readme_untouched=True,
+   scientific_cases={case:dict(physical_horizon_reached=r['physical_horizon_reached'],physical_failure=r['physical_failure'],recorded_rows=r['precision_rows'],integrity_passed=reports['independent']['cases'][case]['evidence_valid'],application_passed=reports['primary']['cases'][case]['performance_passed']) for case,r in outcomes.items()},lead_full_I109_all50_exact=True,all_nine_retained=True,completion_is_not_acceptance=True,no_controller_or_default_change=True,no_new_physics_in_curation=True)
+  save(out/'curation_receipt.json',receipt);print(json.dumps(receipt,indent=2))
+ if __name__=='__main__':main()

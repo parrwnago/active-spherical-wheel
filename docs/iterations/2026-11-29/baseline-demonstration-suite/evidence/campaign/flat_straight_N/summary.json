@@ -1,0 +1,243 @@
+{
+  "sensing": {
+    "observer_force_error_median_N": 0.0010051811574699092,
+    "observer_force_error_p95_N": 0.17907884238737118,
+    "observer_moment_error_median_Nm": 0.001130286021288387,
+    "observer_moment_error_p95_Nm": 0.013379217877466494
+  },
+  "terrain": "i109_flat",
+  "controller": "hardware",
+  "parameters": {
+    "mode": "hardware",
+    "synchronize": true,
+    "normal_source": "intrinsic",
+    "observer_cutoff_rad_s": 100.0,
+    "support_min_load_fraction": 0.05,
+    "normal_time_constant_s": 0.02,
+    "rim_aware": true,
+    "rim_time_constant_s": 0.2,
+    "rim_hold_speed_m_s": 0.02,
+    "gap_margin_m": 0.002,
+    "lean_gain": 1.0,
+    "support_feedforward": 1.0,
+    "schedule_on_ground_normal": false,
+    "shaft_error": "rolling",
+    "rolling_allocation": "least_squares",
+    "rolling_damping_m_s": 0.01,
+    "rolling_speed_limits": [
+      20.0,
+      20.0,
+      20.0,
+      0.3,
+      0.3
+    ],
+    "rolling_acceleration_limits": [
+      100.0,
+      100.0,
+      100.0,
+      3.0,
+      3.0
+    ],
+    "rolling_effort_m_s": 0.001,
+    "rolling_change_m_s": 0.001,
+    "rolling_adaptive_effort": false,
+    "rolling_weak_effort_m_s": 0.005,
+    "rolling_authority_m_s": 0.02,
+    "rolling_reference_catchup_gain_s_inv": 1.0,
+    "rolling_reference_catchup_speed_m_s": 0.06,
+    "rolling_reference_position_limit_m": 0.05,
+    "rolling_reference_balance_guard": false,
+    "rolling_reference_lean_scale_deg": 3.0,
+    "rolling_reference_rate_horizon_s": 0.1,
+    "track_contact_point": false,
+    "slip_threshold_m_s": 0.02,
+    "friction_recovery_s": 1.5,
+    "heading_gain": 0.0,
+    "heading_damping": 0.06,
+    "heading_torque_limit_Nm": 0.15,
+    "heading_min_lever": 0.12,
+    "unload_fraction": 0.3,
+    "airborne_damping_Nms": 0.01,
+    "max_lean_deg": 28.0,
+    "lqr_weights": "flat",
+    "heading_reference": "none",
+    "heading_actuation": "shells",
+    "heading_roll_budget_Nm": 0.0,
+    "fall_line_slope_deg": [
+      6.0,
+      12.0
+    ],
+    "heading_normal_time_constant_s": 0.5,
+    "heading_error_limit_rad": 0.5,
+    "fall_line_hysteresis_deg": 20.0
+  },
+  "engine_version": "Gazebo Harmonic (gz-sim 8.10.0)",
+  "contact_mode": "analytic_clipped_floor",
+  "ground_model": "Gazebo collision with the mesh (grid 0.0100 m); contacts solved by DART. The MuJoCo mirror only evaluates kinematics.",
+  "path": {
+    "distance_m": 1.2,
+    "heading_deg": 0.0,
+    "duration_s": 21.5,
+    "start_s": 1.0,
+    "profile": "cruise",
+    "ramp_s": 1.5,
+    "origin": [
+      0.0,
+      0.0
+    ],
+    "cruise_speed_m_s": 0.06
+  },
+  "completed": true,
+  "failure": null,
+  "completed_duration_s": 32.499999999998174,
+  "requested_duration_s": 32.5,
+  "distance_along_path_m": 1.1992979872732112,
+  "final_cross_track_m": 0.0011809399644366614,
+  "tracking": {
+    "rms_error_m": 0.00853650565230045,
+    "max_error_m": 0.043540041407621376,
+    "final_error_m": 0.0013738417187496488,
+    "rms_error_while_moving_m": 0.009972670460876597
+  },
+  "attitude": {
+    "max_tilt_deg": 5.633860035798392,
+    "max_error_from_reference_deg": 2.521557295833694,
+    "rms_error_from_reference_deg": 0.2550510022414246,
+    "final_error_from_reference_deg": 0.00018462842762425127,
+    "heading_change_deg": 35.07673004000726
+  },
+  "ground": {
+    "max_slope_under_wheel_deg": 0.0,
+    "height_range_m": [
+      0.0,
+      0.0
+    ],
+    "friction_range": [
+      0.7,
+      0.7
+    ]
+  },
+  "contact": {
+    "normal_load_fraction_min": 0.0,
+    "normal_load_fraction_max": 2.985997096346067,
+    "normal_load_fraction_std": 0.05855858247713953,
+    "unloaded_time_s": 0.04,
+    "utilization_mean": 0.07371395762257157,
+    "utilization_p95": 0.11587788588411568,
+    "utilization_max": 29.922099585220053,
+    "time_above_90pct_cone_s": 0.56,
+    "max_slip_speed_m_s": 0.00012562491173830537,
+    "slip_distance_m": 3.81082479685106e-05,
+    "sliding_time_s": 0.0,
+    "friction_loss_J": 6.351339607227414e-06,
+    "estimated_friction_min": 0.7,
+    "normal_estimate_error_rms_deg": 0.5915599533087148,
+    "normal_estimate_error_max_deg": 4.647795145689072,
+    "normal_estimate_error_median_deg": 0.0008110355334389743,
+    "normal_estimate_error_p95_deg": 0.8193270557368018,
+    "support_time_share": {
+      "shell_A": 0.6242106884336979,
+      "shell_B": 0.2810719236100416,
+      "belt_A": 0.06468504543354382,
+      "belt_B": 0.030032342522716773
+    },
+    "support_handovers": 11,
+    "fork_ground_contact": false
+  },
+  "actuation": {
+    "max_input_fraction": [
+      0.2151400423798376,
+      0.1810403773133626,
+      0.23880991585587233,
+      0.0590754132970824,
+      0.01667209225315675
+    ],
+    "saturated_time_fraction": 0.0,
+    "rms_torque_Nm": [
+      0.031183771030598544,
+      0.00782068280436014,
+      0.00907363823008189
+    ],
+    "max_joint_speed_rad_s": [
+      1.9295540646573388,
+      2.1868450442100964,
+      2.438566609637702
+    ],
+    "joint_work_J": 0.17068916300372508,
+    "unloaded_fade_time_s": 0.0
+  },
+  "settled_at_end": true,
+  "engine": {
+    "simulator": "Gazebo Harmonic (gz-sim 8.10.0)",
+    "physics": "DART 6.19.5 via gz-physics 7.5.0",
+    "collision_detector": "ode",
+    "step_s": 0.001,
+    "ground": "mesh",
+    "world_info": {
+      "ground": "mesh",
+      "collision_detector": "ode",
+      "mesh": "/home/parrwnago/active-spherical-wheel/results/baseline_demonstration_suite_20261129/campaign/flat_straight_N/workspace/gazebo/world/terrain_mesh_e434b2fce880.obj",
+      "bounds": [
+        -0.6,
+        1.8,
+        -0.7,
+        0.7
+      ],
+      "vertices": [
+        241,
+        141
+      ],
+      "cell_m": 0.01,
+      "low_m": 0.0,
+      "high_m": 0.0,
+      "terrain": {
+        "name": "i109_flat",
+        "description": "Level mesh control, nominal friction, no other terrain features.",
+        "yaw_deg": 0.0,
+        "origin": [
+          0.0,
+          0.0
+        ],
+        "base_friction": null,
+        "features": [],
+        "friction_patches": [],
+        "fixture_kind": "I109_exact_C2",
+        "fixture_id": "flat",
+        "fixture_source": "results/simple_terrain_handoff_20261129/fixture/terrain_route.py",
+        "support_model": "Analytic evaluate for kinematics; Gazebo mesh samples same evaluate. Facet differences quantified separately.",
+        "profile_knots_m": [
+          0.25,
+          0.45,
+          0.75,
+          0.95
+        ],
+        "maximum_grade_deg": 6.0
+      }
+    }
+  },
+  "wall_time_s": 45.79598331451416,
+  "bridge_counters": {
+    "admitted": 62320,
+    "rejected": 253597,
+    "unmatched": 0
+  },
+  "baseline_demonstration": {
+    "iteration": "I-113",
+    "job": {
+      "job_id": "flat_straight_N",
+      "terrain_id": "flat",
+      "route_id": "straight",
+      "variant": "N",
+      "physical_stop_s": 32.5,
+      "expected_rows": 6501,
+      "phase_rad": -1.0,
+      "yaw_deg": 0.0,
+      "capture_substeps": true
+    },
+    "native_output_policy_unchanged": true,
+    "source_boundary": "Exact simulated body/encoder state, original momentum observer/inferred contacts and native120ms local geometric preparation; physical terrain/contact truth onlysetup/evaluation.",
+    "no_default_change": true,
+    "no_old_Mars_parity_claim": true,
+    "legacy_progress_fields_scope": "Legacy along/cross summary projects onto initial path.direction; curved-route official tracking mustuse recordedqpos and analyticalroute."
+  }
+}
