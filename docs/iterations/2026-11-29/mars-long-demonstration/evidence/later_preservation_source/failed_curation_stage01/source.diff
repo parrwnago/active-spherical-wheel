@@ -1,0 +1,35 @@
+--- results/mars_long_delivery_20261129/failed_curation_stage01/bundle.py
++++ results/mars_long_delivery_20261129/bundle.py
+@@ -46,6 +46,8 @@
+     pdfs = sorted(path for path in resolved.values() if path.suffix.lower() == '.pdf')
+     if len(movies) != curation['video_products'] or len(pdfs) != curation['final_pdf_products'] or not movies or not pdfs:
+         raise ValueError('All final bound media products must match the curation receipt')
++    if any(not path.is_relative_to(BASE) for path in movies + pdfs):
++        raise ValueError('Final video/PDF payloads must remain inside the study BASE')
+     study_inventory = inventory(regular_files(BASE))
+     curation_registration = load(docs / 'curation_registration.json')
+     if study_inventory != curation_registration['original_study_files']:
+--- results/mars_long_delivery_20261129/failed_curation_stage01/curate.py
++++ results/mars_long_delivery_20261129/curate.py
+@@ -85,6 +85,8 @@
+     pdfs = [path for path in resolved.values() if path.suffix.lower() == '.pdf']
+     if not movies or not pdfs:
+         raise ValueError('Final manifest must bind the complete video products and findings PDF')
++    if any(not path.is_relative_to(BASE) for path in movies + pdfs):
++        raise ValueError('Final video/PDF payloads must remain inside the study BASE')
+     seal = reports['campaign_seal']
+     if set(seal['jobs']) != set(jobs) or not seal['all_predeclared_cases_retained'] or not seal['no_retries']:
+         raise ValueError('Every frozen case and its no-retry closure must remain')
+--- results/mars_long_delivery_20261129/failed_curation_stage01/evidence_io.py
++++ results/mars_long_delivery_20261129/evidence_io.py
+@@ -69,7 +69,9 @@
+     resolved = {}
+     for name, expected in declaration['files'].items():
+         candidates = {path.resolve() for path in (ROOT / name, BASE / name, manifest.parent / name)}
+-        matches = [path for path in candidates if path.is_relative_to(BASE) and path.is_file()
++        # Final media manifests also bind outside-BASE ROOT-relative reading
++        # process/audit receipts. Media/PDF payload scope is checked by callers.
++        matches = [path for path in candidates if path.is_relative_to(ROOT) and path.is_file()
+                    and bind(path) == expected]
+         if len(matches) != 1:
+             raise ValueError('Publication member has no unique unchanged file: ' + name)

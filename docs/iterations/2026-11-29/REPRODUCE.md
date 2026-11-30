@@ -1,4 +1,4 @@
-# Reproducing I-99–I-113
+# Reproducing I-99–I-114
 
 Run commands from the repository root. Use a new output directory for every
 repeat. Do not overwrite a sealed run, regenerate its registration or describe
@@ -7,6 +7,72 @@ a current-source repeat as the historical experiment.
 **Recorded simulator:** Gazebo Harmonic(gz-sim8.10.0), DART6.19.5 via
 gz-physics7.5.0 with ODE collision. Older prose calling this backend Classic
 is a label error; the sealed experiments and results are unchanged.
+
+## I-114: broad native Mars poster tour
+
+[Completed route, videos and evidence](mars-long-demonstration/README.md).
+The accepted offline route is59.165503m across23.4×34.9m, southwest to NEplain,
+with native PolylinePath37straightmoving legs/36zero-v/a referencecorners.
+Cruise0.06m/s/start1s/ramp1.5s, initialyaw60.255119deg/shaft−1rad/freeheading;
+fixed physicalstop1052.595s. Original LQR/momentumobserver/contactFF/120ms local
+geometric preparation,0.6m/s live belts and0.3m/s design templates are retained.
+Offline costmap/A* is a route-design helper, not an online robot map or planner.
+Earlier12m and spline/rounding stages are rejected/superseded planning, not new
+physical comparisons or hidden retries.
+
+Restore `exact_sources.tar.gz` from the study docs
+and the identified full local archive
+`results/I114-Mars-long-demonstration-full-evidence-20261129.tar.gz` at original
+repository-relative paths, with bound external inputs and the canonical
+environment. The presentation ZIP omits dense raw arrays and is not a complete
+environment. Source labels distinguish executed frozen bindings, historical
+planning snapshots and later reading/curation code. Never overwrite a sealed
+attempt or regenerate its historical registration.
+
+Check source/input/setup bindings without starting physics:
+
+```bash
+env -u PYTHONPATH -u LD_LIBRARY_PATH -u LD_PRELOAD \
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  build/tools/bin/micromamba run -p build/gazebo-env python \
+  results/mars_long_demonstration_20261129/runner/run_case.py \
+  --protocol results/mars_long_demonstration_20261129/protocol/frozen_stage01/protocol.json \
+  --job mars_long_N --preflight-only
+```
+
+After actual physical closure, repeat numeric reductions into new outputs:
+
+```bash
+env -u PYTHONPATH -u LD_LIBRARY_PATH -u LD_PRELOAD \
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  build/tools/bin/micromamba run -p build/gazebo-env python \
+  results/mars_long_demonstration_20261129/evaluation/evaluate.py \
+  --case results/mars_long_demonstration_20261129/campaign/mars_long_N \
+  --output results/reproduce_i114_primary
+
+env -u PYTHONPATH -u LD_LIBRARY_PATH -u LD_PRELOAD \
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  build/tools/bin/micromamba run -p build/gazebo-env python \
+  results/mars_long_demonstration_20261129/verification/verify.py \
+  --case results/mars_long_demonstration_20261129/campaign/mars_long_N \
+  --output results/reproduce_i114_independent
+```
+
+Official geometric distance uses exact nativewaypoint segments with certified
+KD-tree pruning; no fixed4097-sample approximation is used for this longroute.
+Timed/phase-local errors and observed corridor/sectioncoverage are separate.
+Nominalregions and close spatialprojections do not certify loadednativefeatures.
+The legacy initial-axis cross/along summary is not curved/turning acceptance.
+All12 application gates remain, including final2s FULLangular norm≤0.05rad/s.
+Physical termination censors unavailable final windows; completion, validity,
+pathcoverage and acceptance are different report fields.
+
+Use the studyREADME command to attach safely after editor closure. The launch
+records are under `runner/coordinator_launches/1796006898973056927/`; actual
+coordinator exit, childexit, cleanup and campaignseal are required evidence.
+The known-PID external RSS monitor lives outside campaignseal. New simulations
+need a separately registered campaign; the historical attach command does not
+authorize deleting a failed output or silently retrying a physical attempt.
 
 ## I-113: nine native demonstrations on flat, bank and Mars
 

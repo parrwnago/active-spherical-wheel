@@ -9568,6 +9568,428 @@ verification receipt stays beside the named localbundle; videos/raw are not
 silently claimed tracked. All5passing and4limited cases remain visible, native
 defaults unchanged. Finaldatedpresentation/contextrevision44 reflect this story.
 
+### I-114 — 2026-11-29 / authorized long Mars demonstration, proposed
+
+Question: can the unchanged retained baseline demonstrate a much longer,
+visibly broader route through representative native Mars terrain, rather than
+the1.2m local paths in I113? User requests a larger/longer demonstration through
+varied terrain. Exact route/site/yaw/clock remain pending geometry-only review;
+no physical experiment or performance result is asserted yet.
+
+Keep original native LQR/momentum observer/inferred-contact feedforward and
+120ms current-plane geometric incoming-drive preparation, phase−1rad/free
+heading, live belt0.6m/s with original0.3m/s design/templates/gains. Gazebo
+Harmonic/DART/ODE collision is the plant,1ms physics/5ms feedback; exact
+simulated state/encoders remain accepted. No camera, SLAM, terrain-aware online
+planner, solver-truth commands, new estimator or private dynamics predictor.
+
+Inspect actual native MarsYard2021 DEM and original rock/lava geometry before
+selecting one smooth longer route. Bound source/assets before static reductions;
+preserve selection history and explicit geometric stress-screen failures. Aim
+for substantially more travel and multiple terrain transitions; do not claim
+the12cm-radius robot can traverse every feature of the47m yard. Freeze final
+reference/clock, source/inputs, scoring, views and no-retry policy before root
+GO. Retain original12 application checks and final2s fullangularnorm; completion
+is separate. Full route/goal footage and terrain/trajectory/results plots retain
+failures. Baseline I113/I109 evidence remains immutable; no tuning from outcomes.
+
+Initialscope `results/mars_long_demonstration_20261129/protocol/design_scope_stage01.json`.
+Compact/source/iteration evidence will be tracked under dated docs, with large
+videos/rollouts local or in a named shareable bundle. Next: static overview,
+geometry-selected route and spawn/coverage review, then canonicalpreflight.
+
+### I-114 static candidate01 rejected — 2026-11-29 / zero physics
+
+The geometry-only firsttour is11.951m, nominal0.06m/s, requestedphysicalend
+211.685s. Static `fixture/validation_stage02/report.json` binds nativeDEM and
+originalfeatures. Coverage/regularspline/spec roundtrip pass, but spawn is only
+142.048mm from projectedbigrock versus fixed200mmreview floor. Lava geometry
+reaches177.312mm aboveDEM along the route, exceeding the120mm wheel radius;
+this is not the initially expected modest~60mm edge. Corridorfacet slope max
+25.388deg,95th17.673deg, totalDEMrelief273.577mm. All three old moderate
+screens fail and remain failed; no physical trial is justified for this start.
+
+Rootrejects beforephysics and authorizes one geometry-only westward revision
+through broader variedDEM/grades, with modestfeatures only if measured sizing
+supports them. No performance outcomes were read/used, no controller/reference
+math change or newforce sensor. Preserve rejectedcandidate/source/report and
+rootdecision `protocol/root_map_review_stage01.json`; do not replace them with
+revisedroute evidence. A longer tour does not guarantee traversal of every
+native yard obstacle. Finalroute/protocol/physics remain pending.
+
+Reference-check setup history: fixturecontractstage01 has5of6pass, one finite-
+difference velocity check fails at about1.2µm/s under an unnecessarily strict
+absolute2e−7m/s+relative1e−5 tolerance. Existing nativeSplinePath uses40000point
+arc lookup/interpolation, so exactanalytic inverse claims are inappropriate.
+Preserve that failedsource/receipt; correctedcontracts use declared absolute
+1e−5m/s/relative2e−4 FDvelocity tolerance. Reference/controller/v/a commands and
+all12 performance thresholds remain unchanged. Repeatcontracts overlap earlier
+checks and are not a summed/full-repository test count. Actual errors remain
+reported; this is verification of a known numerical approximation, not tuning
+from robot performance. Staticmap reductions follow their source registration.
+
+### I-114 revised-route static setup — 2026-11-29 / still zero physics
+
+Preserve candidate01 snapshots before changing waypoints. Candidate02 moves
+west of the oversized lava through a broad grade/rough-DEM tour; its registered
+source precedes its own map reductions. Six reference contracts pass for that
+revision, with measured FDvelocity discrepancy9.367e−7m/s and FDacceleration
+4.652e−8m/s² under the stated approximate-arc tolerances. Overlapping reruns
+remain one six-contract scope, not twelve tests or full-repository coverage.
+
+Validationstage03 stops on exclusive creation of already-retained
+`mesh_expectations.json` from candidate01. It describes the same unchanged
+nativeDEM/assets. Preserve failedsource/error/partial outputs. Stage04 first
+requires exactmetadata equality and then reuses it, never overwriting; revised
+waypoints, native reference and controller remain unchanged. Staticvalidation
+is still pending here; no simulation or performance outcomes exist.
+
+Wholeprotocol preparation also explicitly treats older registration/source
+bindings as historical data: their original source paths now contain newer
+candidate code, so bind the preserved registered snapshots at their actual
+paths instead. Final current source remains the executable binding. This is a
+prefreeze helper review correction before its execution, not a physical or
+completed protocol failure; no earlier evidence is overwritten.
+
+### I-114 static route approved — 2026-11-29 / stress demonstration, no physics yet
+
+Candidate02 `fixture/validation_stage04` closes. Root views fullmap/routezoom and
+height/grade/feature profiles. Allmandatory coverage/regularcurve/specroundtrip/
+spawnclearance checks pass; minimum projectednativefeature spawnclearance is
+308.951mm (>200mmfloor). Nativeworld waypoints are[-5.4,6.9],[-5.4,4.8],
+[-5.8,2.8],[-6.3,1],[-8,.2],[-9.5,1.4],[-10.6,3]. Natural spline travel
+11.906512941m, cruise0.06m/s,1.5s ramps/start1s; reference stops200.941882347s,
+physical end210.945s afterquantization,42,190expected5ms rows. Initialyaw
+−86.526766deg/shaft−1rad/freeheading; no online terrain-aware planner.
+
+Route spans about5.25×6.71m, with sampled alonggrades−16.799..16.967deg and
+crossgrades−19.859..16.466deg. Corridorfacetmax27.141deg/95th18.521deg and
+relief329.827mm; allthree oldmoderate screens remainFAIL. Rootapproves explicitly
+asstress, not a relaxed pass. Native mediumrock geometry reaches57.562mm above
+DEM over~.152m ofsampledroute above1cm. This is a reasonable sizedfeature to
+attempt against120mmradius, not a steppability/traction guarantee. Plannedroute
+doesnot overlaplava; do not carry rejectedcandidate's lava-crossing label.
+
+Staticdecision `protocol/root_map_review_stage02.json` binds reports/plots/spec/
+sections beforephysics. Currentfixturewriterstopped. Nativephysics/reference/
+controller remain unchanged; source/input/consumerfreeze, focusedcontracts,
+canonicalpreflight, renderersmoke and rootphysicalGO are still required. Media
+will report actual observed corridor/sectioncoverage separately from planned
+sections; neither plannedgeometry nor nearestprojection proves loadedfeature
+contact or uninterrupted traversal. Originalcandidate/setup failures remain.
+
+### I-114 user scope enlarged — 2026-11-29 / superseded unrun12m plan
+
+After viewing the12m route map, user explicitly requests a much longer scenic
+trajectory through many views for a poster-session loop. Preserve accepted
+12m geometry/spec, sixfixturecontracts,15runnercontracts, fiveindependent
+syntheticcontracts and6003-clock reference proof as SUPERSEDED_UNRUN_PLANNING,
+not a failed controller or physical experiment. No wholeprotocol freeze,
+episodepreflight or physics occurred. Do not sum repeated contracts or describe
+the12mroute as a completed demonstration. Earliergeometry/setup failures stay.
+
+Newtarget~50–80m travel across≥20×30m ofnativeyard, nominal0.06m/s (~14–23min
+simulation). Earlier5minute presentation cap doesnot constrain posterloop.
+Proposed scenicregions: southwestplain, westernrockfield/craterflank, NW/north
+plain and northcentral/NEyard. Userwants spatialvariety, not repeatedlaps or
+slowingdown the same smallroute. Initial−1rad/freeheading/caps/gains unchanged.
+
+Rootapproves a source-bound OFFLINE10cmgeometriccostmap/A* todesign a fixed
+reference through those regions, then nativeSpline/waypoints and exactcorridor
+checks. This helper is not an onboardplanner, new sensor or feedbackmapinput.
+Planning assumptions prefer≤12deg/penalize12–20deg/avoid>25deg wherepossible,
+inflate oversized>60mmaboveDEMfeatures by~150–170mm, require≥200mmspawnfeature
+clearance and≤10mmfinalroute sampling. Staticassumptions are not a dynamics,
+traction or continuouscollision certificate. Preservegeometry-only revisions
+and resnapshot testedsource before edits; rootreviews finalroute/source/clocks/
+media beforephysics. FixedA*/spline design mayneed moretravel toreachallviews;
+no physicalperformance tuning or hidden retries. Superseded12m source/checks
+remain in fixture/runner/evaluation supersededplanning snapshots.
+
+Scopeamendment `protocol/design_scope_stage02.json` retains initialscope01.
+Next: larger scenicroute geometry review, not launchof the12m attempt.
+
+### I-114 scenic route proposal — 2026-11-29 / geometry-only76.6m tour
+
+Source/assets/method/criteria bind BEFORE costmap/A* reductions in
+`fixture/scenic_plan_registered_stage01`. Four focused planner contracts pass:
+metric/no-diagonal-corner-cut, triangleheight/clearance, nativefacetplane and
+blockedline simplification. These are geometric tests, not physical traversals
+or a full repository suite. Offline10cm risk map retains nativeDEM/features;
+deterministic8-neighbor A* connects the preregistered scenicregions. Controlled
+geometry-onlyanchor snaps and line simplification feed existing nativeSpline.
+No planner/map/perception is introduced into the robot's command loop.
+
+`fixture/scenic_plan_stage01` closes with rawpolyline80.444m and124-knot native
+splinecandidate76.612217898m, span23.631×34.900m. Nominal0.06m/s/1.5sramps imply
+1278.370298296s motion, proposedphysicalend1289.375s (~21.5minsim/~10.75min2×).
+Minimumspawnfeatureclearance784.227mm; featureclearances capped at1m remain
+lower-bound style reports. Route traverses southwestplain/westrockfield and
+craterflank/NW+northernterrain/NEplain+lavaoverlook/centralfinish. Rootviewedmap
+and provided the user a preview. It meets the requested visualextent, but
+exactdense nativefacet/feature corridor validation is still pending. This is
+not a traversability guarantee or a physical result; no physics has started.
+
+Poster media planning changes are fixed before outcomes: one large actualpose-
+following3D view plus a full-yard2Dmap inset with planned/actualtrails, main2×
+at10fps/0.2s physicalsamples; fixednormalterrainclips at20fps. Fullnativephysical
+landscape context preferred. Camera follows routeorientation smoothly, never
+commands robotheading. If physicaltermination is early, retain the entire
+recording plus explicit5s failure/unvisited-route endcard; unavailable fixed
+windows get3s unavailablecards. No future robotmovement is fabricated and no
+recordedfailure is cut. Finalreference/clocks/windows/source still require
+freeze, smoke/preflight and rootGO after geometry review.
+
+### I-114 scenic smoothing rejected — 2026-11-29 / reference design before physics
+
+Exact dense nativegeometry check of76.6mcandidate01 closes: coverage/corridor/
+spawn/features pass. Sampledcorridor max22.17deg/95th12.41deg/relief~335mm;
+mediumfeature maximum15mm, no lava/bigrock intersections. However, connecting
+independent scenic-anchor A*legs creates short out-and-back spurs near anchors
+2/6. NaturalSpline minradius6.44mm implies referencevelocity direction turning
+up to533.8deg/s; another spur radius8.19mm. This is an artificial reference
+problem, not a robot control outcome. FDacceleration discrepancy0.0007268m/s²
+also exceeds the long-route predeclared0.0006 tolerance; FDvelocity~7.8e−5m/s
+passes. Native40000point arc approximation/reference class is unchanged.
+
+Rootrejects this smoothing BEFOREphysics and retains source/costmap/knots/
+exactreports. Geometry-only revision may move the overlook anchor toward[0,16],
+erase chronological A*backtracking and round globally rather than force
+dead-end exactanchors. Prefer minimumcurve radius≥0.5m, require≥0.25m (~13.75
+deg/s reference-direction rate at0.06m/s); this is not a robotheading command.
+Revalidate exactcorridor after smoothing. Broadviews/nominalspeed/controller/
+FDlimits/performancecriteria remain; no geography growth or physicaltuning.
+
+Media setup history: fullnativeDEM display benchmark01 fails Renderer creation
+because original offscreen framebuffer1280px is smaller than1560px view.
+Preserve failedsource/error; display-only runtimeframebuffer sizing in stage02
+leaves original model/config/physics unchanged. Fullscene firstframe/build
+25.68s, medianframe0.0898s; croppedscene0.0376s. Rootviews the fullgeometry old-
+pose image and selects fullnative scenery. This is an OLDI113 pose/display
+benchmark, explicitly not an I114 rollout or traversal success. Newprimary/
+independent certifiednearestsegment helpers pass four adversarial oracle
+contracts; scope is metricsoftware, not physicalperformance or fullrepo tests.
+
+### I-114 route design changes to native corner stops — 2026-11-29 / zero physics
+
+Preserve scenic planning02/03 static selection failures. Enlarged550mm routing
+buffers force long detours/backtracking; unrestricted or cumulatively repeated
+loop erasure then removes intended scenic visits. Gaussian rounding candidates
+σ=0.6/0.8/1.0m fail region-visit and hard-radius checks. Planning02 loses9–14m
+of regional proximity with radii0.108–0.176m; planning03's NW→north leg grows to
+51.2m and loses a region by~10m, radii0.063–0.087m. No physical outcome exists.
+
+Root chooses the existing native PolylinePath reference: long continuous
+RECORDING with smooth reference stops at corners, then acceleration along the
+next straight leg. Restore170mmfeature/150mmsteep hard buffers and use corridor-
+legal sparse A*waypoints. Speed0.06m/s/start1s/ramp1.5s; every leg must exceed
+90mm so native ramp law is valid. Moving legs have zero curvature; reference
+velocity/acceleration are zero at corners, so the earlier moving-spline radius
+criterion does not apply to a stationary direction change. Robot heading remains
+free and actual body rest/tracking are not guaranteed by reference stops.
+Controller/observer/gains/caps/12 application criteria remain unchanged.
+
+New source-bound proposal is59.165503m,38waypoints/37legs/36interior corners,
+minimum leg500mm, span23.4×34.9m, retaining southwest/west/crater/NW/north/NE
+views. Central return is omitted; finish is NEplain. Proposed reference end
+1042.591719s/physicalend1052.595s (~17.5minsim/~8.77min2×),210,520rows and
+210,519holds. Dense exact corridor/contract acceptance still pending here.
+Independent spatial metrics will use the EXACT waypoint segments, not a sampled
+spline approximation; phase-local tangent is outgoing at a stationary corner
+and last-leg direction at the held goal, bound before physics.
+
+Memory reading audits use2048 old-I113-shaped rows only. Initial cumulative
+envelope11.126GB overcounts mutually exclusive phases; refined actual source-
+order envelope is9.540GB at257,876rows (5.222GB structural peak plus declared
+30%margin/2.5GiB runtime/64MiB compression). At the current210,520row proposal
+it projects8.293GB versus last11.503GB available. Root retains unchanged native
+recording code; no journal/storage/physics change is implemented. Recheck final
+rowcount/availableRAM and log only known-process RSS externally; no heavyGL
+rendering during physics. Both reading sources/reports and assumptions are
+bound in `protocol/root_resource_review_stage01.json`, not extra simulations.
+
+### I-114 final poster route static approval — 2026-11-29 / no physics yet
+
+`fixture/polyline_validation_stage01` closes and root views the broadroute map
+and terrainprofile. All9 mandatory geometry/reference checks pass. Finalnative
+Polyline route is59.165503m over23.4×34.9m,38waypoints/37straightmoving legs/
+36zero-v/a interiorreferencecorners, minimumleg0.5m. Native0.06m/s cruise,
+1.5s ramps/start1s; plannedstop1042.591719s/physicalend1052.595s. Initialyaw
+60.255119deg/shaft−1rad/freeheading. Expected210,520rows/210,519held5ms inputs/
+1,052,595controlled1mssteps, with setup/groundsolves separate.
+
+11,858densecenter/308,308corridor samples have maximumchord4.9984mm. Nativefacet
+slope max22.1716deg/95th12.6083deg; corridorDEMrelief332.111mm. Minimumspawn
+featureXYclearance784mm; mediumfeaturemax18.731mm in sampledCORRIDOR, no lava/
+bigrock aboveDEM overlap. This is not a deliberate boulder/lavaclimbing test or
+proof of actualfeatureloading. ALLoldmoderatescreens remainFAIL descriptively;
+explicitstress label, no threshold relaxation. Six finalreferencecontracts pass
+including byteexactnativePolyline parity.185FDprobes have maxvelocity2.372e−10
+m/s/maxacceleration3.664e−10m/s². Repeated earlier scopes are not added.
+
+Rootstaticdecision `protocol/root_map_review_stage04.json` binds exact reports/
+spec/sections/plots beforephysics. This replaces neither the rejected/superseded
+source nor their results. It is STATICapproval, not simulationGO. Native
+controller/observer/gains/caps remain unchanged; updated runner/consumer
+registrations, composeddisplay-only smoke, canonicalpreflight and rootphysical
+GO are next. Framebuffer/metric/memory reading checks are not physical tests.
+
+### I-114 consumers and display reviewed — 2026-11-29 / ready to freeze
+
+Four final consumer registrations close before physics. Independent native
+Polyline proof covers40,114clocks: XY/tangents byteexact, velocity≤2.78e−17m/s,
+acceleration≤3.99e−17m/s², phase≤2.22e−16 versus the accepted fixture. Five
+independentreference contracts, four certifiednearestsegment adversarial
+contracts and four currentmedia contracts pass in distinct scopes; repeated
+earlier executions overlap and are not added/fullrepo coverage. Exact waypoint
+segments replace the superseded sampled-spline metricgeometry without changing
+any of the12 application thresholds or the chosen controller.
+
+Rootviews `publication/composed_smoke_stage01/poster_layout_old_pose.png`:
+large fullnative3D landscape/robot, north-upwholeyard inset and readable HUD.
+Redbanner explicitly states OLDI113pose/NOI114RESULT; huge diagnostic offsets
+are composition only. Rootdisplayreview binds it separately before physicalGO.
+Fiveproducts are fixed: complete2×/10fps/.2s tour, three20s normal20fps windows
+240–260/480–500/920–940s and final10s normal20fps. Staticlandmarks control camera
+view only, keeping craters/ridges behind the actual robot with2s smoothing/
+15deg/s cap; free robotyaw remains unchanged. Earlyend/unavailablewindow cards
+follow the prespecified policy. Planned36 referencecornerstops do not establish
+actualrobot rest. Allmedia writersstop and no GL rendering runs during physics.
+
+Finalrunner15contracts pass canonical with preserved source/input bytes; these
+overlap the earlier15 superseded12m tests, not30tests. Currentresourceestimate
+8.293GB versus11.660GB available leaves3.367GB headroom; original recorder and
+its three nestedcommand/truth/heldstep ASTs remain unchanged. No journal is
+implemented. Wholefreeze andone canonical jobpreflight are next; no physical
+launch/result is asserted here. Userowneduntrackedfirmware is untouched.
+
+### I-114 prephysics closure and launch — 2026-11-29 / one continuous attempt
+
+Wholeprotocol `protocol/frozen_stage01/protocol.json` SHA
+`a9f19c3bc3ab4577d26ef6c51c3ce7f8ba280f4e45ddf126184d809d6b3cc729`
+closes with192source-file/233input bindings, exact final source snapshot and
+fourconsumer registrations. Counts are filebindings, not coverage/test totals;
+older rejected/superseded sources are historical data at preserved paths.
+One canonical preflight exits0/empty stderr. Root independently rehashes every
+binding; finalcaps/params/route/start match staticapproval. Current scoped tests
+are fixture6, runner15, independentreference5, exactKD4 and media5; repeated
+earlier stages overlap and are not added or called the fullrepository suite.
+No newphysical paritylead; the6501-row reference reconstruction is software
+evidence only. The earlier I109/I113 physicalall50 reproduction remains intact.
+
+RootGO `protocol/root_go_stage01.json` SHA
+`93bc438212c4073b610ab27c5d23743af636a193d6441a43d24a5990e17704cd`
+releases one mars_long_N to the durable serial launcher. MonitorPID486033;
+launchrecords `runner/coordinator_launches/1796006898973056927/` are outside
+campaignseal. Source/consumerwriters stopped, no heavyGL duringphysics.
+Fixedhorizon1052.595s/210,520rows/210,519holds/1,052,595controlled1mssteps are
+planned, not yet achieved; setupsolves are separate. Nativecontroller/observer/
+gain/default/limits remain unchanged. Actualcompletion/performance/media are
+pending. Preserve any scientificfailure or setup/interruption; no automatic
+retry, overwrite, reference reanchor or outcome-based tuning.
+
+### I-114 physical episode closed — 2026-11-29 / one full continuous tour
+
+The sole authorized mars_long_N reaches1052.5949999997654s/210,520rows without
+physicalfailure; actualchild and coordinator exits0, cleanup and campaignseal
+close. Frozen closureaudit exits0/PASS: original50precision fields,210,519actual
+5ms heldcommands and1,052,595controlled1mssteps, nativecommand/previousinput/
+truthclock/one-observer/zeroheading ledgers, originaldesign0.3/live0.6/cache and
+all192source/233input bindings remain valid/unchanged.655sealed/bound files
+verify. Step counts follow heldledgers and the frozen5×1ms implementation;
+there is no full1ms force trace and setupsolves are separate. No second physical
+attempt or controller/source/default change occurred.
+
+CanonicalPython3.12.16/NumPy1.26.4/MuJoCo3.16.0, Gazebo8.10.0/physics7.5.0/
+DART6.19.5. Read-only known-PID monitor closes after observedchild0 with58samples,
+sampled peakRSS7.330GB/minavailable4.581GB/swap0. The monitor's own OSexit was
+not supervised, so its published report is not a claimed logger exitcode.
+Actual physical/coordinator exits ARE recorded. No GL ran duringphysics.
+Evidence `runner/closure_audit_stage01/report.json` and closedprocess receipts;
+completion is not yet a statement that all application gates pass.
+
+### I-114 analyzed — 2026-11-29 / broad coverage and goal settling, harsh transients
+
+Primary/independent integrity pass;222selected scalars/24signal arrays agree
+(maxscalar1.42e−14/maxseries1.78e−15). Allfive plannedregions have recorded
+near-end samples.5cm arc-bin coverage within15cm is100/100/99.63/99.66/100%,
+whole99.8569%. This is descriptive nearest-segment spatialcoverage, not a proof
+of uninterrupted/trulyloaded rock/lava contacts. Full actualtrail/clock remain.
+
+The episode passes7/12 fixed checks. MovinggeometricRMS34.080mm andtimedRMS
+47.501mm pass. Final2s goalmax0.158824mm, XYspeedmax0.050236mm/s, absolutebody
+tilt4.044deg, nativeuperrormax0.000779deg and FULLangularmax0.011732rad/s
+(0.672deg/s) meet the establishedarrival/balance/rotation tolerance. This is
+not exactly zero spin. Physicalcompletion/no fall and both finalchecks pass.
+
+Five failures remain: spatialpeak405.338mm (limit150), fulltimedpeak416.871mm
+(250), nativeup-targetpeak15.377deg (10), XYspeedpeak1.174872m/s (0.5),50ms3D
+accelerationpeak17.738662m/s² (8). Absolutebodytiltpeak21.219deg staysbelow25;
+nativeupRMS1.026deg staysbelow3. Burst peaks around607.63–607.80s; theplanned
+NWregioncorner is607.665s, timederrorpeak608.295s andspatialpeak617.800s. These
+are timing associations, not proof that the corner, belt, observer or terrain
+uniquely causes the event. No tuning/fix is claimed from this single run.
+
+Root retains allfive frozenvideos and authorizes an additional POSTHOCnormal
+600–630s diagnosticclip toshow the worsttransient/departure honestly. It is
+selected after outcomes, separately source/plan-bound before its ownreading;
+not a predeclared favorable comparison, newphysics or modifiedmetric/gate.
+Keep frozen192/233 untouched. Allactualmotion and failures stay in mainmovie;
+fiveoriginalproducts are unchanged. Evidence `evaluation/completed_stage01`,
+`verification/completed_stage01`, `verification/comparison_stage01` andsection
+coverage. Fullnativeposter movie/normalclips/PDF are now rendering.
+
+### I-114 media closed — 2026-11-29 / poster delivery, unchanged baseline
+
+All six MP4 products close with observed process exit0 and full decode. The
+main film contains5264 recorded-pose frames plus50 endcard frames:531.4s at2×
+(8min51.4s), showing the full1052.595s episode. Four fixed normal-speed clips
+and the separately registered posthoc600–630s diagnostic accompany it. The
+7319 encoded frames across overlapping products are media QA, not additional
+experiments or independent physical states. All five original products and
+their preregistered windows remain unchanged.
+
+Root directly reviews actual encoded start/midroute/worst-departure/terminal/
+endcard frames, all four fixed clips and posthoc burst/departure frames. Robot,
+native scenery, map inset and failure labels are readable. The entire recorded
+motion remains; no physical rerun, smoothing of robot motion or continuation
+is used. Full-native geometry is display-only, and recorded Gazebo poses drive
+the visualization without display dynamics.
+
+The final three-page PDF02 qualifies wording only:7/12 rather than a bare false,
+explicit offline costmap/A* reference design and a complete-run plot heading.
+Numbers, axes, gates and PDF01 remain unchanged/preserved. Root reviews actual
+PDF02 rasters; page3 is pixel-identical to reviewed PDF01. Later PDF/read/QA,
+encoded-frame extraction and posthoc wrappers are recorded outside the frozen
+192-source physical protocol, with their own source/runtime/registration.
+Final publication QA/manifest, root visual receipt, compact/exact-source/raw
+archives and a portable media ZIP close the delivery; completion is separate
+from the five failed peak criteria. Retain native control and the broad-tour
+demonstration, with no claim of a controller improvement or general robustness.
+
+Preservation setup first stops during prevalidation, before any compact/archive
+output: the final manifest also binds actual-exit audit receipts outside the
+study BASE, while the prepared resolver allowed only inside-BASE files. Exact
+failed helpers, error and correction are preserved. The later resolver admits
+only verified repository-relative audit files; video/PDF payloads must still
+reside inside BASE. Corrected preservation passes validation without changes to
+the experiment, physical source, scoring, media or outside-reading evidence.
+
+Corrected curation closes with396 compact files/17,056,564 bytes,452 verified
+source/metadata archive members (1,187,844 bytes, SHA256
+`31473a95bea106ee0d8df7bd7dae5175cca4a0a132992cc8b256364a03422075`),
+and3,628 verified raw members (869,962,496 bytes, SHA256
+`85fbbd78cda4f340e62bbfce4d18f09f1e54936e14f82e4ac00550888019cd62`).
+All original study and bound input bytes remain unchanged;53 later reading/QA
+files are explicitly preserved outside the physical preregistration. These are
+archive inventories, not tests. Dense raw/video files stay local, with the
+named portable presentation ZIP for sharing and the compact evidence in Git.
+
+Evidence: `results/mars_long_demonstration_20261129/publication/` final_manifest,
+qa_stage01 and root_review_stage01; late source/read registrations under
+`results/mars_long_demonstration_reading_20261129/`; tracked study index
+[I-114 route, results and media](docs/iterations/2026-11-29/mars-long-demonstration/README.md).
+
 ## Evidence preservation and reproduction
 
 Compact report/plot/test snapshots live outside ignored `results/`. The dated

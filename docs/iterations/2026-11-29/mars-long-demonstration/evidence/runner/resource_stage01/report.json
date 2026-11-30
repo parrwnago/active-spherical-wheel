@@ -1,0 +1,789 @@
+{
+  "allocator_margin_bytes": 1948134751.778906,
+  "allocator_margin_fraction": 0.3,
+  "assumed_gazebo_mujoco_terrain_library_runtime_reserve_bytes": 2684354560.0,
+  "available_at_assessment_bytes": 11648008192,
+  "conservative_structural_peak_bytes": 6493782505.9296875,
+  "conservative_total_peak_estimate_bytes": 11126271817.708593,
+  "decision": "Keep original instrumentation if final projected peak leaves adequate measured host headroom; otherwise record a separate source change before freeze.",
+  "estimate_fits_current_available": true,
+  "estimated_live_object_bytes_per_row": 18939.802734375,
+  "headroom_to_current_available_bytes": 521736374.29140663,
+  "host_memory_after": {
+    "MemAvailable_bytes": 11494309888,
+    "MemTotal_bytes": 16625352704,
+    "SwapFree_bytes": 4294967296,
+    "SwapTotal_bytes": 4294967296
+  },
+  "host_memory_before": {
+    "MemAvailable_bytes": 11648008192,
+    "MemTotal_bytes": 16625352704,
+    "SwapFree_bytes": 4294967296,
+    "SwapTotal_bytes": 4294967296
+  },
+  "iteration": "I-114",
+  "limitations": [
+    "Python allocator fragmentation and future host load are not measured by this model.",
+    "The 2.5 GiB runtime reserve is an explicit assumption, not measured plant RSS.",
+    "Array/scalar representation approximates native object types conservatively; no simulator was constructed.",
+    "No prefix checkpoint is implemented by this estimate. Existing progress lines survive, dense data closes after the episode.",
+    "Final planned row count must be substituted and available memory checked before launch."
+  ],
+  "max_rss_this_bounded_assessment_process_bytes": 179224576,
+  "numpy": "1.26.4",
+  "projected_held_raw_bytes": 14441000.0,
+  "projected_live_object_bytes": 4884120569.9296875,
+  "projected_precision_raw_bytes": 628701688.0,
+  "projected_rollout_raw_bytes": 337817560.0,
+  "projected_rows": 257876,
+  "python": "3.12.16",
+  "raw_bytes_per_row": {
+    "held_inputs": 56.0,
+    "precision": 2438.0,
+    "rollout": 1310.0
+  },
+  "sample_deep_bytes": {
+    "held_input_rows": 804439,
+    "native_command_rows": 18388292,
+    "rollout_lists": 17824359,
+    "truth_rows": 1771626
+  },
+  "sample_rows": 2048,
+  "sample_tracemalloc_increment_bytes": 38588028,
+  "sample_tracemalloc_peak_increment_bytes": 38592477,
+  "schema": {
+    "held_inputs": {
+      "actual_applied": {
+        "dtype": "float64",
+        "row_shape": [
+          5
+        ]
+      },
+      "end_time_s": {
+        "dtype": "float64",
+        "row_shape": []
+      },
+      "start_time_s": {
+        "dtype": "float64",
+        "row_shape": []
+      }
+    },
+    "precision": {
+      "command_held_after_row": {
+        "dtype": "bool",
+        "row_shape": []
+      },
+      "declared_output_boundary_verified": {
+        "dtype": "bool",
+        "row_shape": []
+      },
+      "exact_allocation_drive_reference": {
+        "dtype": "float64",
+        "row_shape": [
+          5
+        ]
+      },
+      "exact_applied": {
+        "dtype": "float64",
+        "row_shape": [
+          5
+        ]
+      },
+      "exact_clipping_command_delta": {
+        "dtype": "float64",
+        "row_shape": [
+          5
+        ]
+      },
+      "exact_drive_fade": {
+        "dtype": "float64",
+        "row_shape": []
+      },
+      "exact_effective_phase_rad": {
+        "dtype": "float64",
+        "row_shape": []
+      },
+      "exact_equilibrium_command": {
+        "dtype": "float64",
+        "row_shape": [
+          5
+        ]
+      },
+      "exact_error": {
+        "dtype": "float64",
+        "row_shape": [
+          18
+        ]
+      },
+      "exact_estimated_contact_point_m": {
+        "dtype": "float64",
+        "row_shape": [
+          3
+        ]
+      },
+      "exact_estimated_normal": {
+        "dtype": "float64",
+        "row_shape": [
+          3
+        ]
+      },
+      "exact_estimated_support_loads_N": {
+        "dtype": "float64",
+        "row_shape": [
+          4
+        ]
+      },
+      "exact_fade_command_delta": {
+        "dtype": "float64",
+        "row_shape": [
+          5
+        ]
+      },
+      "exact_feedback_gain": {
+        "dtype": "float64",
+        "row_shape": [
+          5,
+          18
+        ]
+      },
+      "exact_feedback_reference_qvel": {
+        "dtype": "float64",
+        "row_shape": [
+          9
+        ]
+      },
+      "exact_feedback_reference_xy": {
+        "dtype": "float64",
+        "row_shape": [
+          2
+        ]
+      },
+      "exact_heading_command": {
+        "dtype": "float64",
+        "row_shape": [
+          5
+        ]
+      },
+      "exact_heading_error_rad": {
+        "dtype": "float64",
+        "row_shape": []
+      },
+      "exact_heading_reference_rad": {
+        "dtype": "float64",
+        "row_shape": []
+      },
+      "exact_input_bounds": {
+        "dtype": "float64",
+        "row_shape": [
+          5
+        ]
+      },
+      "exact_lqr_command": {
+        "dtype": "float64",
+        "row_shape": [
+          5
+        ]
+      },
+      "exact_nominal_joints_before": {
+        "dtype": "float64",
+        "row_shape": [
+          3
+        ]
+      },
+      "exact_observer_generalized": {
+        "dtype": "float64",
+        "row_shape": [
+          9
+        ]
+      },
+      "exact_observer_interval_mean": {
+        "dtype": "float64",
+        "row_shape": [
+          9
+        ]
+      },
+      "exact_observer_wrench": {
+        "dtype": "float64",
+        "row_shape": [
+          6
+        ]
+      },
+      "exact_previous_applied": {
+        "dtype": "float64",
+        "row_shape": [
+          5
+        ]
+      },
+      "exact_qpos": {
+        "dtype": "float64",
+        "row_shape": [
+          10
+        ]
+      },
+      "exact_qvel": {
+        "dtype": "float64",
+        "row_shape": [
+          9
+        ]
+      },
+      "exact_reference_acceleration_m_s2": {
+        "dtype": "float64",
+        "row_shape": [
+          2
+        ]
+      },
+      "exact_reference_qpos": {
+        "dtype": "float64",
+        "row_shape": [
+          10
+        ]
+      },
+      "exact_reference_quat": {
+        "dtype": "float64",
+        "row_shape": [
+          4
+        ]
+      },
+      "exact_reference_qvel": {
+        "dtype": "float64",
+        "row_shape": [
+          9
+        ]
+      },
+      "exact_reference_velocity_m_s": {
+        "dtype": "float64",
+        "row_shape": [
+          2
+        ]
+      },
+      "exact_reference_xy": {
+        "dtype": "float64",
+        "row_shape": [
+          2
+        ]
+      },
+      "exact_requested": {
+        "dtype": "float64",
+        "row_shape": [
+          5
+        ]
+      },
+      "exact_rolling_feedforward": {
+        "dtype": "float64",
+        "row_shape": [
+          5
+        ]
+      },
+      "exact_support_command": {
+        "dtype": "float64",
+        "row_shape": [
+          5
+        ]
+      },
+      "exact_sync_weights": {
+        "dtype": "float64",
+        "row_shape": [
+          5
+        ]
+      },
+      "exact_transition_command_delta": {
+        "dtype": "float64",
+        "row_shape": [
+          5
+        ]
+      },
+      "mirror_previous_applied_matches_physical": {
+        "dtype": "bool",
+        "row_shape": []
+      },
+      "native_feedback_boundary_verified": {
+        "dtype": "bool",
+        "row_shape": []
+      },
+      "native_observer_update_count": {
+        "dtype": "int64",
+        "row_shape": []
+      },
+      "no_truth_or_terrain_read_during_command": {
+        "dtype": "bool",
+        "row_shape": []
+      },
+      "original_native_output_policy_unchanged": {
+        "dtype": "bool",
+        "row_shape": []
+      },
+      "time_s": {
+        "dtype": "float64",
+        "row_shape": []
+      },
+      "truth_equivalent_point_m": {
+        "dtype": "float64",
+        "row_shape": [
+          3
+        ]
+      },
+      "truth_patch_contact_counts": {
+        "dtype": "int64",
+        "row_shape": [
+          4
+        ]
+      },
+      "truth_patch_loads_N": {
+        "dtype": "float64",
+        "row_shape": [
+          4
+        ]
+      },
+      "truth_patch_points_m": {
+        "dtype": "float64",
+        "row_shape": [
+          4,
+          3
+        ]
+      },
+      "truth_time_s": {
+        "dtype": "float64",
+        "row_shape": []
+      }
+    },
+    "rollout": {
+      "actuator_saturated": {
+        "dtype": "bool",
+        "row_shape": [
+          5
+        ]
+      },
+      "allocation_acceleration_limits": {
+        "dtype": "float32",
+        "row_shape": [
+          5
+        ]
+      },
+      "allocation_accepted_velocity_m_s": {
+        "dtype": "float32",
+        "row_shape": [
+          2
+        ]
+      },
+      "allocation_accepted_velocity_valid": {
+        "dtype": "bool",
+        "row_shape": []
+      },
+      "allocation_active_bounds": {
+        "dtype": "bool",
+        "row_shape": [
+          5
+        ]
+      },
+      "allocation_authority_m_s": {
+        "dtype": "float32",
+        "row_shape": []
+      },
+      "allocation_change_weight_m_s": {
+        "dtype": "float32",
+        "row_shape": []
+      },
+      "allocation_drive_reference": {
+        "dtype": "float32",
+        "row_shape": [
+          5
+        ]
+      },
+      "allocation_effort_blend": {
+        "dtype": "float32",
+        "row_shape": []
+      },
+      "allocation_effort_weight_m_s": {
+        "dtype": "float32",
+        "row_shape": []
+      },
+      "allocation_modal_effort_m_s": {
+        "dtype": "float32",
+        "row_shape": [
+          2
+        ]
+      },
+      "allocation_reference_residual_rms_m_s": {
+        "dtype": "float32",
+        "row_shape": []
+      },
+      "allocation_requested_velocity_m_s": {
+        "dtype": "float32",
+        "row_shape": [
+          2
+        ]
+      },
+      "allocation_residual_rms_m_s": {
+        "dtype": "float32",
+        "row_shape": []
+      },
+      "allocation_speed_limits": {
+        "dtype": "float32",
+        "row_shape": [
+          5
+        ]
+      },
+      "allocation_velocity_error_m_s": {
+        "dtype": "float32",
+        "row_shape": [
+          2
+        ]
+      },
+      "allocation_velocity_response": {
+        "dtype": "float32",
+        "row_shape": [
+          2,
+          2
+        ]
+      },
+      "attitude_error_rad": {
+        "dtype": "float32",
+        "row_shape": []
+      },
+      "clipping_command_delta": {
+        "dtype": "float32",
+        "row_shape": [
+          5
+        ]
+      },
+      "command": {
+        "dtype": "float32",
+        "row_shape": [
+          5
+        ]
+      },
+      "contact_force_N": {
+        "dtype": "float32",
+        "row_shape": [
+          3
+        ]
+      },
+      "contact_moment_Nm": {
+        "dtype": "float32",
+        "row_shape": [
+          3
+        ]
+      },
+      "contact_point_m": {
+        "dtype": "float32",
+        "row_shape": [
+          3
+        ]
+      },
+      "contact_velocity_residual_m_s": {
+        "dtype": "float32",
+        "row_shape": [
+          3
+        ]
+      },
+      "contact_velocity_residual_max_m_s": {
+        "dtype": "float32",
+        "row_shape": []
+      },
+      "contact_velocity_residual_rms_m_s": {
+        "dtype": "float32",
+        "row_shape": []
+      },
+      "drive_fade": {
+        "dtype": "float32",
+        "row_shape": []
+      },
+      "effective_phase_rad": {
+        "dtype": "float32",
+        "row_shape": []
+      },
+      "equilibrium_command": {
+        "dtype": "float32",
+        "row_shape": [
+          5
+        ]
+      },
+      "estimated_contact_point_m": {
+        "dtype": "float32",
+        "row_shape": [
+          3
+        ]
+      },
+      "estimated_contact_points_m": {
+        "dtype": "float32",
+        "row_shape": [
+          4,
+          3
+        ]
+      },
+      "estimated_friction": {
+        "dtype": "float32",
+        "row_shape": []
+      },
+      "estimated_normal": {
+        "dtype": "float32",
+        "row_shape": [
+          3
+        ]
+      },
+      "estimated_support_loads_N": {
+        "dtype": "float32",
+        "row_shape": [
+          4
+        ]
+      },
+      "fade_command_delta": {
+        "dtype": "float32",
+        "row_shape": [
+          5
+        ]
+      },
+      "feedback_gain": {
+        "dtype": "float32",
+        "row_shape": [
+          5,
+          18
+        ]
+      },
+      "feedback_reference_qvel": {
+        "dtype": "float32",
+        "row_shape": [
+          9
+        ]
+      },
+      "feedback_reference_xy": {
+        "dtype": "float32",
+        "row_shape": [
+          2
+        ]
+      },
+      "fork_load_N": {
+        "dtype": "float32",
+        "row_shape": []
+      },
+      "ground_friction": {
+        "dtype": "float32",
+        "row_shape": []
+      },
+      "ground_height_m": {
+        "dtype": "float32",
+        "row_shape": []
+      },
+      "ground_normal": {
+        "dtype": "float32",
+        "row_shape": [
+          3
+        ]
+      },
+      "heading_command": {
+        "dtype": "float32",
+        "row_shape": [
+          5
+        ]
+      },
+      "heading_rad": {
+        "dtype": "float32",
+        "row_shape": []
+      },
+      "input": {
+        "dtype": "float32",
+        "row_shape": [
+          5
+        ]
+      },
+      "input_bounds": {
+        "dtype": "float32",
+        "row_shape": [
+          5
+        ]
+      },
+      "kinematic_inconsistency": {
+        "dtype": "bool",
+        "row_shape": []
+      },
+      "lqr_command": {
+        "dtype": "float32",
+        "row_shape": [
+          5
+        ]
+      },
+      "measured_body_velocity_m_s": {
+        "dtype": "float32",
+        "row_shape": [
+          3
+        ]
+      },
+      "normal_force_N": {
+        "dtype": "float32",
+        "row_shape": []
+      },
+      "observer_force_N": {
+        "dtype": "float32",
+        "row_shape": [
+          3
+        ]
+      },
+      "observer_moment_Nm": {
+        "dtype": "float32",
+        "row_shape": [
+          3
+        ]
+      },
+      "predicted_body_velocity_m_s": {
+        "dtype": "float32",
+        "row_shape": [
+          3
+        ]
+      },
+      "previous_actuator_saturated": {
+        "dtype": "bool",
+        "row_shape": [
+          5
+        ]
+      },
+      "previous_applied_input": {
+        "dtype": "float32",
+        "row_shape": [
+          5
+        ]
+      },
+      "push_N": {
+        "dtype": "float32",
+        "row_shape": [
+          3
+        ]
+      },
+      "qpos": {
+        "dtype": "float32",
+        "row_shape": [
+          10
+        ]
+      },
+      "qvel": {
+        "dtype": "float32",
+        "row_shape": [
+          9
+        ]
+      },
+      "reference_acceleration_m_s2": {
+        "dtype": "float32",
+        "row_shape": [
+          2
+        ]
+      },
+      "reference_balance_metric_rad": {
+        "dtype": "float32",
+        "row_shape": []
+      },
+      "reference_catchup_velocity_m_s": {
+        "dtype": "float32",
+        "row_shape": [
+          2
+        ]
+      },
+      "reference_position_error_relaxed_m": {
+        "dtype": "float32",
+        "row_shape": [
+          2
+        ]
+      },
+      "reference_quat": {
+        "dtype": "float32",
+        "row_shape": [
+          4
+        ]
+      },
+      "reference_qvel": {
+        "dtype": "float32",
+        "row_shape": [
+          9
+        ]
+      },
+      "reference_travel_priority": {
+        "dtype": "float32",
+        "row_shape": []
+      },
+      "reference_velocity_m_s": {
+        "dtype": "float32",
+        "row_shape": [
+          2
+        ]
+      },
+      "reference_xy": {
+        "dtype": "float32",
+        "row_shape": [
+          2
+        ]
+      },
+      "rolling_feedforward": {
+        "dtype": "float32",
+        "row_shape": [
+          5
+        ]
+      },
+      "slip_speed_m_s": {
+        "dtype": "float32",
+        "row_shape": []
+      },
+      "support_command": {
+        "dtype": "float32",
+        "row_shape": [
+          5
+        ]
+      },
+      "support_direction": {
+        "dtype": "float32",
+        "row_shape": [
+          3
+        ]
+      },
+      "support_loads_N": {
+        "dtype": "float32",
+        "row_shape": [
+          4
+        ]
+      },
+      "support_torque": {
+        "dtype": "float32",
+        "row_shape": [
+          3
+        ]
+      },
+      "sync_weights": {
+        "dtype": "float32",
+        "row_shape": [
+          5
+        ]
+      },
+      "tangential_force_N": {
+        "dtype": "float32",
+        "row_shape": []
+      },
+      "tilt_rad": {
+        "dtype": "float32",
+        "row_shape": []
+      },
+      "time_s": {
+        "dtype": "float32",
+        "row_shape": []
+      },
+      "tracking_velocity_error_m_s": {
+        "dtype": "float32",
+        "row_shape": [
+          2
+        ]
+      },
+      "transition_command_delta": {
+        "dtype": "float32",
+        "row_shape": [
+          5
+        ]
+      },
+      "utilization": {
+        "dtype": "float32",
+        "row_shape": []
+      },
+      "velocity_consistency_valid": {
+        "dtype": "bool",
+        "row_shape": []
+      }
+    }
+  },
+  "scope": "Software memory estimate only; no new physics or full-size allocation.",
+  "source_inputs_unchanged": true
+}

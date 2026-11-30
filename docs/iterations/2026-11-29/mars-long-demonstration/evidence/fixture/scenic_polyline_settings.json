@@ -1,0 +1,77 @@
+{
+  "iteration": "I-114",
+  "scope": "Poster-session long scenic tour supersedes accepted but UNRUN12m route by user request, not performance failure. Offline geometry-only route design; no online planner/sensor/controller change.",
+  "anchors_world_xy_m": [
+    [
+      -18.0,
+      -14.0
+    ],
+    [
+      -19.0,
+      -6.0
+    ],
+    [
+      -18.0,
+      4.0
+    ],
+    [
+      -17.0,
+      16.0
+    ],
+    [
+      -7.0,
+      18.0
+    ],
+    [
+      3.0,
+      18.0
+    ]
+  ],
+  "anchor_labels": [
+    "southern plain start",
+    "western rock-field views",
+    "western crater flank",
+    "northwestern ridge views",
+    "northern plain",
+    "northeastern plain views"
+  ],
+  "grid_bounds_xy_m": [
+    -22.0,
+    7.0,
+    -17.0,
+    22.0
+  ],
+  "grid_cell_m": 0.1,
+  "sphere_radius_m": 0.12,
+  "feature_extra_margin_m": 0.05,
+  "steep_terrain_inflation_m": 0.15,
+  "dem_edge_margin_m": 0.5,
+  "hard_facet_slope_deg": 25.0,
+  "preferred_facet_slope_deg": 12.0,
+  "hard_feature_above_dem_m": 0.06,
+  "spawn_any_feature_xy_clearance_m": 0.2,
+  "anchor_snap_radius_m": 0.75,
+  "cost": {
+    "base": 1.0,
+    "slope_squared_weight": 0.02,
+    "above_preferred_slope_squared_weight": 0.5,
+    "feature_height_squared_weight": 2.0,
+    "feature_height_scale_m": 0.03,
+    "roughness_squared_weight": 0.5,
+    "roughness_scale_m": 0.04
+  },
+  "simplify_max_deviation_m": 0.2,
+  "simplify_line_sampling_m": 0.04,
+  "route_validation_spacing_m": 0.005,
+  "corridor_radius_m": 0.15,
+  "corridor_circumference_count": 25,
+  "nominal_speed_m_s": 0.06,
+  "start_s": 1.0,
+  "ramp_s": 1.5,
+  "goal_hold_s": 10.0,
+  "control_dt_s": 0.005,
+  "qualification": "Approximate conservative offline costmap plus deterministic8-neighbor A* between geometry-selected scenic anchors. Feature triangle vertex/edge/centroid samples bound planning occupancy heuristically, then selected spline gets exact native-plane and vertical triangle intersection checks at dense samples. Not a continuous collision, traction, control-authority or traversal certificate. Geometry-only route/anchor corrections are preserved before any physics. No dynamic outcomes used.",
+  "scenic_anchor_region_radius_m": 2.0,
+  "selection_revision": "ROOTCHOSEN nativePolyline genuinezero-v/a cornerstops after allSpline/globalrounding geometrycandidates failed. RetainSW\u2192westfield\u2192westerncrater\u2192NW\u2192north\u2192NEfinish. Minimalfootbuffers, existinggeometriccost/A*, corridor-legalRDP only; no artificialnonzero-speed curvature or global loop-erasure.",
+  "reference_kind": "native_polyline"
+}

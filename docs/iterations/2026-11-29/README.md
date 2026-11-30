@@ -4,7 +4,34 @@
 inputs are tracked, which dense archives are local, and how to repeat numeric
 checks or launch a new comparison without overwriting prior evidence.
 
-**Latest I-113: nine native demonstrations, with five full acceptance passes.**
+**Latest I-114: a complete long Mars tour, with honest transient limits.**
+[Broad route, results and poster media](mars-long-demonstration/README.md).
+The user requests a poster-session loop through many views and supersedes an
+unrun12m local route. Final fixedreference is59.1655m over23.4×34.9m of native
+Mars terrain: southwestplain, westernrockfield/craterflank, NW/northernterrain
+and NEplain finish. Existing native PolylinePath has37straightmovinglegs and
+36zero-v/a referencecorners,0.06m/s cruise,1052.595s horizon. The single
+continuous simulation completes without a fall and reaches allfive regionends.
+Final2s goal0.159mm/XYspeed0.0502mm/s/fullangular0.672deg/s pass the established
+settling checks. Whole5cm spatial-bin coverage within15cm is99.86%.
+
+Seven of twelve checks pass. Spatial/timedRMS34.08/47.50mm pass, but sharp
+transients fail peakspatial405mm/timed417mm, up-target15.38deg, XYspeed1.175m/s
+and50ms3Dacceleration17.74m/s² limits. A600–630s posthoc normal-speed clip is
+selected toshow the worstburst honestly; it remains in the fullposter movie.
+The final full2×video is8min51s, accompanied by five normal-speed clips and a
+three-page route/results PDF. All footage uses recorded Gazebo poses.
+Timing near the607.665s NWcorner does not isolate a unique cause. Present
+completion/recovery and limitations together, with no controller-fix claim.
+
+Keep original LQR/observer/contactFF/120ms local geometric preparation. An
+offline geometric costmap/A* selected the route; it is not an online robot
+planner or new terrain sensor. Fullnative3D scenery/map inset and fixednormal
+clips support the poster; longerloop is not constrained by the earlier5minute
+talk. Retain rejected reference geometries/setup errors, separate planned from
+observed regioncoverage and fullrotation settling, and disclose AI assistance.
+
+**Prior I-113: nine native demonstrations, with five full acceptance passes.**
 [Straight/S/eight videos on flat, bank and Mars, plots and PDF](baseline-demonstration-suite/README.md).
 All nine planned Gazebo/DART episodes complete without falls or retries. The
 bank passes all12 criteria on all3 paths; flat straight/S pass. Flat eight stops

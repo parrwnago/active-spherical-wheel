@@ -1,0 +1,221 @@
+{
+  "criteria": {
+    "anchor_labels": [
+      "southern plain start",
+      "western rock-field views",
+      "western crater flank",
+      "northwestern ridge views",
+      "northern plain",
+      "northeastern plain views",
+      "northcentral lava-field overlook",
+      "central plain finish"
+    ],
+    "anchor_snap_radius_m": 0.75,
+    "anchors_world_xy_m": [
+      [
+        -18.0,
+        -14.0
+      ],
+      [
+        -19.0,
+        -6.0
+      ],
+      [
+        -18.0,
+        4.0
+      ],
+      [
+        -17.0,
+        16.0
+      ],
+      [
+        -7.0,
+        18.0
+      ],
+      [
+        3.0,
+        18.0
+      ],
+      [
+        0.0,
+        16.0
+      ],
+      [
+        -2.0,
+        10.0
+      ]
+    ],
+    "control_dt_s": 0.005,
+    "corridor_circumference_count": 25,
+    "corridor_radius_m": 0.15,
+    "cost": {
+      "above_preferred_slope_squared_weight": 0.5,
+      "base": 1.0,
+      "feature_height_scale_m": 0.03,
+      "feature_height_squared_weight": 2.0,
+      "roughness_scale_m": 0.04,
+      "roughness_squared_weight": 0.5,
+      "slope_squared_weight": 0.02
+    },
+    "dem_edge_margin_m": 0.5,
+    "feature_extra_margin_m": 0.43,
+    "global_gaussian_sigma_candidates_m": [
+      0.6,
+      0.8,
+      1.0
+    ],
+    "global_smoothing_resample_m": 0.1,
+    "goal_hold_s": 10.0,
+    "grid_bounds_xy_m": [
+      -22.0,
+      7.0,
+      -17.0,
+      22.0
+    ],
+    "grid_cell_m": 0.1,
+    "hard_facet_slope_deg": 25.0,
+    "hard_feature_above_dem_m": 0.06,
+    "hard_minimum_curve_radius_m": 0.25,
+    "iteration": "I-114",
+    "nominal_speed_m_s": 0.06,
+    "preferred_curve_radius_m": 0.5,
+    "preferred_facet_slope_deg": 12.0,
+    "qualification": "Approximate conservative offline costmap plus deterministic8-neighbor A* between geometry-selected scenic anchors. Feature triangle vertex/edge/centroid samples bound planning occupancy heuristically, then selected spline gets exact native-plane and vertical triangle intersection checks at dense samples. Not a continuous collision, traction, control-authority or traversal certificate. Geometry-only route/anchor corrections are preserved before any physics. No dynamic outcomes used.",
+    "ramp_s": 1.5,
+    "rounding_acceptance_feature_inflation_m": 0.17,
+    "rounding_acceptance_steep_inflation_m": 0.15,
+    "route_validation_spacing_m": 0.005,
+    "scenic_anchor_region_radius_m": 2.0,
+    "scope": "Poster-session long scenic tour supersedes accepted but UNRUN12m route by user request, not performance failure. Offline geometry-only route design; no online planner/sensor/controller change.",
+    "selection_revision": "Rootrejected exact-anchor spline01 beforephysics: near-reversalspurs. Region6 movednear[0,16], loop-erase combinedA*path, globalodd-reflection Gaussianrounding withlargerA*buffers; exactnativeSplinecorridor revalidation mandatory. Choosefirstgrid-legalpreferredradiuscandidate, fallbackfirsthardradiuslegalcandidate, preserveallgeometriccandidates; no outcome-based tuning.",
+    "simplify_line_sampling_m": 0.04,
+    "simplify_max_deviation_m": 0.2,
+    "spawn_any_feature_xy_clearance_m": 0.2,
+    "sphere_radius_m": 0.12,
+    "spline_max_knot_spacing_m": 0.25,
+    "start_s": 1.0,
+    "steep_terrain_inflation_m": 0.55
+  },
+  "inputs": {
+    "assets/gazebo/third_party/leo_simulator-ros2/leo_gz_worlds/models/marsyard2021_terrain/dem/flat_normal.png": {
+      "bytes": 5765,
+      "sha256": "3787aab4772165cf62eee8dbe2f9808de197552a1588d1692ee95059db9367d7"
+    },
+    "assets/gazebo/third_party/leo_simulator-ros2/leo_gz_worlds/models/marsyard2021_terrain/dem/marsyard_terrain_hm.png": {
+      "bytes": 50895,
+      "sha256": "fab27fa82a7654571f6ad93d2a1f0096146a2bec99ea8789db6c9da5c6ce2a16"
+    },
+    "assets/gazebo/third_party/leo_simulator-ros2/leo_gz_worlds/models/marsyard2021_terrain/dem/marsyard_terrain_hm.tif": {
+      "bytes": 1002230,
+      "sha256": "d9c143fa8af44c8719770e53499dcab7c23054cc1e4c333f4ccbe7ff8d942eba"
+    },
+    "assets/gazebo/third_party/leo_simulator-ros2/leo_gz_worlds/models/marsyard2021_terrain/dem/marsyard_terrain_texture.png": {
+      "bytes": 70126129,
+      "sha256": "430676bcd6a68c8771c0f8d5547c10ff04fc2ffb68c20ef755d3f6b0513b2c3a"
+    },
+    "assets/gazebo/third_party/leo_simulator-ros2/leo_gz_worlds/models/marsyard2021_terrain/meshes/lava.mtl": {
+      "bytes": 242,
+      "sha256": "ac7dabe068a6be1ffa4c3d2f2ceb0190dc135a449645bf74bf01c2f004b87883"
+    },
+    "assets/gazebo/third_party/leo_simulator-ros2/leo_gz_worlds/models/marsyard2021_terrain/meshes/lava.obj": {
+      "bytes": 1207842,
+      "sha256": "7c5db43cb0b1d2aa509c793d662f02d13c41f34cf43c2a8232acc1be57a5f2a9"
+    },
+    "assets/gazebo/third_party/leo_simulator-ros2/leo_gz_worlds/models/marsyard2021_terrain/meshes/rocks_big.mtl": {
+      "bytes": 823,
+      "sha256": "14e689943257533b07e0a9a605414f88d9bb0584d5046c3d909eb9295e1fa9c0"
+    },
+    "assets/gazebo/third_party/leo_simulator-ros2/leo_gz_worlds/models/marsyard2021_terrain/meshes/rocks_big.obj": {
+      "bytes": 569782,
+      "sha256": "7a8e0be5a3f1c7bbc7ffe8c5a511be14b25485c713a8caf6cf42dd20e9fdb49f"
+    },
+    "assets/gazebo/third_party/leo_simulator-ros2/leo_gz_worlds/models/marsyard2021_terrain/meshes/rocks_medium.mtl": {
+      "bytes": 316,
+      "sha256": "16ef4c198b2c7ac1310ed4e99c8fb02875f9f25ae9209cb16516abb5d0a05009"
+    },
+    "assets/gazebo/third_party/leo_simulator-ros2/leo_gz_worlds/models/marsyard2021_terrain/meshes/rocks_medium.obj": {
+      "bytes": 7262794,
+      "sha256": "ccf20567f10256c2617879d73a1d842d4275cf36c9d6a2f93f4162584614d342"
+    },
+    "assets/gazebo/third_party/leo_simulator-ros2/leo_gz_worlds/models/marsyard2021_terrain/meshes/textures/fp_natur14l.jpg": {
+      "bytes": 124492,
+      "sha256": "0d7ec2a42ddf35f4ad54eb3e71ac30f336b6cea690d9858437633de4490d1212"
+    },
+    "assets/gazebo/third_party/leo_simulator-ros2/leo_gz_worlds/models/marsyard2021_terrain/meshes/textures/fp_rock.jpg": {
+      "bytes": 1704091,
+      "sha256": "7f540aff80d5935b065e5af508bb538c74076f3cdea1a2ba636faa93105671dd"
+    },
+    "assets/gazebo/third_party/leo_simulator-ros2/leo_gz_worlds/models/marsyard2021_terrain/meshes/textures/fp_rock01bt.jpg": {
+      "bytes": 258006,
+      "sha256": "a34338ca11c1e429cd4c089fb9da83e0eea4e6c88df1a55c1eb1ee48c58b9c2c"
+    },
+    "assets/gazebo/third_party/leo_simulator-ros2/leo_gz_worlds/models/marsyard2021_terrain/meshes/textures/fp_rock_spec.jpg": {
+      "bytes": 81816,
+      "sha256": "0fc2b7eb63c62e509656add51ba2621afe6ae121ae66e3b4ffe685faf2130548"
+    },
+    "assets/gazebo/third_party/leo_simulator-ros2/leo_gz_worlds/models/marsyard2021_terrain/meshes/textures/fp_soil_02.jpg": {
+      "bytes": 165666,
+      "sha256": "ae597948102f9e59e69d19a188ae05f0e21cba335e1ccbdd725f1da3a3c470a6"
+    },
+    "assets/gazebo/third_party/leo_simulator-ros2/leo_gz_worlds/models/marsyard2021_terrain/model.config": {
+      "bytes": 333,
+      "sha256": "a3761794dbe11bd2f96bbf0a6e44a8d0d513ff226f1c50a1485402627073001f"
+    },
+    "assets/gazebo/third_party/leo_simulator-ros2/leo_gz_worlds/models/marsyard2021_terrain/model.sdf": {
+      "bytes": 2647,
+      "sha256": "bd16aae8ea64705271a246e836885c41192ff12103a3ce105419514c801704c6"
+    },
+    "generated/model_config.json": {
+      "bytes": 2715,
+      "sha256": "9e1e141da88e39da2e9f1b18cf379638d8592975f59c00f8f7f8b434c7024daf"
+    },
+    "results/mars_long_demonstration_20261129/fixture/accepted12m_unrun_superseded_by_user_scope/receipt.json": {
+      "bytes": 1308,
+      "sha256": "344eae277ef828a7b1a8686f83a2f7b0e28fc7eeb49b252682e9095a82bbd737"
+    },
+    "results/mars_long_demonstration_20261129/fixture/overview_registered_stage01/registration.json": {
+      "bytes": 5121,
+      "sha256": "4c8bd6e98d246fd5d01f5c343a5be9a10d910270b187d686a80b981b32da2944"
+    },
+    "results/mars_long_demonstration_20261129/fixture/overview_stage01/report.json": {
+      "bytes": 1748,
+      "sha256": "adfdf2aa511eaf7bc1186bd5bb2bdfaa37427cbb76da1d8a8cc6496b4c6ec090"
+    },
+    "results/mars_long_demonstration_20261129/fixture/rejected77m_smoothing_before_physics/receipt.json": {
+      "bytes": 650,
+      "sha256": "624b4925ea56803c969a8892eafbc80486572e6cb2dfc654123fbf8aa076daf2"
+    },
+    "results/mars_long_demonstration_20261129/fixture/scenic_plan_registered_stage01/registration.json": {
+      "bytes": 8468,
+      "sha256": "057d36151670b159616617f4493c0e349281c0da8499f26bb600e7236c6dbad4"
+    },
+    "results/mars_long_demonstration_20261129/fixture/scenic_validation_stage01/report.json": {
+      "bytes": 20145,
+      "sha256": "f5121fca44e6f2cde7374840267ed65e6ca50101e9eea87cc8fb75c01602fe53"
+    }
+  },
+  "iteration": "I-114",
+  "scope": "Rootapproved scenicanchorregions/method/criteria frozen BEFORE new costmap/A*/spline reductions. No physics/case outcomes. Source-boundmapoverview informed broad anchors only; prior12m route is user-scope superseded UNRUN. Nativecontroller unchanged, planner offlineonly.",
+  "sources": {
+    "results/mars_long_demonstration_20261129/fixture/scenic_plan.py": {
+      "bytes": 17939,
+      "sha256": "886ff72d67e7bb15883f8caedb1a407e20b3790f0bafdaef03d164d4687ca070"
+    },
+    "results/mars_long_demonstration_20261129/fixture/scenic_plan_settings.json": {
+      "bytes": 3041,
+      "sha256": "0cf804c5cb44b17d88246512de1a50f368bf866943f0abf9b346b1b933e3f0f5"
+    },
+    "results/mars_long_demonstration_20261129/fixture/test_scenic_plan.py": {
+      "bytes": 2473,
+      "sha256": "6caa6870ea0d4d9fedf9bdc93539153b8ce9902b0dccf24f656915774b1f0ed3"
+    },
+    "src/spherical_wheel/gazebo/mars.py": {
+      "bytes": 46539,
+      "sha256": "0890c9ff2dda2e5b1d398c4154f74548f2219c805d09836656597cde326d2f63"
+    },
+    "src/spherical_wheel/gazebo/worlds.py": {
+      "bytes": 12839,
+      "sha256": "ad8b8133fb57b2bcab729ce6eb215f931ac04128b925c496710d8176ef0b39d4"
+    }
+  }
+}

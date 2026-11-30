@@ -21,6 +21,13 @@ add straight, S and figure-eight paths on flat ground, a simple bank and native
 Mars terrain: nine completed Gazebo/DART runs, five full acceptance passes,
 six videos and a trajectory/results PDF, with unchanged native control.
 
+[The longer Mars poster tour](docs/iterations/2026-11-29/mars-long-demonstration/README.md)
+completes a59m reference across23×35m of the yard without a fall, using the same
+controller and a fixed offline route with smooth corner stops. Goal settling
+passes; harsh transients leave7/12 application checks passing. The full poster
+video lasts8min51s at2×, with five normal-speed clips and a route/results PDF.
+Rejected planning stages remain in the iteration record.
+
 For a self-contained explanation to upload into another ChatGPT conversation,
 use [the dynamics/controller/observer context brief](docs/CHATGPT_CONTROL_CONTEXT.md).
 

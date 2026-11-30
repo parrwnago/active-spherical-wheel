@@ -1,0 +1,442 @@
+{
+  "sensing": {
+    "observer_force_error_median_N": 0.010116890273560228,
+    "observer_force_error_p95_N": 1.7171090976893937,
+    "observer_moment_error_median_Nm": 0.0016451327288988698,
+    "observer_moment_error_p95_Nm": 0.1223009753323225
+  },
+  "terrain": "marsyard2021",
+  "controller": "hardware",
+  "parameters": {
+    "mode": "hardware",
+    "synchronize": true,
+    "normal_source": "intrinsic",
+    "observer_cutoff_rad_s": 100.0,
+    "support_min_load_fraction": 0.05,
+    "normal_time_constant_s": 0.02,
+    "rim_aware": true,
+    "rim_time_constant_s": 0.2,
+    "rim_hold_speed_m_s": 0.02,
+    "gap_margin_m": 0.002,
+    "lean_gain": 1.0,
+    "support_feedforward": 1.0,
+    "schedule_on_ground_normal": false,
+    "shaft_error": "rolling",
+    "rolling_allocation": "least_squares",
+    "rolling_damping_m_s": 0.01,
+    "rolling_speed_limits": [
+      20.0,
+      20.0,
+      20.0,
+      0.3,
+      0.3
+    ],
+    "rolling_acceleration_limits": [
+      100.0,
+      100.0,
+      100.0,
+      3.0,
+      3.0
+    ],
+    "rolling_effort_m_s": 0.001,
+    "rolling_change_m_s": 0.001,
+    "rolling_adaptive_effort": false,
+    "rolling_weak_effort_m_s": 0.005,
+    "rolling_authority_m_s": 0.02,
+    "rolling_reference_catchup_gain_s_inv": 1.0,
+    "rolling_reference_catchup_speed_m_s": 0.06,
+    "rolling_reference_position_limit_m": 0.05,
+    "rolling_reference_balance_guard": false,
+    "rolling_reference_lean_scale_deg": 3.0,
+    "rolling_reference_rate_horizon_s": 0.1,
+    "track_contact_point": false,
+    "slip_threshold_m_s": 0.02,
+    "friction_recovery_s": 1.5,
+    "heading_gain": 0.0,
+    "heading_damping": 0.06,
+    "heading_torque_limit_Nm": 0.15,
+    "heading_min_lever": 0.12,
+    "unload_fraction": 0.3,
+    "airborne_damping_Nms": 0.01,
+    "max_lean_deg": 28.0,
+    "lqr_weights": "flat",
+    "heading_reference": "none",
+    "heading_actuation": "shells",
+    "heading_roll_budget_Nm": 0.0,
+    "fall_line_slope_deg": [
+      6.0,
+      12.0
+    ],
+    "heading_normal_time_constant_s": 0.5,
+    "heading_error_limit_rad": 0.5,
+    "fall_line_hysteresis_deg": 20.0
+  },
+  "engine_version": "Gazebo Harmonic (gz-sim 8.10.0)",
+  "contact_mode": "analytic_clipped_floor",
+  "ground_model": "Gazebo collision with the marsyard2021_dem (grid 0.0942 m); contacts solved by DART. The MuJoCo mirror only evaluates kinematics.",
+  "path": {
+    "kind": "i114_native_polyline",
+    "waypoints": [
+      [
+        -17.999999999999943,
+        -13.999999999999957
+      ],
+      [
+        -17.599999999999937,
+        -13.299999999999947
+      ],
+      [
+        -17.79999999999994,
+        -12.599999999999937
+      ],
+      [
+        -17.599999999999937,
+        -8.699999999999882
+      ],
+      [
+        -17.999999999999943,
+        -8.399999999999878
+      ],
+      [
+        -17.999999999999943,
+        -6.699999999999854
+      ],
+      [
+        -18.999999999999957,
+        -5.999999999999844
+      ],
+      [
+        -19.29999999999996,
+        -4.899999999999828
+      ],
+      [
+        -20.299999999999976,
+        -4.099999999999817
+      ],
+      [
+        -20.399999999999977,
+        -2.799999999999798
+      ],
+      [
+        -19.399999999999963,
+        -0.3999999999997641
+      ],
+      [
+        -18.59999999999995,
+        0.6000000000002501
+      ],
+      [
+        -18.59999999999995,
+        1.8000000000002672
+      ],
+      [
+        -19.09999999999996,
+        2.500000000000277
+      ],
+      [
+        -19.09999999999996,
+        3.1000000000002856
+      ],
+      [
+        -18.59999999999995,
+        4.1000000000003
+      ],
+      [
+        -17.999999999999943,
+        4.000000000000298
+      ],
+      [
+        -18.59999999999995,
+        4.600000000000307
+      ],
+      [
+        -18.699999999999953,
+        6.90000000000034
+      ],
+      [
+        -17.79999999999994,
+        8.900000000000368
+      ],
+      [
+        -17.79999999999994,
+        10.50000000000039
+      ],
+      [
+        -18.699999999999953,
+        11.90000000000041
+      ],
+      [
+        -18.099999999999945,
+        12.300000000000416
+      ],
+      [
+        -17.599999999999937,
+        15.600000000000463
+      ],
+      [
+        -16.99999999999993,
+        16.00000000000047
+      ],
+      [
+        -16.499999999999922,
+        16.200000000000472
+      ],
+      [
+        -16.499999999999922,
+        17.100000000000485
+      ],
+      [
+        -15.499999999999908,
+        18.3000000000005
+      ],
+      [
+        -15.099999999999902,
+        19.900000000000524
+      ],
+      [
+        -14.399999999999892,
+        20.20000000000053
+      ],
+      [
+        -11.49999999999985,
+        20.20000000000053
+      ],
+      [
+        -10.199999999999832,
+        20.90000000000054
+      ],
+      [
+        -7.599999999999795,
+        19.70000000000052
+      ],
+      [
+        -6.899999999999785,
+        18.600000000000506
+      ],
+      [
+        -6.999999999999787,
+        18.000000000000497
+      ],
+      [
+        -3.499999999999737,
+        18.90000000000051
+      ],
+      [
+        -1.59999999999971,
+        17.900000000000496
+      ],
+      [
+        3.0000000000003553,
+        18.000000000000497
+      ]
+    ],
+    "leg_lengths_m": [
+      0.8062257748298665,
+      0.7280109889280622,
+      3.9051248379533825,
+      0.5000000000000071,
+      1.7000000000000242,
+      1.2206555615733876,
+      1.1401754250991543,
+      1.280624847486588,
+      1.3038404810405484,
+      2.600000000000037,
+      1.280624847486588,
+      1.200000000000017,
+      0.860232526704275,
+      0.6000000000000085,
+      1.1180339887499107,
+      0.6082762530298307,
+      0.8485281374238691,
+      2.3021728866443003,
+      2.193171219946162,
+      1.6000000000000227,
+      1.6643316977093474,
+      0.7211102550928081,
+      3.3376638536557746,
+      0.7211102550928081,
+      0.538516480713458,
+      0.9000000000000128,
+      1.5620499351813533,
+      1.6492422502470878,
+      0.7615773105864017,
+      2.900000000000041,
+      1.476482306023361,
+      2.8635642126553114,
+      1.3038404810405484,
+      0.6082762530298307,
+      3.613862199918582,
+      2.1470910553584193,
+      4.601086828131002
+    ],
+    "length_m": 59.16550315133218,
+    "speed_m_s": 0.06,
+    "start_s": 1.0,
+    "ramp_s": 1.5,
+    "duration_s": 1041.5917191888698,
+    "origin": [
+      -17.999999999999943,
+      -13.999999999999957
+    ],
+    "initial_heading_deg": 60.25511870305778,
+    "route_id": "long",
+    "terrain_id": "mars",
+    "moving_end_s": 1042.5917191888698,
+    "end_s": 1052.595,
+    "planned_stop_s": 1042.5917191888698,
+    "total_duration_s": 1052.595,
+    "goal_hold_s": 10.0,
+    "ideal_goal_end_s": 1052.5917191888698,
+    "physical_stop_policy": "ceil((start+nativePolylineDuration+10)/.005)*.005; less5ms extra goalhold only.",
+    "section_labels": [
+      "southern plain start to western rock-field views",
+      "western rock-field views to western crater flank",
+      "western crater flank to northwestern ridge views",
+      "northwestern ridge views to northern plain",
+      "northern plain to northeastern plain views"
+    ],
+    "section_waypoint_indices": [
+      0,
+      6,
+      16,
+      24,
+      34,
+      37
+    ],
+    "section_distance_breakpoints_m": [
+      0.0,
+      8.86001716328473,
+      20.851825532881694,
+      34.23991383844679,
+      48.8034630679242,
+      59.165503151332196
+    ],
+    "profile": "ExistingnativePolyline cruise with1.5s smoothspeed ramps, genuinezero-v/a corners; movinglegs straight. Geometricdirection outgoingatcorner/finalholdlast, no headingtarget.",
+    "heading_policy": "free; initialyaw followsfirstleg only, no liveheading target",
+    "origin_policy": "Offlinefixed worldwaypoints, never measured-state reanchor"
+  },
+  "completed": true,
+  "failure": null,
+  "completed_duration_s": 1052.5949999997654,
+  "requested_duration_s": 1052.595,
+  "distance_along_path_m": 38.20270251962962,
+  "final_cross_track_m": -2.3567990454296215,
+  "tracking": {
+    "rms_error_m": 0.04726957489705671,
+    "max_error_m": 0.41687119356362395,
+    "final_error_m": 0.00013915364555645222,
+    "rms_error_while_moving_m": 0.04750131388445326
+  },
+  "attitude": {
+    "max_tilt_deg": 21.21932535253705,
+    "max_error_from_reference_deg": 15.376706652895214,
+    "rms_error_from_reference_deg": 1.026142529126566,
+    "final_error_from_reference_deg": 0.0001433322968131666,
+    "heading_change_deg": -6123.991339400487
+  },
+  "ground": {
+    "max_slope_under_wheel_deg": 18.37328633371439,
+    "height_range_m": [
+      1.1358592406322738,
+      1.442185068523204
+    ],
+    "friction_range": [
+      0.7,
+      0.7
+    ]
+  },
+  "contact": {
+    "normal_load_fraction_min": 0.0,
+    "normal_load_fraction_max": 13.59254993823089,
+    "normal_load_fraction_std": 0.12318611508900434,
+    "unloaded_time_s": 2.535,
+    "utilization_mean": 0.19091294883505242,
+    "utilization_p95": 0.3653667000784725,
+    "utilization_max": 582.2157606216743,
+    "time_above_90pct_cone_s": 12.615,
+    "max_slip_speed_m_s": 0.7366395742437467,
+    "slip_distance_m": 1.2609806807553383,
+    "sliding_time_s": 6.835,
+    "friction_loss_J": 15.88124325261724,
+    "estimated_friction_min": 0.05,
+    "normal_estimate_error_rms_deg": 2.220403011533378,
+    "normal_estimate_error_max_deg": 18.842135017338183,
+    "normal_estimate_error_median_deg": 0.002705812220006262,
+    "normal_estimate_error_p95_deg": 5.356717302889467,
+    "support_time_share": {
+      "shell_A": 0.4001704656378415,
+      "shell_B": 0.46938522853347175,
+      "belt_A": 0.05476327655907015,
+      "belt_B": 0.07568102926961665
+    },
+    "support_handovers": 2573,
+    "fork_ground_contact": false
+  },
+  "actuation": {
+    "max_input_fraction": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "saturated_time_fraction": 0.008213035402980254,
+    "rms_torque_Nm": [
+      0.20084706890690243,
+      0.10112878076796294,
+      0.11611129175439995
+    ],
+    "max_joint_speed_rad_s": [
+      7.029836576459064,
+      43.476776586195854,
+      31.97390409262291
+    ],
+    "joint_work_J": 202.10609838154699,
+    "unloaded_fade_time_s": 0.0
+  },
+  "settled_at_end": true,
+  "engine": {
+    "simulator": "Gazebo Harmonic (gz-sim 8.10.0)",
+    "physics": "DART 6.19.5 via gz-physics 7.5.0",
+    "collision_detector": "ode",
+    "step_s": 0.001,
+    "ground": "marsyard2021_dem",
+    "world_info": {
+      "ground": "marsyard2021",
+      "collision_detector": "ode",
+      "dem_mesh": "/home/parrwnago/active-spherical-wheel/results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/gazebo/world/marsyard2021_dem.obj",
+      "source": "/home/parrwnago/active-spherical-wheel/assets/gazebo/third_party/leo_simulator-ros2/leo_gz_worlds/models/marsyard2021_terrain",
+      "cell_m": 0.09418837675350701,
+      "features": [
+        "lava",
+        "rocks_big",
+        "rocks_medium"
+      ]
+    }
+  },
+  "wall_time_s": 1581.9483153820038,
+  "bridge_counters": {
+    "admitted": 1459011,
+    "rejected": 4096298,
+    "unmatched": 0
+  },
+  "baseline_demonstration": {
+    "iteration": "I-114",
+    "job": {
+      "capture_substeps": false,
+      "expected_rows": 210520,
+      "job_id": "mars_long_N",
+      "phase_rad": -1.0,
+      "physical_stop_s": 1052.595,
+      "route_id": "long",
+      "terrain_id": "mars",
+      "variant": "N",
+      "yaw_deg": 60.25511870305778
+    },
+    "native_output_policy_unchanged": true,
+    "source_boundary": "Exact simulated body/encoder state, original momentum observer/inferred contacts and native120ms current-plane geometric preparation. Physical terrain/contact truth only setup/evaluation; no online map/camera/SLAM.",
+    "no_default_change": true,
+    "no_old_Mars_parity_claim": true,
+    "legacy_progress_fields_scope": "Legacy along/cross summary projects onto initial path.direction; curved-route official tracking mustuse recordedqpos and analyticalroute."
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "iteration": "I-114",
+  "physical_end_s": 1052.595,
+  "products": [
+    "full",
+    "grades",
+    "transition",
+    "cross_slope",
+    "goal"
+  ],
+  "full": {
+    "speed": 2.0,
+    "fps": 10,
+    "physical_sample_s": 0.2,
+    "endcard_wall_s": 5
+  },
+  "goal": {
+    "speed": 1.0,
+    "fps": 20,
+    "physical_span_s": 10
+  },
+  "section_windows_s": {
+    "grades": [
+      240.0,
+      260.0
+    ],
+    "transition": [
+      480.0,
+      500.0
+    ],
+    "cross_slope": [
+      920.0,
+      940.0
+    ]
+  },
+  "section_window_labels": {
+    "grades": "western rock-field views, fixednominalclock",
+    "transition": "western crater flank, fixednominalclock",
+    "cross_slope": "northeastern plain views, fixednominalclock"
+  },
+  "section_window_policy": "Three20s normalwindows selectedfrom acceptedstaticfive-region route BEFOREphysics; everyrequestedwindow represented evenif unavailable. Names are stableproductkeys, labelsdescribe actualstaticregions ratherthan guaranteed motion.",
+  "physical_display_bounds_xy_m": [
+    -23.5,
+    23.5,
+    -23.5,
+    23.5
+  ],
+  "physical_geometry_policy": "FullnativephysicalDEMtop+originalworldposefeaturetriangles, exactsourceface/vertexgeometry; no terrainresampling. Nativeheight rasterthumbnail is display-only.",
+  "camera_full_distance_m": 3.0,
+  "camera_full_elevation_deg": -25.0,
+  "camera_detail_distance_m": 2.0,
+  "camera_detail_elevation_deg": -28.0,
+  "camera_path_offset_deg": 135.0,
+  "scenic_landmarks": [
+    {
+      "start_arc_m": 0.0,
+      "world_xy_m": [
+        -13.0,
+        -13.0
+      ],
+      "name": "southwestern hill view"
+    },
+    {
+      "start_arc_m": 8.86001716328473,
+      "world_xy_m": [
+        -12.0,
+        10.0
+      ],
+      "name": "western crater view"
+    },
+    {
+      "start_arc_m": 20.85182553288169,
+      "world_xy_m": [
+        -12.0,
+        10.0
+      ],
+      "name": "western crater flank view"
+    },
+    {
+      "start_arc_m": 34.23991383844678,
+      "world_xy_m": [
+        -12.0,
+        17.0
+      ],
+      "name": "northwestern ridge view"
+    },
+    {
+      "start_arc_m": 48.803463067924184,
+      "world_xy_m": [
+        12.0,
+        14.0
+      ],
+      "name": "northeastern large-crater view"
+    }
+  ],
+  "camera_policy": "Actualbodypositionfollowing; cameraazimuth looksfromactualXY towardpredeclaredregional landmark selectedfromnearestactualreference segment. Within.5m fallbacknearestleg tangent+135deg. Unwrapped2s smooth and15deg/sratecap. Puredisplay, neverrobotheading/control.",
+  "map_policy": "580px north-upthumbnail ofentire47m nativeDEM/elevation/originalfeatureXYfootprints; orangecompleteplannedroute/cyanactualtrail. Actualrecording determinesblue trail, no claimsfeaturesloaded.",
+  "early_termination_policy": "Fullproduct retainsentireactualrecording, then5s endcard withfailure/endtime/plannedvsunvisited. No invented future or longblackcontinuation. Normalgoal/sectionnotrecorded\u21923s unavailablecard; partiallyrecordedwindow\u2192allavailableposes then3scard. Successfulmain also5sendcard.",
+  "frame_policy": "Fullsourceevery40th5msrow=200ms; appendexactactualterminal once ifpartialinterval. Normalclipsevery10throw=50ms. No interpolated/simulatedposes.",
+  "output_dimensions": [
+    2160,
+    1080
+  ],
+  "gl_dimensions": [
+    1560,
+    810
+  ],
+  "planned_interior_corner_stops": 36,
+  "no_controller_or_default_change": true
+}

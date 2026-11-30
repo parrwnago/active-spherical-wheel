@@ -7,10 +7,39 @@ the latest experiments, what to run and what remains unresolved.
 The [standalone ChatGPT context file](CHATGPT_CONTROL_CONTEXT.md) can be uploaded
 without the repository; it explains the selected pipeline, equations, boundaries,
 experiment history and common presentation questions through completed I-113
-(revision44).
+and completed I-114 with its poster media (revision45).
 I-93 belt sensing remains a proposal, with no sensor implementation or test.
 
-**Latest I-113: nine more demonstrations with the unchanged native baseline.**
+**Latest I-114: the broad tour completes and settles, with tracking transients.**
+[Route, results, poster media and source boundaries](iterations/2026-11-29/mars-long-demonstration/README.md).
+The final reference is59.1655m across23.4×34.9m of the native yard, from the
+southwest past western/crater-flank and northern terrain to the NEplain.
+Native PolylinePath gives37movinglegs/36smooth referencecornerstops,0.06m/s
+cruise and1052.595s physical horizon (~17.5minsim/~8.77min2×). Initialyaw
+60.2551deg/shaft−1rad, then freeheading. The full run completes without a fall;
+allfive region near-ends are observed and99.86% of5cm routebins have actualXY
+within15cm. Final2s goal0.159mm/XYspeed0.0502mm/s/fullangular0.672deg/s pass the
+settling tolerances, including fullrotation. This does not mean exactly zero spin.
+
+Overall7/12 checks pass. Moving spatial/timed RMS34.08/47.50mm pass, while
+peakspatial405mm/timed417mm, up-target15.38deg, XYspeed1.175m/s and50ms3D
+acceleration17.74m/s² fail. The worstburst occurs near607.7s/NWcorner; no unique
+cause is isolated. Fullposter footage retains it, with a separately labeled
+posthoc600–630s normal diagnostic. The full2×movie lasts8min51s; six videos
+and a three-page route/results PDF are available in the study index.
+Do not call this uniformly smooth tracking
+or an improvement over the smaller different routes.
+
+The original LQR/momentum observer/inferred-contact feedforward/120ms geometric
+preparation and0.6m/s live/0.3m/s design limits remain unchanged. Offline
+geometric costmap/A* designs a fixed route; no online map, camera, planner or
+futurecontactmodel is added to the controller. Poster footage uses fullnative
+terrain scenery, a followingcamera and wholemap inset. Earlier12m plans and
+rejected spline/rounding candidates remain unrun and preserved. Observed route
+coverage and settling are reported separately from static geometry; this one
+demonstration does not establish general robustness or loaded-feature success.
+
+**Prior I-113: nine more demonstrations with the unchanged native baseline.**
 [Three routes, six videos, trajectory/results PDF and exact evidence](iterations/2026-11-29/baseline-demonstration-suite/README.md).
 Straight, S and figure-eight paths run on flat ground, the simple bank and the
 actual Mars DEM. All nine complete without falls or retries. Five pass all12

@@ -1,0 +1,64 @@
+{
+  "iteration": "I-114",
+  "route_ids": [
+    "long"
+  ],
+  "terrain_ids": [
+    "mars"
+  ],
+  "waypoints_world_xy_m": [
+    [
+      -5.4,
+      6.9
+    ],
+    [
+      -5.4,
+      4.8
+    ],
+    [
+      -5.8,
+      2.8
+    ],
+    [
+      -6.3,
+      1.0
+    ],
+    [
+      -8.0,
+      0.2
+    ],
+    [
+      -9.5,
+      1.4
+    ],
+    [
+      -10.6,
+      3.0
+    ]
+  ],
+  "nominal_speed_m_s": 0.06,
+  "start_s": 1.0,
+  "ramp_s": 1.5,
+  "goal_hold_s": 10.0,
+  "control_dt_s": 0.005,
+  "shaft_phase_rad": -1.0,
+  "route_corridor_radius_m": 0.15,
+  "validation_route_samples": 6001,
+  "validation_corridor_count": 25,
+  "historical_moderate_screens": {
+    "maximum_corridor_facet_slope_deg": 12.0,
+    "maximum_corridor_total_height_relief_m": 0.08,
+    "minimum_route_feature_xy_clearance_m": 1.0
+  },
+  "section_labels": [
+    "open plain approach",
+    "rolling grades and cross-slope",
+    "rough DEM transition",
+    "west-side lava-field bypass",
+    "cross-slope traverse",
+    "open terrain finish"
+  ],
+  "selection": "Geometry-only revision02 after rejecting candidate01 before physics: move west of oversized native lava and spawn rock. Keep long broad tour on original DEM with all native features loaded; no physical/performance search, controller or map changes.",
+  "controller": "Unchanged native LQR/momentum observer/inferred contact feedforward/120ms current-plane geometric preparation, no heading helper or online map.",
+  "qualification": "Representative terrain tour, not literal all47m map, all terrain classes, guaranteed traversal or large-boulder climbing. Initial yaw follows first geometric tangent; heading remains free."
+}

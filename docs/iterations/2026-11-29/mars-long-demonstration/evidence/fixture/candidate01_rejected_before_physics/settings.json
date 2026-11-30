@@ -1,0 +1,20 @@
+{
+  "iteration": "I-114",
+  "route_ids": ["long"],
+  "terrain_ids": ["mars"],
+  "waypoints_world_xy_m": [[-3.2,6.5],[-3.6,4.7],[-3.9,2.7],[-4.6,-0.76],[-6.8,0.0],[-8.6,0.95]],
+  "nominal_speed_m_s": 0.06,
+  "start_s": 1.0,
+  "ramp_s": 1.5,
+  "goal_hold_s": 10.0,
+  "control_dt_s": 0.005,
+  "shaft_phase_rad": -1.0,
+  "route_corridor_radius_m": 0.15,
+  "validation_route_samples": 6001,
+  "validation_corridor_count": 25,
+  "historical_moderate_screens": {"maximum_corridor_facet_slope_deg":12.0,"maximum_corridor_total_height_relief_m":0.08,"minimum_route_feature_xy_clearance_m":1.0},
+  "section_labels": ["open uneven plain", "changing grades and cross-slope", "approach native lava edge", "native lava crossing stress", "return to open terrain"],
+  "selection": "One geometry-only broad-tour candidate chosen from source-bound map overview before physics. Includes original lava-crossing direction; source/native-world not resampled or moved. Static review can reject infeasible feature sizing before any physical outcome; preserve each candidate.",
+  "controller": "Unchanged native LQR/momentum observer/inferred contact feedforward/120ms current-plane geometric preparation, no heading helper or online map.",
+  "qualification": "Representative terrain tour, not literal all47m map, all terrain classes, guaranteed traversal or large-boulder climbing. Initial yaw follows first geometric tangent; heading remains free."
+}

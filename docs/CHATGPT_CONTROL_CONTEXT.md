@@ -1,6 +1,6 @@
 # Active spherical wheel: standalone context for another ChatGPT
 
-**Revision 44 — 29 November 2026, through completed I-113.** The selected controller
+**Revision 45 — 29 November 2026, through completed I-114 and its poster media.** The selected controller
 architecture remains the original native N. The 0.30 m/s belt-cap setup is the
 reference baseline; I-82's 0.60 m/s operating-cap variant is the leading
 experimental capacity setting after passing the current case's comparison.
@@ -9,7 +9,32 @@ This is a study and discussion
 document, not a claim that every retained experiment is part of the operating
 controller. It is intended to remain useful without access to the repository.
 
-**Latest I-113: nine new native demonstrations, five full acceptance passes.**
+**Latest I-114: the broad Mars tour completes and settles, with harsh transients.**
+The user rejects the initially prepared12m route as too local. The final fixed
+reference travels59.1655m across23.4×34.9m of the native47m yard, from the
+southwest through western/crater-flank/NW/northern regions to the NEplain.
+It uses existing native PolylinePath,37movingstraightlegs and36smooth reference
+corner stops, cruise0.06m/s, initialyaw60.2551deg/shaft−1rad/freeheading.
+The full1052.595s completes without a fall. Allfive plannedregions have observed
+near-end samples;99.86% of5cm routebins have recordedXY within15cm. Final2s
+goalmax0.159mm/XYspeed0.0502mm/s/fullangular0.672deg/s meet our settling
+tolerances. This is not exactly zero rotation. Poster footage retains all motion.
+
+Overall7/12 checks pass. Moving spatial/timedRMS34.08/47.50mm pass, but peak
+spatial/timed departures405/417mm, target-up error15.38deg, XYspeed1.175m/s and
+50ms3Dacceleration17.74m/s² fail their limits. A burst near607.7s/NWcorner is a
+timing association, not a proven cause. Native feedback remains unchanged; this
+single demonstration does not establish general terrain robustness or a fix.
+
+Native LQR/momentum observer/inferred-contact feedforward/120ms local geometric
+preparation remain unchanged, with0.6m/s live belt limits and0.3m/s design
+templates/original gains. A geometric costmap/A* was used OFFLINE to select the
+fixed route; it does not give the controller an online terrain map or future
+contact information. Camera scenery and map inset are display-only. Earlier
+12m plans and rejected spline/rounding stages remain preserved, with zero
+physical attempts on them. Section56 explains the new scope and method.
+
+**Prior I-113: nine new native demonstrations, five full acceptance passes.**
 Straight, S and figure-eight paths run on flat ground, the simple bank and the
 actual Mars DEM. All nine finish without a fall or retry; the flat-straight lead
 reproduces all50 I109 arrays exactly. Bank passes all12 checks on all3 routes.
@@ -4455,3 +4480,108 @@ bundle. Codex/AI assisted orchestration, analysis, rendering and writing; the
 presentation should disclose assistance and explain the actual equations.
 
 [Fixed campaign, videos, plots and evidence](iterations/2026-11-29/baseline-demonstration-suite/README.md).
+
+## 56. I-114: a wide Mars poster tour with the original feedback controller
+
+The user asks for a substantially longer trajectory through many views for a
+poster session, not the earlier5minute talk. A12m local tour was statically
+accepted but superseded before physics after the user viewed its small map
+footprint. Preserve its source/contracts as unrun planning, not failed control.
+
+The final reference is59.165503m over23.4×34.9m of native MarsYard2021. Scenic
+regions are southwestplain, westernrockfields/craterflank, NW/northern terrain
+and NEplain. The existing native PolylinePath has38waypoints/37straightlegs/
+36zero-velocity-and-acceleration reference corners, minimumleg0.5m. Cruise is
+0.06m/s with1.5s ramps, initialhold1s; plannedstop1042.591719s and physicalend
+1052.595s, giving slightly more than10s goalhold after5ms clock quantization.
+Initialyaw60.255119deg/shaft−1rad, then freeheading. Actual robot rest at a
+corner or arrival at the endpoint must be measured, not inferred from commands.
+
+Route design uses an offline10cm geometric risk map and deterministic8-neighbor
+A* through scenic regions, with obstacle inflation and sparse legal waypoint
+segments. This is a reference-design tool outside the robot loop. Its geometry
+cost prefers gentler slopes and avoids oversized nativefeatures; the live LQR
+gets only the same referenceXY/velocity/acceleration, exact simulated body/
+encoder state and native observer/contact estimates as before. It has no camera,
+SLAM, online A*, future terrain-contact map or new dynamic predictor. Original
+gains and0.3m/s design templates remain, with selected0.6m/s live belt caps.
+The term `hardware` in code identifies the measured-state mirror boundary;
+this is entirely simulation with Gazebo Harmonic/DART plant dynamics.
+
+Planning failures are retained. One proposed lava route had177mm featureheight
+and insufficient spawn clearance. A76.6m spline through independent A*anchor
+legs introduced tiny6.44mm-radius spurs; larger-buffer rounding then lost scenic
+regions or failed curvature checks. No physical run used those references.
+The chosen native corner-stop path gives exact straight spatial segments and
+smooth speed ramps; it changes reference design, not the feedback controller.
+
+Final sampled geometry checks pass:11,858center/308,308corridor samples, maximum
+center chord4.9984mm, corridorfacetmax22.1716deg/95th12.6083deg, relief0.332m,
+spawnfeatureclearance0.784m and corridor mediumfeaturemax18.7mm. No planned
+lava/bigrock climbing is claimed. All old moderate screens remain failed and
+the tour is explicitly stress. These are sampled geometric checks, not a proof
+of dynamics, traction, actual loaded contacts or continuous collision freedom.
+Independent reference math agrees at40,114clocks; exact nearest-segment metrics
+use certified KD-tree pruning. Timed error, phase-local projections and observed
+spatial corridor coverage stay separate.
+
+The final source/input protocol has192source-file and233input bindings, all
+independently rehashed before rootGO and a canonical preflight. Scoped contracts
+have distinct fixture/runner/reference/geometry/display scopes; repeated stages
+are not added or described as the full repository suite. There is no newphysical
+all50 paritylead; oldI113 reference reconstruction is a software check only.
+The continuous run plans210,520rows/210,519 actual5ms holds/1,052,595 controlled
+1ms steps, with setupsolves separate. Original50precision fields and native
+telemetry remain; no full1ms force-causality recording or new journal is added.
+
+The complete2×poster movie uses one large following3D view/fullnative physical
+terrain plus a north-up map inset, actualtrail and fixed offline reference.
+Scenic landmarks change camera bearing only. Three fixed20s normal-speed clips
+240–260/480–500/920–940s and the full last10s are planned. Display footage does
+not act on the robot. If the physical attempt ends early, show the entire
+actualrecording and explicit termination/unvisited cards; never invent the
+remaining journey. Keep all12 application checks, including final2s goal,
+speed, balance and FULLangular norm≤0.05rad/s, separate from completion and
+visual appeal.
+
+The sole physical run reaches1052.595s without a fall, with both observedprocess
+exits0/cleanup/integrity valid. All210,520rows/210,519holds and original50field
+precision schema verify. Controlled1ms step count is1,052,595 from heldledgers
+and frozen5×1ms stepping, not a fullsubstep force trace. All192source/233input
+bindings remain unchanged. Sampled peakRSS7.33GB fits the declared memory plan;
+no storage/controller change or physicalretry occurs. Primary/independent
+222selected scalars/24arrays agree to1.42e−14/1.78e−15.
+
+| Outcome | Measured | Fixed criterion |
+|---|---:|---:|
+| Moving spatial RMS / peak | 34.08 / 405.34mm | ≤50 / 150mm |
+| Moving timed RMS / full peak | 47.50 / 416.87mm | ≤75 / 250mm |
+| Target-up RMS / peak | 1.026 / 15.377deg | ≤3 / 10deg |
+| Absolute body tilt peak | 21.219deg | ≤25deg |
+| XYspeed peak | 1.1749m/s | ≤0.5m/s |
+| 50ms3Dacceleration peak | 17.7387m/s² | ≤8m/s² |
+| Final2s goal maximum | 0.1588mm | ≤20mm |
+| Final2s XYspeed maximum | 0.0502mm/s | ≤20mm/s |
+| Final2s fullangular maximum | 0.672deg/s | ≤2.865deg/s |
+
+Seven of twelve checks pass, including full physicalcompletion and both final
+settling checks. Allfive region near-ends are observed;5cm spatialbin coverage
+within15cm is100/100/99.63/99.66/100%, whole99.8569%. This is a descriptive
+projection metric, not proof of loadednativefeatures or uninterrupted travel.
+The burst near607.63–607.80s is close to a607.665s referencecorner; timedpeak
+occurs608.295s and geometricpeak617.800s. No unique observer/belt/terrain/
+controller cause is isolated by this episode or the5ms contact snapshots.
+
+Root adds a separately registered POSTHOC600–630s normal-speed diagnostic clip
+selected toshow that worsttransient, alongside the five frozen products.
+It is later reading/visualization, not a predeclared favorable selection or a
+new physicalexperiment. The original5videos/metrics/gates/source remain.
+Allnegative results, unrun planning stages and rejected reference geometries
+remain. The baseline is retained; no new controller improvement is claimed.
+The final poster movie is531.4s (8min51s) at2×, including a5s outcome card.
+Four fixed normal-speed clips plus the later diagnostic make six videos total.
+All7319 encoded frames decode; this is display coverage of one physical run,
+with overlapping excerpts, not7319 independent states or six experiments.
+The final three-page PDF and full recorded motion retain the failed peak checks.
+
+[Route, results, poster media and reproduction](iterations/2026-11-29/mars-long-demonstration/README.md).

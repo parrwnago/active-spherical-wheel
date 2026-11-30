@@ -1,0 +1,62 @@
+{
+  "allocator_margin_bytes": 1566581438.9789062,
+  "allocator_margin_fraction": 0.3,
+  "assumed_compression_workspace_reserve_bytes": 67108864,
+  "assumed_runtime_reserve_bytes": 2684354560.0,
+  "bounded_phase_measurements": {
+    "held_array_creation": {
+      "tracked_live_bytes": 23774584,
+      "tracked_peak_bytes": 23858048
+    },
+    "independent_precision_reload": {
+      "tracked_live_bytes": 33661816,
+      "tracked_peak_bytes": 33661888
+    },
+    "precision_array_creation": {
+      "tracked_live_bytes": 28660816,
+      "tracked_peak_bytes": 28741960
+    },
+    "recording_live_objects": {
+      "tracked_live_bytes": 38587008,
+      "tracked_peak_bytes": 38591457
+    },
+    "rollout_conversion_and_release": {
+      "tracked_live_bytes": 23659120,
+      "tracked_peak_bytes": 41330936
+    }
+  },
+  "bounded_process_max_rss_bytes": 169594880,
+  "chosen_pre_margin_peak_bytes": 5221938129.9296875,
+  "conservative_total_peak_estimate_bytes": 9539982992.908594,
+  "estimate_fits_current_available": true,
+  "headroom_to_current_available_bytes": 1962887535.0914059,
+  "host_memory": {
+    "MemAvailable_bytes": 11502870528,
+    "MemTotal_bytes": 16625352704,
+    "SwapFree_bytes": 4294967296,
+    "SwapTotal_bytes": 4294967296
+  },
+  "iteration": "I-114",
+  "limitations": [
+    "2.5GiB runtime and64MiB compression reserves are assumptions, not measured Gazebo RSS.",
+    "Small bounded allocation extrapolation cannot guarantee absence of fragmentation, external host load or memory pressure.",
+    "Actual final route row count and available memory must be checked before launch.",
+    "Existing progress lines are durable; dense arrays are still finalized after episode. No new prefix checkpoint is implemented."
+  ],
+  "native_instrumentation_unchanged": true,
+  "projected_rows": 257876,
+  "projected_sample_peak_bytes": 5204226783.171875,
+  "projected_structural_phase_bytes": {
+    "held_array_write_after_rollout_lists_released": 2992006863.580078,
+    "precision_creation_after_rollout_lists_released": 3606267551.580078,
+    "precision_reload_after_rollout_lists_released": 4234969239.580078,
+    "recording": 4884120569.9296875,
+    "rollout_conversion": 5221938129.9296875
+  },
+  "recommendation": "Keep the native instrumentation unchanged if final-route estimate leaves adequate host headroom. Run physics alone and defer heavy rendering/evaluation until its data closes. Record known child PID memory summaries periodically without changing feedback/held inputs.",
+  "sample_rows": 2048,
+  "scope": "Phase-aware software memory assessment only; no physics or source/recorder change.",
+  "source_inputs_unchanged": true,
+  "stage01_cumulative_envelope_retained_bytes": 11126271817.708593,
+  "why_stage01_overcounts": "Native rollout lists are released at run_offroad conversion before precision output and inspect_precision reload exist. Stage01 retains all these mutually exclusive allocations in one cumulative envelope."
+}

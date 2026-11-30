@@ -1,0 +1,61 @@
+{
+  "clock": {
+    "extra_goal_hold_from_quantization_s": 0.003280811130252914,
+    "ideal_goal_end_s": 1052.5917191888698,
+    "native_moving_duration_s": 1041.5917191888698,
+    "physical_stop_s": 1052.595,
+    "policy": "Preserve native PolylinePath timing and zero-v/a corners; ceil complete goalhold end onto5ms grid with tinyfloat tolerance. Final2s and fixedgoal10s video relative physicalstop; terminal newcommand unheld.",
+    "reference_goal_begin_s": 1042.5917191888698,
+    "reference_start_s": 1.0
+  },
+  "control_dt_s": 0.005,
+  "design_bounds": [
+    1.5,
+    0.6,
+    0.6,
+    0.3,
+    0.3
+  ],
+  "goal_hold_s": 10.0,
+  "information": "Exact simulated body/encoder state, original momentum observer/inferred contacts and native120ms current-plane geometric preparation. Physical terrain/contact truth only setup/evaluation; no online map/camera/SLAM.",
+  "iteration": "I-114",
+  "jobs": [
+    {
+      "capture_substeps": false,
+      "expected_rows": 210520,
+      "job_id": "mars_long_N",
+      "phase_rad": -1.0,
+      "physical_stop_s": 1052.595,
+      "route_id": "long",
+      "terrain_id": "mars",
+      "variant": "N",
+      "yaw_deg": 60.25511870305778
+    }
+  ],
+  "lead": null,
+  "lead_I109_all50_exact_required": false,
+  "logging": "One new long Mars episode; all original50 precision fields and5ms actualheld-input ledger, original1ms Gazebo physics, no optional full1ms force dump or force-causality claim.",
+  "no_controller_or_default_change": true,
+  "no_new_physical_parity_lead": true,
+  "no_old_Mars_parity_claim": true,
+  "operating_bounds": [
+    1.5,
+    0.6,
+    0.6,
+    0.6,
+    0.6
+  ],
+  "parameters": {
+    "mode": "hardware",
+    "rolling_allocation": "least_squares",
+    "track_contact_point": false
+  },
+  "physics_dt_s": 0.001,
+  "reference": {
+    "kind": "i114_native_polyline",
+    "length_m": 59.16550315133218,
+    "moving_legs": 37,
+    "selection": "Root accepted final scenic nativePolyline stress route after static geometry review; all earlier candidates retained unrun.",
+    "zero_velocity_acceleration_corners": 36
+  }
+}

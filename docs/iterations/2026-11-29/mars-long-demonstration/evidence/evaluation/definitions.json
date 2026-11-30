@@ -1,0 +1,318 @@
+{
+  "practical_screen": {
+    "moving_geometric_rms_m": 0.05,
+    "moving_geometric_peak_m": 0.15,
+    "moving_timed_rms_m": 0.075,
+    "full_timed_peak_m": 0.25,
+    "native_up_peak_deg": 10.0,
+    "native_up_rms_deg": 3.0,
+    "absolute_tilt_peak_deg": 25.0,
+    "planar_speed_peak_m_s": 0.5,
+    "acceleration_50ms_3d_peak_m_s2": 8.0
+  },
+  "settling": {
+    "goal_distance_m": 0.02,
+    "xy_speed_m_s": 0.02,
+    "native_up_error_deg": 2.0,
+    "absolute_tilt_deg": 15.0,
+    "total_angular_speed_rad_s": 0.05,
+    "historic_world_z_speed_rad_s": 0.05,
+    "required_final_span_s": 2.0,
+    "hold_dwell_s": 2.0
+  },
+  "actuation": {
+    "operating": [
+      1.5,
+      0.6,
+      0.6,
+      0.6,
+      0.6
+    ],
+    "units": [
+      "Nm",
+      "Nm",
+      "Nm",
+      "m/s",
+      "m/s"
+    ],
+    "design": [
+      1.5,
+      0.6,
+      0.6,
+      0.3,
+      0.3
+    ],
+    "scope": "Simulation operating assumptions, not hardware evidence."
+  },
+  "control_dt_s": 0.005,
+  "physics_dt_s": 0.001,
+  "final_span_s": 2.0,
+  "iteration": "I-114",
+  "case_id": "mars_long_N",
+  "route_id": "long",
+  "terrain_id": "mars",
+  "start_s": 1.0,
+  "moving_end_s": 1042.5917191888698,
+  "end_s": 1052.595,
+  "goal_hold_s": 10.0,
+  "route_spec": {
+    "duration_s": 1041.5917191888698,
+    "end_s": 1052.595,
+    "goal_hold_s": 10.0,
+    "heading_policy": "free; initialyaw followsfirstleg only, no liveheading target",
+    "ideal_goal_end_s": 1052.5917191888698,
+    "initial_heading_deg": 60.25511870305778,
+    "kind": "i114_native_polyline",
+    "leg_lengths_m": [
+      0.8062257748298665,
+      0.7280109889280622,
+      3.9051248379533825,
+      0.5000000000000071,
+      1.7000000000000242,
+      1.2206555615733876,
+      1.1401754250991543,
+      1.280624847486588,
+      1.3038404810405484,
+      2.600000000000037,
+      1.280624847486588,
+      1.200000000000017,
+      0.860232526704275,
+      0.6000000000000085,
+      1.1180339887499107,
+      0.6082762530298307,
+      0.8485281374238691,
+      2.3021728866443003,
+      2.193171219946162,
+      1.6000000000000227,
+      1.6643316977093474,
+      0.7211102550928081,
+      3.3376638536557746,
+      0.7211102550928081,
+      0.538516480713458,
+      0.9000000000000128,
+      1.5620499351813533,
+      1.6492422502470878,
+      0.7615773105864017,
+      2.900000000000041,
+      1.476482306023361,
+      2.8635642126553114,
+      1.3038404810405484,
+      0.6082762530298307,
+      3.613862199918582,
+      2.1470910553584193,
+      4.601086828131002
+    ],
+    "length_m": 59.16550315133218,
+    "moving_end_s": 1042.5917191888698,
+    "origin": [
+      -17.999999999999943,
+      -13.999999999999957
+    ],
+    "origin_policy": "Offlinefixed worldwaypoints, never measured-state reanchor",
+    "physical_stop_policy": "ceil((start+nativePolylineDuration+10)/.005)*.005; less5ms extra goalhold only.",
+    "planned_stop_s": 1042.5917191888698,
+    "profile": "ExistingnativePolyline cruise with1.5s smoothspeed ramps, genuinezero-v/a corners; movinglegs straight. Geometricdirection outgoingatcorner/finalholdlast, no headingtarget.",
+    "ramp_s": 1.5,
+    "route_id": "long",
+    "section_distance_breakpoints_m": [
+      0.0,
+      8.86001716328473,
+      20.851825532881694,
+      34.23991383844679,
+      48.8034630679242,
+      59.165503151332196
+    ],
+    "section_labels": [
+      "southern plain start to western rock-field views",
+      "western rock-field views to western crater flank",
+      "western crater flank to northwestern ridge views",
+      "northwestern ridge views to northern plain",
+      "northern plain to northeastern plain views"
+    ],
+    "section_waypoint_indices": [
+      0,
+      6,
+      16,
+      24,
+      34,
+      37
+    ],
+    "speed_m_s": 0.06,
+    "start_s": 1.0,
+    "terrain_id": "mars",
+    "total_duration_s": 1052.595,
+    "waypoints": [
+      [
+        -17.999999999999943,
+        -13.999999999999957
+      ],
+      [
+        -17.599999999999937,
+        -13.299999999999947
+      ],
+      [
+        -17.79999999999994,
+        -12.599999999999937
+      ],
+      [
+        -17.599999999999937,
+        -8.699999999999882
+      ],
+      [
+        -17.999999999999943,
+        -8.399999999999878
+      ],
+      [
+        -17.999999999999943,
+        -6.699999999999854
+      ],
+      [
+        -18.999999999999957,
+        -5.999999999999844
+      ],
+      [
+        -19.29999999999996,
+        -4.899999999999828
+      ],
+      [
+        -20.299999999999976,
+        -4.099999999999817
+      ],
+      [
+        -20.399999999999977,
+        -2.799999999999798
+      ],
+      [
+        -19.399999999999963,
+        -0.3999999999997641
+      ],
+      [
+        -18.59999999999995,
+        0.6000000000002501
+      ],
+      [
+        -18.59999999999995,
+        1.8000000000002672
+      ],
+      [
+        -19.09999999999996,
+        2.500000000000277
+      ],
+      [
+        -19.09999999999996,
+        3.1000000000002856
+      ],
+      [
+        -18.59999999999995,
+        4.1000000000003
+      ],
+      [
+        -17.999999999999943,
+        4.000000000000298
+      ],
+      [
+        -18.59999999999995,
+        4.600000000000307
+      ],
+      [
+        -18.699999999999953,
+        6.90000000000034
+      ],
+      [
+        -17.79999999999994,
+        8.900000000000368
+      ],
+      [
+        -17.79999999999994,
+        10.50000000000039
+      ],
+      [
+        -18.699999999999953,
+        11.90000000000041
+      ],
+      [
+        -18.099999999999945,
+        12.300000000000416
+      ],
+      [
+        -17.599999999999937,
+        15.600000000000463
+      ],
+      [
+        -16.99999999999993,
+        16.00000000000047
+      ],
+      [
+        -16.499999999999922,
+        16.200000000000472
+      ],
+      [
+        -16.499999999999922,
+        17.100000000000485
+      ],
+      [
+        -15.499999999999908,
+        18.3000000000005
+      ],
+      [
+        -15.099999999999902,
+        19.900000000000524
+      ],
+      [
+        -14.399999999999892,
+        20.20000000000053
+      ],
+      [
+        -11.49999999999985,
+        20.20000000000053
+      ],
+      [
+        -10.199999999999832,
+        20.90000000000054
+      ],
+      [
+        -7.599999999999795,
+        19.70000000000052
+      ],
+      [
+        -6.899999999999785,
+        18.600000000000506
+      ],
+      [
+        -6.999999999999787,
+        18.000000000000497
+      ],
+      [
+        -3.499999999999737,
+        18.90000000000051
+      ],
+      [
+        -1.59999999999971,
+        17.900000000000496
+      ],
+      [
+        3.0000000000003553,
+        18.000000000000497
+      ]
+    ]
+  },
+  "geometry_samples": 38,
+  "geometry_policy": "EXACT originalnativePolyline waypointsegments. No smoothcurve or dense2mm approximation: straightleg geometry is represented exactly, including allcorners. CertifiedKD midpointballs with exactclamped projections; independentvertex-boundballs/cross-endclamp.",
+  "static_reference_samples": 40001,
+  "static_validation_relative": "fixture/polyline_validation_stage01",
+  "static_sections_relative": "fixture/polyline_validation_stage01/sections.json",
+  "static_profile_file": "exact_geometry_samples.npz",
+  "static_profile_height_key": "DEM_height_m",
+  "gain_cache_sha256": "45ab9990aa3961d1202533acf51d5d8a9294eefe5a4c7e6cfde6aa0b3ac462c1",
+  "gain_bank_numeric_sha256": "4799fc67825651033a93ec989bc8f08c558ae8e2b92fef0cbd3a932dfa75a5bf",
+  "physical_dem_sha256": "cd62cacba94c8cd04576627811e330a23c9385b8de23aece98c2025ddd35f6a6",
+  "controller": "Original native LQR + momentumobserver + inferredcontactfeedforward +120ms currentgeometry preparation; no headinghelper/camera/privatepredictor/candidate.",
+  "shaft_phase_rad": -1.0,
+  "initial_yaw_deg": 60.25511870305778,
+  "heading_policy": "free",
+  "corner_policy": "37straightlegs/36genuine planned reference zero-velocity/zero-acceleration interiorcorners. Atstationaryjunction phase-local tangent choosesoutgoingleg (searchsorted side=right); finalholdlastleg. Actualrobot notguaranteed tofullystop.",
+  "clock_policy": "NativePolyline legclock unchanged. Physicalend=ceil((start+nativeDuration+10)/.005)*.005; truegoalhold10..10.005s. Fixedfinal2s andlast10s goalclip relativephysicalend, terminalnewcommandunheld.",
+  "section_policy": "Staticplanned5regions separatelyreported fromactual5cm/15cmcorridorcoverage; no proofloadedfeatures/uninterruptedtraversal.",
+  "scenario": "59.1655m rough-stress scenicopenMars tour fromSW acrosswesternflank/NW/north/NE, fullnativeDEM+originalfeatures. All9mandatorygeometrychecksPASS; historicalmoderatescreensFAILretained. Offlinegeometry-aware route selection, no online map/camera/controltruth.",
+  "no_controller_or_default_change": true
+}
