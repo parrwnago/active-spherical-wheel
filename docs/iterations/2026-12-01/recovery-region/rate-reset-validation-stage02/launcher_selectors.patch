@@ -1,0 +1,33 @@
+--- before
++++ after
+@@ -25,11 +25,22 @@
+     ap.add_argument('--batch-label')
+     ap.add_argument('--skip-existing-invalid',action='store_true')
+     ap.add_argument('--max-native-crashes',type=int,default=1)
++    ap.add_argument('--case-id',action='append',default=[],help='Select exact case IDs within the named stage; repeatable')
++    ap.add_argument('--nonzero-only',action='store_true',help='Rate stage: exclude all zero-rate overlap cells')
+     args=ap.parse_args()
+     campaign=args.campaign.resolve(); batch=campaign/('batch_'+(args.batch_label or args.stage));batch.mkdir(exist_ok=False)
+     shutil.copyfile(__file__,batch/'executed_launch_batch.py')
+     cases=json.loads((campaign/'cases.json').read_text())['cases']
+     selected=[c for c in cases if c['nominal']] if args.stage=='nominal' else [c for c in cases if args.stage in c['views']]
++    if args.nonzero_only:
++        if args.stage!='rate':raise ValueError('--nonzero-only requires --stage rate')
++        selected=[c for c in selected if c['roll_rate_deg_s']!=0]
++    if args.case_id:
++        requested=set(args.case_id)
++        available={c['case_id'] for c in selected}
++        if requested-available:raise ValueError('Selected cases are outside filtered stage: '+str(sorted(requested-available)))
++        selected=[c for c in selected if c['case_id'] in requested]
++    if not selected:raise ValueError('No cases selected')
+     current_script=ROOT/'scripts/run-recovery-region.py'
+     env=os.environ.copy()
+     for k in ['PYTHONPATH','LD_LIBRARY_PATH','LD_PRELOAD']:env.pop(k,None)
+@@ -40,6 +51,7 @@
+         cases=[c['case_id'] for c in selected],protocol_sha256=sha(campaign/'protocol.json'),
+         runner_sha256=sha(current_script),launcher_sha256=sha(Path(__file__)),
+         skip_existing_invalid=args.skip_existing_invalid,max_native_crashes=args.max_native_crashes,
++        exact_case_selection=args.case_id,nonzero_only=args.nonzero_only,
+         root_review='Four nominal initialization/source checks reviewed before launch; later stages require their own explicit root invocation.'))
+     stop=threading.Event();lock=threading.Lock(); native_crashes=[]
+     def run(case):

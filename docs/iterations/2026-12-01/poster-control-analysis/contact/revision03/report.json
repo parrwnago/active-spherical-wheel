@@ -1,0 +1,1054 @@
+{
+  "iteration": "I-116",
+  "scope": "Posthoc descriptive analysis of one historical episode; no estimator/controller change or new physics.",
+  "simulator": "Gazebo Harmonic/DART recorded plant; I115 MuJoCo kinematic reconstruction only",
+  "controller": "Native N: scheduled LQR, momentum observer, inferred contact, CV/local-plane preparation <=120ms; 5ms control; 0.6m/s live belt caps, 0.3m/s design templates",
+  "baseline": "I114 fixed 59.1655m route, 0.06m/s cruise, initial yaw60.2551deg, shaft-1rad, free heading, full 1052.595s episode",
+  "timing": "Truth is last 1ms solver PostUpdate contact at state t; observer wrench uses previous 5ms increment/input and filtering. These are not identical temporal operators. No artificial lag fitted.",
+  "rows": 210520,
+  "duration_s": 1052.5949999997654,
+  "inputs": [
+    {
+      "path": "results/mars_long_demonstration_20261129/campaign/mars_long_N/precision.npz",
+      "bytes": 236269008,
+      "sha256": "7685f28f8330dac7f0fe5db379420ce9fcf2c70a565dd689e7390808a920ef0a"
+    },
+    {
+      "path": "results/mars_contact_companion_20261130/audit/derived_stage01/points.npz",
+      "bytes": 6184943,
+      "sha256": "7b56c31953379189de5fe54563feb978026b89478086fb81e8ce424145f8732a"
+    },
+    {
+      "path": "scripts/analyze-poster-contact.py",
+      "bytes": 18038,
+      "sha256": "2807858f8ea9460dc35ac06852c40569abca7b49b3f1f83289cfdf3f9257c6ea"
+    }
+  ],
+  "family_order": [
+    "shell A",
+    "shell B",
+    "belt A",
+    "belt B"
+  ],
+  "estimator": {
+    "0.05": {
+      "threshold_N": 0.05,
+      "both_loaded_rows": 210013,
+      "truth_unloaded_rows": 507,
+      "estimated_unloaded_rows": 0,
+      "point_error_mm": {
+        "n": 210013,
+        "mean": 0.70447430481006,
+        "rmse": 2.109709389425593,
+        "p50": 0.07496312371383464,
+        "p95": 4.019082676829741,
+        "p99": 10.953217540641193,
+        "max": 59.10045894741535
+      },
+      "confusion_counts": [
+        [
+          83182,
+          688,
+          171,
+          0,
+          0
+        ],
+        [
+          691,
+          97386,
+          0,
+          500,
+          0
+        ],
+        [
+          140,
+          0,
+          11361,
+          0,
+          0
+        ],
+        [
+          0,
+          313,
+          0,
+          15581,
+          0
+        ],
+        [
+          119,
+          135,
+          88,
+          165,
+          0
+        ]
+      ],
+      "class_order": [
+        "shell A",
+        "shell B",
+        "belt A",
+        "belt B",
+        "no support"
+      ],
+      "truth_class_counts": [
+        84041,
+        98577,
+        11501,
+        15894,
+        507
+      ],
+      "class_recall": [
+        0.9897787984436168,
+        0.9879180741958064,
+        0.9878271454656117,
+        0.9803070341009186,
+        0.0
+      ],
+      "macro_recall_four_loaded_families": 0.9864577630514884,
+      "all_rows_dominant_class_accuracy": 0.9857020710621318,
+      "both_loaded_dominant_class_accuracy": 0.988081690181084,
+      "load_mae_N_by_family_all_rows": [
+        0.2762984195345161,
+        0.3349082380084787,
+        0.052609991294474225,
+        0.10776516803422126
+      ],
+      "load_rmse_N_by_family_all_rows": [
+        1.8957527880925211,
+        2.0414608145873,
+        1.1111064444366225,
+        1.4482611626692254
+      ],
+      "dominant_label_changes_including_chatter": 3322,
+      "transition_window_rows": 42035,
+      "transition_window_accuracy": 0.9283930058284763,
+      "transition_window_point_error_mm": {
+        "n": 41528,
+        "mean": 1.6553176868033437,
+        "rmse": 3.5371761155312944,
+        "p50": 0.4559740743617219,
+        "p95": 9.001099725786062,
+        "p99": 15.536255591537422,
+        "max": 26.03232864122702
+      },
+      "point_below_5mm_wrong_family_rows": 1040
+    },
+    "1.0": {
+      "threshold_N": 1.0,
+      "both_loaded_rows": 210013,
+      "truth_unloaded_rows": 507,
+      "estimated_unloaded_rows": 0,
+      "point_error_mm": {
+        "n": 210013,
+        "mean": 0.70447430481006,
+        "rmse": 2.109709389425593,
+        "p50": 0.07496312371383464,
+        "p95": 4.019082676829741,
+        "p99": 10.953217540641193,
+        "max": 59.10045894741535
+      },
+      "confusion_counts": [
+        [
+          83182,
+          688,
+          171,
+          0,
+          0
+        ],
+        [
+          691,
+          97386,
+          0,
+          500,
+          0
+        ],
+        [
+          140,
+          0,
+          11361,
+          0,
+          0
+        ],
+        [
+          0,
+          313,
+          0,
+          15581,
+          0
+        ],
+        [
+          119,
+          135,
+          88,
+          165,
+          0
+        ]
+      ],
+      "class_order": [
+        "shell A",
+        "shell B",
+        "belt A",
+        "belt B",
+        "no support"
+      ],
+      "truth_class_counts": [
+        84041,
+        98577,
+        11501,
+        15894,
+        507
+      ],
+      "class_recall": [
+        0.9897787984436168,
+        0.9879180741958064,
+        0.9878271454656117,
+        0.9803070341009186,
+        0.0
+      ],
+      "macro_recall_four_loaded_families": 0.9864577630514884,
+      "all_rows_dominant_class_accuracy": 0.9857020710621318,
+      "both_loaded_dominant_class_accuracy": 0.988081690181084,
+      "load_mae_N_by_family_all_rows": [
+        0.2762984195345161,
+        0.3349082380084787,
+        0.052609991294474225,
+        0.10776516803422126
+      ],
+      "load_rmse_N_by_family_all_rows": [
+        1.8957527880925211,
+        2.0414608145873,
+        1.1111064444366225,
+        1.4482611626692254
+      ],
+      "dominant_label_changes_including_chatter": 3322,
+      "transition_window_rows": 42035,
+      "transition_window_accuracy": 0.9283930058284763,
+      "transition_window_point_error_mm": {
+        "n": 41528,
+        "mean": 1.6553176868033437,
+        "rmse": 3.5371761155312944,
+        "p50": 0.4559740743617219,
+        "p95": 9.001099725786062,
+        "p99": 15.536255591537422,
+        "max": 26.03232864122702
+      },
+      "point_below_5mm_wrong_family_rows": 1040
+    }
+  },
+  "preview": {
+    "unique_origin_rows": 5264,
+    "scored_origin_rows": 5263,
+    "source_row_stride": "Every40th 5ms row (200ms), plus final row; excludes 600-630s diagnostic oversampling",
+    "terminal_unheld_origin_rows": 1,
+    "valid_patch_horizon_queries": 21052,
+    "excluded_queries": 4,
+    "selected_horizon_s": {
+      "n": 21052,
+      "mean": 0.06502536348318225,
+      "rmse": 0.07863097698650992,
+      "p50": 0.03,
+      "p95": 0.12,
+      "p99": 0.12,
+      "max": 0.12
+    },
+    "nearest_truth_alignment_error_s": {
+      "n": 21052,
+      "mean": 3.402614241104239e-05,
+      "rmse": 0.0002296845800088127,
+      "p50": 2.842170943040401e-14,
+      "p95": 6.821210263296962e-13,
+      "p99": 0.0009999999999941167,
+      "max": 0.0024999999999977263
+    },
+    "meaning": "Exposure is a virtual local-plane geometry output, not predicted pressure/load. This analysis diagnoses its relation to future loaded contact. PREP weights are not probabilities.",
+    "thresholds": {
+      "0.05": {
+        "future_geometric_exposure": {
+          "all": {
+            "n": 21052,
+            "tp": 4703,
+            "fp": 98,
+            "fn": 723,
+            "tn": 15528,
+            "precision": 0.9795875859196,
+            "recall": 0.8667526723184666,
+            "accuracy": 0.9610013300399012,
+            "false_positive_rate": 0.006271598617688468
+          },
+          "currently_truth_unloaded": {
+            "n": 15669,
+            "tp": 122,
+            "fp": 68,
+            "fn": 160,
+            "tn": 15319,
+            "precision": 0.6421052631578947,
+            "recall": 0.4326241134751773,
+            "accuracy": 0.9854489756844725,
+            "false_positive_rate": 0.004419315006174043
+          },
+          "currently_truth_loaded": {
+            "n": 5383,
+            "tp": 4581,
+            "fp": 30,
+            "fn": 563,
+            "tn": 209,
+            "precision": 0.9934938191281718,
+            "recall": 0.8905520995334371,
+            "accuracy": 0.8898383800854542,
+            "false_positive_rate": 0.12552301255230125
+          },
+          "physical_load_state_changed": {
+            "n": 521,
+            "tp": 122,
+            "fp": 30,
+            "fn": 160,
+            "tn": 209,
+            "precision": 0.8026315789473685,
+            "recall": 0.4326241134751773,
+            "accuracy": 0.6353166986564299,
+            "false_positive_rate": 0.12552301255230125
+          },
+          "by_family_all": {
+            "shell A": {
+              "n": 5263,
+              "tp": 1805,
+              "fp": 16,
+              "fn": 347,
+              "tn": 3095,
+              "precision": 0.9912136188907194,
+              "recall": 0.8387546468401487,
+              "accuracy": 0.9310279308379251,
+              "false_positive_rate": 0.005143040822886531
+            },
+            "shell B": {
+              "n": 5263,
+              "tp": 2202,
+              "fp": 29,
+              "fn": 349,
+              "tn": 2683,
+              "precision": 0.9870013446884806,
+              "recall": 0.8631909055272442,
+              "accuracy": 0.9281778453353601,
+              "false_positive_rate": 0.010693215339233038
+            },
+            "belt A": {
+              "n": 5263,
+              "tp": 290,
+              "fp": 20,
+              "fn": 12,
+              "tn": 4941,
+              "precision": 0.9354838709677419,
+              "recall": 0.9602649006622517,
+              "accuracy": 0.9939198175945279,
+              "false_positive_rate": 0.004031445273130417
+            },
+            "belt B": {
+              "n": 5263,
+              "tp": 406,
+              "fp": 33,
+              "fn": 15,
+              "tn": 4809,
+              "precision": 0.9248291571753986,
+              "recall": 0.9643705463182898,
+              "accuracy": 0.9908797263917918,
+              "false_positive_rate": 0.006815365551425031
+            }
+          }
+        },
+        "current_geometric_exposure_persistence": {
+          "all": {
+            "n": 21052,
+            "tp": 4580,
+            "fp": 79,
+            "fn": 846,
+            "tn": 15547,
+            "precision": 0.9830435715818845,
+            "recall": 0.8440840398083302,
+            "accuracy": 0.9560611818354551,
+            "false_positive_rate": 0.005055676436708051
+          },
+          "currently_truth_unloaded": {
+            "n": 15669,
+            "tp": 27,
+            "fp": 22,
+            "fn": 255,
+            "tn": 15365,
+            "precision": 0.5510204081632653,
+            "recall": 0.09574468085106383,
+            "accuracy": 0.9823217818622758,
+            "false_positive_rate": 0.0014297783843504257
+          },
+          "currently_truth_loaded": {
+            "n": 5383,
+            "tp": 4553,
+            "fp": 57,
+            "fn": 591,
+            "tn": 182,
+            "precision": 0.9876355748373102,
+            "recall": 0.8851088646967341,
+            "accuracy": 0.8796210291658926,
+            "false_positive_rate": 0.2384937238493724
+          },
+          "physical_load_state_changed": {
+            "n": 521,
+            "tp": 27,
+            "fp": 57,
+            "fn": 255,
+            "tn": 182,
+            "precision": 0.32142857142857145,
+            "recall": 0.09574468085106383,
+            "accuracy": 0.40115163147792704,
+            "false_positive_rate": 0.2384937238493724
+          },
+          "by_family_all": {
+            "shell A": {
+              "n": 5263,
+              "tp": 1773,
+              "fp": 13,
+              "fn": 379,
+              "tn": 3098,
+              "precision": 0.9927211646136618,
+              "recall": 0.8238847583643123,
+              "accuracy": 0.9255177655329659,
+              "false_positive_rate": 0.004178720668595307
+            },
+            "shell B": {
+              "n": 5263,
+              "tp": 2149,
+              "fp": 24,
+              "fn": 402,
+              "tn": 2688,
+              "precision": 0.9889553612517257,
+              "recall": 0.8424147393179146,
+              "accuracy": 0.9190575717271519,
+              "false_positive_rate": 0.008849557522123894
+            },
+            "belt A": {
+              "n": 5263,
+              "tp": 277,
+              "fp": 11,
+              "fn": 25,
+              "tn": 4950,
+              "precision": 0.9618055555555556,
+              "recall": 0.9172185430463576,
+              "accuracy": 0.9931597947938439,
+              "false_positive_rate": 0.0022172949002217295
+            },
+            "belt B": {
+              "n": 5263,
+              "tp": 381,
+              "fp": 31,
+              "fn": 40,
+              "tn": 4811,
+              "precision": 0.9247572815533981,
+              "recall": 0.9049881235154394,
+              "accuracy": 0.9865095952878586,
+              "false_positive_rate": 0.006402313093762908
+            }
+          }
+        },
+        "current_inferred_load_persistence": {
+          "all": {
+            "n": 21052,
+            "tp": 5279,
+            "fp": 456,
+            "fn": 147,
+            "tn": 15170,
+            "precision": 0.9204882301656495,
+            "recall": 0.9729082196830078,
+            "accuracy": 0.971356640699221,
+            "false_positive_rate": 0.029182132343530013
+          },
+          "currently_truth_unloaded": {
+            "n": 15669,
+            "tp": 151,
+            "fp": 233,
+            "fn": 131,
+            "tn": 15154,
+            "precision": 0.3932291666666667,
+            "recall": 0.5354609929078015,
+            "accuracy": 0.9767694173208246,
+            "false_positive_rate": 0.015142652888802236
+          },
+          "currently_truth_loaded": {
+            "n": 5383,
+            "tp": 5128,
+            "fp": 223,
+            "fn": 16,
+            "tn": 16,
+            "precision": 0.9583255466267987,
+            "recall": 0.9968895800933126,
+            "accuracy": 0.955600966004087,
+            "false_positive_rate": 0.9330543933054394
+          },
+          "physical_load_state_changed": {
+            "n": 521,
+            "tp": 151,
+            "fp": 223,
+            "fn": 131,
+            "tn": 16,
+            "precision": 0.4037433155080214,
+            "recall": 0.5354609929078015,
+            "accuracy": 0.32053742802303264,
+            "false_positive_rate": 0.9330543933054394
+          },
+          "by_family_all": {
+            "shell A": {
+              "n": 5263,
+              "tp": 2124,
+              "fp": 192,
+              "fn": 28,
+              "tn": 2919,
+              "precision": 0.917098445595855,
+              "recall": 0.9869888475836431,
+              "accuracy": 0.9581987459623789,
+              "false_positive_rate": 0.06171648987463838
+            },
+            "shell B": {
+              "n": 5263,
+              "tp": 2503,
+              "fp": 221,
+              "fn": 48,
+              "tn": 2491,
+              "precision": 0.9188693098384728,
+              "recall": 0.9811838494707957,
+              "accuracy": 0.9488884666539996,
+              "false_positive_rate": 0.08148967551622419
+            },
+            "belt A": {
+              "n": 5263,
+              "tp": 275,
+              "fp": 13,
+              "fn": 27,
+              "tn": 4948,
+              "precision": 0.9548611111111112,
+              "recall": 0.9105960264900662,
+              "accuracy": 0.9923997719931598,
+              "false_positive_rate": 0.002620439427534771
+            },
+            "belt B": {
+              "n": 5263,
+              "tp": 377,
+              "fp": 30,
+              "fn": 44,
+              "tn": 4812,
+              "precision": 0.9262899262899262,
+              "recall": 0.8954869358669834,
+              "accuracy": 0.9859395781873456,
+              "false_positive_rate": 0.006195786864931847
+            }
+          }
+        },
+        "current_truth_load_persistence_oracle": {
+          "all": {
+            "n": 21052,
+            "tp": 5144,
+            "fp": 239,
+            "fn": 282,
+            "tn": 15387,
+            "precision": 0.955600966004087,
+            "recall": 0.9480280132694434,
+            "accuracy": 0.9752517575527265,
+            "false_positive_rate": 0.015295021118648406
+          },
+          "currently_truth_unloaded": {
+            "n": 15669,
+            "tp": 0,
+            "fp": 0,
+            "fn": 282,
+            "tn": 15387,
+            "precision": null,
+            "recall": 0.0,
+            "accuracy": 0.9820026804518476,
+            "false_positive_rate": 0.0
+          },
+          "currently_truth_loaded": {
+            "n": 5383,
+            "tp": 5144,
+            "fp": 239,
+            "fn": 0,
+            "tn": 0,
+            "precision": 0.955600966004087,
+            "recall": 1.0,
+            "accuracy": 0.955600966004087,
+            "false_positive_rate": 1.0
+          },
+          "physical_load_state_changed": {
+            "n": 521,
+            "tp": 0,
+            "fp": 239,
+            "fn": 282,
+            "tn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "accuracy": 0.0,
+            "false_positive_rate": 1.0
+          },
+          "by_family_all": {
+            "shell A": {
+              "n": 5263,
+              "tp": 2053,
+              "fp": 89,
+              "fn": 99,
+              "tn": 3022,
+              "precision": 0.9584500466853408,
+              "recall": 0.953996282527881,
+              "accuracy": 0.964278928367851,
+              "false_positive_rate": 0.028608164577306333
+            },
+            "shell B": {
+              "n": 5263,
+              "tp": 2442,
+              "fp": 111,
+              "fn": 109,
+              "tn": 2601,
+              "precision": 0.9565217391304348,
+              "recall": 0.9572716581732654,
+              "accuracy": 0.9581987459623789,
+              "false_positive_rate": 0.04092920353982301
+            },
+            "belt A": {
+              "n": 5263,
+              "tp": 274,
+              "fp": 13,
+              "fn": 28,
+              "tn": 4948,
+              "precision": 0.9547038327526133,
+              "recall": 0.9072847682119205,
+              "accuracy": 0.9922097662929887,
+              "false_positive_rate": 0.002620439427534771
+            },
+            "belt B": {
+              "n": 5263,
+              "tp": 375,
+              "fp": 26,
+              "fn": 46,
+              "tn": 4816,
+              "precision": 0.9351620947630923,
+              "recall": 0.8907363420427553,
+              "accuracy": 0.9863195895876876,
+              "false_positive_rate": 0.0053696819496076
+            }
+          }
+        }
+      },
+      "1.0": {
+        "future_geometric_exposure": {
+          "all": {
+            "n": 21052,
+            "tp": 4703,
+            "fp": 98,
+            "fn": 719,
+            "tn": 15532,
+            "precision": 0.9795875859196,
+            "recall": 0.8673921062338621,
+            "accuracy": 0.9611913357400722,
+            "false_positive_rate": 0.006269993602047345
+          },
+          "currently_truth_unloaded": {
+            "n": 15679,
+            "tp": 122,
+            "fp": 68,
+            "fn": 162,
+            "tn": 15327,
+            "precision": 0.6421052631578947,
+            "recall": 0.4295774647887324,
+            "accuracy": 0.9853306971107851,
+            "false_positive_rate": 0.00441701851250406
+          },
+          "currently_truth_loaded": {
+            "n": 5373,
+            "tp": 4581,
+            "fp": 30,
+            "fn": 557,
+            "tn": 205,
+            "precision": 0.9934938191281718,
+            "recall": 0.891592059166991,
+            "accuracy": 0.890750046528941,
+            "false_positive_rate": 0.1276595744680851
+          },
+          "physical_load_state_changed": {
+            "n": 519,
+            "tp": 122,
+            "fp": 30,
+            "fn": 162,
+            "tn": 205,
+            "precision": 0.8026315789473685,
+            "recall": 0.4295774647887324,
+            "accuracy": 0.630057803468208,
+            "false_positive_rate": 0.1276595744680851
+          },
+          "by_family_all": {
+            "shell A": {
+              "n": 5263,
+              "tp": 1805,
+              "fp": 16,
+              "fn": 346,
+              "tn": 3096,
+              "precision": 0.9912136188907194,
+              "recall": 0.8391445839144583,
+              "accuracy": 0.9312179365380961,
+              "false_positive_rate": 0.005141388174807198
+            },
+            "shell B": {
+              "n": 5263,
+              "tp": 2202,
+              "fp": 29,
+              "fn": 346,
+              "tn": 2686,
+              "precision": 0.9870013446884806,
+              "recall": 0.8642072213500785,
+              "accuracy": 0.928747862435873,
+              "false_positive_rate": 0.010681399631675874
+            },
+            "belt A": {
+              "n": 5263,
+              "tp": 290,
+              "fp": 20,
+              "fn": 12,
+              "tn": 4941,
+              "precision": 0.9354838709677419,
+              "recall": 0.9602649006622517,
+              "accuracy": 0.9939198175945279,
+              "false_positive_rate": 0.004031445273130417
+            },
+            "belt B": {
+              "n": 5263,
+              "tp": 406,
+              "fp": 33,
+              "fn": 15,
+              "tn": 4809,
+              "precision": 0.9248291571753986,
+              "recall": 0.9643705463182898,
+              "accuracy": 0.9908797263917918,
+              "false_positive_rate": 0.006815365551425031
+            }
+          }
+        },
+        "current_geometric_exposure_persistence": {
+          "all": {
+            "n": 21052,
+            "tp": 4580,
+            "fp": 79,
+            "fn": 842,
+            "tn": 15551,
+            "precision": 0.9830435715818845,
+            "recall": 0.8447067502766507,
+            "accuracy": 0.9562511875356261,
+            "false_positive_rate": 0.005054382597568778
+          },
+          "currently_truth_unloaded": {
+            "n": 15679,
+            "tp": 27,
+            "fp": 22,
+            "fn": 257,
+            "tn": 15373,
+            "precision": 0.5510204081632653,
+            "recall": 0.09507042253521127,
+            "accuracy": 0.9822054977996045,
+            "false_positive_rate": 0.0014290354011042546
+          },
+          "currently_truth_loaded": {
+            "n": 5373,
+            "tp": 4553,
+            "fp": 57,
+            "fn": 585,
+            "tn": 178,
+            "precision": 0.9876355748373102,
+            "recall": 0.8861424678863371,
+            "accuracy": 0.8805136795086543,
+            "false_positive_rate": 0.2425531914893617
+          },
+          "physical_load_state_changed": {
+            "n": 519,
+            "tp": 27,
+            "fp": 57,
+            "fn": 257,
+            "tn": 178,
+            "precision": 0.32142857142857145,
+            "recall": 0.09507042253521127,
+            "accuracy": 0.394990366088632,
+            "false_positive_rate": 0.2425531914893617
+          },
+          "by_family_all": {
+            "shell A": {
+              "n": 5263,
+              "tp": 1773,
+              "fp": 13,
+              "fn": 378,
+              "tn": 3099,
+              "precision": 0.9927211646136618,
+              "recall": 0.8242677824267782,
+              "accuracy": 0.925707771233137,
+              "false_positive_rate": 0.004177377892030848
+            },
+            "shell B": {
+              "n": 5263,
+              "tp": 2149,
+              "fp": 24,
+              "fn": 399,
+              "tn": 2691,
+              "precision": 0.9889553612517257,
+              "recall": 0.8434065934065934,
+              "accuracy": 0.9196275888276648,
+              "false_positive_rate": 0.008839779005524863
+            },
+            "belt A": {
+              "n": 5263,
+              "tp": 277,
+              "fp": 11,
+              "fn": 25,
+              "tn": 4950,
+              "precision": 0.9618055555555556,
+              "recall": 0.9172185430463576,
+              "accuracy": 0.9931597947938439,
+              "false_positive_rate": 0.0022172949002217295
+            },
+            "belt B": {
+              "n": 5263,
+              "tp": 381,
+              "fp": 31,
+              "fn": 40,
+              "tn": 4811,
+              "precision": 0.9247572815533981,
+              "recall": 0.9049881235154394,
+              "accuracy": 0.9865095952878586,
+              "false_positive_rate": 0.006402313093762908
+            }
+          }
+        },
+        "current_inferred_load_persistence": {
+          "all": {
+            "n": 21052,
+            "tp": 5179,
+            "fp": 319,
+            "fn": 243,
+            "tn": 15311,
+            "precision": 0.9419789014186977,
+            "recall": 0.9551825894503874,
+            "accuracy": 0.9733041991259738,
+            "false_positive_rate": 0.020409468969929623
+          },
+          "currently_truth_unloaded": {
+            "n": 15679,
+            "tp": 58,
+            "fp": 100,
+            "fn": 226,
+            "tn": 15295,
+            "precision": 0.3670886075949367,
+            "recall": 0.20422535211267606,
+            "accuracy": 0.9792078576439824,
+            "false_positive_rate": 0.006495615459564794
+          },
+          "currently_truth_loaded": {
+            "n": 5373,
+            "tp": 5121,
+            "fp": 219,
+            "fn": 17,
+            "tn": 16,
+            "precision": 0.9589887640449438,
+            "recall": 0.996691319579603,
+            "accuracy": 0.9560766796947702,
+            "false_positive_rate": 0.9319148936170213
+          },
+          "physical_load_state_changed": {
+            "n": 519,
+            "tp": 58,
+            "fp": 219,
+            "fn": 226,
+            "tn": 16,
+            "precision": 0.20938628158844766,
+            "recall": 0.20422535211267606,
+            "accuracy": 0.14258188824662812,
+            "false_positive_rate": 0.9319148936170213
+          },
+          "by_family_all": {
+            "shell A": {
+              "n": 5263,
+              "tp": 2068,
+              "fp": 133,
+              "fn": 83,
+              "tn": 2979,
+              "precision": 0.9395729213993639,
+              "recall": 0.9614132961413296,
+              "accuracy": 0.9589587687630629,
+              "false_positive_rate": 0.04273778920308483
+            },
+            "shell B": {
+              "n": 5263,
+              "tp": 2459,
+              "fp": 143,
+              "fn": 89,
+              "tn": 2572,
+              "precision": 0.9450422751729439,
+              "recall": 0.9650706436420722,
+              "accuracy": 0.9559186775603268,
+              "false_positive_rate": 0.05267034990791897
+            },
+            "belt A": {
+              "n": 5263,
+              "tp": 275,
+              "fp": 13,
+              "fn": 27,
+              "tn": 4948,
+              "precision": 0.9548611111111112,
+              "recall": 0.9105960264900662,
+              "accuracy": 0.9923997719931598,
+              "false_positive_rate": 0.002620439427534771
+            },
+            "belt B": {
+              "n": 5263,
+              "tp": 377,
+              "fp": 30,
+              "fn": 44,
+              "tn": 4812,
+              "precision": 0.9262899262899262,
+              "recall": 0.8954869358669834,
+              "accuracy": 0.9859395781873456,
+              "false_positive_rate": 0.006195786864931847
+            }
+          }
+        },
+        "current_truth_load_persistence_oracle": {
+          "all": {
+            "n": 21052,
+            "tp": 5138,
+            "fp": 235,
+            "fn": 284,
+            "tn": 15395,
+            "precision": 0.9562627954587753,
+            "recall": 0.9476208041313169,
+            "accuracy": 0.9753467604028121,
+            "false_positive_rate": 0.015035188739603326
+          },
+          "currently_truth_unloaded": {
+            "n": 15679,
+            "tp": 0,
+            "fp": 0,
+            "fn": 284,
+            "tn": 15395,
+            "precision": null,
+            "recall": 0.0,
+            "accuracy": 0.9818865999107086,
+            "false_positive_rate": 0.0
+          },
+          "currently_truth_loaded": {
+            "n": 5373,
+            "tp": 5138,
+            "fp": 235,
+            "fn": 0,
+            "tn": 0,
+            "precision": 0.9562627954587753,
+            "recall": 1.0,
+            "accuracy": 0.9562627954587753,
+            "false_positive_rate": 1.0
+          },
+          "physical_load_state_changed": {
+            "n": 519,
+            "tp": 0,
+            "fp": 235,
+            "fn": 284,
+            "tn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "accuracy": 0.0,
+            "false_positive_rate": 1.0
+          },
+          "by_family_all": {
+            "shell A": {
+              "n": 5263,
+              "tp": 2051,
+              "fp": 88,
+              "fn": 100,
+              "tn": 3024,
+              "precision": 0.9588592800374006,
+              "recall": 0.9535099953509996,
+              "accuracy": 0.964278928367851,
+              "false_positive_rate": 0.028277634961439587
+            },
+            "shell B": {
+              "n": 5263,
+              "tp": 2438,
+              "fp": 108,
+              "fn": 110,
+              "tn": 2607,
+              "precision": 0.9575805184603299,
+              "recall": 0.956828885400314,
+              "accuracy": 0.9585787573627209,
+              "false_positive_rate": 0.039779005524861875
+            },
+            "belt A": {
+              "n": 5263,
+              "tp": 274,
+              "fp": 13,
+              "fn": 28,
+              "tn": 4948,
+              "precision": 0.9547038327526133,
+              "recall": 0.9072847682119205,
+              "accuracy": 0.9922097662929887,
+              "false_positive_rate": 0.002620439427534771
+            },
+            "belt B": {
+              "n": 5263,
+              "tp": 375,
+              "fp": 26,
+              "fn": 46,
+              "tn": 4816,
+              "precision": 0.9351620947630923,
+              "recall": 0.8907363420427553,
+              "accuracy": 0.9863195895876876,
+              "false_positive_rate": 0.0053696819496076
+            }
+          }
+        }
+      }
+    }
+  },
+  "preparation_events": {
+    "definition": "Physical family >0.05N after >=4 unloaded samples, followed by >=4 loaded samples. Four samples=20ms under hold convention. Requires preceding120ms available. PREP hit: any saved weight>1e-8 while physically unloaded in preceding120ms. Earliest positive row within that bounded window, not first warning onset; no load-threshold tuning.",
+    "events": 1173,
+    "events_prepared": 980,
+    "coverage": 0.835464620630861,
+    "bounded_lead_ms_on_hits": {
+      "n": 980,
+      "mean": 77.30612244893402,
+      "rmse": 88.1779855907842,
+      "p50": 94.9999999999136,
+      "p95": 119.99999999989086,
+      "p99": 120.00000000006139,
+      "max": 120.00000000261934
+    },
+    "by_family": {
+      "shell A": {
+        "events": 476,
+        "prepared": 388
+      },
+      "shell B": {
+        "events": 511,
+        "prepared": 426
+      },
+      "belt A": {
+        "events": 68,
+        "prepared": 61
+      },
+      "belt B": {
+        "events": 118,
+        "prepared": 105
+      }
+    },
+    "limitation": "Descriptive anticipation coverage, not a matched no-preview intervention or causal tracking benefit; thresholded solver chatter and correlated samples remain."
+  },
+  "interpretation": [
+    "Equivalent-point location and contact-family identification answer different control questions; small point error does not ensure correct actuator assignment.",
+    "Dominant-family agreement is dwell-time weighted; report per-family recall and transition windows, not only an overall accuracy.",
+    "Geometric preview anticipates some newly loaded families better than current geometry; it is not uniformly better than current inferred-load persistence, and is not a future force/load estimator.",
+    "One episode and overlapping samples do not establish general robustness, independent test counts, real-sensor noise performance, or a preview-caused tracking improvement."
+  ],
+  "verification": {
+    "matching_truth_clock": true,
+    "raw_payload_selected_loads_equal": true,
+    "unique_preview_origins": true,
+    "max_future_alignment_at_most_2_5ms": true,
+    "binary_tables_account_for_all_valid_queries": true,
+    "no_new_physics": true
+  }
+}

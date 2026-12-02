@@ -1,0 +1,48 @@
+--- before_run-recovery-region.py
++++ after_run-recovery-region.py
+@@ -34,6 +34,9 @@
+ DT = .005
+ LIMITS = dict(tilt_deg=.5, goal_distance_m=.02, xy_speed_m_s=.02,
+               angular_speed_rad_s=.05)
++RESET_VELOCITY_LIMITS = dict(linear_norm_m_s=1e-4,
++                             body_angular_norm_rad_s=2e-4,
++                             internal_joint_max_abs_rad_s=.002)
+ 
+ 
+ def sha(path):
+@@ -211,6 +214,8 @@
+                     initial_orientation="R_nominal @ Ry(pitch) @ Rx(roll)",
+                     initial_rate_frame="roll rate about perturbed body x, qvel[3]; all other velocities zero",
+                     reset_policy="Native Gazebo reset includes 1us physical step; save requested and returned states separately; include production observer-reset transient",
++                    reset_velocity_validation=RESET_VELOCITY_LIMITS,
++                    reset_validation_revision="I117 rate stage02: replace mixed-unit maxabs qvel<.001 assertion with separate linear/body-angular/internal-joint checks; physical reset and controller unchanged",
+                     failure_policy="Stop only body/fork contact, tilt>70deg or nonfinite state; no XY distance early-stop",
+                     nominal_supports=nominal, configuration=config,
+                     inputs=[binding(cache_path), binding(model_path)], source_bindings=source_bindings,
+@@ -324,10 +329,17 @@
+                                       phase=ANCHOR_PHASE, record_diagnostics=True)
+         controller.nominal_joints = requested_qpos[7:10].copy()
+         initial_truth = measure_contact(physical)
++        reset_velocity_error = physical.data.qvel-requested_qvel
++        reset_velocity_metrics = dict(
++            linear_norm_m_s=float(np.linalg.norm(reset_velocity_error[:3])),
++            body_angular_norm_rad_s=float(np.linalg.norm(reset_velocity_error[3:6])),
++            internal_joint_max_abs_rad_s=float(np.max(abs(reset_velocity_error[6:]))))
+         initialization = dict(requested_qpos=requested_qpos, requested_qvel=requested_qvel,
+                               actual_qpos=physical.data.qpos.copy(), actual_qvel=physical.data.qvel.copy(),
+                               qpos_max_abs_reset_error=float(np.max(abs(physical.data.qpos-requested_qpos))),
+                               qvel_max_abs_reset_error=float(np.max(abs(physical.data.qvel-requested_qvel))),
++                              reset_velocity_metrics=reset_velocity_metrics,
++                              reset_velocity_limits=RESET_VELOCITY_LIMITS,
+                               physical_loads_N=initial_truth["loads_N"],
+                               ground_check=physical.ground_check,
+                               observer_initial_generalized=controller.observer.generalized.copy(),
+@@ -336,7 +348,7 @@
+                               native_reset_microstep_s=1e-6,
+                               requested_geometry=case["geometry"])
+         assert np.max(abs(physical.data.qpos-requested_qpos)) < 1e-5
+-        assert np.max(abs(physical.data.qvel-requested_qvel)) < 1e-3
++        assert all(reset_velocity_metrics[k] < bound for k, bound in RESET_VELOCITY_LIMITS.items()), reset_velocity_metrics
+         assert not physical.balance_failed
+         write(out / "initialized_before_control.json", initialization)
+         failure = None

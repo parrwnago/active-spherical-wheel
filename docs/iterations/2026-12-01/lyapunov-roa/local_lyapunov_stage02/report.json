@@ -1,0 +1,191 @@
+{
+  "iteration": "I-118",
+  "status": "analyzed",
+  "selected_design_index": 34,
+  "support": "belt_A",
+  "shaft_phase_rad": 1.5707963267948966,
+  "reduced_dimension": 13,
+  "physical_error_indices": {
+    "roll": 3,
+    "roll_rate": 12
+  },
+  "equations": {
+    "coordinates": "x=S T z; v=D^(-1)(u-u_star); z_next=Ac z+Bc v",
+    "stage_cost": "z.T Qc z + v.T R v",
+    "cost": "J=sum_{k=0}^infinity stage_cost[k]",
+    "lyapunov": "V=z.T P z = optimal remaining local-linear LQR cost",
+    "decrement": "V(Fz)-V(z)=-z.T (Qc+Kc.T R Kc) z",
+    "section": "w=[roll_deg,roll_rate_deg_s]; x=E_degrees w; z=Ww; V=w.T H_degrees w",
+    "input_set": "z.T P z <= rho; rho=min_j (1-|u_star_j|/D_j)^2/(Kc_j P^(-1) Kc_j.T)"
+  },
+  "H_degrees": [
+    [
+      6.729030551496797,
+      0.5718703826654877
+    ],
+    [
+      0.5718703826654877,
+      0.2240903080611827
+    ]
+  ],
+  "section_polynomial_coefficients": [
+    6.729030551496797,
+    1.1437407653309755,
+    0.2240903080611827
+  ],
+  "rho": 0.3543031698410165,
+  "limiting_input": 0,
+  "limiting_input_name": "shaft",
+  "original_design_bounds": [
+    1.5,
+    0.6,
+    0.6,
+    0.3,
+    0.3
+  ],
+  "equilibrium_input": [
+    3.792085402943633e-27,
+    9.662916359001244e-32,
+    1.0200493655924483e-31,
+    0.0,
+    0.0
+  ],
+  "state_scales": [
+    0.15,
+    0.15,
+    0.005,
+    0.15,
+    0.15,
+    0.5,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.1,
+    1.0,
+    1.0,
+    1.0,
+    10.0,
+    10.0,
+    10.0
+  ],
+  "Q_diagonal": [
+    2.0,
+    2.0,
+    1.0,
+    30.0,
+    30.0,
+    0.01,
+    0.001,
+    0.001,
+    0.001,
+    2.0,
+    2.0,
+    0.1,
+    4.0,
+    4.0,
+    0.05,
+    0.01,
+    0.01,
+    0.01
+  ],
+  "R_diagonal": [
+    0.3,
+    0.3,
+    0.3,
+    1.0,
+    1.0
+  ],
+  "positive_P_min_eigenvalue": 0.06221307159150741,
+  "positive_decrement_matrix_min_eigenvalue": 0.0013252577928881566,
+  "identity_relative_residual": 1.1824973438069555e-13,
+  "spectral_radius": 0.9960678534421223,
+  "section_direction_relative_outside_reachable": [
+    4.032788887972576e-14,
+    1.1288145918781048e-14
+  ],
+  "zero_rate_roll_intercept_deg": 0.22946226115287277,
+  "zero_roll_rate_intercept_deg_s": 1.2574073137348898,
+  "recurrence": {
+    "time_step_s": 0.005,
+    "duration_s": 10.0,
+    "histories": 4,
+    "initial_points_degrees": [
+      [
+        0.22946226115287277,
+        0.0
+      ],
+      [
+        0.0,
+        1.088946676598764
+      ],
+      [
+        0.09476722431109064,
+        0.5193054420035221
+      ],
+      [
+        0.11098780143353894,
+        -0.6081909615843614
+      ]
+    ],
+    "initial_V_fraction": [
+      1.0,
+      0.75,
+      0.5,
+      0.25
+    ],
+    "maximum_V_increment": -1.010417880030915e-11,
+    "maximum_absolute_step_identity_error": 1.1032841307212493e-15,
+    "maximum_absolute_cost_telescope_error": 1.1474154959500993e-13,
+    "maximum_normalized_total_input": 0.07956895337217779,
+    "terminal_V_fraction": [
+      1.1352958517020676e-08,
+      3.897776391990369e-08,
+      1.8865408958896163e-08,
+      3.753117804932873e-09
+    ]
+  },
+  "qualifications": [
+    "Fixed homogeneous reduced local MuJoCo design model; no nonlinear remainder bound.",
+    "The pictured two-dimensional section fixes other physical tangent errors to zero initially; subsequent full 13D trajectories need not stay in that plane.",
+    "V is positive definite on the reachable coordinates. Its full-state lift is semidefinite and does not prove every full-state error returns to zero.",
+    "Original 0.3m/s belt design bounds differ from 0.6m/s live operating limits.",
+    "The complete Gazebo controller changes/blends gains and includes observers, preview and other terms; this is not its certified nonlinear ROA.",
+    "The shown ellipse is a conservative input-admissible sublevel set, not a maximum recoverable lean or speed."
+  ],
+  "new_physics_episodes": 0,
+  "new_linearizations": 0,
+  "source": {
+    "path": "docs/iterations/2026-12-01/lyapunov-roa/local_lyapunov_stage02/executed_plot-lyapunov-roa.py",
+    "bytes": 11997,
+    "sha256": "a90f15ce6e3a769e95a5628575852ea2f6be6216bfd630a902b5a491c341c847"
+  },
+  "inputs": [
+    {
+      "path": "docs/iterations/2026-12-01/poster-control-analysis/controller/linear_models.npz",
+      "bytes": 796632,
+      "sha256": "98e6ab390be9e628013c0b749613408425abd8d7dbe3f18c13ffa4895f9799df"
+    },
+    {
+      "path": "docs/iterations/2026-12-01/poster-control-analysis/controller/report.json",
+      "bytes": 371605,
+      "sha256": "0dd4099f29815c1c47d955889c7aa13c0813a9013600c5cc9d719331f4ef6b68"
+    },
+    {
+      "path": "docs/iterations/2026-12-01/poster-control-analysis/controller/historical_control_schedule.npz",
+      "bytes": 52501,
+      "sha256": "45ab9990aa3961d1202533acf51d5d8a9294eefe5a4c7e6cfde6aa0b3ac462c1"
+    },
+    {
+      "path": "docs/iterations/2026-12-01/poster-control-analysis/controller/historical_cache_metadata.json",
+      "bytes": 5205,
+      "sha256": "6bd393cc0e1f26225a21d40a0594ce60581700b850508169168da59e713d549f"
+    },
+    {
+      "path": "docs/iterations/2026-12-01/poster-control-analysis/controller/source/src/spherical_wheel/control.py",
+      "bytes": 6295,
+      "sha256": "e0c4107601e07cafe29b726341de4c32bb8151506a539e913b0d6eec2e0c8e6f"
+    }
+  ]
+}

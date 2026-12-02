@@ -34,6 +34,22 @@ observer estimates and reconstructed geometric-preview candidates. It adds
 load/patch labels and a normal-speed diagnostic clip to explain the recorded
 behavior; the original controller and motion remain unchanged.
 
+[Poster control analysis](docs/iterations/2026-12-01/poster-control-analysis/README.md)
+adds a replacement results column with local LQR stability, measured contact
+estimation errors and native preview anticipation against persistence baselines.
+It reuses the recorded Mars episode and original gains. The subsequent
+[measured recovery study](docs/iterations/2026-12-01/recovery-region/README.md)
+tests the unchanged controller from different initial leans and tipping speeds
+on flat ground; its finite-time maps are distinct from a certified region of attraction.
+
+[Lyapunov function and recovery diagrams](docs/iterations/2026-12-01/lyapunov-roa/README.md)
+make the LQR cost and its decreasing quadratic function explicit, with a local
+input-admissible ellipse and a separate measured nonlinear recovery map.
+
+[Recommended poster results](docs/iterations/2026-12-01/poster-results-synthesis/README.md)
+combine recovery maps and transients, estimator handoff errors and preview
+tradeoffs, with the local theory in a separate compact Methods box.
+
 For a self-contained explanation to upload into another ChatGPT conversation,
 use [the dynamics/controller/observer context brief](docs/CHATGPT_CONTROL_CONTEXT.md).
 

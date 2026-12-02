@@ -1,0 +1,29 @@
+{
+  "purpose": "Single fresh-process repeat of original exit139 case; preserve original invalid attempt",
+  "command": [
+    "env",
+    "-u",
+    "PYTHONPATH",
+    "-u",
+    "LD_LIBRARY_PATH",
+    "-u",
+    "LD_PRELOAD",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "PYTHONFAULTHANDLER=1",
+    "OPENBLAS_NUM_THREADS=1",
+    "OMP_NUM_THREADS=1",
+    "MUJOCO_GL=egl",
+    "build/tools/bin/micromamba",
+    "run",
+    "-p",
+    "build/gazebo-env",
+    "python",
+    "-B",
+    "scripts/run-recovery-region.py",
+    "worker",
+    "--campaign",
+    "results/recovery_region_20261201/diagnostic_crash_stage01",
+    "--case",
+    "shell_A_rp000_pm008_wp000"
+  ]
+}

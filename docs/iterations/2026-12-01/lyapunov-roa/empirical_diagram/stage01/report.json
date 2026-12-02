@@ -1,0 +1,168 @@
+{
+  "iteration": "I-118",
+  "status": "rendered from unchanged I117 data",
+  "new_physics_episodes": 0,
+  "input": {
+    "path": "docs/iterations/2026-12-01/recovery-region/analysis/final_stage06/report.json",
+    "bytes": 3957654,
+    "sha256": "e6f59bd22d01e720127886e65832ec50bc799e74c49a8d5e86a04942c11d594c"
+  },
+  "selection": "All I117 declared tilt starts: requested body roll rate zero; no outcome-based point exclusion.",
+  "plotted_unique_starts": 324,
+  "valid_histories": 321,
+  "counts": {
+    "upright_unsettled": 22,
+    "settled": 299,
+    "invalid_incomplete": 3
+  },
+  "per_support": {
+    "shell_A": {
+      "planned": 81,
+      "valid": 80,
+      "counts": {
+        "upright_unsettled": 22,
+        "settled": 58,
+        "invalid_incomplete": 1
+      },
+      "nominal_phase_rad": 0.3
+    },
+    "shell_B": {
+      "planned": 81,
+      "valid": 80,
+      "counts": {
+        "settled": 80,
+        "invalid_incomplete": 1
+      },
+      "nominal_phase_rad": -0.9999999999999982
+    },
+    "belt_A": {
+      "planned": 81,
+      "valid": 80,
+      "counts": {
+        "settled": 80,
+        "invalid_incomplete": 1
+      },
+      "nominal_phase_rad": 1.5707963267948966
+    },
+    "belt_B": {
+      "planned": 81,
+      "valid": 81,
+      "counts": {
+        "settled": 81
+      },
+      "nominal_phase_rad": -1.5999999999999988
+    }
+  },
+  "criteria": {
+    "tilt_deg": 0.5,
+    "goal_distance_m": 0.02,
+    "xy_speed_m_s": 0.02,
+    "angular_speed_rad_s": 0.05
+  },
+  "final_window_s": [
+    8.0,
+    10.0
+  ],
+  "conditions": {
+    "simulator": "Gazebo Harmonic/DART",
+    "ground": "infinite level plane z=0; DART/ODE",
+    "gravity_m_s2": [
+      0.0,
+      0.0,
+      -9.81
+    ],
+    "controller_parameters": {
+      "airborne_damping_Nms": 0.01,
+      "fall_line_hysteresis_deg": 20.0,
+      "fall_line_slope_deg": [
+        6.0,
+        12.0
+      ],
+      "friction_recovery_s": 1.5,
+      "gap_margin_m": 0.002,
+      "heading_actuation": "shells",
+      "heading_damping": 0.06,
+      "heading_error_limit_rad": 0.5,
+      "heading_gain": 0.0,
+      "heading_min_lever": 0.12,
+      "heading_normal_time_constant_s": 0.5,
+      "heading_reference": "none",
+      "heading_roll_budget_Nm": 0.0,
+      "heading_torque_limit_Nm": 0.15,
+      "lean_gain": 1.0,
+      "lqr_weights": "flat",
+      "max_lean_deg": 28.0,
+      "mode": "hardware",
+      "normal_source": "intrinsic",
+      "normal_time_constant_s": 0.02,
+      "observer_cutoff_rad_s": 100.0,
+      "rim_aware": true,
+      "rim_hold_speed_m_s": 0.02,
+      "rim_time_constant_s": 0.2,
+      "rolling_acceleration_limits": [
+        100.0,
+        100.0,
+        100.0,
+        3.0,
+        3.0
+      ],
+      "rolling_adaptive_effort": false,
+      "rolling_allocation": "least_squares",
+      "rolling_authority_m_s": 0.02,
+      "rolling_change_m_s": 0.001,
+      "rolling_damping_m_s": 0.01,
+      "rolling_effort_m_s": 0.001,
+      "rolling_reference_balance_guard": false,
+      "rolling_reference_catchup_gain_s_inv": 1.0,
+      "rolling_reference_catchup_speed_m_s": 0.06,
+      "rolling_reference_lean_scale_deg": 3.0,
+      "rolling_reference_position_limit_m": 0.05,
+      "rolling_reference_rate_horizon_s": 0.1,
+      "rolling_speed_limits": [
+        20.0,
+        20.0,
+        20.0,
+        0.3,
+        0.3
+      ],
+      "rolling_weak_effort_m_s": 0.005,
+      "schedule_on_ground_normal": false,
+      "shaft_error": "rolling",
+      "slip_threshold_m_s": 0.02,
+      "support_feedforward": 1.0,
+      "support_min_load_fraction": 0.05,
+      "synchronize": true,
+      "tilt_reference": null,
+      "track_contact_point": false,
+      "unload_fraction": 0.3
+    },
+    "design_bounds": [
+      1.5,
+      0.6,
+      0.6,
+      0.3,
+      0.3
+    ],
+    "operating_bounds": [
+      1.5,
+      0.6,
+      0.6,
+      0.6,
+      0.6
+    ],
+    "anchor_phase_rad": -1.0
+  },
+  "point_table": {
+    "path": "docs/iterations/2026-12-01/lyapunov-roa/empirical_diagram/stage01/plotted_points.csv",
+    "bytes": 20610,
+    "sha256": "7735a3d9d5aa4adb555dd6bfa917f99c9b11696b8851d7aeca58643d984a1039"
+  },
+  "qualifications": [
+    "Orange means not settled within the declared10s test, not proven outside an asymptotic ROA.",
+    "Startup failures are unknown recovery outcomes; they are excluded from valid-start denominators.",
+    "Other valid support slices have no observed non-settling boundary inside this grid;8degrees is not a recovery limit.",
+    "Body/task settling does not require all internal joint velocities or free heading/material angles to return to zero.",
+    "Requested velocities are zero; recorded release states include the unchanged native1us reset step.",
+    "Four representative support phases, ideal measured state, level plane and assumed physical model; no hardware or Mars-gravity claim."
+  ]
+}

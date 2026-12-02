@@ -1,0 +1,72 @@
+{
+  "status": "pass",
+  "scope": "Same declared physics, controller, grid and requested initial states; only runner source may change and requires separate validator-only code review.",
+  "all_case_initial_conditions_exactly_equal": true,
+  "immutable_protocol_keys_checked": [
+    "ground",
+    "simulator",
+    "controller_parameters",
+    "control_dt_s",
+    "physics_dt_s",
+    "horizon_s",
+    "final_window_s",
+    "limits",
+    "strict_less_than",
+    "design_bounds",
+    "operating_bounds",
+    "anchor_phase_rad",
+    "anchor_policy",
+    "nominal_joint_policy",
+    "initial_orientation",
+    "initial_rate_frame",
+    "reset_policy",
+    "failure_policy",
+    "nominal_supports",
+    "configuration",
+    "inputs",
+    "plugin_bindings"
+  ],
+  "changed_source_paths": [
+    "scripts/run-recovery-region.py"
+  ],
+  "other_protocol_differences": {
+    "reset_validation_revision": {
+      "original": null,
+      "rate_revision": "I117 rate stage02: replace mixed-unit maxabs qvel<.001 assertion with separate linear/body-angular/internal-joint checks; physical reset and controller unchanged"
+    },
+    "reset_velocity_validation": {
+      "original": null,
+      "rate_revision": {
+        "body_angular_norm_rad_s": 0.0002,
+        "internal_joint_max_abs_rad_s": 0.002,
+        "linear_norm_m_s": 0.0001
+      }
+    }
+  },
+  "original_protocol": {
+    "path": "results/recovery_region_20261201/candidate_prepare_stage01/protocol.json",
+    "bytes": 20210,
+    "sha256": "308c6752fac0e943b66d1abd090c5110d3d50250c23d24c4c90a8416cc3227e1"
+  },
+  "rate_protocol": {
+    "path": "results/recovery_region_20261201/rate_prepare_stage02/protocol.json",
+    "bytes": 20556,
+    "sha256": "11b5164a99167e1e19fde401fd45090d0035cbd53f9a4c1dc7fcc7fa363a7f60"
+  },
+  "rate_manifest": {
+    "path": "results/recovery_region_20261201/rate_prepare_stage02/cases.json",
+    "bytes": 663365,
+    "sha256": "4bc5f657bea0270ccc320e5a5cd4bab95d27398eb50cfb53081f165c027a0c09"
+  },
+  "prior_precontrol_failures": [
+    "shell_A_rm008_pp000_wm040",
+    "shell_A_rm008_pp000_wm030",
+    "shell_A_rm008_pp000_wm020",
+    "shell_A_rm008_pp000_wm010",
+    "shell_A_rm008_pp000_wp010",
+    "shell_A_rm008_pp000_wp020",
+    "shell_A_rm008_pp000_wp030",
+    "shell_A_rm008_pp000_wp040"
+  ],
+  "prior_precontrol_failure_count": 8
+}

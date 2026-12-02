@@ -1,0 +1,9 @@
+{
+  "iteration": "I-119",
+  "stage": "initial read-only exploratory console query",
+  "attempt": "valid=[c for c in report[\"cases\"] if c[\"completed_horizon\"] if \"completed_horizon\" in c]",
+  "error": "KeyError: completed_horizon",
+  "reason": "Invalid startup rows do not carry a completed_horizon field; the comprehension dereferenced before checking membership.",
+  "correction": "Filter with c.get(\"completed_horizon\", False).",
+  "effect": "No saved analysis result or physical simulation was produced by the failed exploratory query. The authoritative stage01 uses the guarded filter."
+}

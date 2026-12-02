@@ -1,0 +1,17 @@
+{
+  "iteration": "I-119",
+  "physical_episodes": 0,
+  "setup_issues": [
+    {
+      "issue": "Optional pypdf dependency absent; previous temporary tools directory no longer existed.",
+      "correction": "Installed pypdf under /tmp/poster_pdf_tools for export checks; repository dependencies unchanged."
+    },
+    {
+      "issue": "First root stdin delivery check stopped at line32 on an arbitrary text-length minimum.",
+      "relevant_executed_source": "txt=reader.pages[0].extract_text();assert len(txt)>500",
+      "observed": "Results PDF has2012 extracted characters; valid compact Methods PDF has450. Both haveone readable page.",
+      "correction": "Check page structure and specific expected text for each asset instead of requiring500characters. No figure, metric or scientific gate changed.",
+      "prior_result": "No delivery_verification.json was produced by the stopped check."
+    }
+  ]
+}

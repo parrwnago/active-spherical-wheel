@@ -1,0 +1,142 @@
+{
+  "iteration": "I-117",
+  "status": "reviewed; all three original invalid attempts retained",
+  "source_sha256": "fa3042196be78d1e4a6a8541036dd906db5cebc5ae2d9c53dca56a68421628c4",
+  "new_physical_episodes": 0,
+  "notes": "Read-only artifact/code review; no repeats launched and no controller fall inferred from a process crash.",
+  "code_bindings": [
+    {
+      "path": "src/spherical_wheel/gazebo/bridge.py",
+      "sha256": "6b1f7e2ec860e6d21a6a025d1581952836aef3515da66f60a2314d15776c18a4"
+    },
+    {
+      "path": "scripts/run-recovery-region.py",
+      "sha256": "ad20e1c68e16978d84773d7ede6557869b4101bf3a6b6600596568fc999f0da7"
+    }
+  ],
+  "attempts": [
+    {
+      "case_id": "shell_A_rp000_pm008_wp000",
+      "outcome": "invalid_incomplete",
+      "returncode": 139,
+      "native_server_construction_stack_present": false,
+      "initialization_receipt_present": false,
+      "raw_states_present": false,
+      "qualification": "No traceback or completed initialization receipt exists; setup artifacts alone do not identify the exact crash site or a controlled recovery outcome.",
+      "bindings": [
+        {
+          "path": "results/recovery_region_20261201/candidate_prepare_stage01/batch_tilt/shell_A_rp000_pm008_wp000.exit.json",
+          "bytes": 103,
+          "sha256": "811655614307945b4b57bf755fbfa700eafd74ce642f6db756131da2c85a1271",
+          "snapshot": "shell_A_rp000_pm008_wp000/shell_A_rp000_pm008_wp000.exit.json"
+        },
+        {
+          "path": "results/recovery_region_20261201/candidate_prepare_stage01/batch_tilt/shell_A_rp000_pm008_wp000.launch.json",
+          "bytes": 502,
+          "sha256": "f4a00d29a88f16e99213e0e24bc1dc54ecd2b2707ffb9d44a758640a3f9a867c",
+          "snapshot": "shell_A_rp000_pm008_wp000/shell_A_rp000_pm008_wp000.launch.json"
+        },
+        {
+          "path": "results/recovery_region_20261201/candidate_prepare_stage01/batch_tilt/shell_A_rp000_pm008_wp000.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "snapshot": "shell_A_rp000_pm008_wp000/shell_A_rp000_pm008_wp000.stdout.log"
+        },
+        {
+          "path": "results/recovery_region_20261201/candidate_prepare_stage01/cases/shell_A_rp000_pm008_wp000/registered_before_setup.json",
+          "bytes": 1730,
+          "sha256": "912388f2347a2894a60ed9444c07d8f795e0b03d2a7cdac40df40087972cd39a",
+          "snapshot": "shell_A_rp000_pm008_wp000/registered_before_setup.json"
+        },
+        {
+          "path": "results/recovery_region_20261201/candidate_prepare_stage01/cases/shell_A_rp000_pm008_wp000/external_process_failure.json",
+          "bytes": 674,
+          "sha256": "4842a92485f8c4289b0461a7f391dc018f5708926948ff2267338d1e61a66684",
+          "snapshot": "shell_A_rp000_pm008_wp000/external_process_failure.json"
+        }
+      ]
+    },
+    {
+      "case_id": "shell_B_rm006_pp006_wp000",
+      "outcome": "invalid_incomplete",
+      "returncode": 139,
+      "native_server_construction_stack_present": true,
+      "initialization_receipt_present": false,
+      "raw_states_present": false,
+      "qualification": "Crash stack identifies Server(config), before bridge run(1), mirror creation, requested-state reset and controller construction.",
+      "bindings": [
+        {
+          "path": "results/recovery_region_20261201/candidate_prepare_stage01/batch_tilt_resume01/shell_B_rm006_pp006_wp000.exit.json",
+          "bytes": 103,
+          "sha256": "644c8f2414f461caa4e9fd91a0c3f955b699108e61e9e1a1005996196e00c590",
+          "snapshot": "shell_B_rm006_pp006_wp000/shell_B_rm006_pp006_wp000.exit.json"
+        },
+        {
+          "path": "results/recovery_region_20261201/candidate_prepare_stage01/batch_tilt_resume01/shell_B_rm006_pp006_wp000.launch.json",
+          "bytes": 502,
+          "sha256": "bb4be1b094884c94ebd87c60135b2683495b3df540b804ccbb46856f2123e6a8",
+          "snapshot": "shell_B_rm006_pp006_wp000/shell_B_rm006_pp006_wp000.launch.json"
+        },
+        {
+          "path": "results/recovery_region_20261201/candidate_prepare_stage01/batch_tilt_resume01/shell_B_rm006_pp006_wp000.stdout.log",
+          "bytes": 2715,
+          "sha256": "ef838e0e9098b96799734c65634e6f5e1b80fea75fc52075e824da1019e296f6",
+          "snapshot": "shell_B_rm006_pp006_wp000/shell_B_rm006_pp006_wp000.stdout.log"
+        },
+        {
+          "path": "results/recovery_region_20261201/candidate_prepare_stage01/cases/shell_B_rm006_pp006_wp000/registered_before_setup.json",
+          "bytes": 1759,
+          "sha256": "aa56039362931edb9654a20a7b70849c0e5f457e4a7d4238df17940a3df1bd53",
+          "snapshot": "shell_B_rm006_pp006_wp000/registered_before_setup.json"
+        },
+        {
+          "path": "results/recovery_region_20261201/candidate_prepare_stage01/cases/shell_B_rm006_pp006_wp000/external_process_failure.json",
+          "bytes": 165,
+          "sha256": "b771f2b790d641f642f321325fda68749c16733f5fc48067c4ac368f221feac7",
+          "snapshot": "shell_B_rm006_pp006_wp000/external_process_failure.json"
+        }
+      ]
+    },
+    {
+      "case_id": "belt_A_rp004_pm008_wp000",
+      "outcome": "invalid_incomplete",
+      "returncode": 139,
+      "native_server_construction_stack_present": true,
+      "initialization_receipt_present": false,
+      "raw_states_present": false,
+      "qualification": "Crash stack identifies Server(config), before bridge run(1), mirror creation, requested-state reset and controller construction.",
+      "bindings": [
+        {
+          "path": "results/recovery_region_20261201/candidate_prepare_stage01/batch_tilt_resume01/belt_A_rp004_pm008_wp000.exit.json",
+          "bytes": 101,
+          "sha256": "7f43c0b81105a0534f6d1a651a62bae0cfc36fb6811998bdaed18b4912d0b88f",
+          "snapshot": "belt_A_rp004_pm008_wp000/belt_A_rp004_pm008_wp000.exit.json"
+        },
+        {
+          "path": "results/recovery_region_20261201/candidate_prepare_stage01/batch_tilt_resume01/belt_A_rp004_pm008_wp000.launch.json",
+          "bytes": 501,
+          "sha256": "f547cf3ff0008e8b29cd9834db93ec517440f5c45bfe5a23a5de7c09b7d36e5d",
+          "snapshot": "belt_A_rp004_pm008_wp000/belt_A_rp004_pm008_wp000.launch.json"
+        },
+        {
+          "path": "results/recovery_region_20261201/candidate_prepare_stage01/batch_tilt_resume01/belt_A_rp004_pm008_wp000.stdout.log",
+          "bytes": 2715,
+          "sha256": "1b9dfba24eb40701c8ae55711e3e212e6e091205b9e8594169841dea5ce867d9",
+          "snapshot": "belt_A_rp004_pm008_wp000/belt_A_rp004_pm008_wp000.stdout.log"
+        },
+        {
+          "path": "results/recovery_region_20261201/candidate_prepare_stage01/cases/belt_A_rp004_pm008_wp000/registered_before_setup.json",
+          "bytes": 1751,
+          "sha256": "d2a54eeb4c1d65bf8c9d2de7d0593b5acb42f1cd3713e68685d8e1c5dafdeac0",
+          "snapshot": "belt_A_rp004_pm008_wp000/registered_before_setup.json"
+        },
+        {
+          "path": "results/recovery_region_20261201/candidate_prepare_stage01/cases/belt_A_rp004_pm008_wp000/external_process_failure.json",
+          "bytes": 165,
+          "sha256": "b771f2b790d641f642f321325fda68749c16733f5fc48067c4ac368f221feac7",
+          "snapshot": "belt_A_rp004_pm008_wp000/external_process_failure.json"
+        }
+      ]
+    }
+  ]
+}

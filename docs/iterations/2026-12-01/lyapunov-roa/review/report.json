@@ -1,0 +1,187 @@
+{
+  "iteration": "I-118",
+  "status": "pass",
+  "new_simulator_episodes": 0,
+  "purpose": "Choose a truthful physical-coordinate Lyapunov section and distinguish it from a nonlinear ROA.",
+  "source_bindings": [
+    {
+      "path": "docs/iterations/2026-12-01/poster-control-analysis/controller/report.json",
+      "bytes": 371605,
+      "sha256": "0dd4099f29815c1c47d955889c7aa13c0813a9013600c5cc9d719331f4ef6b68"
+    },
+    {
+      "path": "docs/iterations/2026-12-01/poster-control-analysis/controller/linear_models.npz",
+      "bytes": 796632,
+      "sha256": "98e6ab390be9e628013c0b749613408425abd8d7dbe3f18c13ffa4895f9799df"
+    },
+    {
+      "path": "docs/iterations/2026-12-01/poster-control-analysis/controller/historical_control_schedule.npz",
+      "bytes": 52501,
+      "sha256": "45ab9990aa3961d1202533acf51d5d8a9294eefe5a4c7e6cfde6aa0b3ac462c1"
+    }
+  ],
+  "executed_source": {
+    "path": "docs/iterations/2026-12-01/lyapunov-roa/review/executed_review.py",
+    "bytes": 7593,
+    "sha256": "33f30127748f6821421d49feb00af6f69abba46596f0ba53d7f42808a3b915df"
+  },
+  "representative_plane_audit": {
+    "shell_A": {
+      "index": 12,
+      "phase_rad": 0.3,
+      "reachable_rank": 12,
+      "scaled_coordinate_unit_vector_projection_residual_norms": {
+        "roll_roll_rate": [
+          0.09575128769695421,
+          0.030650744465209396
+        ],
+        "roll_pitch": [
+          0.09575128769695421,
+          0.09327967101953273
+        ]
+      }
+    },
+    "belt_A": {
+      "index": 34,
+      "phase_rad": 1.5707963267948966,
+      "reachable_rank": 13,
+      "scaled_coordinate_unit_vector_projection_residual_norms": {
+        "roll_roll_rate": [
+          4.03294344297891e-14,
+          1.1288592770122402e-14
+        ],
+        "roll_pitch": [
+          4.03294344297891e-14,
+          0.09328204970128953
+        ]
+      }
+    },
+    "belt_B": {
+      "index": 58,
+      "phase_rad": -1.5999999999999988,
+      "reachable_rank": 13,
+      "scaled_coordinate_unit_vector_projection_residual_norms": {
+        "roll_roll_rate": [
+          0.001092714520392131,
+          0.00217498731669599
+        ],
+        "roll_pitch": [
+          0.001092714520392131,
+          0.09328204968607845
+        ]
+      }
+    },
+    "shell_B": {
+      "index": 63,
+      "phase_rad": -0.9999999999999982,
+      "reachable_rank": 12,
+      "scaled_coordinate_unit_vector_projection_residual_norms": {
+        "roll_roll_rate": [
+          0.11192727095887695,
+          0.03717167093888585
+        ],
+        "roll_pitch": [
+          0.11192727095887695,
+          0.0932796710527214
+        ]
+      }
+    }
+  },
+  "selected_point": {
+    "index": 34,
+    "support": "belt_A",
+    "phase_rad": 1.5707963267948966,
+    "state_dimension": 18,
+    "reduced_dimension": 13,
+    "equilibrium_qpos": [
+      0.0,
+      0.0,
+      0.1199750693291434,
+      1.0,
+      -1.4841736553126452e-24,
+      -2.5509043802510003e-25,
+      -3.785985078390165e-49,
+      1.5707963267948966,
+      0.0,
+      0.0
+    ],
+    "equilibrium_input": [
+      3.792085402943633e-27,
+      9.662916359001244e-32,
+      1.0200493655924483e-31,
+      0.0,
+      0.0
+    ],
+    "design_actuator_bounds": [
+      1.5,
+      0.6,
+      0.6,
+      0.3,
+      0.3
+    ],
+    "operating_belt_caps_m_s": 0.6,
+    "controller_dt_s": 0.005,
+    "gravity_m_s2": 9.81
+  },
+  "exact_coordinate_convention": "x = S T z; normalized input v = D^-1 delta_u; theta/omega section has physical x[3],x[12] nonzero only.",
+  "cost": "J = sum_{k=0}^infinity (z_k^T Qc z_k + v_k^T R v_k), Qc=T^T Q T. V=z^T P z is the optimal unconstrained fixed-linear-model cost-to-go.",
+  "lyapunov_identity": "F^T P F-P=-(Qc+Kc^T R Kc), F=Ac-Bc Kc.",
+  "minimum_eigenvalue_P": 0.06221307159150741,
+  "minimum_eigenvalue_cost_decrease": 0.0013252577928848958,
+  "identity_relative_frobenius_residual": 1.1824973438175654e-13,
+  "closed_spectral_radius": 0.9960678534421223,
+  "section_containment_residual_norms": [
+    2.6886172949299857e-13,
+    1.1288592770122402e-14
+  ],
+  "section_H_radian_coordinates": [
+    [
+      22090.10422387672,
+      1877.3397235979094
+    ],
+    [
+      1877.3397235979091,
+      735.6450862793383
+    ]
+  ],
+  "section_H_degree_coordinates": [
+    [
+      6.729030551496798,
+      0.5718703826654878
+    ],
+    [
+      0.5718703826654877,
+      0.22409030806118266
+    ]
+  ],
+  "invariant_full_reduced_sublevel": 0.3543031698410165,
+  "limiting_actuator_index": 0,
+  "normalized_actuator_maxima_on_full_sublevel": [
+    1.0,
+    0.3358498569782966,
+    0.3358498569782971,
+    0.08521393294592827,
+    0.0
+  ],
+  "section_zero_rate_angle_intercept_deg": 0.22946226115287274,
+  "section_zero_angle_rate_intercept_deg_s": 1.25740731373489,
+  "algebraic_cost_identity_check": {
+    "steps": 2000,
+    "horizon_s": 10.0,
+    "initial_angle_deg": 0.1835698089222982,
+    "initial_roll_rate_deg_s": 0.0,
+    "initial_value": 0.22675402869825065,
+    "accumulated_cost": 0.22675402612389442,
+    "terminal_value": 2.574329081378581e-09,
+    "absolute_telescoping_error": 2.7146812440453617e-14,
+    "maximum_value_increment": -1.9972879909027392e-11
+  },
+  "limitations": [
+    "The roll/rate section is a set of initial states; trajectories need not remain in that 2D plane.",
+    "The complete reduced ellipsoid is invariant under this defined homogeneous fixed linear feedback and lies inside the original design input box.",
+    "This is one local design model, not the full native controller with altered error map, fixed shaft anchor, observer, scheduling, clipping and preview.",
+    "The unconstrained stable linear model has global attraction in its reduced state space. The shown ellipse is a conservative actuator-admissible subset, not the maximum ROA.",
+    "Lifting T P T^T to the full 18-state space yields a semidefinite matrix; it is not a positive-definite full-state certificate.",
+    "The measured I-117 recovery maps remain separate nonlinear finite-time evidence. This algebraic review creates no new physical episodes."
+  ]
+}

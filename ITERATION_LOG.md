@@ -10156,6 +10156,537 @@ protected. These are archive inventories, not new tests or physical episodes.
 The6.18MB derived payload stays outside Git and is included only in the fresh
 portable video bundle. Final notes, ZIP/member verification and push follow.
 
+### I-116 — 2026-12-01 / poster control analysis, proposed
+
+Question or hypothesis: Can the demonstration-heavy poster results be replaced
+by quantitative evidence about native feedback stability, contact estimation
+and the 120 ms geometric preview, grounded in the supplied control lectures?
+Change and parameter values: No controller or estimator changes proposed.
+Analyze existing local LQR designs and saved I-114/I-115 evidence; compare
+future-contact predictions with a persistence baseline where time-aligned
+truth is available. Develop a separately labeled nonlinear recovery-study
+protocol; a local linear certificate is not a nonlinear region of attraction.
+Baseline campaign / source revision: repository
+`731ee3ed2c37a1652cd4a0368544d6deb242c33e`; original I-114 native N Mars
+recording and I-115 derived contact display, with design-source details to be
+recorded by each analysis. Lecture archive is user-provided reference content.
+Simulator, model, measurements, routes, initial conditions: I-114 uses Gazebo
+Harmonic/DART, native LQR/momentum observer/inferred contacts/120 ms geometric
+preparation, shaft -1 rad, yaw 60.2551 deg, 0.06 m/s route cruise, 0.6 m/s live
+belt cap and original 0.3 m/s gain-design templates. Local LQR analysis uses
+the explicitly identified MuJoCo design model, not a Gazebo stability proof.
+Experiment and acceptance criteria: Saved-data and algebraic analysis only;
+no new physical rollouts. Report masks, sample counts, time convention,
+full-state neutral modes, model limitations and comparison baseline. Validate
+numerical reductions and exported plots; preserve unsuccessful analysis stages.
+Observed outcome: Initial environment discovery found no `unzip` or unqualified
+`python` executable; use Python 3 zipfile and the existing virtual environment.
+No simulation or analysis dataset was modified by those setup failures.
+What this establishes and what remains uncertain: Work is proposed/in progress;
+existing route completion and acceptance outcomes remain unchanged.
+Decision and next hypothesis: Prepare three control-focused poster panels;
+use recovery-region language only if supported by a dedicated nonlinear study.
+Evidence: forthcoming compact report, figures, exact analysis sources and
+reproduction commands under
+`docs/iterations/2026-12-01/poster-control-analysis/`.
+
+### I-116 — 2026-12-01 / analyzed and retained for poster
+
+Question or hypothesis: Replace route footage as the main results evidence
+with native controller, estimator and preview analysis informed by the user's
+lectures. Determine what stability and anticipation claims are supportable.
+Change and parameter values: No controller/default changes. Implemented
+`scripts/analyze-poster-lqr.py`, `scripts/verify-poster-lqr.py`,
+`scripts/analyze-poster-contact.py` and `scripts/build-poster-control-panel.py`.
+Preserved executed source before every revision. The final results-column PDF,
+editable SVG and PNG are in `poster/revision03/`; final contact artifacts are
+in `contact/revision04/` under the compact I-116 directory below.
+Baseline campaign / source revision or hashes: unchanged
+`731ee3ed2c37a1652cd4a0368544d6deb242c33e`, exact I-114 flat gain cache and
+model/source hashes, full I-114 precision recording and I-115 preview payload.
+Registration reports bind all original inputs. Original I-114/I-115 reports,
+rollouts and videos are not replaced. Lectures are reference content only.
+Simulator, model, measurements, routes, initial conditions: local designs use
+MuJoCo3.16.0 analytic-clipped flat contact, epsilon1e-5, 5ms controller interval,
+original torque bounds1.5/.6/.6Nm and belt design bounds.3/.3m/s. Saved physical
+Mars run is Gazebo Harmonic/DART native N with ideal state, momentum observer,
+inferred contacts, <=120ms CV/local-plane geometry, live belts.6m/s, original
+gains, shaft-1rad/yaw60.2551deg/freeheading,59.1655m fixedroute at.06m/s cruise.
+Experiment and acceptance criteria: completed algebraic/local-model and
+posthoc recorded-data analyses; zero new Gazebo episodes. No prospective
+controller-improvement gate. Check cached-source/gain parity, reduced discrete
+Lyapunov identity, actuator feasibility and actual frozen-feedback error map;
+compare current estimator with saved solver truth, and future geometry with
+persistence at each native selected horizon. Preserve thresholds/time masks.
+Observed outcome:80 retained library operating points (87historical attempts,
+7rejections retained) reproduce gains bit-for-bit. One separate-1rad anchor
+linearization also runs. Reachable ranks12–13, reduced spectral radii
+.9960678–.9964436/5ms, Lyapunov relative Frobenius residual<=1.29e-13. Full
+cached models retain3–4neutral modes. The separately frozen implemented-feedback
+branch has5neutral modes and no eigenvalue magnitude>1.00001 at these points;
+this is not a full observer/controller/plant Jacobian.
+
+Across210520old5ms rows,210013both-loaded rows at.05N give equivalent-point
+RMSE2.1097mm/p954.0191mm and dominant-family agreement98.808%. Within+/-120ms
+physical-label-change windows, five-class agreement is92.839%/42035rows.
+All507thresholded physical low-load rows remain estimated loaded; these are
+solver-load gaps, not certified airborne episodes. Full five-class counts,
+per-family load errors and1N sensitivity are preserved.
+
+Preview uses5263nonterminal origins at200ms spacing, excluding the separately
+oversampled diagnostic excerpt, yielding21052patch/horizon queries. Selected
+horizons are7.5–120ms; nearest5ms future truth alignment error<=2.5ms. Among
+15669currently physically unloaded queries,282are future positives. Future
+geometry detects122with68falsepositives (recall43.26%,precision64.21%); current
+geometry detects27with22falsepositives; current inferred-load persistence
+finds151with233falsepositives. This is a tradeoff, not uniform superiority.
+Supplemental saved PREP weights precede980/1173qualified onsets; median earliest
+positive sample within the bounded120ms window is95ms before onset, not an
+estimate of first warning time. No causal tracking benefit is established.
+
+Regressions/setup corrections: no new controller or physical failure trial.
+Initial environment discovery lacked unzip/python; Python3/zipfile and the
+existing venv supplied them. PDF text extraction used a temporary pypdf install.
+Controller discovery corrected a nonexistent configs/ path. Exploratory precision
+calculation had a zero-denominator warning; saved source emits null. Preserve
+first contact source/figure, revision02terminal-count caption correction,
+revision03false-positive annotations and revision04data-driven annotations.
+An explicit nearest-sample tie rule in saved analysis differs by one query from
+initial exploratory console rounding; exploratory counts are not final evidence.
+Poster layout01had legend/header/caption crowding; revision02corrects it,
+revision03defines notation/dominant-family labels and scopes remaining claims.
+No numerical result changes across those poster layout revisions.
+What this establishes and what remains uncertain: useful local LQR and observed
+contact/anticipation results, not nonlinear ROA, switched stability, robust
+sensor-noise performance, hardware evidence or preview-caused improvement.
+Input-admissible ellipsoids are reduced linear projections, not initial-state
+recovery slices. Queries/checks are correlated uses of one historical episode;
+no overlap is counted as extra physical experiments or full repository tests.
+Decision and next hypothesis: retain native N and use the new three-panel
+results column. Proposed finite-time Gazebo tilt/tilt-rate recovery study and
+matched preview-on/off study remain unimplemented/unrun. Original I-114
+completion and7/12application outcome remain unchanged.
+Evidence: [analysis and final poster](docs/iterations/2026-12-01/poster-control-analysis/README.md),
+[dated presentation notes](docs/iterations/2026-12-01/README.md),
+[lecture/page mapping](docs/iterations/2026-12-01/poster-control-analysis/lecture_mapping.md),
+[controller report/source/verification](docs/iterations/2026-12-01/poster-control-analysis/controller/README.md),
+[contact report/source/verification](docs/iterations/2026-12-01/poster-control-analysis/contact/README.md),
+[proposed recovery protocol](docs/iterations/2026-12-01/poster-control-analysis/recovery_study_protocol.md).
+Commands in these READMEs use fresh output paths. Large original recordings
+stay local at their registered paths. Independent arithmetic, field/source
+bindings, final figure review, local links and PDF export checks pass; those
+are analysis/delivery checks, not a new full repository suite.
+
+### I-117 — 2026-12-01 / empirical recovery region, proposed
+
+Question or hypothesis: The user asks for plain explanations of I-116 and
+requests trying to obtain the controller's region of attraction. Measure which
+initial tilts and angular rates the unchanged native controller recovers from.
+Change and parameter values: Implement a dedicated stationary-reference
+Gazebo/DART recovery campaign; no controller change. Fix the controller's
+ordinary-pose/shaft-row anchor at -1rad for every trial (the I-114 choice),
+while varying physical shellA .3rad/shellB -1rad/beltA pi/2/beltB -1.6rad starts.
+This resolves ambiguity in the earlier I-116 proposal before any new physics.
+Use level infinite-plane ground for a clean hold experiment; disclose this
+change from the moving Mars demonstration and any previous mesh-ground test.
+Keep original .3m/s design gain templates and .6m/s live belt limits.
+Baseline campaign/source: I-114 native N, I-116 saved local design cache,
+repository731ee3ed2c37a1652cd4a0368544d6deb242c33e; current uncommitted I-116
+analysis sources already preserved in that iteration. I-117 runner/config/source
+will be frozen before physical trials, with setup revisions retained.
+Simulator/model/measurements: Gazebo Harmonic/DART, ideal simulator position
+and velocity supplied through collision-free StateMirror, native momentum
+observer/inferred contacts, 120ms geometry preview, 5ms control/1ms physics.
+Simulator contact truth is evaluation only. Initial root XY/reference fixed
+at zero, nominal cached quaternion perturbed by Rnom*Ry(pitch)*Rx(roll), joint
+phases held at selected support pose. Initial body roll-rate is qvel[3].
+Replace cached compressed height with validated physical tangent height;
+record requested versus post-reset state and initial geometric/loaded support.
+Experiment/acceptance: Four nominal10s holds first. For verified nominal
+families, 9x9roll/pitch grid[-8,8]deg step2, all rateszero,10s horizon; optionally
+shellA/beltA9x9roll/roll-rate grids[-40,40]deg/s step10. Full planned unique count
+is468when18overlapping zero-rate trials are exactly reused. Final2s must remain
+below.5deg upright tilt,20mmXYgoal,20mm/sXYspeed,.05rad/sfullangularspeed and
+have no physical fall. Separate settled, upright/unsettled, fallen and invalid;
+show unrun cells. No interpolation or certified domain-wide boundary.
+Observed outcome: Implementation/review in progress; no physics at this entry.
+What remains uncertain: Finite-time sampled recovery is not a mathematical
+nonlinear ROA certificate, and no robustness/noise/terrain extension is implied.
+Decision: Run reviewed nominal checks, then the declared grid where meaningful;
+preserve failures and do not retune controller to make the map favorable.
+Evidence: forthcoming compact study at
+`docs/iterations/2026-12-01/recovery-region/` and raw recordings at
+`results/recovery_region_20261201/`.
+
+### I-117 nominal holds verified — 2026-12-01 / tilt grid running
+
+The frozen runner prepares468unique initial states. Independent static geometry
+checks verify all324tilt states at rootheight120mm: minimum rim clearance.328mm,
+minimum fork clearance97.245mm; rate slices reuse these poses. No nominal height
+compression or startup settling is hidden. The fixed pre-run stop rule is
+fork/platform contact OR tilt>70deg; numerical errors remain invalid, and
+there is no1m tracking-distance abort.
+
+Four fresh10s Gazebo/DART nominal holds finish exit0 and satisfy allfinal2s
+gates. Each contains2001rows/401final-window rows. Independent raw-data checks
+verify fixed-1radanchor,.6livebeltcaps,.3designcache, requested/returned starts,
+body/world angular mapping, no true-contact input to the observer, inputhistory
+and finalcriteria. Native1usreset perturbations are logged. Mamba reports a
+transient process-lock warning during concurrent startup, then allfour workers
+proceed; no retry or episode failure occurred. Nominal checks are the fourzero
+cells of the tilt grid and will be reused, not counted again.
+
+The remaining320tilt cases now run in eight independent fresh processes at a
+time, with fixed10s horizons and original parameters. The rate grid remains
+unrun until the tilt results are reviewed. Physical failures will be retained;
+no controller tuning is authorized by a favorable or unfavorable map.
+Evidence: `results/recovery_region_20261201/candidate_prepare_stage01/`,
+`docs/iterations/2026-12-01/recovery-region/initialization_review_stage01/`,
+`docs/iterations/2026-12-01/recovery-region/nominal_verification_stage01/`.
+
+### I-117 setup crash retained — 2026-12-01 / continuation without replacement
+
+The tilt coordinator stops on exit139 for shellA roll0/pitch-8deg. Forty-four
+other nominal/tilt cases have valid completed records (33settled,11upright/
+unsettled). Inspection corrects an initial mistaken inference: the failed case
+has registration and flat/Gazebo workspace, but NO initialized-state receipt,
+mirror or trajectory. Thus no controlled release is verified for that attempt.
+The initial external-process metadata incorrectly said initialized=true;
+its original bytes are retained with a separately documented correction.
+
+An isolated fresh diagnostic using identical runner/case/settings completes
+10s/2001rows, upright/unsettled: final2s max tilt3.9788deg, goal20.422mm,
+XYspeed.000183mm/s and fullangular.004481rad/s. This does not isolate the native
+setup crash's cause or replace the original invalid cell. It is one separate
+diagnostic episode. There is no evidence of a repeatable controller-driven crash.
+
+Resume the remaining untouched tilt cases with exactly the frozen worker and
+controller. Completed cases are reused only after hash checks; the original
+invalid case is explicitly skipped, without retry or overwrite. A new preserved
+launcher stage enables Python fault traces and stops for review after three
+additional native crashes, or immediately for a non-native worker error. Earlier
+launcher/source/exit records remain. This changes orchestration, not physics
+settings or control. Rate trials remain deferred until tilt review.
+Evidence: oldbatch_tilt, newbatch_tilt_resume01 and the failedcase metadata under
+`results/recovery_region_20261201/candidate_prepare_stage01/`; diagnostic data
+under `results/recovery_region_20261201/diagnostic_crash_stage01/`; compact
+`docs/iterations/2026-12-01/recovery-region/crash-diagnostic-stage01/`.
+
+### I-117 tilt map closed — 2026-12-01 / rate slice running
+
+All324declared tilt cells have a first-attempt outcome:321complete10s histories,
+299task/body-settled,22upright-unsettled,zero observed falls,3invalidsetup cells.
+Byinitialsupport: shellA58settled/22unsettled/1invalid; shellB80/0/1;
+beltA80/0/1; beltB81/0/0. Every unsettled case failstilt;12alsofailgoalposition,
+8speed and8fullangularspeed (overlapping criteria, not extra trials).
+
+All321completed records independently pass initialization/frame/clock/input and
+metric reductions. Maximum summarymetric disagreement is5.20e-9degrees;
+physical-window classification agrees throughout. The three invalid cells are
+native startup faults with no initialized-state receipt/trajectory. The lasttwo
+fault traces identify Server(config) before requested-state/mirror/controller
+setup; the firstexactnativefaultsite remainsunknown. Preserveall3cells. The
+one separately recorded diagnostic of the firstcell remains upright/unsettled
+and is not substituted into this first-attempt matrix.
+
+This is evidence of support-dependent finite-time recovery, not a smooth or
+certified ROA boundary. For shellB/belts, no non-settling boundary was found
+among valid tested starts; invalidholes do not establish physical recoverylimits.
+Keep native. Tilt results justify the alreadydeclared rate slice:144new unique
+roll/rate starts on shellA/beltA now run, reusing18zero-rate cases exactly.
+No criteria, gains, caps, initialization or horizon change. Rate trials remain
+pending here; do not add162gridpositions to324as separate episodes.
+Evidence: compact `analysis/tilt_stage03/` and
+`tilt_verification_stage03/` under
+`docs/iterations/2026-12-01/recovery-region/`, frozen primarycampaign/rawdata and
+new `batch_rate/` under `results/recovery_region_20261201/candidate_prepare_stage01/`.
+
+### I-117 rate startup validation corrected — 2026-12-01 / pilots running
+
+The original rate launcher stops after eight shell-A roll−8deg starts at
+nonzero rates±10/20/30/40deg/s fail a pre-control initialization assertion.
+All eight contain zero controlled samples: they are setup-validation failures,
+not recovery failures. The native1µsreset changes an internal shell speed by
+1.014–1.044e−3rad/s, slightly exceeding the old mixed-unit maximum-qvel-error
+threshold. Actual linear-velocity error norms are1.309–1.617e−5m/s and body
+angular-velocity error norms5.840–8.096e−5rad/s. These observed small reset
+deltas motivated a units-aware check; no controller trial informed the change.
+
+Preserve the eight original errors, launches/exits and exact before/after
+runner sources. A separately prepared rate_stage02 uses linear-error norm
+<1e−4m/s, body-angular-error norm<2e−4rad/s, and maximum internal-joint error
+<.002rad/s. Independent review accepts these as initialization-fidelity gates.
+The physical reset, cases, controller, input limits, dynamics, 10s horizon and
+recovery criteria are unchanged. Both requested and actual starts remain saved.
+The case manifests are byte-identical; scientific protocol and native-source,
+model/plugin bindings are unchanged. Only runner validation/logging changes.
+
+Two extreme±40deg/s pilots precede the remaining nonzero-rate batch. They will
+be included in the144new unique rate starts, not counted separately. Eighteen
+zero-rate points reuse the original tilt episodes exactly. Composite analysis
+will bind each case to its actual source/protocol; it will not copy later data
+into the old campaign or replace the three original tilt startup failures.
+Evidence: [validation-only diff and preserved failures](docs/iterations/2026-12-01/recovery-region/rate-reset-validation-stage02/revision_report.json),
+new frozen `results/recovery_region_20261201/rate_prepare_stage02/`, and
+[composite preflight](docs/iterations/2026-12-01/recovery-region/analysis/overlay_preflight_stage04/report.json).
+
+### I-117 completed and analyzed — 2026-12-01 / empirical body-task recovery map retained
+
+Question/hypothesis: Determine which sampled initial leans and tipping speeds
+the unchanged native N controller brings back near upright and its stationary
+position target. A finite-time nonlinear simulation sweep complements I-116's
+local linear checks; it does not convert them into a nonlinear ROA certificate.
+Change: No controller, estimator, gain, actuator-limit or physical-reset change.
+The only worker revision is the previously recorded unit-specific startup
+validation. Original and revised frozen sources/protocols remain separate.
+Comparison conditions: Gazebo Harmonic8.10/DART6.19.5 ODE, infinite flat plane,
+g=9.81m/s², ideal simulator motion measurements through StateMirror, native
+observer/preview, fixed−1rad ordinary anchor, four declared physical support
+poses, stationary XYzero, 1ms physics/5mscontrol,10s horizon. Original I-114
+cache and .3m/s design/.6m/s livebelt limits remain fixed. The final2s gate is
+strictly tilt<.5deg, XYgoal<20mm, XYspeed<20mm/s, fullbodyangularspeed<.05rad/s,
+with no physical fall. Internal joint speeds and heading are not new gates.
+
+Observed completion versus acceptance: The selected composite has468unique
+starts. Of465valid full10s histories,443meet allgates and22remain upright but
+unsettled; no controlled episode falls. Three original native startup faults
+remain invalid. The324tilt cells comprise299settled,22unsettled,3invalid; by
+support shellA58/22/1, shellB80/0/1, beltA80/0/1, beltB81/0/0. All144new
+nonzero-rate episodes settle,72perinitialsupport. The162rate-viewpositions
+include18exactly reused zero-rate episodes, so they are not162new trials.
+The two corrected-rate pilots are among144, not an extra count. Eight old
+pre-control rate-validation failures remain historical setup attempts; their
+later requested AND actual starts are bit-exact. One separate diagnostic
+controlled episode remains excluded from the465primary histories.
+
+Evidence/verification: Independent audit of all465primary histories passes
+source/input bindings, requested versus returned starts, body/world frames,
+5msclock, heldinput/clipping and final-window arithmetic/classifications.
+Actual reset-error maxima are2.07637e−5m/s linear norm,1.14619e−4rad/s body
+angular norm,1.05817e−3rad/s internaljoint max and3.49032e−7qposcomponent.
+The final analyzer independently agrees with every recorded classification.
+Worst final2s metrics across144newrate episodes are tilt.005981deg,
+goal1.13157mm, XYspeed.395828mm/s, bodyangular.0256749rad/s. These successful
+rate numbers do not replace the unsuccessful tilt cases. Syntax checks,
+figure review, local links, source/hash and archive checks are delivery
+verification, not a claim to have run the full repository test suite.
+
+Learning/limitation: Initial direction and support matter. At shellA, swapping
+roll−4/pitch−2deg to roll−2/pitch−4deg preserves about4.47deg totalinitialtilt,
+but the latter misses the10s gates with1.17degtilt/26.3mmgoalerror. This is a
+posthoc descriptive example, not a causal isolation experiment. No outer
+boundary is found in the successful sampled roll/rate slice or valid shellB/
+belt tilt slices. Invalid holes do not measure physical recovery limits;
+unsettled at10s does not prove failure to converge at every later time.
+Internal wheel rotation can persist while the body/task gate passes. The
+experiment fixes observer-reset memory and other initialstates, assumes
+ideal sensing and the existing model, and does not establish roughterrain,
+Marsgravity, arbitraryobservererror or fullstate asymptotic stability.
+
+Decision: Retain native N and present sampled finite-time body/task recovery
+maps plus both successful and unsuccessful trajectories. No interpolation,
+filled certified boundary or single maximumsafeangle claim. Update the dated
+presentation notes. I-114 completion/7of12applicationchecks and I-116's
+separate estimator/preview results remain unchanged. A proof over allstates
+of a nonlinear attraction region remains future research, not completed work.
+
+Evidence: [study and reproduction](docs/iterations/2026-12-01/recovery-region/README.md),
+[final analysis](docs/iterations/2026-12-01/recovery-region/analysis/final_stage06/README.md),
+[combined figure PDF](docs/iterations/2026-12-01/recovery-region/analysis/final_stage06/recovery_maps.pdf),
+[independent final audit](docs/iterations/2026-12-01/recovery-region/final_composite_verification_stage05/composite_report.json),
+[compact frozen evidence archive](docs/iterations/2026-12-01/recovery-region/evidence/preserved_campaigns.zip),
+[archive verification](docs/iterations/2026-12-01/recovery-region/evidence/preserved_campaigns.verification.json).
+Archive:4,047CRC/hash-verified members,7,467,192bytes,
+SHA256 e0b3c0151120ebbced6786161d302c135e487473b0e356e6750062b8d26498ed.
+Its manifest indexes466localrawrecordings (465primary+1diagnostic),
+335,054,789bytes; large arrays/workspaces remain local at the bound paths.
+All original setup failures, metadata correction, interim snapshots and exact
+source revisions remain preserved. Later final figures do not replace them.
+Final figure stage06 adds explicit fixed initial-condition captions to preserved
+stage05. The numerical reports are byte-identical; no physics was rerun.
+
+### I-118 — 2026-12-01 / Lyapunov, cost and recovery diagrams proposed
+
+Question: The user asks whether the controller has a Lyapunov function and
+whether a region-of-attraction or cost diagram can be shown. Make the actual
+local LQR value function explicit and pair it with the measured I-117 recovery
+map, without presenting either as a common nonlinear-controller certificate.
+Change: Reuse the saved I-116 A/B/K/T/P matrices and I-117 final-stage06 outcomes.
+No controller changes, finite-difference reruns or new physical simulations.
+Use a true physical roll/roll-rate section only if those directions lie in the
+saved reachable subspace. Preserve exact analysis/plot sources before execution.
+Baseline: I-114 gain cache, I-116 local MuJoCo design-model analysis and I-117
+native Gazebo/DART finite-time recovery experiment, all at the recorded versions.
+Conditions: Original design bounds 1.5/0.6/0.6 N m and 0.3/0.3 m/s for the
+local LQR; I-117 uses 0.6 m/s live belt caps and its unchanged declared gates.
+Evidence under docs/iterations/2026-12-01/lyapunov-roa/ will distinguish the
+local reduced-linear calculation from the already completed nonlinear trials.
+Observed preflight: The shell-A pure roll/rate plane is not contained in its
+reachable subspace; its old projected ellipse cannot be relabeled as an
+all-other-states-zero section. The belt-A point at pi/2 (index34) does contain
+both physical directions to numerical precision. Use that verified section.
+Decision: Plot actual quadratic contours/input-admissible sublevel and full
+reduced-linear V decay, then a separate sampled roll/pitch recovery diagram.
+Do not overlay ellipses on different axes or label orange 10s non-settling
+points as proven outside the asymptotic ROA. Full validation is pending here.
+
+### I-118 completed — 2026-12-01 / local Lyapunov and empirical diagrams retained
+
+Question and decision: Make the real LQR cost and Lyapunov function visible,
+with a useful recovery diagram. Retain two separately labeled figures: local
+linear Lyapunov analysis and measured nonlinear finite-time body/task recovery.
+No controller, estimator, parameters, acceptance gates or physical records change.
+Baseline and conditions remain I-116's saved fixed MuJoCo design models and
+I-117's native Gazebo/DART plane study. This iteration adds zero physical
+simulation episodes and zero finite-difference linearizations.
+
+Implemented mathematical result: For each fixed reduced design, normalized
+input v=-Kc z minimizes J=sum(z'Qc z+v'R v), and V=z'Pz is its optimal remaining
+cost. The Riccati identity gives V_next-V=-z'(Qc+Kc'R Kc)z<0 for nonzero z.
+The representative belt-A index34 at shaft pi/2 has 13 reachable coordinates,
+minimum P eigenvalue0.0622131, positive decrement-matrix minimum0.00132526,
+and relative identity residual1.18e-13. Its true roll/rate section, in degrees
+and degrees/s, is V=6.72903 theta²+1.14374 theta omega+0.224090 omega².
+The actuator-admissible full-sublevel value is rho=0.354303169841, limited by
+the shaft row under original1.5/0.6/0.6Nm and0.3/0.3m/s design limits.
+The section crosses zero-rate at±0.229462deg and zero-angle at±1.257407deg/s.
+These are conservative section intercepts, not maximum recovery bounds.
+
+Validation: Four deterministic full13D matrix recurrences from declared
+section points decrease V at every step. Maximum step-identity error1.10e-15,
+maximum accumulated-cost-plus-terminal-value discrepancy1.15e-13. Independent
+reconstruction checks the physical initial plane (maxerror6.15e-15), contour
+level (2.78e-16), matrices, allrecurrences, source and artifact hashes. These
+are algebraic checks on saved models, not four new physical trials or a full
+repository test suite. Full reduced trajectories need not remain in the
+2D initial plane. The full18state lift is semidefinite; no nonlinear switched
+controller certificate or common Lyapunov function is claimed.
+
+Rejected interpretation and corrections: Shell-A pure roll/rate directions
+have reachable-subspace residuals0.09575/0.03065; its historical projected
+ellipse cannot be relabeled an all-other-errors-zero section. Belt-A residuals
+4.03e-14/1.13e-14 permit the plotted section. Two independent-review attempts
+failed a needlessly tight1e-14 saved-versus-recomputed scalar comparison; the
+actual roundoff difference was1.2379e-14. The initial mistaken diagnosis blaming
+a zero-row division warning is preserved with an explicit correction. A zero
+actuator-gain row now contributes an infinite bound, and the comparison uses
+1e-12. No physical criteria or outcomes changed. Local plot stage01 had
+caption overlap and the harmless zero-row warning; stage02 fixes layout and
+guards that division, with H/rho/recurrences unchanged. Empirical render
+stage01 had a legend/axis collision; stage02 fixes layout only. Earlier sources
+and outputs remain intact.
+
+Empirical diagram: Replot all324 I-117tilt positions, no outcome-based exclusion:
+299 recovered,22upright but notsettled by10s,3originalstartup gaps. Valid counts
+are shellA58/80, shellB80/80, beltA80/80, beltB81/81. These remain a subset of
+the prior468selectedstart study, not a new campaign. No interpolated boundary
+or inference that orange points are outside an asymptotic ROA is drawn.
+The cost equation belongs in Methods; the two separate figures belong in
+Results. Dated presentation notes now record that distinction.
+
+Evidence and reproduction: [explanation and diagrams](docs/iterations/2026-12-01/lyapunov-roa/README.md),
+[local numeric report](docs/iterations/2026-12-01/lyapunov-roa/local_lyapunov_stage02/report.json),
+[mathematical review and preserved failures](docs/iterations/2026-12-01/lyapunov-roa/review/README.md),
+[independent final figure audit](docs/iterations/2026-12-01/lyapunov-roa/review/figure_audit.json),
+[empirical point report](docs/iterations/2026-12-01/lyapunov-roa/empirical_diagram/stage02/report.json).
+Exact executed sources, input hashes, contour/recurrence arrays, all plotted
+points and both figure revisions are compact tracked-location evidence.
+
+### I-119 — 2026-12-01 / poster synthesis and supplemental metrics proposed
+
+Question: After discussing the dimensional limitations of the Lyapunov
+ellipse, the user asks how best to present the work and which other results
+matter. Prioritize the strongest complete-controller evidence, keep local
+mathematical claims scoped, and inspect existing records for useful metrics.
+Change: New presentation only, plus descriptive reductions of saved I-117
+records. No controller/estimator/plant changes, new physics or retuning.
+Baseline: I-116 final contact/preview report, I-117 final-stage06 recovery
+report and bound histories, I-118 verified local Lyapunov calculation.
+Proposed presentation: Three result questions—recovery, contact estimation,
+preview tradeoff. Use the shell-A recovery map, four-support outcome counts
+and the previously registered posthoc trajectory pair. Move cost and local
+Lyapunov identities into a compact Methods/theory box; preserve the ellipse
+as supporting material rather than implying it is the robot's full ROA.
+Additional analysis: Describe sustained-through-end settling time conditioned
+on successful trials, and applied actuator-limit usage without causal claims.
+Always retain the unsettled/setup-failure counts and the18overlap distinction.
+Decision: Assemble a concrete results-column draft and verify its arithmetic,
+source bindings and visual legibility. A matched preview-on/off experiment
+may be recommended as missing evidence; it is not launched in this iteration.
+Evidence destination: docs/iterations/2026-12-01/poster-results-synthesis/.
+
+### I-119 completed — 2026-12-01 / results-column synthesis retained
+
+Question and outcome: Give the poster a clear control story without promoting
+a two-coordinate local ellipse into the full robot's ROA. The retained Results
+column leads with measured recovery, then estimator behavior near handoffs,
+then preview recall and false alarms. A separate compact Methods box shows
+J, V and the local Riccati decrease identity. Existing controller, estimator,
+physics, parameters and acceptance criteria are unchanged; zero new physical
+episodes and zero new finite-difference models are added.
+
+New descriptive result: Among the 299 successful I-117 tilt histories,
+sustained-through-end settling time has median 2.15 s, 95th percentile 3.23 s
+and maximum 7.36 s. These are conditional on success; the 22 upright-unsettled
+and three invalid tilt starts remain displayed. Four nominal holds have zero
+settling time; excluding them gives median 2.16 s and the same 95th percentile.
+Across all 443 successful unique histories the median is 2.16 s and the 95th
+percentile 3.19 s; these are kept separate from the tilt-view caption. Timing
+uses the earliest saved sample after which all four fixed inequalities remain
+true through the 10 s recording, at 5 ms resolution, not a claim about infinity.
+
+Supporting limit-usage result: 102 of 465 valid primary histories reach an
+applied actuator limit: 100 successful and two unsettled. Thus 20 of the 22
+unsettled histories never reach a modeled applied-command bound. This does not
+identify the failure mechanism or establish a causal saturation effect. The
+longest single-actuator summed at-limit duration in one history is 95 ms;
+actuator intervals can overlap and are not necessarily continuous. The
+separate diagnostic and 18 reused rate/tilt overlaps are not extra histories.
+
+Source and verification: Supplemental reduction binds the original final
+report and 465 logger summaries; all timing/limit comparisons match exactly.
+Independent sorted-order quantiles and payload hashes pass. The new poster
+binds the I-116/I-117 reports and the same two previously registered posthoc
+example trajectories. Displayed recovery counts, support denominators, timing,
+contact errors and all three preview baselines independently match sources.
+Nine poster artifact hashes, seven input hashes, exact renderer parity,
+local links and structural/text parsing of both one-page vector PDFs pass.
+These are analysis/delivery checks, not a full repository suite.
+
+Presentation revisions and setup corrections: Stage01 used the earlier
+98.81% both-loaded overall label agreement. Stage02 uses 98.57% all-row
+agreement against 92.84% transition-window agreement, so both bars include
+no-support labels, and improves preview spacing. The original 98.81% remains
+valid and preserved; no underlying classification changes. Stage03 explicitly
+states other initial physical states are nominal and names held geometry as
+the preview comparison baseline. All earlier render/source stages remain.
+An initial supplemental read-only query assumed an invalid row had a metric
+field and raised KeyError; a guarded lookup corrected it before the reduction.
+A PDF-check dependency was absent and was installed only under /tmp. The first
+root delivery check then rejected the valid 450-character Methods asset using
+an arbitrary greater-than-500-character rule; the corrected check verifies
+one page and the required content instead. Failed check/diagnostic receipts
+remain; no figures or scientific thresholds were changed for this correction.
+
+Learning and decision: The largest Results panel should explain initial
+support/direction dependence and why staying upright differs from returning
+to the target. Recovery speed is a useful extra caption. Estimator handoffs
+and preview false alarms are more informative than headline averages alone.
+The three preview baselines remain visible; no closed-loop tracking benefit
+is inferred from forecast accuracy. A matched preview-on/off intervention and
+later noise/model-uncertainty study are proposed only, not run. Retain the
+ellipse as supporting local theory. Dated presentation notes and project
+reading links now point to the revised presentation.
+
+Evidence: [recommendation and final assets](docs/iterations/2026-12-01/poster-results-synthesis/README.md),
+[Results PDF](docs/iterations/2026-12-01/poster-results-synthesis/poster/stage03/poster_results_column.pdf),
+[Methods box](docs/iterations/2026-12-01/poster-results-synthesis/poster/stage03/methods_theory_box.pdf),
+[supplemental metrics and reproduction](docs/iterations/2026-12-01/poster-results-synthesis/supplemental_metrics/README.md),
+[delivery verification](docs/iterations/2026-12-01/poster-results-synthesis/delivery_verification.json),
+[delivery setup corrections](docs/iterations/2026-12-01/poster-results-synthesis/delivery_setup_correction.json).
+Full raw trajectories remain local at their original bound paths; compact
+reports, exact executed sources, CSVs and editable SVG/PDF assets are preserved.
+
 ## Evidence preservation and reproduction
 
 Compact report/plot/test snapshots live outside ignored `results/`. The dated

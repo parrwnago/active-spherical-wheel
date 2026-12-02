@@ -1,0 +1,177 @@
+{
+  "accepted_points": 80,
+  "attempted_points": 87,
+  "cache_loaded": false,
+  "cache_version": 1,
+  "fingerprint": "080b5bacb12c133b611930b9646e297e1dd00669292e42f2e4546fb3f269fafe",
+  "limits": "Local feedback with ideal belt speed commands; global recovery is not certified.",
+  "provenance": {
+    "cache_version": 1,
+    "configuration": {
+      "actuation": {
+        "belt_mode": "ideal_surface_speed",
+        "belt_motor_load_dynamics": false,
+        "belt_speed_limit_m_s": 0.3,
+        "motor_gear_ratios": null,
+        "order": [
+          "shaft",
+          "shell_A",
+          "shell_B",
+          "belt_A",
+          "belt_B"
+        ],
+        "torque_limits_Nm": [
+          1.5,
+          0.6,
+          0.6
+        ]
+      },
+      "contact": {
+        "contact_dimension": 3,
+        "friction": [
+          0.7,
+          0.005,
+          0.0001
+        ],
+        "mode": "analytic_clipped_floor",
+        "solimp": [
+          0.95,
+          0.99,
+          0.001
+        ],
+        "solref": [
+          0.005,
+          1.0
+        ]
+      },
+      "geometry": {
+        "carrier": {
+          "mass_kg": 0.2,
+          "size_xyz_m": [
+            0.1,
+            0.08,
+            0.08
+          ]
+        },
+        "collision_azimuth_sectors": 48,
+        "collision_meridian_samples": 24,
+        "equatorial_gap_half_m": 0.01,
+        "fork": {
+          "arm_center_z_m": 0.0925,
+          "arm_offset_y_m": 0.145,
+          "arm_size_xyz_m": [
+            0.022,
+            0.018,
+            0.185
+          ],
+          "bridge_center_z_m": 0.18,
+          "bridge_size_xyz_m": [
+            0.032,
+            0.308,
+            0.024
+          ],
+          "mass_kg": 0.2
+        },
+        "platform": {
+          "center_xyz_m": [
+            0.0,
+            0.0,
+            0.2
+          ],
+          "com_offset_xyz_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mass_kg": 1.0,
+          "size_xyz_m": [
+            0.18,
+            0.24,
+            0.02
+          ]
+        },
+        "polar_cap_angle_deg": 15.46600995,
+        "polar_module_internal_depth_m": 0.035,
+        "polar_module_mass_each_kg": 0.08,
+        "shaft_length_m": 0.308,
+        "shaft_radius_m": 0.008,
+        "shell_mass_each_kg": 0.15,
+        "shell_thickness_m": 0.01,
+        "sphere_radius_m": 0.12
+      },
+      "provenance": {
+        "confirmed_topology": "Motors and polar modules fixed to carrier; shells rotate independently; carrier rotates relative to fork.",
+        "geometry_scope": "Native CAD shell/carrier visuals, analytical collision wedges and exposed belt caps; no gear or bearing dynamics.",
+        "masses_source": "Illustrative masses from the supplied handoff; native CAD materials/mass properties unavailable.",
+        "shell_openings_source": "CAD mesh polar aperture radius 32 mm (15.466 degrees); shell axial truncation 10 mm each side.",
+        "sphere_radius_source": "120 mm outer radius fit to 1009 vertices from native CAD saved body meshes; 110 mm inner radius.",
+        "status": "approximate_design_study"
+      },
+      "simulation": {
+        "control_interval_s": 0.005,
+        "gravity_m_s2": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "initial_clearance_m": 0.0003,
+        "initial_shaft_phase_rad": 0.3,
+        "joint_damping_Nms": 0.0001,
+        "timestep_s": 0.001
+      },
+      "visual": {
+        "include_carrier_details": true,
+        "native_cad_meshes": true
+      }
+    },
+    "controller_interval_s": 0.005,
+    "input_bounds": [
+      1.5,
+      0.6,
+      0.6,
+      0.3,
+      0.3
+    ],
+    "model_xml_sha256": "01795549e99d14c16984996af4e86d7949e9e351bd4cf0e1b97a709d55b18b36",
+    "mujoco_version": "3.16.0",
+    "nq": 10,
+    "nv": 9,
+    "source_sha256": {
+      "contact.py": "a534156e7b304d60efd3e44911477ff5b89dedd076a90eb47e0c46fb2068fb84",
+      "control.py": "e0c4107601e07cafe29b726341de4c32bb8151506a539e913b0d6eec2e0c8e6f",
+      "model.py": "d41d35b283ef4732cd2b7c321539491054a8070c86a2109a577d470a8c406e72",
+      "recovery_control.py": "b3a6bad0870c22ada4c926a7659befb756e31f8ed5defb5506786dc466f5b17d",
+      "sim.py": "f86e01ea6b310c03c957495a758f8a9b56955d4fa88e20ea6636823eed734975"
+    }
+  },
+  "rejected_points": [
+    {
+      "phase_rad": -1.1102230246251565e-16,
+      "reason": "Unstabilizable growing modes in local model: [1.00277419 1.        ]"
+    },
+    {
+      "phase_rad": -0.0500000000000001,
+      "reason": "Extreme finite-rim shaft pitch gain exceeds 100 N m/rad"
+    },
+    {
+      "phase_rad": 0.04999999999999988,
+      "reason": "Extreme finite-rim shaft pitch gain exceeds 100 N m/rad"
+    },
+    {
+      "phase_rad": 1.3000000000000003,
+      "reason": "Extreme finite-rim shaft pitch gain exceeds 100 N m/rad"
+    },
+    {
+      "phase_rad": 1.8500000000000008,
+      "reason": "Extreme finite-rim shaft pitch gain exceeds 100 N m/rad"
+    },
+    {
+      "phase_rad": -1.2999999999999985,
+      "reason": "Extreme finite-rim shaft pitch gain exceeds 100 N m/rad"
+    },
+    {
+      "phase_rad": 2.6645352591003757e-15,
+      "reason": "Extreme finite-rim shaft pitch gain exceeds 100 N m/rad"
+    }
+  ]
+}

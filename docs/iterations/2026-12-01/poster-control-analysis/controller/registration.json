@@ -1,0 +1,67 @@
+{
+  "iteration": "I-116",
+  "status": "implemented; registered before new linear calculations",
+  "baseline": "I-114 Mars long demonstration; exact recorded flat design cache",
+  "git_head": "731ee3ed2c37a1652cd4a0368544d6deb242c33e",
+  "cache": {
+    "path": "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/flat/control_schedule.npz",
+    "sha256": "45ab9990aa3961d1202533acf51d5d8a9294eefe5a4c7e6cfde6aa0b3ac462c1"
+  },
+  "model": {
+    "path": "results/mars_long_demonstration_20261129/campaign/mars_long_N/workspace/flat/model.xml",
+    "sha256": "01795549e99d14c16984996af4e86d7949e9e351bd4cf0e1b97a709d55b18b36"
+  },
+  "source_bindings": [
+    {
+      "path": "scripts/analyze-poster-lqr.py",
+      "sha256": "9837cfe2416c0d83431b31c643214ea1eec8871796e3b57d3c6dea23cf4aae44",
+      "snapshot": "source/scripts/analyze-poster-lqr.py"
+    },
+    {
+      "path": "src/spherical_wheel/contact.py",
+      "sha256": "a534156e7b304d60efd3e44911477ff5b89dedd076a90eb47e0c46fb2068fb84",
+      "snapshot": "source/src/spherical_wheel/contact.py"
+    },
+    {
+      "path": "src/spherical_wheel/control.py",
+      "sha256": "e0c4107601e07cafe29b726341de4c32bb8151506a539e913b0d6eec2e0c8e6f",
+      "snapshot": "source/src/spherical_wheel/control.py"
+    },
+    {
+      "path": "src/spherical_wheel/model.py",
+      "sha256": "d41d35b283ef4732cd2b7c321539491054a8070c86a2109a577d470a8c406e72",
+      "snapshot": "source/src/spherical_wheel/model.py"
+    },
+    {
+      "path": "src/spherical_wheel/recovery_control.py",
+      "sha256": "b3a6bad0870c22ada4c926a7659befb756e31f8ed5defb5506786dc466f5b17d",
+      "snapshot": "source/src/spherical_wheel/recovery_control.py"
+    },
+    {
+      "path": "src/spherical_wheel/sim.py",
+      "sha256": "f86e01ea6b310c03c957495a758f8a9b56955d4fa88e20ea6636823eed734975",
+      "snapshot": "source/src/spherical_wheel/sim.py"
+    },
+    {
+      "path": "src/spherical_wheel/offroad_control.py",
+      "sha256": "bb4edbbf7b085bb99a5f9c12fba917bd8dffc02b07b98f9107eccee07f9ad766",
+      "snapshot": "source/src/spherical_wheel/offroad_control.py"
+    }
+  ],
+  "current_design_sources_match_cache": {
+    "contact.py": true,
+    "control.py": true,
+    "model.py": true,
+    "recovery_control.py": true,
+    "sim.py": true
+  },
+  "versions": {
+    "mujoco": "3.16.0",
+    "numpy": "1.26.4",
+    "scipy": "1.15.3"
+  },
+  "epsilon": 1e-05,
+  "ordinary_anchor_phase_rad": -1.0,
+  "new_physics_episodes": 0,
+  "scope": "New local complete-step finite differences at historical equilibria. No nonlinear campaign or native full-loop linearization."
+}

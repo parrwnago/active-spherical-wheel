@@ -1,0 +1,432 @@
+{
+  "iteration": "I-119",
+  "status": "analyzed",
+  "new_physics_episodes": 0,
+  "selected_unique_starts": 468,
+  "valid_histories": 465,
+  "invalid_startups": 3,
+  "outcome_counts": {
+    "upright_unsettled": 22,
+    "settled": 443
+  },
+  "counting": "465 primary valid histories once; excludes separate diagnostic. Rate-view18zero-rate overlaps are not extra histories.",
+  "settling_definition": "Earliest recorded time from which all four fixed body/task inequalities remain true through10s. Reported only for successful runs; 5ms resolution. Not proof of indefinite future settling.",
+  "conditions": {
+    "simulator": "Gazebo Harmonic/DART",
+    "ground": "infinite level plane z=0; DART/ODE",
+    "gravity_m_s2": [
+      0.0,
+      0.0,
+      -9.81
+    ],
+    "controller_parameters": {
+      "airborne_damping_Nms": 0.01,
+      "fall_line_hysteresis_deg": 20.0,
+      "fall_line_slope_deg": [
+        6.0,
+        12.0
+      ],
+      "friction_recovery_s": 1.5,
+      "gap_margin_m": 0.002,
+      "heading_actuation": "shells",
+      "heading_damping": 0.06,
+      "heading_error_limit_rad": 0.5,
+      "heading_gain": 0.0,
+      "heading_min_lever": 0.12,
+      "heading_normal_time_constant_s": 0.5,
+      "heading_reference": "none",
+      "heading_roll_budget_Nm": 0.0,
+      "heading_torque_limit_Nm": 0.15,
+      "lean_gain": 1.0,
+      "lqr_weights": "flat",
+      "max_lean_deg": 28.0,
+      "mode": "hardware",
+      "normal_source": "intrinsic",
+      "normal_time_constant_s": 0.02,
+      "observer_cutoff_rad_s": 100.0,
+      "rim_aware": true,
+      "rim_hold_speed_m_s": 0.02,
+      "rim_time_constant_s": 0.2,
+      "rolling_acceleration_limits": [
+        100.0,
+        100.0,
+        100.0,
+        3.0,
+        3.0
+      ],
+      "rolling_adaptive_effort": false,
+      "rolling_allocation": "least_squares",
+      "rolling_authority_m_s": 0.02,
+      "rolling_change_m_s": 0.001,
+      "rolling_damping_m_s": 0.01,
+      "rolling_effort_m_s": 0.001,
+      "rolling_reference_balance_guard": false,
+      "rolling_reference_catchup_gain_s_inv": 1.0,
+      "rolling_reference_catchup_speed_m_s": 0.06,
+      "rolling_reference_lean_scale_deg": 3.0,
+      "rolling_reference_position_limit_m": 0.05,
+      "rolling_reference_rate_horizon_s": 0.1,
+      "rolling_speed_limits": [
+        20.0,
+        20.0,
+        20.0,
+        0.3,
+        0.3
+      ],
+      "rolling_weak_effort_m_s": 0.005,
+      "schedule_on_ground_normal": false,
+      "shaft_error": "rolling",
+      "slip_threshold_m_s": 0.02,
+      "support_feedforward": 1.0,
+      "support_min_load_fraction": 0.05,
+      "synchronize": true,
+      "tilt_reference": null,
+      "track_contact_point": false,
+      "unload_fraction": 0.3
+    },
+    "design_bounds": [
+      1.5,
+      0.6,
+      0.6,
+      0.3,
+      0.3
+    ],
+    "operating_bounds": [
+      1.5,
+      0.6,
+      0.6,
+      0.6,
+      0.6
+    ],
+    "anchor_phase_rad": -1.0
+  },
+  "criteria": {
+    "tilt_deg": 0.5,
+    "goal_distance_m": 0.02,
+    "xy_speed_m_s": 0.02,
+    "angular_speed_rad_s": 0.05
+  },
+  "timing": {
+    "all_unique": {
+      "valid_histories": 465,
+      "successful_histories": 443,
+      "upright_unsettled": 22,
+      "successful_nominal_histories": 4,
+      "conditional_on_success": true,
+      "quantile_method": "NumPy linear interpolation",
+      "seconds": {
+        "minimum": 0.0,
+        "median": 2.159999999999976,
+        "p90": 3.0399999999999574,
+        "p95": 3.189999999999954,
+        "maximum": 7.359999999999865
+      },
+      "slowest_successful_case_id": "shell_A_rp000_pm006_wp000"
+    },
+    "tilt": {
+      "valid_histories": 321,
+      "successful_histories": 299,
+      "upright_unsettled": 22,
+      "successful_nominal_histories": 4,
+      "conditional_on_success": true,
+      "quantile_method": "NumPy linear interpolation",
+      "seconds": {
+        "minimum": 0.0,
+        "median": 2.1499999999999764,
+        "p90": 3.0229999999999575,
+        "p95": 3.2299999999999534,
+        "maximum": 7.359999999999865
+      },
+      "slowest_successful_case_id": "shell_A_rp000_pm006_wp000"
+    },
+    "new_nonzero_rate": {
+      "valid_histories": 144,
+      "successful_histories": 144,
+      "upright_unsettled": 0,
+      "successful_nominal_histories": 0,
+      "conditional_on_success": true,
+      "quantile_method": "NumPy linear interpolation",
+      "seconds": {
+        "minimum": 0.19000000000000009,
+        "median": 2.1949999999999754,
+        "p90": 3.054999999999957,
+        "p95": 3.189249999999954,
+        "maximum": 3.484999999999948
+      },
+      "slowest_successful_case_id": "belt_A_rm008_pp000_wm040"
+    },
+    "tilt_excluding_nominal": {
+      "valid_histories": 317,
+      "successful_histories": 295,
+      "upright_unsettled": 22,
+      "successful_nominal_histories": 0,
+      "conditional_on_success": true,
+      "quantile_method": "NumPy linear interpolation",
+      "seconds": {
+        "minimum": 0.18500000000000008,
+        "median": 2.159999999999976,
+        "p90": 3.028999999999958,
+        "p95": 3.2299999999999534,
+        "maximum": 7.359999999999865
+      },
+      "slowest_successful_case_id": "shell_A_rp000_pm006_wp000"
+    }
+  },
+  "timing_by_initial_support": {
+    "shell_A": {
+      "valid_histories": 152,
+      "successful_histories": 130,
+      "upright_unsettled": 22,
+      "successful_nominal_histories": 1,
+      "conditional_on_success": true,
+      "quantile_method": "NumPy linear interpolation",
+      "seconds": {
+        "minimum": 0.0,
+        "median": 2.129999999999977,
+        "p90": 2.9899999999999585,
+        "p95": 3.1349999999999554,
+        "maximum": 7.359999999999865
+      },
+      "slowest_successful_case_id": "shell_A_rp000_pm006_wp000"
+    },
+    "shell_B": {
+      "valid_histories": 80,
+      "successful_histories": 80,
+      "upright_unsettled": 0,
+      "successful_nominal_histories": 1,
+      "conditional_on_success": true,
+      "quantile_method": "NumPy linear interpolation",
+      "seconds": {
+        "minimum": 0.0,
+        "median": 2.2949999999999733,
+        "p90": 3.645499999999945,
+        "p95": 4.25424999999993,
+        "maximum": 5.224999999999911
+      },
+      "slowest_successful_case_id": "shell_B_rm008_pp008_wp000"
+    },
+    "belt_A": {
+      "valid_histories": 152,
+      "successful_histories": 152,
+      "upright_unsettled": 0,
+      "successful_nominal_histories": 1,
+      "conditional_on_success": true,
+      "quantile_method": "NumPy linear interpolation",
+      "seconds": {
+        "minimum": 0.0,
+        "median": 2.069999999999978,
+        "p90": 3.0399999999999574,
+        "p95": 3.1487499999999544,
+        "maximum": 3.484999999999948
+      },
+      "slowest_successful_case_id": "belt_A_rm008_pp000_wm040"
+    },
+    "belt_B": {
+      "valid_histories": 81,
+      "successful_histories": 81,
+      "upright_unsettled": 0,
+      "successful_nominal_histories": 1,
+      "conditional_on_success": true,
+      "quantile_method": "NumPy linear interpolation",
+      "seconds": {
+        "minimum": 0.0,
+        "median": 2.1499999999999764,
+        "p90": 2.779999999999963,
+        "p95": 3.009999999999958,
+        "maximum": 3.0799999999999566
+      },
+      "slowest_successful_case_id": "belt_B_rm008_pp008_wp000"
+    }
+  },
+  "actuator_limits": {
+    "all_unique": {
+      "valid_histories": 465,
+      "any_applied_limit_histories": 102,
+      "requested_clipping_histories": 102,
+      "applied_limit_history_counts_by_input": {
+        "shaft": 0,
+        "shell_A": 74,
+        "shell_B": 56,
+        "belt_A": 8,
+        "belt_B": 0
+      },
+      "maximum_applied_limit_seconds_in_one_episode_by_input": {
+        "shaft": 0.0,
+        "shell_A": 0.045,
+        "shell_B": 0.045,
+        "belt_A": 0.095,
+        "belt_B": 0.0
+      },
+      "maximum_requested_clipping_seconds_in_one_episode_by_input": {
+        "shaft": 0.0,
+        "shell_A": 0.045,
+        "shell_B": 0.045,
+        "belt_A": 0.095,
+        "belt_B": 0.0
+      },
+      "largest_normalized_applied_command": 1.0,
+      "note": "Counts by actuator overlap. Durations refer to each actuator separately; they are not summed into wall-clock saturation time."
+    },
+    "tilt": {
+      "valid_histories": 321,
+      "any_applied_limit_histories": 34,
+      "requested_clipping_histories": 34,
+      "applied_limit_history_counts_by_input": {
+        "shaft": 0,
+        "shell_A": 14,
+        "shell_B": 20,
+        "belt_A": 0,
+        "belt_B": 0
+      },
+      "maximum_applied_limit_seconds_in_one_episode_by_input": {
+        "shaft": 0.0,
+        "shell_A": 0.02,
+        "shell_B": 0.03,
+        "belt_A": 0.0,
+        "belt_B": 0.0
+      },
+      "maximum_requested_clipping_seconds_in_one_episode_by_input": {
+        "shaft": 0.0,
+        "shell_A": 0.02,
+        "shell_B": 0.03,
+        "belt_A": 0.0,
+        "belt_B": 0.0
+      },
+      "largest_normalized_applied_command": 1.0,
+      "note": "Counts by actuator overlap. Durations refer to each actuator separately; they are not summed into wall-clock saturation time."
+    },
+    "new_nonzero_rate": {
+      "valid_histories": 144,
+      "any_applied_limit_histories": 68,
+      "requested_clipping_histories": 68,
+      "applied_limit_history_counts_by_input": {
+        "shaft": 0,
+        "shell_A": 60,
+        "shell_B": 36,
+        "belt_A": 8,
+        "belt_B": 0
+      },
+      "maximum_applied_limit_seconds_in_one_episode_by_input": {
+        "shaft": 0.0,
+        "shell_A": 0.045,
+        "shell_B": 0.045,
+        "belt_A": 0.095,
+        "belt_B": 0.0
+      },
+      "maximum_requested_clipping_seconds_in_one_episode_by_input": {
+        "shaft": 0.0,
+        "shell_A": 0.045,
+        "shell_B": 0.045,
+        "belt_A": 0.095,
+        "belt_B": 0.0
+      },
+      "largest_normalized_applied_command": 1.0,
+      "note": "Counts by actuator overlap. Durations refer to each actuator separately; they are not summed into wall-clock saturation time."
+    },
+    "tilt_excluding_nominal": {
+      "valid_histories": 317,
+      "any_applied_limit_histories": 34,
+      "requested_clipping_histories": 34,
+      "applied_limit_history_counts_by_input": {
+        "shaft": 0,
+        "shell_A": 14,
+        "shell_B": 20,
+        "belt_A": 0,
+        "belt_B": 0
+      },
+      "maximum_applied_limit_seconds_in_one_episode_by_input": {
+        "shaft": 0.0,
+        "shell_A": 0.02,
+        "shell_B": 0.03,
+        "belt_A": 0.0,
+        "belt_B": 0.0
+      },
+      "maximum_requested_clipping_seconds_in_one_episode_by_input": {
+        "shaft": 0.0,
+        "shell_A": 0.02,
+        "shell_B": 0.03,
+        "belt_A": 0.0,
+        "belt_B": 0.0
+      },
+      "largest_normalized_applied_command": 1.0,
+      "note": "Counts by actuator overlap. Durations refer to each actuator separately; they are not summed into wall-clock saturation time."
+    }
+  },
+  "actuator_limits_by_outcome": {
+    "settled": {
+      "valid_histories": 443,
+      "any_applied_limit_histories": 100,
+      "requested_clipping_histories": 100,
+      "applied_limit_history_counts_by_input": {
+        "shaft": 0,
+        "shell_A": 72,
+        "shell_B": 56,
+        "belt_A": 8,
+        "belt_B": 0
+      },
+      "maximum_applied_limit_seconds_in_one_episode_by_input": {
+        "shaft": 0.0,
+        "shell_A": 0.045,
+        "shell_B": 0.045,
+        "belt_A": 0.095,
+        "belt_B": 0.0
+      },
+      "maximum_requested_clipping_seconds_in_one_episode_by_input": {
+        "shaft": 0.0,
+        "shell_A": 0.045,
+        "shell_B": 0.045,
+        "belt_A": 0.095,
+        "belt_B": 0.0
+      },
+      "largest_normalized_applied_command": 1.0,
+      "note": "Counts by actuator overlap. Durations refer to each actuator separately; they are not summed into wall-clock saturation time."
+    },
+    "upright_unsettled": {
+      "valid_histories": 22,
+      "any_applied_limit_histories": 2,
+      "requested_clipping_histories": 2,
+      "applied_limit_history_counts_by_input": {
+        "shaft": 0,
+        "shell_A": 2,
+        "shell_B": 0,
+        "belt_A": 0,
+        "belt_B": 0
+      },
+      "maximum_applied_limit_seconds_in_one_episode_by_input": {
+        "shaft": 0.0,
+        "shell_A": 0.015,
+        "shell_B": 0.0,
+        "belt_A": 0.0,
+        "belt_B": 0.0
+      },
+      "maximum_requested_clipping_seconds_in_one_episode_by_input": {
+        "shaft": 0.0,
+        "shell_A": 0.015,
+        "shell_B": 0.0,
+        "belt_A": 0.0,
+        "belt_B": 0.0
+      },
+      "largest_normalized_applied_command": 1.0,
+      "note": "Counts by actuator overlap. Durations refer to each actuator separately; they are not summed into wall-clock saturation time."
+    }
+  },
+  "failed_criteria_counts": {
+    "tilt_deg": 22,
+    "goal_distance_m": 12,
+    "xy_speed_m_s": 8,
+    "angular_speed_rad_s": 8
+  },
+  "verification": {
+    "logger_reducer_settling_time_max_difference_s": 0.0,
+    "logger_reducer_applied_limit_time_max_difference_s": 0.0,
+    "checked_logger_summaries": 465
+  },
+  "caveats": [
+    "Successful-run quantiles exclude22upright-unsettled histories and3invalidstartup gaps; do not present as unconditional recovery probability or all-start timing.",
+    "Four nominal starts may have zero settlingtime; explicitly reported sensitivity excludes them.",
+    "Applied-limit equality uses existing analyzer tolerance1e-8 in normalized units; logger uses1e-12 physical units; counts agree in these records.",
+    "Requested clipping is exceedance of applied caps in held command intervals, not measured physical motor capability.",
+    "Command-limit incidence is descriptive and does not establish why a case did or did not settle.",
+    "Ideal state measurements, assumed geometry/masses/friction, flatground and Earthgravity; no robustness or hardware claim."
+  ]
+}
